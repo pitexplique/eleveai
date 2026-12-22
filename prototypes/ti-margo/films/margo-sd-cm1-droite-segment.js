@@ -80,6 +80,9 @@ function tunnelSd77(c,P,Q,h,lueur=0){ c.save(); if(lueur>0){ c.fillStyle=`rgba(2
 /* LE SOLEIL et son RAYON qui file vers la droite, jusqu'au bord */
 function soleilSd77(c,T,x,y,r){ c.save(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.strokeStyle='#fcc419'; c.lineWidth=8; c.lineCap='round';
   for(let k=0;k<12;k++){ const a=k*Math.PI/6+T*.3; c.beginPath(); c.moveTo(x+Math.cos(a)*(r+12),y+Math.sin(a)*(r+12)); c.lineTo(x+Math.cos(a)*(r+34),y+Math.sin(a)*(r+34)); c.stroke(); } c.restore(); }
+/* une ligne de mots qui paraissent au fil de la voix, SANS rebond (le rebond de ligneTA colle les mots longs pendant le zoom) */
+function ligneSRSd77(c,T,cx,y,parts,taille){ c.save(); c.font=`800 ${taille}px "Segoe UI"`; const esp=taille*.3, L=parts.map(([s])=>c.measureText(s).width); let x=cx-(L.reduce((a,b)=>a+b,0)+esp*(parts.length-1))/2;
+  parts.forEach(([s,t],i)=>{ if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1,zoom(T,t,.35)),CRAIE.blanc); x+=L[i]+esp; }); c.restore(); }
 
 FILMS['droite-segment']=function(outils){
   const NBSP='\u00a0';
@@ -118,8 +121,8 @@ FILMS['droite-segment']=function(outils){
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       soleilSd77(c,T,170,270,72);
       if(T>=cRa){ const P=[262,258], Q=[1100,150], u=lu(T,cRa,1.6); c.save(); c.strokeStyle='rgba(255,224,102,.35)'; c.lineWidth=26; c.lineCap='round'; c.beginPath(); c.moveTo(...P); c.lineTo(P[0]+(Q[0]-P[0])*u,P[1]+(Q[1]-P[1])*u); c.stroke(); c.strokeStyle='#ffe066'; c.lineWidth=9; c.stroke(); c.restore(); }
-      ligneTA(c,T,600,470,[['segment,',cSeg],['demi-droite',cDd]],76,{maxW:820});
-      ligneTA(c,T,600,570,[['ou',cDr],[`droite${NBSP}?`,cDr]],76,{maxW:820});
+      ligneSRSd77(c,T,600,470,[['segment,',cSeg],['demi-droite',cDd]],76);
+      ligneTA(c,T,600,570,[[`ou droite${NBSP}?`,cDr]],76,{maxW:820});
       margoSd77(c,110,700,.82,{coiffe:'chapeau'}); }
     else if(T>=r){ /* un début, une fin : deux bouts, un segment */
       coupeSd77(c,170); c.fillStyle='#1f3b2c'; c.fillRect(-50,385,1160,400); c.fillStyle='#5c3a1e'; c.fillRect(-50,379,1160,8); /* sous la coupe : l'ardoise, pour lire les pièges */
