@@ -150,7 +150,7 @@ FILMS['nommer-angle']=function(outils){
     phrase:[ph('Quel autre nom',qQu,mq('autre'),qNo),ph(`désigne le même angle${NBSP}?`,mq('désigne'),mq('le'),mq('même'),mq('angle'))],pause:pauseQ,
     choix:[[H('KDN'),'K',2],[H('NKD'),'N',3],[H('DNK'),'D',4]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph('N reste au milieu',rN,mr('rester'),mr('au'),rMi)],suite:[] };
-  poserMiniature(outils,q+5,'Nommer<br>un angle');
+  poserMiniature(outils,q+5,'Les angles<br>de la raie',ardoiseMini([['angle K, N, D','#ffd43b'],['un autre nom ?']],560,310));
   return { clips,FIN,titre:"La raie manta",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

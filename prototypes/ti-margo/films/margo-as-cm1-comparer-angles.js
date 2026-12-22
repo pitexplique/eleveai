@@ -118,7 +118,7 @@ FILMS['comparer-angles']=function(outils){
     else if(T>=com){ /* à toi : deux paires de ciseaux ouvertes pareil */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       if(T>=cGr) ciseauxAs86(c,[470,280],1.45,34,'#e03131'); if(T>=cPe) ciseauxAs86(c,[560,500],.7,34,'#1c7ed6');
-      et(c,T,cQu,`le plus grand angle${NBSP}?`,528,650,62,ORANGE); margoAs86(c,140,705,.7,{}); }
+      et(c,T,cQu,`le plus grand angle${NBSP}?`,560,650,62,ORANGE); margoAs86(c,140,705,.7,{}); }
     else if(T>=rPa-.12){ /* les deux pièges */
       ardoise(c); et(c,T,rPa,'même ouverture',528,90,70,VERT,1);
       piegeTA(c,T,'A',120,300,['des mâchoires','plus longues'],rPa,rMa,rOuv+.3,{taille:80,r:44,maxW:800}); piegeTA(c,T,'B',120,520,['le calque','ne dépasse pas'],rEt,rDe,rPl+.3,{taille:80,r:44,maxW:800}); }
@@ -133,7 +133,7 @@ FILMS['comparer-angles']=function(outils){
     phrase:[ph('Quel angle est',qQu,mq('angle'),mq('est')),ph(`le plus grand${NBSP}?`,mq('le',2),mq('plus'),mq('grand'))],pause:pauseQ,
     choix:[['Celui de papa','papa',2],['Celui du bébé','bébé',2],['Ils sont égaux','égaux']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph('même ouverture',rMe,mr('ouverture'))],suite:[] };
-  poserMiniature(outils,q+2,'Le plus<br>grand angle ?');
+  poserMiniature(outils,q+2,'Le plus<br>grand angle ?',ardoiseMini([['Papa ou bébé :','#ffd43b'],['quel angle est'],['le plus grand ?']],560,310));
   return { clips,FIN,titre:"Le bâillement des hippopotames",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
