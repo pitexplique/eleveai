@@ -87,7 +87,7 @@ FILMS['masse-ranger']=function(outils){
     c.restore(); }
   /* toc : le caillou touche le coquillage à chaque instant de la liste */
   const tapeA=(T,L)=>{ let v=0; for(const t of L) v=Math.max(v,1-Math.min(1,Math.abs(T-t)/.28)); return douxE(v); };
-  function etincelle(c,x,y,T,L,s=1){ for(const t of L){ const u=(T-t)/.35; if(u<0||u>1) continue; c.save(); c.translate(x,y); c.scale(s,s); c.globalAlpha=1-u; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.lineCap='round'; for(let k=0;k<7;k++){ const a=-PI+k*PI/6; c.beginPath(); c.moveTo(Math.cos(a)*(30+40*u),Math.sin(a)*(30+40*u)); c.lineTo(Math.cos(a)*(56+52*u),Math.sin(a)*(56+52*u)); c.stroke(); } c.restore(); } }
+  function etincelle(c,x,y,T,L,s=1){ for(const t of L){ const u=(T-t)/.35; if(u<0||u>1) continue; c.save(); c.translate(x,y); c.scale(s,s); c.globalAlpha=1-u; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.lineCap='round'; for(const a of [PI-.35,PI,PI+.35,-.35,0,.35]){ c.beginPath(); c.moveTo(Math.cos(a)*(30+40*u),Math.sin(a)*(30+40*u)); c.lineTo(Math.cos(a)*(56+52*u),Math.sin(a)*(56+52*u)); c.stroke(); } c.restore(); } }
 
   /* ---------- la mer, les algues, le rocher ---------- */
   const MER=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,420); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e3f4ff'); c.fillStyle=g; c.fillRect(0,0,1080,430);
