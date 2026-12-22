@@ -114,12 +114,13 @@ FILMS['droites-defi']=function(outils){
       c.fillStyle='#d0ebff'; c.strokeStyle='#1971c2'; c.lineWidth=3; c.beginPath(); c.rect(340,600-hh*1.6,w,hh*1.6); c.fill(); c.stroke();
       if(pl>=1){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.moveTo(340+w,600-hh*1.6); c.lineTo(340+w,600); c.stroke(); }
       et(c,T,tGr,'la grue en papier',380,280,62,ROSE);
-      et(c,T,tDx,'plie en deux',540,488,52,ORANGE); et(c,T,tEx,'pli sur pli',545,392,52,BLEU,1); }
+      et(c,T,tDx,'plie en deux',600,488,52,ORANGE); et(c,T,tEx,'pli sur pli',545,392,52,BLEU,1); }
     else if(T>=com){ /* à toi : deux lignes voisines du cahier */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      c.fillStyle='#fffdf5'; c.fillRect(250,150,560,450); c.strokeStyle='#a5d8ff'; c.lineWidth=3; for(let y=190;y<600;y+=40){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); }
-      c.strokeStyle='#ff8787'; c.beginPath(); c.moveTo(320,150); c.lineTo(320,600); c.stroke();
-      if(T>=cVo){ c.strokeStyle=`rgba(255,212,59,${.85*lu(T,cVo,.5)})`; c.lineWidth=12; for(const y of [350,390]){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); } }
+      c.fillStyle='#fffdf5'; c.fillRect(250,130,560,380); c.strokeStyle='#4dabf7'; c.lineWidth=4; for(let y=170;y<510;y+=40){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); }
+      c.strokeStyle='#ff8787'; c.lineWidth=4; c.beginPath(); c.moveTo(320,130); c.lineTo(320,510); c.stroke();
+      if(T>=cLi){ c.strokeStyle=`rgba(255,212,59,${.85*lu(T,cLi,.5)})`; c.lineWidth=12; for(const y of [290,330]){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); } }
+      et(c,T,cLi,'2 lignes voisines',528,566,52,ORANGE);
       ligneSRSd81(c,T,528,668,[['parallèles',cPa,JA],['ou',cOu],[`perpendiculaires${NBSP}?`,cPe,JA]],66,{maxW:1000}); }
     else if(T>=LB-.12){ /* les deux pièges */
       ardoise(c); ligneSRSd81(c,T,528,120,[['perpendiculaires',q,OK]],104);
