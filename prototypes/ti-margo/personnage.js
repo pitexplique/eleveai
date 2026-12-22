@@ -356,7 +356,9 @@ function pas(dt){
   cligne-=dt; if(cligne<-.14) cligne=1.8+Math.random()*3.4;
   const lid=cligne<0?1.55:S.paupiere;
   const rx=S.regX+souris.y*.16, ry=S.regY+souris.x*.3;
-  for(const o of yeux){ o.paup.rotation.x+=(lid-o.paup.rotation.x)*(cligne<0?.7:.2); o.globe.rotation.set(rx,ry,0); }
+  for(const o of yeux){ o.paup.rotation.x+=(lid-o.paup.rotation.x)*(cligne<0?.7:.2); o.globe.rotation.set(rx,ry,0);
+    /* Œil fermé : l'iris et la pupille dépassent de la paupière, on les cache */
+    o.globe.visible=o.paup.rotation.x<1.2; }
 
   /* Bras */
   for(const [b,m,e,mn,cote] of [[brasG,S.mg,S.cg,mainG,-1],[brasD,S.md,S.cd,mainD,1]]){
