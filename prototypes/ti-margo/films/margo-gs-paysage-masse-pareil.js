@@ -220,7 +220,7 @@ FILMS['masse-pareil']=function(outils){
       else { const t=lumGF(T,tTaiS-.2); lS=[t,Math.max(t,lumGF(T,tVioS-.1,tTaiS-.4))]; }
       balanceMP(c,{...cfg,G:(d,x,y)=>sacMP(d,x,y,...SBQ,'ble',{lum:lS[0]}),D:(d,x,y)=>sacMP(d,x,y,q.w,q.h,q.coul,{lum:lS[1],ouvert}),lumF:lF,lumP:lP,niv}); });
     if(enR){ const [xa,ya]=fondMP(cfgQ(0,AQ),1), [xb,yb]=fondMP(cfgQ(1,-AQ),1), [xc,yc]=fondMP(cfgQ(2,0),1);
-      if(T>=tDescS) flecheMP(c,xa,ya-SQ*Q2[0].h-62,1,zoom(T,tDescS,.4),.62); if(T>=tMonS) flecheMP(c,xb,yb-SQ*Q2[1].h-62,-1,zoom(T,tMonS,.4),.62);
+      if(T>=tDescS) flecheMP(c,xa,ya-SQ*Q2[0].h-62,1,zoom(T,tDescS,.4),.62); if(T>=tMonS) flecheMP(c,xb,yb-SQ*Q2[1].h-110,-1,zoom(T,tMonS,.4),.62);
       plumes(c,T,xc,yc-SQ*Q2[2].h+10); }
     K.pastilles(c,T,1,PQ2,O2); }
 
