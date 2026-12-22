@@ -131,7 +131,7 @@ FILMS['paralleles']=function(outils){
       if(v>=1){ c.fillStyle='#fff'; for(const k of [1,2,3]){ c.beginPath(); c.arc(980+k*17,YA,5,0,7); c.arc(980+k*17,YB,5,0,7); c.fill(); } }
       for(const x of [250,530,810]) flecheSd78(c,x,YA,YB);
       for(const x of [250,530,810]) ecrire(c,`40${NBSP}cm`,x+108,370,54,JA);
-      et(c,T,rPa,'parallèles',290,570,66,VERT,1); et(c,T,rJa,'elles ne se croisent jamais',528,682,54,ROSE);
+      et(c,T,rPa,'parallèles',270,545,58,VERT,1); et(c,T,rJa,'elles ne se croisent jamais',500,662,50,ROSE);
       bandeauSd78(c,T,[['toujours',rRe],['40',r40],['cm',rCm]],96); }
     else { /* la question : deux traces, 40 cm partout */
       traces(c,T,860);
