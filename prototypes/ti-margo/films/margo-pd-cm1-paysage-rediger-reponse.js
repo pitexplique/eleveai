@@ -196,7 +196,7 @@ FILMS['rediger-reponse']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph(`Il faut 24${NBSP}pelotes.`,eAu,eAu,eAu)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph('Combien reste-t-il',fCo,fRe),ph(`de foin${NBSP}?`,mq2('de',2),mq2('foin',2))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[[`Ils ont mangé 60${NBSP}kg de foin.`,'ils'],[`Il reste 60${NBSP}kg${NBSP}de${NBSP}foin.`,'reste'],[`Il reste 30${NBSP}kg${NBSP}de${NBSP}foin.`,'reste',2]]),
+      choix:choixT(q2,mq2,'05-question',[[`Ils ont mangé 60${NBSP}kg de${NBSP}foin.`,'ils'],[`Il reste 60${NBSP}kg de${NBSP}foin.`,'reste'],[`Il reste 30${NBSP}kg de${NBSP}foin.`,'reste',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph(`Il reste 30${NBSP}kg de foin.`,g30,g30,g30,g30,g30)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
