@@ -94,7 +94,7 @@ FILMS['tracer-droites']=function(outils){
   const rMe=mr('même'), rEc=mr('écart'), rCo=mr('côtés'), rQu=mr('quatre'), rCm=mr('centimètres'), LA=lettreT('01b-reponse','A'), rDo=mr('double'), LC=lettreT('01b-reponse','C'), rGr=mr('grandit'), rCm2=mr('centimètres',2), rSe=mr("s'écarte");
   const cCb=mc('combien'), cMq=mc('marques'), cDr=mc('droite'), cRe=mc('règle');
   /* LA QUESTION : plan x 240 → 1016, y 180 → 660, carreaux de 40 ; (d) : y = 580 ; perpendiculaires x = 360 et x = 840 (verticales ⟂ (d) horizontale : (0,1)·(1,0) = 0) ; la marque : 4 carreaux au-dessus, y = 420. */
-  const QD=580, QX=[360,840], QM=QD-4*40;
+  const QD=580, QX=[420,880], QM=QD-4*40;
   /* LA RÉPONSE : plan x 40 → 1016, y 160 → 480 ; (d) : y = 440 ; perpendiculaires x = 240 et x = 840 ; les deux marques à 4 carreaux : y = 280 ; la parallèle y = 280 (même écart, 160 px, partout). */
   const RD=440, RX=[240,840], RM=RD-4*40;
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -123,14 +123,14 @@ FILMS['tracer-droites']=function(outils){
       piegeTA(c,T,'A',130,565,['8 = 2 × 4 : il double'],LA,LA,rDo+.3,{taille:76,r:44,maxW:820});
       piegeTA(c,T,'C',130,668,['6 = 4 + 2 : il grandit'],LC,LC,rCm2+.3,{taille:76,r:44,maxW:820}); }
     else { /* la question : la marque à 4 cm, l'autre marque ? */
-      ardoise(c); planSd80(c,240,180,776,480);
-      traitSd80(c,[260,QD],[996,QD],{coul:NOIR}); ecrire(c,'(d)',970,QD+30,36,'#c92a2a');
+      ardoise(c); planSd80(c,300,180,716,480);
+      traitSd80(c,[320,QD],[996,QD],{coul:NOIR}); ecrire(c,'(d)',970,QD+30,36,'#c92a2a');
       traitSd80(c,[QX[0],QD+40],[QX[0],200],{coul:'#495057',lw:4}); codeFA(c,[QX[0],QD],[QX[0],QD-100],[QX[0]+100,QD],{t:28});
       if(T>=qMa) marqueSd80(c,QX[0],QM,zoom(T,qMa,.3));
       if(T>=qQu) coteFA(c,QX[0],QD,QX[0],QM,`4${NBSP}cm`,{dec:-70,taille:44,coul:'#c92a2a',vis:zoom(T,qQu,.35)});
       if(T>=qAu){ traitSd80(c,[QX[1],QD+40],[QX[1],200],{u:lu(T,qAu,.5),coul:'#495057',lw:4}); codeFA(c,[QX[1],QD],[QX[1],QD-100],[QX[1]+100,QD],{t:28,u:lu(T,qAu+.5,.4)}); }
       if(T>=qMa2) ecrire(c,'?',QX[1]+70,300,120*Math.min(1.08,zoom(T,qMa2,.35)),'#e67700');
-      corbeauSd80(c,90,410,1.12,{h:.08*Math.sin(T*3)});
+      corbeauSd80(c,138,430,1.2,{h:.08*Math.sin(T*3)});
       margoSd80(c,100,700,.72,{}); }
     tab.maj(); }
 
