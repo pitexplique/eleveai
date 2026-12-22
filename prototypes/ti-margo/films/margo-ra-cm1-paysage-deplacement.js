@@ -116,7 +116,7 @@ FILMS['deplacement']=function(outils){
   const lerp=(p,q,v)=>[p[0]+(q[0]-p[0])*v,p[1]+(q[1]-p[1])*v];
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      nuitRa104P(c,T); apprisRa104P(c,T,1,-30,180,['droite ou gauche :','le premier nombre change'],tA1,{taille:58,coul:'#ffa94d'});
+      c.fillStyle='#1b2a41'; c.fillRect(-140,-60,1340,860); apprisRa104P(c,T,1,-30,180,['droite ou gauche :','le premier nombre change'],tA1,{taille:58,coul:'#ffa94d'});
       apprisRa104P(c,T,2,-30,380,['haut ou bas :','le deuxième change'],tA2,{taille:58,coul:'#74c0fc'});
       apprisRa104P(c,T,3,-30,580,['je pars du bon point'],tA3,{taille:58,coul:'#8ce99a'}); }
     else if(T>=r2){ /* 3 + 1 = 4 ; 0 + 2 = 2 : (4 ; 2) */
