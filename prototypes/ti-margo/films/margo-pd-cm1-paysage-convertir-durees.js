@@ -153,8 +153,8 @@ FILMS['convertir-durees']=function(outils){
     else if(T>=q2){ /* le film monté : 200 s */
       et(c,T,eFi,'son petit film',215,62,54,BLEU);
       ligneTA(c,T,215,175,[[U('200 s'),e200]],116);
-      ligneTA(c,T,215,292,[['=',eCo],[U('? min'),eMi,J],[U('? s'),eSe,J]],96,{maxW:600});
-      ecranPd66P(c,196,410,306,196); jeannePd66P(c,-14,700,.46); solPd66P(c,-80,520,700); }
+      ligneTA(c,T,215,292,[['=',eMi],[U('? min'),eMi,J],[U('? s'),eMi,J]],96,{maxW:600});
+      ecranPd66P(c,200,410,306,196); jeannePd66P(c,-30,700,.56); solPd66P(c,-80,520,700); }
     else if(T>=rep1){ /* 2 × 60 = 120 ; 120 + 40 = 160 */
       ligneTA(c,T,215,78,[['2',d2],['×',dF,J],['60',d60],['=',d120-.05],['120',d120]],100,{maxW:600});
       ligneTA(c,T,215,192,[['120',dP],['+',dP,J],['40',d40],['=',d160-.05],[U('160 min'),d160,OK]],96,{maxW:600});
@@ -164,9 +164,9 @@ FILMS['convertir-durees']=function(outils){
     else if(T>=q1){ /* Jeanne attend le renard */
       et(c,T,qAt,'attente',215,62,54,ORANGE);
       ligneTA(c,T,215,172,[[U('2 h'),qDeux],[U('40 min'),q40]],108,{maxW:600});
-      ligneTA(c,T,215,290,[['=',qCo],[U('? min'),qMi,J]],100,{maxW:600});
-      solPd66P(c,-80,520,700); cabanePd66P(c,60,700,.5,false); jeannePd66P(c,60,700,.5); cabanePd66P(c,60,700,.5,true);
-      if(T>=qRe){ renardPd66P(c,400,700,.82,-1); et(c,T,qRe,'le renard',400,500,50,ROSE); } }
+      ligneTA(c,T,240,288,[['=',qCo],[U('? min'),qMi,J]],100,{maxW:600});
+      solPd66P(c,-80,520,700); cabanePd66P(c,55,700,.6,false); jeannePd66P(c,55,700,.6); cabanePd66P(c,55,700,.6,true);
+      if(T>=qRe){ renardPd66P(c,372,700,.75,-1); et(c,T,qRe,'le renard',380,520,50,ROSE); } }
     else if(T>=l3){ /* les secondes : un tour de chrono = 60 s */
       ligneTA(c,T,520,78,[[U('1 min'),c1],['=',c60-.05],[U('60 s'),c60]],104);
       if(T<c4) chronoPd66P(c,520,400,170,60*Math.max(0,Math.min(1,(T-c1-.2)/1.6)),{z:zoom(T,c1,.4)});
