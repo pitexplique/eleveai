@@ -37,6 +37,17 @@ function margoPd68(c,x,yBas,s,{coiffe=null,maillot=null,guidon=false,echarpe=nul
   c.restore(); }
 /* Le bandeau du haut du short, OPAQUE, et sa ligne de calcul */
 function bandeauPd68(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); ligneTA(c,T,528,81,parts,taille,{maxW:800}); }
+/* L'HORLOGE dont les CHIFFRES restent lisibles : horlogeDO, puis chaque chiffre redessiné PAR-DESSUS les aiguilles, sur un petit disque du fond
+   (un petit disque du fond sous le chiffre que montre la grande aiguille : elle passe SOUS ce chiffre), avec les nombres qui brillent (nb), puis le bouchon central. Mêmes réglages que horlogeDO. */
+function horlogePd68(c,x,y,r,o={}){ horlogeDO(c,x,y,r,o); const z=o.z??1, nombres=o.nombres||'tous'; if(z<=0||nombres==='aucun') return; const k=Math.min(1.12,z), nb=o.nb||{}, fond=o.fond||'#fffdf5';
+  c.save(); c.translate(x,y); c.scale(k,k); const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11], tf=Math.round(r*(nombres==='quarts'?.26:.2));
+  const vm=(o.vis&&o.vis.m!=null)?o.vis.m:1, gm=vm<=0?null:(o.h!=null?(((o.h*60+(o.m||0))%60)/5):(o.nm??null));
+  c.font=`800 ${tf}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
+    if(gm!==null&&Math.abs(((gm-n)%12+18)%12-6)<.6){ c.fillStyle=fond; c.beginPath(); c.arc(px,py,r*(nombres==='quarts'?.17:.13),0,7); c.fill(); }
+    if(l>.05){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); }
+  c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill(); c.restore(); }
 /* La CHOUETTE BLANCHE : (x, y) le centre du corps, s ; vol = 0 (posée, ailes repliées) ou 1 (en vol, ailes ouvertes) ; a = le battement. Hauteur posée ≈ 150 × s. */
 function chouettePd68(c,x,y,s,{vol=0,a=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
   if(vol){ const h=Math.sin(a); for(const sg of [-1,1]){ c.save(); c.scale(sg,1); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.moveTo(18,-14); c.quadraticCurveTo(70,-40-50*h,124,-30-70*h); c.quadraticCurveTo(100,-6-30*h,96,10-20*h); c.quadraticCurveTo(60,16,18,18); c.closePath(); c.fill(); c.stroke();
@@ -101,21 +112,21 @@ FILMS['placer-aiguilles']=function(outils){
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       ligneTA(c,T,528,190,[['23',c23],['h',cH],['00',cH]],104);
       margoLampePd68(c,160,690,1,null);
-      horlogeDO(c,560,470,170,{h:11,m:0,vis:{h:0},coque:'#495057'}); /* 23 h 00 sans petite aiguille : la grande pile sur le 12 */
+      horlogePd68(c,560,470,170,{h:11,m:0,vis:{h:0},coque:'#495057'}); /* 23 h 00 sans petite aiguille : la grande pile sur le 12 */
       if(T>=cPe) ecrire(c,'?',880,470,180*Math.min(1.08,zoom(T,cPe,.35)),'#ffd43b'); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['21',q,OK],['−',q,OK],['12',q,OK],['=',q,OK],['9',q,OK]],130);
       piegeTA(c,T,'A',130,350,['21 − 10 = 11'],LA,rEn,r12b+.3,{taille:84,r:44,maxW:800,faux:true}); piegeTA(c,T,'B',130,560,['le 1 de 21'],LB,rRe,rCh+.3,{taille:84,r:44,maxW:800}); }
     else if(T>=r){ /* 21 − 12 = 9 : la petite sur le 9 */
       ardoise(c);
-      horlogeDO(c,330,440,190,{h:9,m:0,vis:{h:lu(T,rPe,.6)},lueur:{h:lu(T,rPe)},nb:{9:lu(T,r9b)},coque:'#495057'}); /* 21 h = 9 h du soir : la petite pile sur le 9, la grande sur le 12 */
+      horlogePd68(c,330,440,190,{h:9,m:0,vis:{h:lu(T,rPe,.6)},lueur:{h:lu(T,rPe)},nb:{9:lu(T,r9b)},coque:'#495057'}); /* 21 h = 9 h du soir : la petite pile sur le 9, la grande sur le 12 */
       if(T>=rPe) ecrire(c,'petite aiguille',800,330,58*Math.min(1.08,zoom(T,rPe,.35)),HB);
       if(T>=r9b) ecrire(c,'sur le 9',800,420,80*Math.min(1.08,zoom(T,r9b,.35)),OK);
-      chouettePd68(c,820,612,.85);
+      chouettePd68(c,820,600,.95);
       bandeauPd68(c,T,[['21',r21],['−',rMo,J],['12',r12],['=',r9-.05],['9',r9,HB]],96); }
     else { /* la question : 21 h 00, horloge sans petite aiguille */
-      ardoise(c); margoLampePd68(c,160,690,1,null); chouettePd68(c,920,612,.85);
-      horlogeDO(c,560,440,210,{h:9,m:0,vis:{h:0},coque:'#495057'}); /* 21 h 00 sans petite aiguille : la grande pile sur le 12 */
+      ardoise(c); margoLampePd68(c,160,690,1,null); chouettePd68(c,915,600,.95);
+      horlogePd68(c,560,440,210,{h:9,m:0,vis:{h:0},coque:'#495057'}); /* 21 h 00 sans petite aiguille : la grande pile sur le 12 */
       bandeauPd68(c,T,[['21',q21],['h',qH],['00',qH]],96); }
     tab.maj(); }
 
