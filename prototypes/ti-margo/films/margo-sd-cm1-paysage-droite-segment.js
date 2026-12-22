@@ -136,7 +136,7 @@ FILMS['droite-segment']=function(outils){
   const LE=[1160,LA[1]+(LB[1]-LA[1])/(LB[0]-LA[0])*(1160-LA[0])]; /* même direction que [AB] : il sort vraiment par le bord droit */
   const DA=[180,400], DB=[520,360], dpt=x=>[x,DA[1]+(DB[1]-DA[1])/(DB[0]-DA[0])*(x-DA[0])]; /* 03 : la droite, d'un bord à l'autre */
   const S1=[120,600], H1=[440,-20]; /* Q1 : le laser part de S et sort par le HAUT de l'écran (x < 512) */
-  const S2=[-20,380], H2=[260,-20]; /* R1 : le même laser, plus petit */
+  const S2=[-20,380], H2=[200,-20]; /* R1 : le même laser, plus petit */
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       et(c,T,ap+.3,'segment, demi-droite, droite',470,52,54,ORANGE);
@@ -171,7 +171,7 @@ FILMS['droite-segment']=function(outils){
       rayonSd77P(c,S2,H2,{coul:LAS,lw:8,lueur:T>=rCt&&T<rCt+1.2?.5+.5*Math.sin((T-rCt)*8):0});
       boiteLaserSd77P(c,S2[0],S2[1]); pointRD(c,S2[0],S2[1],{nom:'S',coul:'#f8f9fa',coulNom:'#ffa94d',cote:[-2.1,-2],lueur:Math.max(cl(T,rCo),cl(T,rS),cl(T,rSe))});
       et(c,T,rSe,'un seul bout',330,200,52,VERT);
-      et(c,T,rDd,'une demi-droite',292,310,52,BLEU);
+      et(c,T,rDd,'une demi-droite',300,310,52,BLEU);
       piegeTA(c,T,'A',-54,520,['un segment :','deux bouts'],rSeg,rSeg,rBo+.3,{taille:50});
       piegeTA(c,T,'C',-54,650,['une droite :','aucun bout'],rDr,rDr,rAu+.3,{taille:50}); }
     else if(T>=q1){ /* le laser part de S et file dans le ciel */
