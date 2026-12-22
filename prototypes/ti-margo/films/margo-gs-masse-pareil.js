@@ -159,7 +159,8 @@ FILMS['masse-pareil']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=C.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:tCam,choix:C.map((s,i)=>[s,noms[i]])});
   /* la miniature : l'âne qui penche, le panier plein, le panier vide */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.62; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(500-470*s,-470*s); c.scale(s,s); MONT(c);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.62; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(1000/1080,1000/1080); c.translate(0,-330); MONT(c); c.restore();
+    c.save(); c.translate(500-470*.5,-212); c.scale(.5,.5);
     aneAN(c,AN.x,AN.y,AN.s,0,{pen:-.16,G:(d,x,y)=>panierAN(d,x,y,...PANW,{pommes:true}),D:(d,x,y)=>panierAN(d,x,y,...PANW)}); c.restore(); demandeCT(c,880,130,66,1); }
   miniShortGS(outils,q-.3,`Même masse${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const GRAND={x:740,sol:1835,ech:190,ry:.05}, PETIT={x:206,sol:1690,ech:150,ry:.14};
