@@ -153,9 +153,9 @@ FILMS['symetrie-defi']=function(outils){
       if(T>=rPi&&T<rDia-.2) marqueFA(c,450,200,true,{s:56,u:rampeAs92P(T,rPi,.4)});
       if(T>=rDep){ const l=Math.min(1,(T-rDep)/.4)*(P[2][2]>.9?1:0); halo_FA(c,...coinP,32,l); halo_FA(c,...PG[3],32,l); marqueFA(c,450,200,false,{s:56,u:rampeAs92P(T,rDep,.4)}); }
       if(T>=rDe) et(c,T,rDe,'2 axes',205,62,58,OK); else et(c,T,tCb1,`combien d’axes${NBSP}?`,205,62,50,ORANGE);
-      piegeTA(c,T,'A',-54,588,['les diagonales','dépassent'],LA1,rDia,rDep,{taille:48}); piegeTA(c,T,'B',-54,676,['un pli oublié'],LB1,rPremier,rPli,{taille:48}); }
+      piegeTA(c,T,'A',-54,600,['les diagonales','dépassent'],LA1,rDia,rDep,{taille:48}); piegeTA(c,T,'B',-54,684,['un pli oublié'],LB1,rPremier,rPli,{taille:48}); }
     else if(T>=q1){ /* la page rectangulaire, bien allongée */
-      if(T>=tPa){ c.save(); const k=Math.min(1.06,zoom(T,tPa,.4)); c.translate(210,285); c.scale(k,k); c.translate(-210,-285); feuilleAs92P(c,PG); c.restore(); }
+      if(T>=q1+.1){ c.save(); const k=Math.min(1.06,zoom(T,q1+.1,.4)); c.translate(210,285); c.scale(k,k); c.translate(-210,-285); feuilleAs92P(c,PG); c.restore(); }
       et(c,T,tCb1,`combien d’axes${NBSP}?`,205,62,50,ORANGE); }
     else if(T>=l3){ /* la méthode : essayer tous les plis */
       et(c,T,tMet,'la méthode d’Auguste',520,62,58,BLEU); augusteAs92P(c,900,760,.8,{brasD:[[104,-300],[160,-250]]});

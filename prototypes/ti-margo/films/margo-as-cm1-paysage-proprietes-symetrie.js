@@ -51,7 +51,7 @@ function voitureFaceAs91P(c,x,yBas,s,{reflet=1,antenne=false,mode=null,lueurAnt=
     if(m==='reflet'){ c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=5; for(const [a,b] of [[-140,-96],[-120,-70]]){ c.beginPath(); c.moveTo(a,b); c.lineTo(a+34,b-34); c.stroke(); } } };
   if(mode) demi(mode); else demi('argile');
   if(reflet>0){ c.save(); c.scale(-reflet,1); demi(mode||'reflet'); c.restore(); }
-  if(antenne){ if(lueurAnt>0) halo_FA(c,0,-300,46,lueurAnt); c.strokeStyle='#343a40'; c.lineWidth=6; c.beginPath(); c.moveTo(0,-258); c.lineTo(0,-326); c.stroke(); c.fillStyle='#e03131'; c.beginPath(); c.arc(0,-334,10,0,7); c.fill(); }
+  if(antenne){ if(lueurAnt>0) halo_FA(c,0,-320,52,lueurAnt); c.strokeStyle='#343a40'; c.lineWidth=10; c.beginPath(); c.moveTo(0,-258); c.lineTo(0,-344); c.stroke(); c.fillStyle='#e03131'; c.strokeStyle='#862e2e'; c.lineWidth=3; c.beginPath(); c.arc(0,-358,16,0,7); c.fill(); c.stroke(); }
   c.restore(); }
 
 /* LA VOITURE VUE DE DESSUS, nez en haut : (x, yH) le bout du nez sur l'axe, s ; longueur 480 s, largeur 300 s (328 s avec les roues).
@@ -184,12 +184,13 @@ FILMS['proprietes-symetrie']=function(outils){
       if(T>=tCb){ c.save(); const k=Math.min(1.06,zoom(T,tCb,.35)); ecrire(c,'?',340,YB+10,96*k,CRAIE.jaune); c.restore(); }
       et(c,T,q2+.2,'la bande d’Élise',205,62,46,BLEU); }
     else if(T>=rep1){ /* l'antenne est sur l'axe : elle ne bouge pas */
-      voitureFaceAs91P(c,XQ,YQ,SQ,{antenne:true,lueurAnt:T>=rAnt&&T<rMe+1?1:0}); axeRSA(c,XQ,104,XQ,490,{coul:'#2b8a3e',lw:7});
-      const p=douxAs91P(rampeAs91P(T,rSy,1.1)); if(p>0&&p<1) retourneAs91P(c,XQ,g=>voitureFaceAs91P(g,XQ,YQ,SQ,{antenne:true,mode:'fantome',reflet:1}),p,.45);
+      const kq=douxAs91P(rampeAs91P(T,rep1,.7)), sq=1.4-.42*kq, yq=640-150*kq; /* la grande voiture de la question rétrécit pour laisser la place aux pièges */
+      voitureFaceAs91P(c,XQ,yq,sq,{antenne:true,lueurAnt:T>=rAnt&&T<rMe+1?1:0}); axeRSA(c,XQ,104,XQ,yq,{coul:'#2b8a3e',lw:7});
+      const p=douxAs91P(rampeAs91P(T,rSy,1.1)); if(p>0&&p<1) retourneAs91P(c,XQ,g=>voitureFaceAs91P(g,XQ,yq,sq,{antenne:true,mode:'fantome',reflet:1}),p,.25);
       et(c,T,rZe,`0${NBSP}cm de l’axe`,205,62,50,OK); if(T>=rMe) marqueFA(c,330,150,true,{s:60,u:rampeAs91P(T,rMe,.4)});
-      piegeTA(c,T,'A',-54,535,[`elle est à 0${NBSP}cm`,'de l’axe'],LA1,rEl,rAx,{taille:48}); piegeTA(c,T,'C',-54,658,['les longueurs','ne changent pas'],rAg-.35,rAg,rJa,{taille:48}); }
+      piegeTA(c,T,'A',-54,552,[`elle est à 0${NBSP}cm`,'de l’axe'],LA1,rEl,rAx,{taille:48}); piegeTA(c,T,'C',-54,672,['les longueurs','ne changent pas'],rAg-.35,rAg,rJa,{taille:48}); }
     else if(T>=q1){ /* la voiture de face, l'antenne sur le toit */
-      voitureFaceAs91P(c,XQ,YQ,SQ,{antenne:true,lueurAnt:T>=tAnt&&T<tAnt+1.4?1:0}); if(T>=tSur) axeRSA(c,XQ,104,XQ,490,{u:rampeAs91P(T,tSur,.5),coul:'#2b8a3e',lw:7});
+      voitureFaceAs91P(c,XQ,640,1.4,{antenne:true,lueurAnt:T>=tAnt&&T<tAnt+1.4?1:0}); if(T>=tSur) axeRSA(c,XQ,104,XQ,640,{u:rampeAs91P(T,tSur,.5),coul:'#2b8a3e',lw:7});
       et(c,T,tOu,`son symétrique${NBSP}: ?`,205,62,46,ORANGE); }
     else if(T>=l3){ /* deux points, chacun à sa distance du miroir */
       panneauAs91P(c,AX,350,140,600); axeRSA(c,AX,110,AX,630,{coul:'#74c0fc',lw:8,lueur:T>=m3('miroir')&&T<tTr?1:0});

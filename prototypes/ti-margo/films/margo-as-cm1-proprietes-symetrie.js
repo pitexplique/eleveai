@@ -105,7 +105,7 @@ FILMS['proprietes-symetrie']=function(outils){
       if(T<tRi) et(c,T,tPo,'le poisson combattant',528,92,66,BLEU); else et(c,T,tRi,`un rival${NBSP}?`,528,92,72,ROSE);
       if(T>=tMi&&T<tRi) et(c,T,tMi,'son reflet',960,196,56,VERT); }
     else if(T>=com){ /* à toi : il recule à 8 cm */
-      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); const d8=8*25; /* 8 cm = 200 px, poisson plus petit */
+      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); const d8=8*32; /* 8 cm = 256 px (même échelle que 5 cm = 160 px), poisson plus petit */
       miroirCoteAs91(c,XM,200,520); poissonAs91(c,XM-d8,YP,.62,{T}); poissonAs91(c,XM+d8,YP,.62,{dir:-1,alpha:.4,T});
       if(T>=cHu){ segmentRD(c,XM-d8,YP,XM-8,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,cHu,.4)}); coteFA(c,XM-d8,YP,XM-8,YP,`8${NBSP}cm`,{dec:46,taille:46,vis:zoom(T,cHu,.35)}); }
       if(T>=cQu){ doubleAs91(c,XM-d8,XM+d8,500,'#f08c00',rampeAs91(T,cQu,.5)); et(c,T,cQu,`quelle distance${NBSP}?`,528,610,72,VERT); } }
@@ -113,16 +113,16 @@ FILMS['proprietes-symetrie']=function(outils){
       ardoise(c); const u=douxAs91(rampeAs91(T,rEn,.9)); miroirCoteAs91(c,XM,200-260*u,520-260*u,1-u); poissonAs91(c,XM-D5,YP,SP,{g:1-u,T}); poissonAs91(c,XM+D5,YP,SP,{dir:-1,alpha:.4*(1-u),T});
       if(T>=rCa) et(c,T,rCa,'du calme',528,620,72,OK); }
     else if(T>=r){ /* 5 + 5 = 10 */
-      ardoise(c); miroirCoteAs91(c,XM,214,520); poissonAs91(c,XM-D5,YP,SP,{g:1,T}); poissonAs91(c,XM+D5,YP,SP,{dir:-1,g:1,alpha:.45,T});
-      if(T>=rCi){ segmentRD(c,XM-D5,YP,XM-8,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,rCi,.4)}); coteFA(c,XM-D5,YP,XM-8,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,rCi,.35)}); }
-      if(T>=rCi2){ segmentRD(c,XM+8,YP,XM+D5,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,rCi2,.4)}); coteFA(c,XM+8,YP,XM+D5,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,rCi2,.35)}); }
+      ardoise(c); miroirCoteAs91(c,XM,214,520-80*douxAs91(rampeAs91(T,rDi-.6,.5))); /* le miroir raccourcit pour laisser la place aux 10 cm */ poissonAs91(c,XM-D5,YP,SP,{g:1,T}); poissonAs91(c,XM+D5,YP,SP,{dir:-1,g:1,alpha:.45,T});
+      if(T>=rCi){ segmentRD(c,XM-D5,YP,XM-8,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,rCi,.4)}); coteFA(c,XM-D5,YP,XM-34,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,rCi,.35)}); }
+      if(T>=rCi2){ segmentRD(c,XM+8,YP,XM+D5,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,rCi2,.4)}); coteFA(c,XM+34,YP,XM+D5,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,rCi2,.35)}); }
       if(T>=rDi){ doubleAs91(c,XM-D5,XM+D5,470,'#40c057',rampeAs91(T,rDi,.5)); coteFA(c,XM-D5,470,XM+D5,470,`10${NBSP}cm`,{dec:-46,taille:46,vis:zoom(T,rDi+.3,.35),coul:'#2b8a3e'}); }
       ligneTA(c,T,528,80,[['5',rCi,CRAIE.blanc],['+',rCi2,CRAIE.jaune],['5',rCi2,CRAIE.blanc],['=',rDi,CRAIE.jaune],[`10${NBSP}cm`,rDi,CRAIE.ok]],88,{maxW:800});
       piegeTA(c,T,'A',110,590,['jusqu’au miroir'],LA,rSa,rMi2,{taille:68,r:44,maxW:800}); piegeTA(c,T,'B',110,680,['s’il le touchait'],rZe-.2,rZe,rTo,{taille:68,r:44,maxW:800}); }
     else { /* la question, vue de côté */
       ardoise(c); miroirCoteAs91(c,XM,214,520); poissonAs91(c,XM-D5,YP,SP,{g:1,T}); poissonAs91(c,XM+D5,YP,SP,{dir:-1,g:1,alpha:.45,T});
       if(T>=tMq) et(c,T,tMq,'miroir',XM,176,44,BLEU);
-      if(T>=tCi){ segmentRD(c,XM-D5,YP,XM-8,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,tCi,.4)}); coteFA(c,XM-D5,YP,XM-8,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,tCi,.35)}); }
+      if(T>=tCi){ segmentRD(c,XM-D5,YP,XM-8,YP,{coul:CRAIE.jaune,lw:5,u:rampeAs91(T,tCi,.4)}); coteFA(c,XM-D5,YP,XM-34,YP,`5${NBSP}cm`,{dec:46,taille:44,vis:zoom(T,tCi,.35)}); }
       if(T>=tQu){ doubleAs91(c,XM-D5,XM+D5,560,'#f08c00',rampeAs91(T,tQu,.5)); }
       if(T>=tRv) et(c,T,tRv,'?',528,630,72,ORANGE);
       et(c,T,q+.2,'vu de côté',528,80,60,BLEU); }
