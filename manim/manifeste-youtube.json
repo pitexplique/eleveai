@@ -199157,6 +199157,1625 @@
         "sciences",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-pd-cm1-choisir-operation",
+      "pas_avant": "2028-10-17",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_choisir_operation",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-paysage-miniature.png",
+      "titre": "Les manchots de la soigneuse d'aquarium : choisir l'opération — Ti Margo — épisode 59 · Maths CM1",
+      "accroche": "Maëlle est soigneuse dans un grand aquarium : elle nourrit les manchots, nettoie leur bassin et surveille leur santé. Toute la journée, elle doit choisir la bonne opération !\n\nDans cette vidéo :\n• je me demande d'abord ce que je cherche, sans me fier à un mot magique\n• réunir, c'est plus ; un écart, c'est moins ; des groupes égaux, c'est fois ; un partage, c'est divisé\n• un petit dessin évite les pièges, comme « de moins » quand il faut ajouter\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple\n\n🦎 Épisode 59 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les manchots de la soigneuse d'aquarium"
+        ],
+        [
+          "00:14",
+          "Réunir : une addition"
+        ],
+        [
+          "00:26",
+          "Un écart : une soustraction"
+        ],
+        [
+          "00:42",
+          "Grouper ou partager"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "mots pièges",
+        "de plus",
+        "de moins",
+        "soigneuse",
+        "aquarium",
+        "manchots",
+        "otaries",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Maëlle range 84 poissons dans des seaux de 12. Combien de seaux ? Quel calcul choisis-tu ?",
+          "choix": [
+            "84 ÷ 12",
+            "84 × 12",
+            "84 − 12"
+          ],
+          "reponse": 0,
+          "explication": "Combien de fois 12 dans 84 ? Je divise : 84 ÷ 12 = 7 seaux ! B multiplie : il y aurait plus de seaux que de poissons. Et C ne remplit qu'un seul seau !"
+        },
+        {
+          "t": "01:42",
+          "question": "Un petit manchot pèse 9 kilos : 14 kilos de moins que son papa. Quel calcul donne le poids du papa ?",
+          "choix": [
+            "14 − 9",
+            "14 × 9",
+            "9 + 14"
+          ],
+          "reponse": 2,
+          "explication": "Le petit pèse moins, donc le papa pèse plus : 9 + 14 = 23 kilos ! A se laisse piéger par les mots « de moins ». Et B multiplie, mais il n'y a pas de groupes égaux."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-choisir-operation-short",
+      "pas_avant": "2028-10-17",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_choisir_operation",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-choisir-operation",
+      "fichier": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-short.mp4",
+      "miniature": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-short-miniature.png",
+      "titre": "Les otaries : choisir l'opération — CM1 #Shorts",
+      "accroche": "Sur cette plage, des otaries se reposent au soleil. Tiens, il en arrive encore !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 5 rochers, et 8 otaries sur chacun. Quel calcul choisis-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "mots pièges",
+        "de plus",
+        "de moins",
+        "soigneuse",
+        "aquarium",
+        "manchots",
+        "otaries",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Sur cette plage, des otaries se reposent au soleil. Tiens, il en arrive encore ! Ce matin, il y avait 27 otaries. Maintenant, il y en a 63. Combien sont arrivées ? Quel calcul ?",
+          "choix": [
+            "63 + 27",
+            "63 − 27",
+            "63 ÷ 27"
+          ],
+          "reponse": 1,
+          "explication": "Je cherche ce qui manque entre 27 et 63 : 63 − 27 = 36 otaries ! A ajoute tout : plus que toutes les otaries de la plage. Et C divise, mais personne ne partage !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-une-etape",
+      "pas_avant": "2028-10-18",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_une_etape",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-paysage-miniature.png",
+      "titre": "Le chien du trufficulteur : un problème à une étape — Ti Margo — épisode 60 · Maths CM1",
+      "accroche": "Firmin est trufficulteur : il cherche des truffes, des champignons qui poussent sous la terre. Lui ne les voit pas, mais son chien Filou les sent !\n\nDans cette vidéo :\n• je relis ce que je sais\n• je repère ce que je cherche\n• je fais un seul calcul, puis je vérifie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple\n\n🦎 Épisode 60 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chien du trufficulteur"
+        ],
+        [
+          "00:12",
+          "Réunir : 125 g et 48 g"
+        ],
+        [
+          "00:26",
+          "Ce qui reste : 240 g moins 85 g"
+        ],
+        [
+          "00:39",
+          "Ma méthode en 3 temps"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème à une étape",
+        "ce que je sais",
+        "ce que je cherche",
+        "vérifier",
+        "trufficulteur",
+        "truffes",
+        "chien truffier",
+        "renards",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Firmin plante 7 rangées de 16 chênes. Combien de chênes ?",
+          "choix": [
+            "23",
+            "112",
+            "72"
+          ],
+          "reponse": 1,
+          "explication": "Des groupes égaux : je multiplie. 7 × 10 = 70, 7 × 6 = 42, et 70 + 42 = 112 chênes ! A additionne les rangées et les chênes : 7 + 16. Et C oublie la retenue !"
+        },
+        {
+          "t": "01:33",
+          "question": "Il partage 135 grammes de truffes dans 5 boîtes, autant dans chacune. Combien de grammes par boîte ?",
+          "choix": [
+            "27 g",
+            "675 g",
+            "130 g"
+          ],
+          "reponse": 0,
+          "explication": "Un partage égal : 135 ÷ 5 = 27 grammes. Je vérifie : 5 × 27 = 135 ! B multiplie : une boîte aurait plus que tout le panier. Et C enlève 5 grammes, sans partager."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-une-etape-short",
+      "pas_avant": "2028-10-18",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_une_etape",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-probleme-une-etape",
+      "fichier": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-short.mp4",
+      "miniature": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-short-miniature.png",
+      "titre": "Les renards : un problème à une étape — CM1 #Shorts",
+      "accroche": "Chut… une renarde ! Elle apporte à manger à ses renardeaux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : son terrier est à 150 mètres. Elle a déjà fait 65 mètres. Combien lui en reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "problème à une étape",
+        "ce que je sais",
+        "ce que je cherche",
+        "vérifier",
+        "trufficulteur",
+        "truffes",
+        "chien truffier",
+        "renards",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Chut… une renarde ! Elle apporte à manger à ses renardeaux. Chaque nuit, elle attrape 9 souris. Combien en 14 nuits ?",
+          "choix": [
+            "96",
+            "23",
+            "126"
+          ],
+          "reponse": 2,
+          "explication": "9 × 10 = 90, 9 × 4 = 36, et 90 + 36 = 126 souris ! A oublie la retenue. Et B additionne les souris et les nuits : 9 + 14 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-plusieurs-etapes",
+      "pas_avant": "2028-10-19",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_plusieurs_etapes",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-paysage-miniature.png",
+      "titre": "Le théâtre du marionnettiste : un problème à plusieurs étapes — Ti Margo — épisode 61 · Maths CM1",
+      "accroche": "Séraphin est marionnettiste : il fabrique ses marionnettes en bois, puis il leur donne la vie avec des fils. Aujourd'hui, il prépare son spectacle !\n\nDans cette vidéo :\n• je cherche ce qui me manque pour répondre : c'est ma première étape\n• j'écris chaque calcul, une étape après l'autre\n• à la fin, je relis la question\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple\n\n🦎 Épisode 61 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le théâtre du marionnettiste"
+        ],
+        [
+          "00:13",
+          "La question cachée"
+        ],
+        [
+          "00:26",
+          "Étape 1 : 4 × 25 = 100"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème à étapes",
+        "plusieurs étapes",
+        "question cachée",
+        "relire la question",
+        "marionnettiste",
+        "marionnettes",
+        "théâtre",
+        "roller derby",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Un théâtre achète 3 marionnettes à 45 euros, et un rideau à 12 euros. Combien paie-t-il ?",
+          "choix": [
+            "147 €",
+            "57 €",
+            "171 €"
+          ],
+          "reponse": 0,
+          "explication": "Étape 1 : 3 × 45 = 135. Étape 2 : 135 + 12 = 147 euros ! B ne compte qu'une seule marionnette. Et C achète aussi 3 rideaux !"
+        },
+        {
+          "t": "01:26",
+          "question": "Séraphin imprime 96 programmes le matin, et 84 l'après-midi. Il en donne 125. Combien lui en reste-t-il ?",
+          "choix": [
+            "180",
+            "55",
+            "305"
+          ],
+          "reponse": 1,
+          "explication": "Étape 1 : 96 + 84 = 180 programmes. Étape 2 : 180 − 125 = 55 ! A s'arrête à la première étape. Et C ajoute aussi les programmes donnés !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-plusieurs-etapes-short",
+      "pas_avant": "2028-10-19",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_plusieurs_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-plusieurs-etapes",
+      "fichier": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-short.mp4",
+      "miniature": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-short-miniature.png",
+      "titre": "Le roller derby : un problème à plusieurs étapes — CM1 #Shorts",
+      "accroche": "Je joue au roller derby, en patins à roulettes ! Pour marquer, je dois doubler mes adversaires.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : déjà 20 points, puis 5 passages à 3 points ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "problème à étapes",
+        "plusieurs étapes",
+        "question cachée",
+        "relire la question",
+        "marionnettiste",
+        "marionnettes",
+        "théâtre",
+        "roller derby",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je joue au roller derby, en patins à roulettes ! Pour marquer, je dois doubler mes adversaires. Mon équipe a déjà 15 points. Je fais 3 passages à 4 points. Combien de points, maintenant ?",
+          "choix": [
+            "12",
+            "57",
+            "27"
+          ],
+          "reponse": 2,
+          "explication": "Étape 1 : 3 × 4 = 12. Étape 2 : 15 + 12 = 27 points ! A oublie les points du début. Et B ajoute avant de multiplier : 15 + 4, puis fois 3 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-rediger-reponse",
+      "pas_avant": "2028-10-20",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_rediger",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-paysage-miniature.png",
+      "titre": "La laine de l'éleveuse d'alpagas : rédiger une réponse claire — Ti Margo — épisode 62 · Maths CM1",
+      "accroche": "Rosalie élève des alpagas : elle les nourrit, les tond au printemps, et vend leur laine toute douce. Ses clients lui posent plein de questions !\n\nDans cette vidéo :\n• je relis la question\n• je réponds avec ses mots, par une phrase entière\n• derrière le nombre, j'écris toujours ce que je compte : 15 kilos de laine, pas 15 tout seul\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple\n\n🦎 Épisode 62 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La laine de l'éleveuse d'alpagas"
+        ],
+        [
+          "00:12",
+          "Combien de kilos de laine ?"
+        ],
+        [
+          "00:24",
+          "15 quoi ?"
+        ],
+        [
+          "00:35",
+          "Une phrase entière"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "rédiger une réponse",
+        "phrase réponse",
+        "unité",
+        "relire la question",
+        "éleveuse",
+        "alpagas",
+        "laine",
+        "paon",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Pour tricoter 6 bonnets, il faut 4 pelotes chacun : 6 × 4 = 24. Combien de pelotes faut-il ? Quelle phrase répond bien ?",
+          "choix": [
+            "Il faut 24.",
+            "Il faut 24 pelotes.",
+            "Il faut 24 bonnets."
+          ],
+          "reponse": 1,
+          "explication": "La question parle de pelotes, ma réponse aussi ! A oublie de dire 24 quoi. Et C se trompe de mot : ce sont les pelotes qu'on compte, pas les bonnets."
+        },
+        {
+          "t": "01:36",
+          "question": "Rosalie a 90 kilos de foin. Ses alpagas en mangent 12 par jour, pendant 5 jours : 5 × 12 = 60 kilos. Et 90 − 60 = 30. Combien reste-t-il de foin ?",
+          "choix": [
+            "Ils ont mangé 60 kg de foin.",
+            "Il reste 60 kg de foin.",
+            "Il reste 30 kg de foin."
+          ],
+          "reponse": 2,
+          "explication": "On demande ce qui reste : le résultat du dernier calcul, 30 kilos. A dit vrai, mais ne répond pas à la question. Et B prend le nombre de la première étape !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-rediger-reponse-short",
+      "pas_avant": "2028-10-20",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_rediger",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-rediger-reponse",
+      "fichier": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-short.mp4",
+      "miniature": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-short-miniature.png",
+      "titre": "Le paon : rédiger une réponse claire — CM1 #Shorts",
+      "accroche": "Admire ce paon ! À la fin de l'été, ses longues plumes tombent, puis elles repoussent.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 nids de 12 œufs. Combien d'œufs en tout ? Écris une phrase entière ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "rédiger une réponse",
+        "phrase réponse",
+        "unité",
+        "relire la question",
+        "éleveuse",
+        "alpagas",
+        "laine",
+        "paon",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Admire ce paon ! À la fin de l'été, ses longues plumes tombent, puis elles repoussent. Il a 150 longues plumes. 35 sont tombées : 150 − 35 = 115. Combien lui en reste-t-il ? Quelle phrase répond bien ?",
+          "choix": [
+            "Il lui reste 115 plumes.",
+            "Il lui reste 115.",
+            "Il a perdu 35 plumes."
+          ],
+          "reponse": 0,
+          "explication": "Le bon nombre, et le bon mot : 115 plumes ! B oublie de dire 115 quoi. Et C dit vrai, mais ne répond pas à la question !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-verifier-resultat",
+      "pas_avant": "2028-10-21",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_verifier",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-paysage-miniature.png",
+      "titre": "Les commandes du directeur de zoo : vérifier un résultat — Ti Margo — épisode 63 · Maths CM1",
+      "accroche": "Basile est directeur de zoo : il veille sur les animaux, l'équipe et les visiteurs. C'est lui qui commande la nourriture. Une erreur de calcul, et les girafes ont faim !\n\nDans cette vidéo :\n• j'arrondis, pour voir si le résultat est possible\n• je vérifie avec l'opération contraire\n• je relis la question, pour ne pas oublier une étape\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_verifier&display=simple\n\n🦎 Épisode 63 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les commandes du directeur de zoo"
+        ],
+        [
+          "00:15",
+          "J'arrondis : est-ce possible ?"
+        ],
+        [
+          "00:32",
+          "Plus de billets après la vente ? Impossible !"
+        ],
+        [
+          "00:45",
+          "Je vérifie avec le contraire"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:49",
+          "Question 2"
+        ],
+        [
+          "02:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "vérifier un résultat",
+        "arrondir",
+        "ordre de grandeur",
+        "opération contraire",
+        "directeur de zoo",
+        "zoo",
+        "girafes",
+        "baleine bleue",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "Basile commande 6 caisses de 48 kilos de carottes. Sans poser l'opération : quel résultat est possible ?",
+          "choix": [
+            "54 kg",
+            "2 448 kg",
+            "288 kg"
+          ],
+          "reponse": 2,
+          "explication": "48, c'est presque 50. Et 50 × 6 = 300 : seul 288 kilos est tout près. A est bien trop petit : il additionne 48 et 6. Et B est énorme : il place mal sa retenue !"
+        },
+        {
+          "t": "01:49",
+          "question": "Il y a 200 repas : 75 pour les singes, 60 pour les oiseaux. Combien de repas reste-t-il ? Un stagiaire répond : 135. Qu'en penses-tu ?",
+          "choix": [
+            "Il a oublié une étape",
+            "Son résultat est juste",
+            "Il fallait multiplier"
+          ],
+          "reponse": 0,
+          "explication": "75 + 60 = 135 : ce sont les repas donnés. Il faut encore les enlever : 200 − 135 = 65 repas restent ! B oublie de relire la question. Et C se trompe : il n'y a pas de groupes égaux."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-verifier-resultat-short",
+      "pas_avant": "2028-10-21",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_verifier",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-verifier-resultat",
+      "fichier": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-short.mp4",
+      "miniature": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-short-miniature.png",
+      "titre": "La baleine bleue : vérifier un résultat — CM1 #Shorts",
+      "accroche": "Voici la baleine bleue, le plus gros animal du monde ! Et voilà son bébé.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 5 baleines de 29 mètres, bout à bout. Environ combien de mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_verifier&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "vérifier un résultat",
+        "arrondir",
+        "ordre de grandeur",
+        "opération contraire",
+        "directeur de zoo",
+        "zoo",
+        "girafes",
+        "baleine bleue",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici la baleine bleue, le plus gros animal du monde ! Et voilà son bébé. La maman mesure 28 mètres, le bébé 7 mètres. De combien la maman est-elle plus longue ? Quel résultat est possible ?",
+          "choix": [
+            "35 m",
+            "21 m",
+            "196 m"
+          ],
+          "reponse": 1,
+          "explication": "L'écart doit être plus petit que la maman : 28 − 7 = 21 mètres. Je vérifie : 21 + 7 = 28 ! A dépasse la maman entière. Et C multiplie 28 par 7 : aucune baleine n'est aussi longue !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-defi",
+      "pas_avant": "2028-10-22",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-paysage-miniature.png",
+      "titre": "L'expédition de la glaciologue : un défi de problèmes — Ti Margo — épisode 64 · Maths CM1",
+      "accroche": "Astrid est glaciologue : elle étudie la glace. Elle en sort de longs bâtons, qu'on appelle des carottes de glace. À l'intérieur, il y a de l'air vieux de milliers d'années !\n\nDans cette vidéo :\n• dans un défi, je cherche les étapes cachées\n• s'il y a un reste, je me demande ce qu'il veut dire\n• je relis toujours la question\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_defi&display=simple\n\n🦎 Épisode 64 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'expédition de la glaciologue"
+        ],
+        [
+          "00:14",
+          "Trois étapes cachées"
+        ],
+        [
+          "00:29",
+          "15 carottes par avion"
+        ],
+        [
+          "00:41",
+          "Le prix d'une seule lampe"
+        ],
+        [
+          "00:57",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Question 2"
+        ],
+        [
+          "02:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "problème de recherche",
+        "étapes cachées",
+        "le reste",
+        "fois plus",
+        "glaciologue",
+        "Antarctique",
+        "carottes de glace",
+        "minigolf",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:57",
+          "question": "26 scientifiques partent en motoneige. Chaque motoneige a 4 places. Combien en faut-il ?",
+          "choix": [
+            "6",
+            "2",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "6 × 4 = 24 : 6 motoneiges pleines, et 2 personnes attendent dans la neige. Il en faut une de plus : 7 motoneiges ! A oublie ces 2 personnes. Et B donne le reste, pas le nombre de motoneiges !"
+        },
+        {
+          "t": "01:41",
+          "question": "Astrid prend 14 photos de manchots. Son collègue en prend 5 fois plus. Combien de photos à eux deux ?",
+          "choix": [
+            "70",
+            "84",
+            "33"
+          ],
+          "reponse": 1,
+          "explication": "5 fois plus : 14 × 5 = 70. Plus celles d'Astrid : 70 + 14 = 84 photos ! A oublie les photos d'Astrid. Et C fait 5 de plus, au lieu de 5 fois plus !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-defi-short",
+      "pas_avant": "2028-10-22",
+      "notionId": "probleme",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probleme_defi",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-probleme-defi",
+      "fichier": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-short-miniature.png",
+      "titre": "Le minigolf : un défi de problèmes — CM1 #Shorts",
+      "accroche": "Grande partie de minigolf ! Mon but : le moins de coups possible.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 6 trous à 2 coups, et 3 trous à 5 coups ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm1",
+      "tags": [
+        "défi",
+        "problème de recherche",
+        "étapes cachées",
+        "le reste",
+        "fois plus",
+        "glaciologue",
+        "Antarctique",
+        "carottes de glace",
+        "minigolf",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Grande partie de minigolf ! Mon but : le moins de coups possible. Aux 5 premiers trous, je fais 3 coups à chaque fois. Aux 4 derniers, 4 coups. Combien de coups en tout ?",
+          "choix": [
+            "31",
+            "63",
+            "16"
+          ],
+          "reponse": 0,
+          "explication": "5 × 3 = 15, et 4 × 4 = 16. En tout : 15 + 16 = 31 coups ! B compte 7 coups à chacun des 9 trous. Et C oublie le début de la partie !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-lire-heure",
+      "pas_avant": "2028-10-23",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_lire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-paysage-miniature.png",
+      "titre": "La montre du guide de la baie : lire l'heure — Ti Margo — épisode 65 · Maths CM1",
+      "accroche": "Corentin est guide dans une grande baie : à marée basse, il fait traverser les marcheurs à pied, et leur montre les phoques. Mais la mer revient vite : il regarde sa montre !\n\nDans cette vidéo :\n• la petite aiguille donne les heures\n• la grande donne les minutes, de 5 en 5 : sur le 4, 4 × 5 = 20 minutes\n• l'après-midi, j'ajoute 12 : 4 h 15 de l'après-midi, c'est 16 h 15\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_lire&display=simple\n\n🦎 Épisode 65 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La montre du guide de la baie"
+        ],
+        [
+          "00:14",
+          "La petite aiguille : les heures"
+        ],
+        [
+          "00:24",
+          "La grande aiguille : les minutes"
+        ],
+        [
+          "00:37",
+          "Onze heures moins le quart"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire l'heure",
+        "horloge",
+        "aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "moins le quart",
+        "après-midi",
+        "guide",
+        "baie",
+        "marée",
+        "phoques",
+        "coq",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Le groupe part ce matin. Sur la montre, la petite aiguille est entre le 7 et le 8, la grande sur le 8. Quelle heure est-il ?",
+          "choix": [
+            "8 h 40",
+            "7 h 40",
+            "7 h 08"
+          ],
+          "reponse": 1,
+          "explication": "La petite n'a pas encore atteint le 8 : 7 heures. La grande est sur le 8 : 8 × 5 = 40 minutes. Il est 7 h 40 ! A prend l'heure suivante. Et C oublie de compter de 5 en 5 !"
+        },
+        {
+          "t": "01:37",
+          "question": "C'est l'après-midi. Sur la montre, la petite aiguille est juste après le 4, la grande sur le 3. Quelle heure est-il ?",
+          "choix": [
+            "16 h 15",
+            "14 h 15",
+            "15 h 20"
+          ],
+          "reponse": 0,
+          "explication": "L'après-midi, j'ajoute 12 : 4 + 12 = 16 heures. La grande sur le 3 : 3 × 5 = 15 minutes. Il est 16 h 15 ! B ajoute 10 au lieu de 12. Et C échange les deux aiguilles !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-lire-heure-short",
+      "pas_avant": "2028-10-23",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_lire",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-lire-heure",
+      "fichier": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-short.mp4",
+      "miniature": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-short-miniature.png",
+      "titre": "Le coq : lire l'heure — CM1 #Shorts",
+      "accroche": "Aïe, le coq du voisin me réveille ! Mais quelle heure est-il ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la petite juste après le 9, la grande sur le 2. Quelle heure est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm1",
+      "tags": [
+        "lire l'heure",
+        "horloge",
+        "aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "moins le quart",
+        "après-midi",
+        "guide",
+        "baie",
+        "marée",
+        "phoques",
+        "coq",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Aïe, le coq du voisin me réveille ! Mais quelle heure est-il ? Sur mon réveil, la petite aiguille est entre le 5 et le 6, la grande sur le 7. Quelle heure est-il ?",
+          "choix": [
+            "6 h 35",
+            "7 h 25",
+            "5 h 35"
+          ],
+          "reponse": 2,
+          "explication": "La petite a dépassé le 5 : 5 heures. La grande est sur le 7 : 7 × 5 = 35 minutes. Il est 5 h 35 ! A prend l'heure suivante, et B échange les aiguilles !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-convertir-durees",
+      "pas_avant": "2028-10-24",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_convertir",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-paysage-miniature.png",
+      "titre": "Les images de la réalisatrice animalière : convertir des durées — Ti Margo — épisode 66 · Maths CM1",
+      "accroche": "Jeanne filme les animaux sauvages. Elle se cache pendant des heures, sans bouger, sans faire de bruit, pour quelques secondes d'images magiques !\n\nDans cette vidéo :\n• une heure, c'est 60 minutes ; une minute, c'est 60 secondes\n• je fais des paquets de 60, jamais des paquets de 100\n• 135 minutes : 2 paquets de 60, et il reste 15, donc 2 h 15 min\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_convertir&display=simple\n\n🦎 Épisode 66 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les images de la réalisatrice animalière"
+        ],
+        [
+          "00:12",
+          "Des heures en minutes"
+        ],
+        [
+          "00:27",
+          "Des minutes en heures"
+        ],
+        [
+          "00:41",
+          "Des minutes en secondes"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "convertir des durées",
+        "heures et minutes",
+        "minutes et secondes",
+        "paquets de 60",
+        "réalisatrice",
+        "film animalier",
+        "caméra",
+        "cerf",
+        "cachalot",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Pour filmer un renard, Jeanne attend 2 h 40 min. Combien de minutes ?",
+          "choix": [
+            "160 min",
+            "240 min",
+            "42 min"
+          ],
+          "reponse": 0,
+          "explication": "2 × 60 = 120, et 120 + 40 = 160 minutes ! B croit qu'une heure fait 100 minutes. Et C ajoute 2 et 40, sans convertir les heures !"
+        },
+        {
+          "t": "01:37",
+          "question": "Son petit film dure 200 secondes. Combien de minutes et de secondes ?",
+          "choix": [
+            "2 min",
+            "3 min 20 s",
+            "3 min 2 s"
+          ],
+          "reponse": 1,
+          "explication": "3 × 60 = 180 secondes. Il en reste 200 − 180 = 20 : 3 min 20 s ! A croit qu'une minute fait 100 secondes. Et C se trompe dans ce qui reste : 20, pas 2."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-convertir-durees-short",
+      "pas_avant": "2028-10-24",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_convertir",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-convertir-durees",
+      "fichier": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-short.mp4",
+      "miniature": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-short-miniature.png",
+      "titre": "Le cachalot : convertir des durées — CM1 #Shorts",
+      "accroche": "Le cachalot est un champion : il retient son souffle plus d'une heure sous l'eau ! Moi… 10 secondes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 90 minutes, c'est combien d'heures et de minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_convertir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm1",
+      "tags": [
+        "convertir des durées",
+        "heures et minutes",
+        "minutes et secondes",
+        "paquets de 60",
+        "réalisatrice",
+        "film animalier",
+        "caméra",
+        "cerf",
+        "cachalot",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Le cachalot est un champion : il retient son souffle plus d'une heure sous l'eau ! Moi… 10 secondes. Ce cachalot reste 1 h 15 min sous l'eau. Combien de minutes ?",
+          "choix": [
+            "16 min",
+            "115 min",
+            "75 min"
+          ],
+          "reponse": 2,
+          "explication": "1 heure, c'est 60 minutes. Plus 15 : 60 + 15 = 75 minutes ! A ajoute 1 et 15. Et B croit qu'une heure fait 100 minutes !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-durees",
+      "pas_avant": "2028-10-25",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_probleme",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-paysage-miniature.png",
+      "titre": "Les biberons du soigneur d'animaux sauvages : problème de durées — Ti Margo — épisode 67 · Maths CM1",
+      "accroche": "Ismaël travaille dans un centre de soins pour animaux sauvages. Il recueille les blessés et les bébés perdus, les soigne, puis les relâche dans la nature.\n\nDans cette vidéo :\n• je dessine une ligne du temps\n• je passe toujours par l'heure pile : de 9 h 40, 20 minutes jusqu'à 10 h, puis encore 15\n• j'avance pour trouver la fin, je recule pour trouver le début\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_probleme&display=simple\n\n🦎 Épisode 67 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les biberons du soigneur d'animaux sauvages"
+        ],
+        [
+          "00:13",
+          "L'heure de fin : 10 h 15"
+        ],
+        [
+          "00:28",
+          "Combien de temps d'attente ?"
+        ],
+        [
+          "00:41",
+          "L'heure de début : je recule"
+        ],
+        [
+          "00:57",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de durées",
+        "ligne du temps",
+        "heure pile",
+        "heure de fin",
+        "heure de début",
+        "soigneur",
+        "centre de soins",
+        "animaux sauvages",
+        "hérisson",
+        "lion",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:57",
+          "question": "À 14 h 45, Ismaël commence le pansement d'un hérisson. Il dure 40 minutes. À quelle heure finit-il ?",
+          "choix": [
+            "14 h 85",
+            "14 h 05",
+            "15 h 25"
+          ],
+          "reponse": 2,
+          "explication": "15 minutes jusqu'à 15 h, puis encore 25 : il finit à 15 h 25 ! A oublie qu'après 59 minutes, on change d'heure. Et B recule au lieu d'avancer !"
+        },
+        {
+          "t": "01:43",
+          "question": "L'opération d'une buse commence à 8 h 50, et finit à 10 h 10. Combien de temps dure-t-elle ?",
+          "choix": [
+            "2 h 40 min",
+            "1 h 20 min",
+            "20 min"
+          ],
+          "reponse": 1,
+          "explication": "10 minutes jusqu'à 9 h, 1 heure jusqu'à 10 h, et encore 10 minutes : 1 h 20 min ! A soustrait les nombres un par un, dans n'importe quel ordre. Et C oublie l'heure entière !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-probleme-durees-short",
+      "pas_avant": "2028-10-25",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-probleme-durees",
+      "fichier": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-short.mp4",
+      "miniature": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-short-miniature.png",
+      "titre": "La sieste du lion : problème de durées — CM1 #Shorts",
+      "accroche": "Le lion est un grand dormeur : il se repose presque toute la journée !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une petite sieste, de 11 h 50 à 12 h 30 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm1",
+      "tags": [
+        "problème de durées",
+        "ligne du temps",
+        "heure pile",
+        "heure de fin",
+        "heure de début",
+        "soigneur",
+        "centre de soins",
+        "animaux sauvages",
+        "hérisson",
+        "lion",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Le lion est un grand dormeur : il se repose presque toute la journée ! Il s'endort à 13 h 30, et se réveille à 17 h 15. Combien de temps dure sa sieste ?",
+          "choix": [
+            "3 h 45 min",
+            "4 h 45 min",
+            "4 h 15 min"
+          ],
+          "reponse": 0,
+          "explication": "30 minutes jusqu'à 14 h, 3 heures jusqu'à 17 h, et encore 15 minutes : 3 h 45 min ! B compte une heure en trop. Et C soustrait les minutes à l'envers !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-placer-aiguilles",
+      "pas_avant": "2028-10-26",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_positionner_aiguilles",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-paysage-miniature.png",
+      "titre": "Le village de la maquettiste : placer les aiguilles — Ti Margo — épisode 68 · Maths CM1",
+      "accroche": "Capucine est maquettiste : elle fabrique des villages, des ponts et des bateaux en tout petit. Il lui reste une chose à faire : placer les aiguilles de l'horloge du clocher !\n\nDans cette vidéo :\n• pour la grande aiguille, je divise les minutes par 5 : pour 7 h 25, 25 ÷ 5 = 5, sur le 5\n• la petite avance entre deux nombres, pendant toute l'heure\n• à la demie, la petite est juste au milieu\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple\n\n🦎 Épisode 68 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le village de la maquettiste"
+        ],
+        [
+          "00:14",
+          "Trois heures pile"
+        ],
+        [
+          "00:38",
+          "La petite, entre le 7 et le 8"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "grande aiguille",
+        "petite aiguille",
+        "la demie",
+        "maquettiste",
+        "maquette",
+        "clocher",
+        "chouette",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Capucine veut 4 h 50. Où place-t-elle la grande aiguille ?",
+          "choix": [
+            "Sur le 10",
+            "Sur le 4",
+            "Sur le 5"
+          ],
+          "reponse": 0,
+          "explication": "50 ÷ 5 = 10 : la grande va sur le 10 ! B confond avec l'heure : le 4, c'est pour la petite aiguille. Et C indique 25 minutes."
+        },
+        {
+          "t": "01:30",
+          "question": "Maintenant, 9 h 30. Où place-t-elle la petite aiguille ?",
+          "choix": [
+            "Juste sur le 9",
+            "Au milieu, entre le 9 et le 10",
+            "Sur le 6"
+          ],
+          "reponse": 1,
+          "explication": "30 minutes, c'est la moitié de l'heure : la petite a fait la moitié du chemin, entre le 9 et le 10. A oublie qu'elle avance : juste sur le 9, il serait 9 h pile. Et C place la grande aiguille !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-placer-aiguilles-short",
+      "pas_avant": "2028-10-26",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_positionner_aiguilles",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-placer-aiguilles",
+      "fichier": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-short.mp4",
+      "miniature": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-short-miniature.png",
+      "titre": "La chouette : placer les aiguilles — CM1 #Shorts",
+      "accroche": "La nuit, la chouette sort chasser. Elle est à l'heure, chaque soir !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : elle rentre à 23 h. Où va la petite aiguille ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm1",
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "grande aiguille",
+        "petite aiguille",
+        "la demie",
+        "maquettiste",
+        "maquette",
+        "clocher",
+        "chouette",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "La nuit, la chouette sort chasser. Elle est à l'heure, chaque soir ! Elle sort à 21 h. Où place-t-on la petite aiguille ?",
+          "choix": [
+            "Sur le 11",
+            "Sur le 1",
+            "Sur le 9"
+          ],
+          "reponse": 2,
+          "explication": "21 − 12 = 9 : la petite va sur le 9 ! A enlève 10 au lieu de 12. Et B regarde seulement le dernier chiffre de 21 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-durees-defi",
+      "pas_avant": "2028-10-27",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-paysage-miniature.png",
+      "titre": "Les voyages du pilote d'avion pompier : un défi de durées — Ti Margo — épisode 69 · Maths CM1",
+      "accroche": "Tristan est pilote d'avion pompier : il remplit son réservoir au ras du lac, puis il verse l'eau sur les feux de forêt, pour protéger les arbres et les animaux. Chaque minute compte !\n\nDans cette vidéo :\n• avant de comparer, je mets la même unité : 1 h 40 min, c'est 100 minutes\n• dès que j'ai 60 minutes, je les échange contre une heure\n• je calcule chaque heure d'arrivée\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_defi&display=simple\n\n🦎 Épisode 69 de Ti Margo d'EleveAI en CM1, série « Les problèmes et les durées ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les voyages du pilote d'avion pompier"
+        ],
+        [
+          "00:15",
+          "35 min plus 40 min"
+        ],
+        [
+          "00:27",
+          "Le vol le plus long"
+        ],
+        [
+          "00:43",
+          "Un quart d'heure : 15 min"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de durées",
+        "même unité",
+        "échanger 60 minutes",
+        "quart d'heure",
+        "heure d'arrivée",
+        "pilote",
+        "avion pompier",
+        "feux de forêt",
+        "pirogues",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Tristan part à 13 h 30. Il fait 6 voyages de 20 minutes, sans s'arrêter. À quelle heure finit-il ?",
+          "choix": [
+            "13 h 50",
+            "15 h 30",
+            "14 h 50"
+          ],
+          "reponse": 1,
+          "explication": "6 × 20 = 120 minutes, c'est 2 heures. 13 h 30 plus 2 heures : il finit à 15 h 30 ! A ne compte qu'un voyage. Et C lit 120 minutes comme 1 h 20 !"
+        },
+        {
+          "t": "01:39",
+          "question": "Le rouge part à 16 h 10, pour 45 minutes. Le bleu, à 15 h 55, pour 1 h 05. Le jaune, à 16 h 25, pour 25 minutes. Qui rentre le premier ?",
+          "choix": [
+            "Le rouge",
+            "Le bleu",
+            "Le jaune"
+          ],
+          "reponse": 2,
+          "explication": "Le rouge rentre à 16 h 55, le bleu à 17 h, le jaune à 16 h 50 : c'est le premier ! A arrive 5 minutes trop tard. Et B part le premier, mais son vol est le plus long !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pd-cm1-durees-defi-short",
+      "pas_avant": "2028-10-27",
+      "notionId": "duree",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "duree_defi",
+      "type": "short",
+      "renvoie_vers": "margo-pd-cm1-durees-defi",
+      "fichier": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-short-miniature.png",
+      "titre": "La course de pirogues : un défi de durées — CM1 #Shorts",
+      "accroche": "Grande course de pirogues sur le fleuve ! Je donne le rythme : boum, boum !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 45 minutes, plus 45 minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm1",
+      "tags": [
+        "défi de durées",
+        "même unité",
+        "échanger 60 minutes",
+        "quart d'heure",
+        "heure d'arrivée",
+        "pilote",
+        "avion pompier",
+        "feux de forêt",
+        "pirogues",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Grande course de pirogues sur le fleuve ! Je donne le rythme : boum, boum ! L'aller dure 1 h 35 min, le retour 50 minutes. Combien de temps en tout ?",
+          "choix": [
+            "2 h 25 min",
+            "1 h 85 min",
+            "2 h 15 min"
+          ],
+          "reponse": 0,
+          "explication": "35 + 50 = 85 minutes : 1 heure et 25 minutes. En tout, 2 h 25 min ! B oublie d'échanger 60 minutes contre une heure. Et C perd 10 minutes en route !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
     }
   ]
 }

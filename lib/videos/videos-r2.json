@@ -32235,5 +32235,203 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_ordre&display=simple"
+ },
+ "margo-pd-cm1-choisir-operation": {
+  "fichier": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-paysage-miniature.vignette.webp",
+  "titre": "Les manchots de la soigneuse d'aquarium : choisir l'opération — Ti Margo — épisode 59 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple"
+ },
+ "margo-pd-cm1-choisir-operation-short": {
+  "fichier": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-short.mp4",
+  "poster": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/59-cm1-choisir-operation/eleveai-maths-margo-pd-cm1-choisir-operation-short-miniature.vignette.webp",
+  "titre": "Les otaries : choisir l'opération — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple"
+ },
+ "margo-pd-cm1-probleme-une-etape": {
+  "fichier": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-paysage-miniature.vignette.webp",
+  "titre": "Le chien du trufficulteur : un problème à une étape — Ti Margo — épisode 60 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple"
+ },
+ "margo-pd-cm1-probleme-une-etape-short": {
+  "fichier": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-short.mp4",
+  "poster": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/60-cm1-probleme-une-etape/eleveai-maths-margo-pd-cm1-probleme-une-etape-short-miniature.vignette.webp",
+  "titre": "Les renards : un problème à une étape — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple"
+ },
+ "margo-pd-cm1-plusieurs-etapes": {
+  "fichier": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-paysage-miniature.vignette.webp",
+  "titre": "Le théâtre du marionnettiste : un problème à plusieurs étapes — Ti Margo — épisode 61 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple"
+ },
+ "margo-pd-cm1-plusieurs-etapes-short": {
+  "fichier": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-short.mp4",
+  "poster": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/61-cm1-plusieurs-etapes/eleveai-maths-margo-pd-cm1-plusieurs-etapes-short-miniature.vignette.webp",
+  "titre": "Le roller derby : un problème à plusieurs étapes — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple"
+ },
+ "margo-pd-cm1-rediger-reponse": {
+  "fichier": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-paysage-miniature.vignette.webp",
+  "titre": "La laine de l'éleveuse d'alpagas : rédiger une réponse claire — Ti Margo — épisode 62 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple"
+ },
+ "margo-pd-cm1-rediger-reponse-short": {
+  "fichier": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-short.mp4",
+  "poster": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/62-cm1-rediger-reponse/eleveai-maths-margo-pd-cm1-rediger-reponse-short-miniature.vignette.webp",
+  "titre": "Le paon : rédiger une réponse claire — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple"
+ },
+ "margo-pd-cm1-verifier-resultat": {
+  "fichier": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-paysage-miniature.vignette.webp",
+  "titre": "Les commandes du directeur de zoo : vérifier un résultat — Ti Margo — épisode 63 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_verifier&display=simple"
+ },
+ "margo-pd-cm1-verifier-resultat-short": {
+  "fichier": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-short.mp4",
+  "poster": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/63-cm1-verifier-resultat/eleveai-maths-margo-pd-cm1-verifier-resultat-short-miniature.vignette.webp",
+  "titre": "La baleine bleue : vérifier un résultat — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_verifier&display=simple"
+ },
+ "margo-pd-cm1-probleme-defi": {
+  "fichier": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-paysage-miniature.vignette.webp",
+  "titre": "L'expédition de la glaciologue : un défi de problèmes — Ti Margo — épisode 64 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_defi&display=simple"
+ },
+ "margo-pd-cm1-probleme-defi-short": {
+  "fichier": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/64-cm1-probleme-defi/eleveai-maths-margo-pd-cm1-probleme-defi-short-miniature.vignette.webp",
+  "titre": "Le minigolf : un défi de problèmes — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probleme&microId=probleme_defi&display=simple"
+ },
+ "margo-pd-cm1-lire-heure": {
+  "fichier": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-paysage-miniature.vignette.webp",
+  "titre": "La montre du guide de la baie : lire l'heure — Ti Margo — épisode 65 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_lire&display=simple"
+ },
+ "margo-pd-cm1-lire-heure-short": {
+  "fichier": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-short.mp4",
+  "poster": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/65-cm1-lire-heure/eleveai-maths-margo-pd-cm1-lire-heure-short-miniature.vignette.webp",
+  "titre": "Le coq : lire l'heure — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_lire&display=simple"
+ },
+ "margo-pd-cm1-convertir-durees": {
+  "fichier": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-paysage-miniature.vignette.webp",
+  "titre": "Les images de la réalisatrice animalière : convertir des durées — Ti Margo — épisode 66 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_convertir&display=simple"
+ },
+ "margo-pd-cm1-convertir-durees-short": {
+  "fichier": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-short.mp4",
+  "poster": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/66-cm1-convertir-durees/eleveai-maths-margo-pd-cm1-convertir-durees-short-miniature.vignette.webp",
+  "titre": "Le cachalot : convertir des durées — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_convertir&display=simple"
+ },
+ "margo-pd-cm1-probleme-durees": {
+  "fichier": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-paysage-miniature.vignette.webp",
+  "titre": "Les biberons du soigneur d'animaux sauvages : problème de durées — Ti Margo — épisode 67 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_probleme&display=simple"
+ },
+ "margo-pd-cm1-probleme-durees-short": {
+  "fichier": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-short.mp4",
+  "poster": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/67-cm1-probleme-durees/eleveai-maths-margo-pd-cm1-probleme-durees-short-miniature.vignette.webp",
+  "titre": "La sieste du lion : problème de durées — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_probleme&display=simple"
+ },
+ "margo-pd-cm1-placer-aiguilles": {
+  "fichier": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "Le village de la maquettiste : placer les aiguilles — Ti Margo — épisode 68 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple"
+ },
+ "margo-pd-cm1-placer-aiguilles-short": {
+  "fichier": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-short.mp4",
+  "poster": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/68-cm1-placer-aiguilles/eleveai-maths-margo-pd-cm1-placer-aiguilles-short-miniature.vignette.webp",
+  "titre": "La chouette : placer les aiguilles — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple"
+ },
+ "margo-pd-cm1-durees-defi": {
+  "fichier": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-paysage-miniature.vignette.webp",
+  "titre": "Les voyages du pilote d'avion pompier : un défi de durées — Ti Margo — épisode 69 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_defi&display=simple"
+ },
+ "margo-pd-cm1-durees-defi-short": {
+  "fichier": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/69-cm1-durees-defi/eleveai-maths-margo-pd-cm1-durees-defi-short-miniature.vignette.webp",
+  "titre": "La course de pirogues : un défi de durées — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_defi&display=simple"
  }
 }

@@ -13320,5 +13320,280 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-pd-cm1-choisir-operation-short": {
+    "question": [
+      "27 otaries ce matin,",
+      "63 maintenant"
+    ],
+    "accroche": "COMBIEN SONT ARRIVÉES ?",
+    "calcul": [
+      [
+        "63 + 27 ?",
+        "jaune",
+        110
+      ],
+      [
+        "63 − 27 ?",
+        "jaune",
+        110
+      ],
+      [
+        "63 ÷ 27 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-probleme-une-etape-short": {
+    "question": [
+      "9 souris chaque nuit,",
+      "pendant 14 nuits"
+    ],
+    "accroche": "COMBIEN DE SOURIS ?",
+    "calcul": [
+      [
+        "96 ?",
+        "jaune",
+        110
+      ],
+      [
+        "23 ?",
+        "jaune",
+        110
+      ],
+      [
+        "126 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-plusieurs-etapes-short": {
+    "question": [
+      "Déjà 15 points,",
+      "3 passages à 4 points"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "57 ?",
+        "jaune",
+        110
+      ],
+      [
+        "27 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-rediger-reponse-short": {
+    "question": [
+      "150 plumes, 35 tombées :",
+      "combien lui en reste-t-il ?"
+    ],
+    "accroche": "QUELLE PHRASE RÉPOND BIEN ?",
+    "calcul": [
+      [
+        "Il reste 115 plumes ?",
+        "jaune",
+        85
+      ],
+      [
+        "Il reste 115 ?",
+        "jaune",
+        85
+      ],
+      [
+        "Il a perdu 35 plumes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-verifier-resultat-short": {
+    "question": [
+      "La maman : 28 m,",
+      "le bébé : 7 m"
+    ],
+    "accroche": "DE COMBIEN PLUS LONGUE ?",
+    "calcul": [
+      [
+        "35 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "21 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "196 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-probleme-defi-short": {
+    "question": [
+      "5 trous à 3 coups,",
+      "4 trous à 4 coups"
+    ],
+    "accroche": "COMBIEN DE COUPS EN TOUT ?",
+    "calcul": [
+      [
+        "31 ?",
+        "jaune",
+        110
+      ],
+      [
+        "63 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-lire-heure-short": {
+    "question": [
+      "Petite : entre le 5 et le 6,",
+      "grande : sur le 7"
+    ],
+    "accroche": "QUELLE HEURE EST-IL ?",
+    "calcul": [
+      [
+        "6 h 35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 h 25 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 h 35 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-convertir-durees-short": {
+    "question": [
+      "Sous l'eau :",
+      "1 h 15 min"
+    ],
+    "accroche": "COMBIEN DE MINUTES ?",
+    "calcul": [
+      [
+        "16 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "115 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "75 min ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-probleme-durees-short": {
+    "question": [
+      "Il s'endort à 13 h 30,",
+      "il se réveille à 17 h 15"
+    ],
+    "accroche": "COMBIEN DE TEMPS ?",
+    "calcul": [
+      [
+        "3 h 45 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 h 45 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 h 15 min ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-placer-aiguilles-short": {
+    "question": [
+      "Elle sort à 21 h :",
+      "où va la petite aiguille ?"
+    ],
+    "accroche": "SUR QUEL NOMBRE ?",
+    "calcul": [
+      [
+        "Sur le 11 ?",
+        "jaune",
+        110
+      ],
+      [
+        "Sur le 1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "Sur le 9 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pd-cm1-durees-defi-short": {
+    "question": [
+      "L'aller : 1 h 35 min,",
+      "le retour : 50 min"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "2 h 25 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 h 85 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 h 15 min ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
