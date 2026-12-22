@@ -29,6 +29,17 @@ function persoPd68P(c,x,yBas,s=1,{haut='#4dabf7',bas='#343a40',tablier=null,peau
 /* « Ce que tu as appris » : le numéro dans un rond, puis une ou deux lignes */
 function apprisPd68P(c,T,n,x,y,lignes,t,{taille=66,coul='#8ce99a'}={}){ if(T<t) return; c.fillStyle='#f5a50a'; c.beginPath(); c.arc(x,y,40*Math.min(1.06,zoom(T,t,.3)),0,7); c.fill(); ecrire(c,String(n),x,y+2,50,'#212529');
   lignes.forEach((s,i)=>ecrire(c,s,x+66,y+i*taille*1.3,taille,coul,'left')); }
+/* L'HORLOGE dont les CHIFFRES restent lisibles : horlogeDO, puis chaque chiffre redessiné PAR-DESSUS les aiguilles, sur un petit disque du fond
+   (un petit disque du fond sous le chiffre que montre la grande aiguille : elle passe SOUS ce chiffre), avec les nombres qui brillent (nb), puis le bouchon central. Mêmes réglages que horlogeDO. */
+function horlogePd68P(c,x,y,r,o={}){ horlogeDO(c,x,y,r,o); const z=o.z??1, nombres=o.nombres||'tous'; if(z<=0||nombres==='aucun') return; const k=Math.min(1.12,z), nb=o.nb||{}, fond=o.fond||'#fffdf5';
+  c.save(); c.translate(x,y); c.scale(k,k); const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11], tf=Math.round(r*(nombres==='quarts'?.26:.2));
+  const vm=(o.vis&&o.vis.m!=null)?o.vis.m:1, gm=vm<=0?null:(o.h!=null?(((o.h*60+(o.m||0))%60)/5):(o.nm??null));
+  c.font=`800 ${tf}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
+    if(gm!==null&&Math.abs(((gm-n)%12+18)%12-6)<.6){ c.fillStyle=fond; c.beginPath(); c.arc(px,py,r*(nombres==='quarts'?.17:.13),0,7); c.fill(); }
+    if(l>.05){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); }
+  c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill(); c.restore(); }
 /* CAPUCINE, la maquettiste : chemise turquoise, tablier crème, cheveux roux longs, LOUPE relevée sur le front ; o.brasG / o.brasD ; tient = 'm' (la grande aiguille rouge) ou 'h' (la petite bleue) dans la main droite levée */
 function capucinePd68P(c,x,yBas,s,{tient=null,...o}={}){ const bD=tient?[[100,-330],[116,-420]]:o.brasD;
   persoPd68P(c,x,yBas,s,{haut:'#12b886',bas:'#495057',tablier:'#fff4e6',peau:'#f1c27d',cheveux:'#d9480f',coupe:'long',bottes:'#5c3a1e',...o,brasD:bD});
@@ -45,7 +56,7 @@ function clocherPd68P(c,x,yBas,w){ c.save(); c.fillStyle='#e9ecef'; c.strokeStyl
   c.fillStyle='#495057'; c.beginPath(); c.moveTo(x-w/2-6,yBas-w*2.6); c.lineTo(x,yBas-w*3.6); c.lineTo(x+w/2+6,yBas-w*2.6); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='#f59f00'; c.lineWidth=3; c.beginPath(); c.moveTo(x,yBas-w*3.6); c.lineTo(x,yBas-w*3.9); c.moveTo(x-8,yBas-w*3.78); c.lineTo(x+8,yBas-w*3.78); c.stroke();
   c.fillStyle='#343a40'; c.beginPath(); c.arc(x,yBas-w*1.1,w*.2,Math.PI,0); c.rect(x-w*.2,yBas-w*1.1,w*.4,w*.5); c.fill(); c.restore();
-  horlogeDO(c,x,yBas-w*2.05,w*.34,{coque:'#495057',vis:{h:0,m:0},traits:false,nombres:'quarts'}); }
+  horlogePd68P(c,x,yBas-w*2.05,w*.34,{coque:'#495057',vis:{h:0,m:0},traits:false,nombres:'quarts'}); }
 /* Un PONT de maquette (arche) et un BATEAU de maquette, posés sur l'étagère */
 function pontPd68P(c,x,yBas,w){ c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(x-w/2,yBas); c.lineTo(x-w/2,yBas-w*.42); c.lineTo(x+w/2,yBas-w*.42); c.lineTo(x+w/2,yBas); c.lineTo(x+w*.3,yBas); c.arc(x,yBas,w*.3,0,Math.PI,true); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#868e96'; c.fillRect(x-w/2,yBas-w*.48,w,w*.08); c.restore(); }
 function bateauPd68P(c,x,yBas,w){ c.save(); c.fillStyle='#e8590c'; c.strokeStyle='#7c2d12'; c.lineWidth=3; c.beginPath(); c.moveTo(x-w/2,yBas-w*.28); c.lineTo(x+w/2,yBas-w*.28); c.lineTo(x+w*.36,yBas); c.lineTo(x-w*.36,yBas); c.closePath(); c.fill(); c.stroke();
@@ -65,11 +76,11 @@ function atelierPd68P(c,T,xs){ c.fillStyle='#f3e5c8'; c.fillRect(-140,-60,1340,8
   c.fillStyle='#8ce99a'; c.fillRect(-120,446,860,108); c.fillStyle='#adb5bd'; c.fillRect(-120,476,860,30); c.strokeStyle='#f8f9fa'; c.lineWidth=3; c.setLineDash([14,12]); c.beginPath(); c.moveTo(-120,491); c.lineTo(740,491); c.stroke(); c.setLineDash([]);
   for(const [x,w,h,m,t] of [[-70,60,58,'#ffd8a8','#c92a2a'],[10,54,72,'#d0bfff','#1864ab'],[90,64,50,'#ffec99','#c92a2a'],[170,56,66,'#b2f2bb','#5c3a1e'],[460,60,60,'#ffc9c9','#1864ab'],[540,54,74,'#a5d8ff','#c92a2a'],[640,62,56,'#ffd8a8','#2b8a3e']]) maisonPd68P(c,x,470,w,h,m,t);
   for(const [x,w,h,m,t] of [[-40,46,24,'#ffec99','#5c3a1e'],[60,48,24,'#d0bfff','#c92a2a'],[340,46,24,'#b2f2bb','#1864ab'],[520,48,22,'#ffc9c9','#c92a2a']]) maisonPd68P(c,x,556,w,h,m,t);
-  sourisPd68P(c,xs,502,.8,1,T); }
+  sourisPd68P(c,xs,502,1.15,1,T); }
 /* L'HORLOGE du clocher, en grand : un mur de pierre carré derrière horlogeDO (x, y, r) */
-function grandePd68P(c,x,y,r,o={}){ c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=4; const a=r*1.3; c.beginPath(); c.rect(x-a,y-a,2*a,2*a); c.fill(); c.stroke();
+function grandePd68P(c,x,y,r,o={},fa=1.3){ c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=4; const a=r*fa; c.beginPath(); c.rect(x-a,y-a,2*a,2*a); c.fill(); c.stroke();
   c.strokeStyle='rgba(134,142,150,.6)'; c.lineWidth=3; for(let k=1;k<6;k++){ const yy=y-a+k*a/3; c.beginPath(); c.moveTo(x-a,yy); c.lineTo(x+a,yy); c.stroke(); } c.restore();
-  horlogeDO(c,x,y,r,{coque:'#495057',...o}); }
+  horlogePd68P(c,x,y,r,{coque:'#495057',...o}); }
 
 FILMS['placer-aiguilles']=function(outils){
   const NBSP='\u00a0';
@@ -113,25 +124,25 @@ FILMS['placer-aiguilles']=function(outils){
       apprisPd68P(c,T,1,-30,140,[`la grande${NBSP}:`,`minutes ÷ 5`],tA1,{taille:62,coul:MR});
       apprisPd68P(c,T,2,-30,340,['la petite avance','entre deux nombres'],tA2,{taille:62,coul:HB});
       apprisPd68P(c,T,3,-30,540,[`à la demie${NBSP}:`,'juste au milieu'],tA3,{taille:62,coul:'#ffd43b'});
-      if(T<tA3) horlogeDO(c,995,390,125,{h:7,m:25,lueur:{m:T<tA2?lu(T,tA1):0,h:lu(T,tA2)}}); /* 7 h 25 */
-      else horlogeDO(c,995,390,125,{h:9,m:30,lueur:{h:lu(T,tA3)},nb:{9:lu(T,tA3),10:lu(T,tA3)}}); /* 9 h 30 : la petite juste au milieu entre le 9 et le 10 */ }
+      if(T<tA3) horlogePd68P(c,995,390,125,{h:7,m:25,lueur:{m:T<tA2?lu(T,tA1):0,h:lu(T,tA2)}}); /* 7 h 25 */
+      else horlogePd68P(c,995,390,125,{h:9,m:30,lueur:{h:lu(T,tA3)},nb:{9:lu(T,tA3),10:lu(T,tA3)}}); /* 9 h 30 : la petite juste au milieu entre le 9 et le 10 */ }
     else if(T>=rep2){ /* 9 h 30 : la petite à mi-chemin entre le 9 et le 10 */
       const nh=9+.5*lu(T,gMo2,1);
-      grandePd68P(c,90,205,118,{nh,nm:6,vis:{h:lu(T,gPe,.5)},nb:{9:lu(T,g9),10:lu(T,g10)},secteur:T>=gMo?{de:0,a:30,u:lu(T,gMo,.8),coul:'rgba(255,212,59,.45)'}:null});
-      ligneTA(c,T,398,95,[['9',f9-1e3],['h',f9-1e3],['30',f9-1e3]],92,{maxW:210});
-      ligneTA(c,T,398,215,[[`30${NBSP}min${NBSP}:`,g30,MR]],70,{maxW:250});
-      if(T>=gMo) ecrire(c,'la moitié de l’heure',215,410,56*Math.min(1.08,zoom(T,gMo,.35)),J);
-      et(c,T,gEn,'entre le 9 et le 10',215,500,50,VERT);
-      piegeTA(c,T,'A',-54,600,[`9${NBSP}h${NBSP}00 pile`],gA,gOu,gPi+.3,{taille:52}); piegeTA(c,T,'C',-54,685,['la grande aiguille'],gC,gPl,gAi+.3,{taille:50}); }
+      grandePd68P(c,72,172,138,{nh,nm:6,vis:{h:lu(T,gPe,.5)},nb:{9:lu(T,g9),10:lu(T,g10)},secteur:T>=gMo?{de:0,a:30,u:lu(T,gMo,.8),coul:'rgba(255,212,59,.45)'}:null},1.12);
+      ligneTA(c,T,386,110,[['9',f9-1e3],['h',f9-1e3],['30',f9-1e3]],92,{maxW:240});
+      ligneTA(c,T,185,375,[[`30${NBSP}min${NBSP}:`,g30,MR]],72,{maxW:400});
+      if(T>=gMo) ecrire(c,'la moitié de l’heure',215,448,56*Math.min(1.08,zoom(T,gMo,.35)),J);
+      et(c,T,gEn,'entre le 9 et le 10',215,522,50,VERT);
+      piegeTA(c,T,'A',-54,602,[`9${NBSP}h${NBSP}00 pile`],gA,gOu,gPi+.3,{taille:52}); piegeTA(c,T,'C',-54,682,['la grande aiguille'],gC,gPl,gAi+.3,{taille:50}); }
     else if(T>=q2){ /* 9 h 30 : horloge SANS petite aiguille (la grande sur le 6) */
       capucinePd68P(c,22,700,.6,{tient:'h'});
       ligneTA(c,T,300,72,[['9',f9],['h',fH],['30',f30]],96);
       grandePd68P(c,300,350,150,{h:9,m:30,vis:{h:0}}); /* 9 h 30 sans petite aiguille : la grande pile sur le 6 */ }
     else if(T>=rep1){ /* 4 h 50 : la grande va sur le 10 */
-      grandePd68P(c,90,205,118,{h:4,m:50,vis:{m:lu(T,e10b,.6)},nb:{10:lu(T,e10)},lueur:{m:lu(T,e10b)}}); /* 4 h 50 : la petite presque sur le 5, la grande pile sur le 10 */
-      ligneTA(c,T,398,95,[['4',e50-1e3],['h',e50-1e3],['50',e50-1e3]],92,{maxW:210});
-      ligneTA(c,T,215,440,[['50',e50,MR],['÷',eDi,J],['5',e5],['=',e10-.05],['10',e10,MR]],100,{maxW:560});
-      piegeTA(c,T,'B',-54,570,[`le 4${NBSP}: c’est`,'pour la petite'],eB,eCo,eAi+.3,{taille:50}); piegeTA(c,T,'C',-54,680,[`le 5${NBSP}= 25${NBSP}min`],eC,eIn,eMi+.3,{taille:52}); }
+      grandePd68P(c,72,172,138,{h:4,m:50,vis:{m:lu(T,e10b,.6)},nb:{10:lu(T,e10)},lueur:{m:lu(T,e10b)}},1.12); /* 4 h 50 : la petite presque sur le 5, la grande pile sur le 10 */
+      ligneTA(c,T,386,110,[['4',e50-1e3],['h',e50-1e3],['50',e50-1e3]],92,{maxW:240});
+      ligneTA(c,T,215,420,[['50',e50,MR],['÷',eDi,J],['5',e5],['=',e10-.05],['10',e10,MR]],100,{maxW:560});
+      piegeTA(c,T,'B',-54,560,['le 4, c’est l’heure'],eB,eCo,eAi+.3,{taille:50,maxW:500}); piegeTA(c,T,'C',-54,660,[`25${NBSP}min`],eC,eIn,eMi+.3,{taille:56}); }
     else if(T>=q1){ /* 4 h 50 : horloge SANS grande aiguille */
       capucinePd68P(c,22,700,.6,{tient:'m'});
       ligneTA(c,T,300,72,[['4',d4],['h',dH],['50',d50]],96);
@@ -158,7 +169,7 @@ FILMS['placer-aiguilles']=function(outils){
       capucinePd68P(c,850,700,1,{brasG:[[-112,-330],[-176,-372]]});
       c.save(); c.fillStyle='#c08a4a'; c.strokeStyle='#6b3f1d'; c.lineWidth=4; c.fillRect(740,440,460,160); c.strokeRect(740,440,460,160); c.fillStyle='#6b3f1d'; c.fillRect(740,560,460,40); c.fillRect(1080,600,40,200); c.restore();
       clocherPd68P(c,690,470,62);
-      et(c,T,finTitre+.08,'Capucine',880,78,58,BLEU); et(c,T,tMq,'maquettiste',975,520,52,VERT);
+      et(c,T,finTitre+.08,'Capucine',905,78,58,BLEU); et(c,T,tMq,'maquettiste',975,520,52,VERT);
       et(c,T,tVi,'des villages',230,340,52,ORANGE); et(c,T,tPo,'des ponts',40,250,50,ROSE); et(c,T,tBa,'des bateaux',392,250,50,BLEU);
       et(c,T,tHo,'l’horloge du clocher',600,660,52,ROSE,1); }
     tab.maj(); }
@@ -174,7 +185,7 @@ FILMS['placer-aiguilles']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph('Sur le 10',e10b)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:lettreT('05b-reponse','B')-r2,
       phrase:[ph('Où va la petite',fOu,mq2('place-t-elle'),mq2('la'),mq2('petite')),ph(`aiguille${NBSP}?`,mq2('aiguille'))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[[`Juste sur le${NBSP}9`,'juste'],[`Au milieu, entre le${NBSP}9 et le${NBSP}10`,'milieu'],[`Sur le${NBSP}6`,'six']]),
+      choix:choixT(q2,mq2,'05-question',[[`Juste sur le${NBSP}9`,'juste'],[`Au milieu, entre${NBSP}le${NBSP}9 et${NBSP}le${NBSP}10`,'milieu'],[`Sur le${NBSP}6`,'six']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','B'),'B !']],reponse:[ph('Entre le 9 et le 10',gEn)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
