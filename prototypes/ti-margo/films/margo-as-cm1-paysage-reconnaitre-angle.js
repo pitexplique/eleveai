@@ -36,11 +36,11 @@ const dirAs82P=(S,Q)=>Math.atan2(S[1]-Q[1],Q[0]-S[0])*180/Math.PI;
 /* Une LETTRE de point dans une pastille claire (lisible sur le pelage comme sur l'ardoise) : (x, y) le centre */
 function pastilleAs82P(c,T,t,x,y,l,{r=31,lueur=0,cadre=0}={}){ if(T<t) return; const z=Math.min(1.08,zoom(T,t,.3)); c.save(); c.translate(x,y); c.scale(z,z);
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,lueur)})`; c.beginPath(); c.arc(0,0,r*1.75,0,7); c.fill(); }
-  c.fillStyle='#fff9db'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke(); ecrire(c,l,0,2,r*1.6,'#212529');
+  c.fillStyle='#5f3dc4'; c.strokeStyle='#fff'; c.lineWidth=4; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke(); ecrire(c,l,0,2,r*1.6,'#ffe066');
   if(cadre>0){ c.strokeStyle='#ffd43b'; c.lineWidth=7; c.beginPath(); c.roundRect(-r-12,-r-12,2*r+24,2*r+24,12); c.stroke(); } c.restore(); }
 /* L'ARC de l'angle de sommet S, entre les directions a1 et a2 (degrés, a1 < a2, sens inverse des aiguilles) ; u = il se trace ; lueur = l'ouverture éclairée */
-function arcAs82P(c,S,a1,a2,r,{u=1,coul='#ffd43b',lueur=0}={}){ if(!(u>0)) return; u=Math.min(1,u); const b=a1+(a2-a1)*u; c.save();
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.42*Math.min(1,lueur)})`; c.beginPath(); c.moveTo(...S); c.arc(S[0],S[1],r*2.3,-radAs82P(a1),-radAs82P(a2),true); c.closePath(); c.fill(); }
+function arcAs82P(c,S,a1,a2,r,{u=1,coul='#ffd43b',lueur=0,lr=2.3}={}){ if(!(u>0)) return; u=Math.min(1,u); const b=a1+(a2-a1)*u; c.save();
+  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.42*Math.min(1,lueur)})`; c.beginPath(); c.moveTo(...S); c.arc(S[0],S[1],r*lr,-radAs82P(a1),-radAs82P(a2),true); c.closePath(); c.fill(); }
   c.fillStyle='rgba(255,224,102,.32)'; c.beginPath(); c.moveTo(...S); c.arc(S[0],S[1],r,-radAs82P(a1),-radAs82P(b),true); c.closePath(); c.fill();
   c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.arc(S[0],S[1],r,-radAs82P(a1),-radAs82P(b),true); c.stroke(); c.restore(); }
 /* l'arc entre les côtés S→Q1 et S→Q2 (le plus petit des deux) */
@@ -101,8 +101,7 @@ function atelierAs82P(c){ c.fillStyle='#f3e6cf'; c.fillRect(-140,-60,1340,860); 
 function patteQAs82P(c,T,t,A,C,B,s,ou){ if(T<t) return; const z=Math.min(1,zoom(T,t,.35)); c.save(); c.globalAlpha=Math.min(1,(T-t)/.25); patteAs82P(c,A,C,B,s); c.restore();
   pastilleAs82P(c,T,t+.1,A[0]+ou[0][0],A[1]+ou[0][1],'A'); pastilleAs82P(c,T,t+.2,C[0]+ou[1][0],C[1]+ou[1][1],'C'); pastilleAs82P(c,T,t+.3,B[0]+ou[2][0],B[1]+ou[2][1],'B'); }
 /* Le RESSORT gris entre deux points (alpha = il s'efface) */
-function ressortAs82P(c,A,B,alpha=1){ if(alpha<=0) return; const n=14, dx=B[0]-A[0], dy=B[1]-A[1], L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L; c.save(); c.globalAlpha=alpha; c.strokeStyle='#ced4da'; c.lineWidth=6; c.lineJoin='round'; c.beginPath(); c.moveTo(...A);
-  for(let i=1;i<n;i++){ const f=i/n, e=(i%2?1:-1)*16; c.lineTo(A[0]+dx*f+nx*e,A[1]+dy*f+ny*e); } c.lineTo(...B); c.stroke(); c.restore(); }
+function ressortAs82P(c,A,B,alpha=1){ if(alpha<=0) return; const n=14, dx=B[0]-A[0], dy=B[1]-A[1], L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L; c.save(); c.globalAlpha=alpha; c.strokeStyle='#ced4da'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.stroke(); c.restore(); }
 
 FILMS['reconnaitre-angle']=function(outils){
   const NBSP='\u00a0';
@@ -136,8 +135,8 @@ FILMS['reconnaitre-angle']=function(outils){
   const om3=T=>T<oPl?140:T<oDe?140-80*lisseAs82P((T-oPl)/1.1):140-80+80*lisseAs82P((T-oDe)/.9);
   const X0=660, Y0=690, S0=1.25;
   /* figures des questions et des réponses */
-  const QA=[190,170], QC=[400,410], QB=[205,600], RA=[135,95], RC=[325,275], RB=[150,430];
-  const VA=[170,100], VC=[430,290], VB=[190,460], WA=[185,80], WC=[420,235], WB=[200,385];
+  const QA=[190,170], QC=[400,410], QB=[205,600], RA=[105,95], RC=[295,275], RB=[120,430];
+  const VA=[170,100], VC=[430,290], VB=[190,460], WA=[240,80], WC=[420,235], WB=[255,385];
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       et(c,T,ap+.3,'un angle',520,62,62,ORANGE); apprisAs82P(c,T,1,-30,200,[`un sommet${NBSP}: le coin`],tA1,{taille:62,coul:'#74c0fc'});
@@ -150,35 +149,35 @@ FILMS['reconnaitre-angle']=function(outils){
     else if(T>=rep2){ /* les deux côtés partent de C ; le ressort A–B n'est pas un côté */
       const fa=T<dTr?1:Math.max(.22,1-(T-dTr)/.6); ressortAs82P(c,WA,WB,fa); patteAs82P(c,WA,WC,WB,.8);
       coteAs82P(c,WC,WA,T<dC2?(T-dPa)/.5:(T-dC2)/.45); coteAs82P(c,WC,WB,T<dC2?(T-dPa)/.5:(T-dC3)/.45);
-      pastilleAs82P(c,T,0,WA[0]-58,WA[1]-4,'A'); pastilleAs82P(c,T,0,WC[0]+54,WC[1],'C',{cadre:T>=dPa?1:0}); pastilleAs82P(c,T,0,WB[0]-56,WB[1]+8,'B');
-      if(T>=dC2) ecrire(c,'C → A',330,110,50,'#ffc078'); if(T>=dC3) ecrire(c,'C → B',345,388,50,'#ffc078');
-      et(c,T,dPart,'pas un côté',200,488,48,ROSE);
+      pastilleAs82P(c,T,0,WA[0]-82,WA[1]-12,'A'); pastilleAs82P(c,T,0,WC[0]+68,WC[1],'C',{cadre:T>=dPa?1:0}); pastilleAs82P(c,T,0,WB[0]-70,WB[1]+10,'B');
+      if(T>=dC2) ecrire(c,'C → A',390,88,50,'#ffc078'); if(T>=dC3) ecrire(c,'C → B',410,375,50,'#ffc078');
+      et(c,T,dPart,'pas un côté',12,235,46,ROSE);
       piegeTA(c,T,'A',-54,590,['un trait entre A et B'],dA2,dTr,dSo2+.3,{taille:50}); piegeTA(c,T,'B',-54,680,['un trait entre A et B'],dB2,dTr,dSo2+.3,{taille:50}); }
     else if(T>=q2){ /* l'angle de sommet C, et un ressort entre A et B */
-      if(T>=q2+.3){ ressortAs82P(c,VA,VB,Math.min(1,(T-q2-.3)/.4)); patteQAs82P(c,T,q2+.3,VA,VC,VB,.9,[[-56,-6],[56,0],[-56,10]]); }
+      if(T>=q2+.3){ ressortAs82P(c,VA,VB,Math.min(1,(T-q2-.3)/.4)); patteQAs82P(c,T,q2+.3,VA,VC,VB,.9,[[-80,-14],[68,0],[-70,12]]); }
       solineAs82P(c,445,700,.5,{brasD:[[92,-300],[70,-246]]}); et(c,T,bCo,`2 côtés${NBSP}: ?`,130,640,52,ORANGE); }
     else if(T>=rep1){ /* le sommet : C, d'où partent les deux traits */
       patteAs82P(c,RA,RC,RB,.8); coteAs82P(c,RC,RA,(T-cPa)/.5); coteAs82P(c,RC,RB,(T-cPa-.15)/.5);
-      pastilleAs82P(c,T,0,RA[0]-56,RA[1]-6,'A'); pastilleAs82P(c,T,0,RC[0]+54,RC[1],'C',{cadre:T>=cC?1:0,lueur:T>=cC?.6+.4*Math.sin(T*8):0}); pastilleAs82P(c,T,0,RB[0]-56,RB[1]+8,'B');
-      et(c,T,cC,'le sommet',390,382,46,VERT,1);
+      pastilleAs82P(c,T,0,RA[0]-80,RA[1]-14,'A'); pastilleAs82P(c,T,0,RC[0]+68,RC[1],'C',{cadre:T>=cC?1:0,lueur:T>=cC?.6+.4*Math.sin(T*8):0}); pastilleAs82P(c,T,0,RB[0]-70,RB[1]+10,'B');
+      et(c,T,cC,'le sommet',372,388,48,VERT,1);
       piegeTA(c,T,'A',-54,530,[`le point A${NBSP}:`,'bout d’un côté'],cA,cBo,cCo+.3,{taille:48}); piegeTA(c,T,'C',-54,655,[`le point B${NBSP}:`,'bout d’un côté'],cB,cBo,cCo+.3,{taille:48}); }
     else if(T>=q1){ /* une autre patte : A, C, B */
-      patteQAs82P(c,T,aPa,QA,QC,QB,1,[[-58,-8],[56,0],[-58,12]]);
+      patteQAs82P(c,T,aPa,QA,QC,QB,1,[[-82,-16],[68,0],[-72,14]]);
       solineAs82P(c,10,700,.6,{vise:null}); et(c,T,aSo,`le sommet${NBSP}: ?`,200,60,54,ORANGE); }
     else if(T>=l3){ /* la patte se plie, puis se déplie : l'angle se ferme, puis s'ouvre */
       const om=om3(T), pt=chienAs82P(c,T,X0,Y0,S0,{om});
-      arcAs82P(c,pt.G,105,105+om,80,{lueur:T>=oOuv?Math.min(1,(T-oOuv)/.5):0});
-      pastilleAs82P(c,T,0,pt.H[0]+48,pt.H[1]-6,'H'); pastilleAs82P(c,T,0,pt.G[0]+50,pt.G[1]+6,'G'); pastilleAs82P(c,T,0,pt.P[0]-58,pt.P[1]-22,'P');
+      arcAs82P(c,pt.G,105,105+om,80,{lr:1.45,lueur:T>=oOuv?Math.min(1,(T-oOuv)/.5):0});
+      pastilleAs82P(c,T,0,pt.H[0]+84,pt.H[1]-30,'H'); pastilleAs82P(c,T,0,pt.G[0]+70,pt.G[1]+8,'G'); pastilleAs82P(c,T,0,pt.P[0]-70,pt.P[1]-22,'P');
       if(T<oOu) et(c,T,oFe,'l’angle se ferme',420,70,54,ROSE); else if(T<oOuv) et(c,T,oOu,`il s’ouvre${NBSP}!`,420,70,56,VERT); else et(c,T,oOuv,'l’ouverture entre les 2 côtés',420,70,52,ORANGE,1); }
     else if(T>=l2){ /* un sommet, G ; deux côtés, vers H et vers P */
       const pt=chienAs82P(c,T,X0,Y0,S0); coteAs82P(c,pt.G,pt.H,(T-sH)/.5); coteAs82P(c,pt.G,pt.P,(T-sP)/.5);
-      pastilleAs82P(c,T,0,pt.H[0]+48,pt.H[1]-6,'H'); pastilleAs82P(c,T,0,pt.G[0]+50,pt.G[1]+6,'G',{lueur:T>=sG&&T<sCo?.6+.4*Math.sin(T*9):0,cadre:T>=sG?1:0}); pastilleAs82P(c,T,0,pt.P[0]-58,pt.P[1]-22,'P');
+      pastilleAs82P(c,T,0,pt.H[0]+84,pt.H[1]-30,'H'); pastilleAs82P(c,T,0,pt.G[0]+70,pt.G[1]+8,'G',{lueur:T>=sG&&T<sCo?.6+.4*Math.sin(T*9):0,cadre:T>=sG?1:0}); pastilleAs82P(c,T,0,pt.P[0]-70,pt.P[1]-22,'P');
       et(c,T,sSo,'1 sommet',150,120,54,VERT); if(T>=sG) ecrire(c,`le point G`,150,215,52,'#ffd43b');
       et(c,T,sCo,'2 côtés',150,360,54,ORANGE); if(T>=sH) ecrire(c,'vers H',150,455,52,'#ffc078'); if(T>=sP) ecrire(c,'vers P',150,545,52,'#ffc078'); }
     else if(T>=l1){ /* la patte vue de côté : H, G, P */
       const pt=chienAs82P(c,T,X0,Y0,S0);
       if(T>=tCoin) arcAs82P(c,pt.G,105,245,80,{u:(T-tCoin)/.5});
-      pastilleAs82P(c,T,tH,pt.H[0]+48,pt.H[1]-6,'H'); pastilleAs82P(c,T,tG,pt.G[0]+50,pt.G[1]+6,'G',{lueur:T>=tPl&&T<tCoin+.6?.6+.4*Math.sin(T*9):0}); pastilleAs82P(c,T,tP,pt.P[0]-58,pt.P[1]-22,'P');
+      pastilleAs82P(c,T,tH,pt.H[0]+84,pt.H[1]-30,'H'); pastilleAs82P(c,T,tG,pt.G[0]+70,pt.G[1]+8,'G',{lueur:T>=tPl&&T<tCoin+.6?.6+.4*Math.sin(T*9):0}); pastilleAs82P(c,T,tP,pt.P[0]-70,pt.P[1]-22,'P');
       et(c,T,tCo,'vue de côté',170,80,54,BLEU);
       if(T>=tH){ ecrire(c,'H',-60,200,62,'#ffd43b','left'); if(T>=tHa) ecrire(c,'la hanche',0,200,54,CRAIE.blanc,'left'); }
       if(T>=tG){ ecrire(c,'G',-60,310,62,'#ffd43b','left'); if(T>=tGe1) ecrire(c,'le genou',0,310,54,CRAIE.blanc,'left'); }
