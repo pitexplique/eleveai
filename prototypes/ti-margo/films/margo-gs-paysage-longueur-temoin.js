@@ -238,7 +238,7 @@ FILMS['longueur-temoin']=function(outils){
     const u=fin?1:passe(T,tTout-.25,tTout+1.05); bancTB(c,mel(-480,TR[0],u),850,TR[2],990); }
 
   /* ---------- 05 : trois petites images ---------- */
-  const PB=[520,150,1360,760], CEL=[0,1,2].map(i=>[PB[0]+20+i*445,PB[1]+20,430,720]);
+  const PB=[580,150,1310,760], CEL=[0,1,2].map(i=>[PB[0]+20+i*430,PB[1]+20,410,720]);
   const D05=decorGF(c=>{ boutiqueTB(c); forme(c,'#8a5530','#4d2c12',8,boite(...PB,26)); CEL.forEach(([x,y,w,h])=>{ c.save(); c.beginPath(); c.roundRect(x,y,w,h,18); c.clip(); murTB(c,x,y,w,h); parquetTB(c,x,y+h-150,w,150); c.restore(); c.strokeStyle='#4d2c12'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); }); },true);
   function appris(c,T){ D05(c); const L=[lumGF(T,tQuandA-.1,tPrendsA-.3),lumGF(T,tPrendsA-.2,tCestA-.3),lumGF(T,tCestA-.1)];
     CEL.forEach(([x,y,wc,h],i)=>{ const l=L[i], yb=y+h-150; c.save(); c.beginPath(); c.roundRect(x,y,wc,h,18); c.clip();
@@ -248,7 +248,7 @@ FILMS['longueur-temoin']=function(outils){
       c.restore(); if(l>.02){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=16*l; c.beginPath(); c.roundRect(x,y,wc,h,18); c.stroke(); c.restore(); } }); }
 
   /* ---------- Ti Margo ---------- */
-  const TM={appris:{x:252,sol:1000,ech:178,ry:.12},cache:{x:-1500,sol:1000,ech:184,ry:0}};
+  const TM={appris:{x:240,sol:1000,ech:165,ry:.12},cache:{x:-1500,sol:1000,ech:184,ry:0}};
   const plein=T=>{ if(T>=f) return TMB; if(T>=ap) return TM.appris; if(T>=finR2) return TMB; if(T>=s1&&!(T>=tLarge&&T<s2)) return TM.cache;
     return T>=tLarge?TMB:{...TMB,x:mel(1740,TMB.x,passe(T,0,1.15)),ry:mel(-.9,TMB.ry,passe(T,.85,1.2))}; };
   function dessiner(T){ const c=K.fond;
