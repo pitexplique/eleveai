@@ -35,7 +35,7 @@ FILMS['masse-ranger']=function(outils){
   /* ---------- les valises : (x, y) = le milieu du dessous ; poignée sur le dessus ---------- */
   const VAL={rouge:['#f03e3e','#8f1111','#c92a2a'],bleu:['#3b8ef0','#0b4a8f','#1c6fd1'],vert:['#40c057','#1b6e2d','#2f9e44'],jaune:['#ffd43b','#a86f00','#f2b705'],violet:['#9775fa','#4a2aa8','#7950f2'],
     orange:['#ff922b','#a84300','#f76707'],rose:['#ff8fc0','#a61e5a','#f06595'],gris:['#868e96','#2b3035','#5c636a'],marron:['#a9744f','#5c3317','#8b5a2b'],beige:['#e9d8a6','#8a6d2b','#d4b96a'],ciel:['#74c0fc','#1864ab','#4dabf7'],turquoise:['#3bc9db','#0b7285','#15aabf']};
-  const TV={moy:[170,128],petite:[84,64],enorme:[270,210],mini:[118,88]};
+  const TV={moy:[170,128],petite:[84,64],enorme:[240,210],mini:[118,88]};
   const prise=(w,h)=>[0,-h-Math.max(14,h*.16)+4];   /* où la main tient la poignée */
   function valiseVR(c,x,y,coul,{w=170,h=128,lum=0,ouvre=0,oreiller=0}={}){ const [f,b,k]=VAL[coul]; lueurVR(c,x,y-h/2,w*.8+30,h*.85+34,lum); c.save(); c.translate(x,y); const z=1+.05*Math.min(1,lum); c.scale(z,z); c.lineJoin='round'; c.lineCap='round';
     const r=Math.min(18,w*.13), hp=Math.max(14,h*.16), wp=Math.max(30,w*.3), lw=Math.max(3.5,w*.028), yc=-h*.74;
@@ -145,9 +145,9 @@ FILMS['masse-ranger']=function(outils){
   function accroche(c,T){ decor(c,Math.max(lumGF(T,tAer-.1,tAer+1),lumGF(T,tAvi-.1,tAvi+1.3)));
     balanceVR(c,{cx:CX0});
     chariot(c,CH0.x,CH0.y,CH0.w); pileAcc(c,T,Math.max(lumGF(T,tVal0-.1,tAvi+.2),lumGF(T,tLds-.1,tBas0+1.3),lumGF(T,tLou0-.1,tLou0+1.2)),Math.max(lumGF(T,tVal0-.1,tAvi+.2),lumGF(T,tLeg0-.1,tLeg0+.75)));
-    idir(c,ID.x-260,ID.y,ID.s,T,{coucou:lumGF(T,tId,tId2+.8,.4,.4)});
+    idir(c,ID.x-230,ID.y,ID.s,T,{coucou:lumGF(T,tId,tId2+.8,.4,.4)});
     valiseVR(c,MAINV[0],MAINV[1]+TV.mini[1]+6,'turquoise',{w:TV.mini[0],h:TV.mini[1]}); }
-  function finale(c,T){ decor(c); balanceVR(c,{cx:CX0}); chariot(c,CH0.x,CH0.y,CH0.w); pileAcc(c,T,0,0); idir(c,ID.x-260,ID.y,ID.s,T,{coucou:1}); valiseVR(c,800,1050,'turquoise',{w:TV.mini[0],h:TV.mini[1]}); }
+  function finale(c,T){ decor(c); balanceVR(c,{cx:CX0}); chariot(c,CH0.x,CH0.y,CH0.w); pileAcc(c,T,0,0); idir(c,ID.x-230,ID.y,ID.s,T,{coucou:1}); valiseVR(c,800,1050,'turquoise',{w:TV.mini[0],h:TV.mini[1]}); }
 
   /* ---------- 01 : deux pesées ---------- */
   const BX=[330,950];
@@ -242,7 +242,7 @@ FILMS['masse-ranger']=function(outils){
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:1,finR:R1F,choix:C1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:R2F,choix:C2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les deux pesées du début, et un « ? » */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-40,-40); c.scale(.62,.62); CIEL(c); avion(c); HALL(c);
-    balanceVR(c,{cx:BX[0],a:-AMAX,G:(d,x,y)=>valiseVR(d,x,y,'rouge'),D:(d,x,y)=>valiseVR(d,x,y,'bleu')}); balanceVR(c,{cx:BX[1]+60,a:-AMAX,G:(d,x,y)=>valiseVR(d,x,y,'bleu'),D:(d,x,y)=>valiseVR(d,x,y,'vert')}); idir(c,ID.x-30,ID.y,ID.s,0,{coucou:1}); c.restore(); }
+    balanceVR(c,{cx:BX[0],a:-AMAX,G:(d,x,y)=>valiseVR(d,x,y,'rouge'),D:(d,x,y)=>valiseVR(d,x,y,'bleu')}); balanceVR(c,{cx:BX[1]+60,a:-AMAX,G:(d,x,y)=>valiseVR(d,x,y,'bleu'),D:(d,x,y)=>valiseVR(d,x,y,'vert')}); idir(c,ID.x-200,ID.y,ID.s,0,{coucou:1}); c.restore(); }
   miniPaysageGS(outils,s1+.5,`Du léger au lourd<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
   return { clips,FIN,titre:'Les valises du bagagiste',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,R1F,q2,r2,R2F,ap,f],question:questions[0],questions,jouer:joue };
