@@ -39,21 +39,21 @@ const HAUTSPd64P=['#4dabf7','#f06595','#69db7c','#ffa94d','#9775fa','#ff8787','#
 /* la même personne garde ses couleurs : minePd64P(i) */
 const minePd64P=i=>({haut:HAUTSPd64P[(i*3)%7],peau:PEAUXPd64P[(i*2)%5],cheveux:CHEVPd64P[(i*4+1)%5]});
 /* Une PERSONNE en parka à capuche fourrée (Astrid : orange) ; mode : 'carotte' (tient une carotte de glace devant elle, à deux mains),
-   'baton' (une carotte debout dans la main droite), 'photo' (un appareil photo devant le visage) ; lunettes = les lunettes de glacier sur le front */
+   'baton' (une carotte debout dans la main droite), 'photo' (un appareil photo tenu à la poitrine) ; lunettes = les lunettes de glacier sur le front */
 function parkaPd64P(c,x,yBas,s,{mode='carotte',haut='#f76707',cheveux='#d9a441',peau='#f1c27d',coupe='long',lunettes=true,barbe=false}={}){
   const o={haut,bas:'#343a40',bottes:'#495057',peau,cheveux,coupe}; let mains;
   if(mode==='carotte') mains=[[-120,-282],[120,-282]], o.brasG=[[-86,-330],mains[0]], o.brasD=[[86,-330],mains[1]];
-  else if(mode==='photo') mains=[[-40,-420],[40,-420]], o.brasG=[[-84,-330],mains[0]], o.brasD=[[84,-330],mains[1]];
+  else if(mode==='photo') mains=[[-46,-300],[46,-300]], o.brasG=[[-96,-262],mains[0]], o.brasD=[[96,-262],mains[1]];
   else mains=[[-58,-236],[100,-250]], o.brasD=[[92,-300],mains[1]];
   persoPd64P(c,x,yBas,s,o); c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round';
   c.strokeStyle=haut; c.lineWidth=12; c.beginPath(); c.arc(0,-466,58,Math.PI*.78,Math.PI*2.22); c.stroke();
-  c.strokeStyle='#dee2e6'; c.lineWidth=13; c.beginPath(); c.arc(0,-466,49,Math.PI*.8,Math.PI*2.2); c.stroke();
+  c.strokeStyle='#f1f3f5'; c.lineWidth=16; c.beginPath(); c.arc(0,-466,50,Math.PI*.8,Math.PI*2.2); c.stroke(); c.strokeStyle='#ced4da'; c.lineWidth=3; c.beginPath(); c.arc(0,-466,58,Math.PI*.8,Math.PI*2.2); c.stroke();
   if(barbe){ c.fillStyle=cheveux; c.beginPath(); c.arc(0,-446,30,Math.PI*.1,Math.PI*.9); c.fill(); }
   if(lunettes){ c.fillStyle='#343a40'; c.fillRect(-40,-506,80,8); for(const sg of [-1,1]){ c.fillStyle='#4dabf7'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.ellipse(sg*18,-503,15,11,0,0,7); c.fill(); c.stroke(); } }
   if(mode==='carotte') carottePd64P(c,-232,232,-282,22);
   c.fillStyle='#212529'; for(const [a,b] of mains){ c.beginPath(); c.arc(a,b,17,0,7); c.fill(); }
   if(mode==='baton'){ c.save(); c.translate(112,-250); c.rotate(-Math.PI/2); carottePd64P(c,-230,230,0,20); c.restore(); c.fillStyle='#212529'; c.beginPath(); c.arc(100,-250,17,0,7); c.fill(); }
-  if(mode==='photo'){ c.fillStyle='#343a40'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.roundRect(-50,-452,100,62,10); c.fill(); c.stroke(); c.fillStyle='#868e96'; c.beginPath(); c.arc(0,-421,22,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(0,-421,13,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-5,-426,4,0,7); c.fill(); c.fillStyle='#fa5252'; c.fillRect(28,-462,16,9); }
+  if(mode==='photo'){ c.fillStyle='#343a40'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.roundRect(-50,-332,100,62,10); c.fill(); c.stroke(); c.fillStyle='#868e96'; c.beginPath(); c.arc(0,-301,22,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(0,-301,13,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-5,-306,4,0,7); c.fill(); c.fillStyle='#fa5252'; c.fillRect(28,-342,16,9); c.fillStyle='#212529'; for(const [a,b] of mains){ c.beginPath(); c.arc(a,b,17,0,7); c.fill(); } }
   c.restore(); }
 /* Une CAROTTE DE GLACE : cylindre transparent de x0 à x1, à la hauteur y, rayon r ; couches et bulles d'air */
 function carottePd64P(c,x0,x1,y,r){ c.save(); c.fillStyle='rgba(208,235,255,.85)'; c.strokeStyle='#74c0fc'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y-r,x1-x0,2*r,r*.5); c.fill(); c.stroke();
@@ -64,7 +64,7 @@ function carottePd64P(c,x0,x1,y,r){ c.save(); c.fillStyle='rgba(208,235,255,.85)
 function manchotPd64P(c,x,yBas,h,{sens=-1,a=0}={}){ c.save(); c.translate(x,yBas); c.scale(sens*h/100,h/100); c.lineJoin='round';
   c.fillStyle='#fd7e14'; c.beginPath(); c.ellipse(-8,-2,10,4,0,0,7); c.ellipse(10,-2,10,4,0,0,7); c.fill();
   c.fillStyle='#212529'; c.beginPath(); c.ellipse(-2,-46,28,46,0,0,7); c.fill();
-  c.fillStyle='#f8f9fa'; c.beginPath(); c.ellipse(7,-42,19,38,.05,0,7); c.fill();
+  c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=2.5; c.beginPath(); c.ellipse(7,-42,19,38,.05,0,7); c.fill(); c.stroke();
   c.fillStyle='#343a40'; c.beginPath(); c.ellipse(-24,-50,8,26,.25,0,7); c.fill();
   c.save(); c.translate(2,-84); c.rotate(a); c.fillStyle='#212529'; c.beginPath(); c.arc(0,0,16,0,7); c.fill();
   c.fillStyle='#fcc419'; c.beginPath(); c.ellipse(6,10,7,10,.3,0,7); c.fill(); c.fillStyle='#fd7e14'; c.beginPath(); c.moveTo(12,-3); c.lineTo(32,3); c.lineTo(12,6); c.closePath(); c.fill();
@@ -73,6 +73,8 @@ function manchotPd64P(c,x,yBas,h,{sens=-1,a=0}={}){ c.save(); c.translate(x,yBas
 function banquisePd64P(c){ c.fillStyle='#a5d8ff'; c.fillRect(-140,-60,1340,860); c.fillStyle='#d0ebff'; c.fillRect(-140,250,1340,250);
   for(const [a,h,w] of [[-60,220,260],[300,170,230],[640,250,280],[1020,200,260]]){ c.fillStyle='#e7f5ff'; c.beginPath(); c.moveTo(a-w,470); c.lineTo(a,470-h); c.lineTo(a+w,470); c.closePath(); c.fill(); c.fillStyle='#bac8ff'; c.beginPath(); c.moveTo(a,470-h); c.lineTo(a+w,470); c.lineTo(a+w*.3,470); c.closePath(); c.fill(); }
   c.fillStyle='#f8f9fa'; c.fillRect(-140,460,1340,400); c.fillStyle='#e7f5ff'; for(const [a,b,r] of [[100,560,180],[700,640,260],[1050,540,160]]){ c.beginPath(); c.ellipse(a,b,r,22,0,0,7); c.fill(); } }
+/* Une bande de BANQUISE sous les pieds : de x0 à x1, le dessus à y */
+function neigePd64P(c,x0,x1,y){ c.save(); c.fillStyle='#e7f5ff'; c.strokeStyle='#a5d8ff'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y-4,x1-x0,22,10); c.fill(); c.stroke(); c.restore(); }
 /* Le CAROTTIER : trépied et moteur, au-dessus d'un trou dans la glace */
 function carottierPd64P(c,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#1864ab'; c.beginPath(); c.ellipse(0,0,46,12,0,0,7); c.fill();
   c.strokeStyle='#495057'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(0,-300); c.lineTo(-90,8); c.moveTo(0,-300); c.lineTo(90,8); c.moveTo(0,-300); c.lineTo(10,20); c.stroke();
@@ -157,10 +159,10 @@ FILMS['probleme-defi']=function(outils){
       et(c,T,u84+.4,`84${NBSP}photos`,205,335,58,VERT);
       piegeTA(c,T,'A',-54,480,['les photos d’Astrid','oubliées'],R2('A'),uOu,uAs2+.4,{taille:52}); piegeTA(c,T,'C',-54,630,['5 de plus'],R2('C'),uFa,uPl4+.3,{taille:56}); }
     else if(T>=q2){ /* Astrid : 14 photos ; son collègue : 5 fois plus */
-      parkaPd64P(c,30,345,.5,{mode:'photo'});
+      neigePd64P(c,-90,130,360); neigePd64P(c,-90,130,715); parkaPd64P(c,22,360,.63,{mode:'photo'});
       for(let i=0;i<14;i++){ const t=s14+i*.04; if(T>=t) photoPd64P(c,150+(i%5)*74,95+Math.floor(i/5)*96,60,zoom(T,t,.25)); }
       et(c,T,s14,'14 photos',300,378,52,BLEU);
-      parkaPd64P(c,30,715,.5,{mode:'photo',haut:'#1971c2',cheveux:'#3b2314',peau:'#c68642',coupe:'court',lunettes:false,barbe:true});
+      parkaPd64P(c,22,715,.63,{mode:'photo',haut:'#1971c2',cheveux:'#3b2314',peau:'#c68642',coupe:'court',lunettes:false,barbe:true});
       et(c,T,sCol,'son collègue',290,470,52,BLEU); et(c,T,s5,'5 fois plus',290,560,52,ROSE); et(c,T,sCo,`à eux deux${NBSP}?`,290,652,52,ORANGE); }
     else if(T>=rep1){ /* 6 × 4 = 24, il reste 2 personnes, 6 + 1 = 7 */
       ligneTA(c,T,205,75,[['1.',r6-.25,ORC],['6',r6],['×',rF,J],['4',r4],['=',r24-.05],['24',r24]],96,{maxW:570});
@@ -169,7 +171,7 @@ FILMS['probleme-defi']=function(outils){
       et(c,T,r7+.3,'7 motoneiges',205,378,54,VERT);
       piegeTA(c,T,'A',-54,500,['2 personnes','dans la neige'],R1('A'),rOu,rOu+.8,{taille:50}); piegeTA(c,T,'B',-54,640,['le reste'],R1('B'),rRe,rMo+.3,{taille:56}); }
     else if(T>=q1){ /* 26 scientifiques ; motoneiges de 4 places */
-      placesTA(26,7,190,175,560,300).forEach((p,i)=>{ const t=q26+i*.035; if(T>=t) savantPd64P(c,p.x,p.y-8,21,i,zoom(T,t,.25)); });
+      placesTA(26,9,195,185,580,300).forEach((p,i)=>{ const t=q26+i*.035; if(T>=t) savantPd64P(c,p.x,p.y-8,22,i,zoom(T,t,.25)); });
       et(c,T,qSc,'26 scientifiques',190,375,50,BLEU);
       motoneigePd64P(c,80,560,270,T>=qMo?zoom(T,qMo,.3):0); et(c,T,q4,'4 places',200,640,52,ORANGE);
       parkaPd64P(c,425,715,.5,{mode:'baton'}); }
@@ -184,13 +186,14 @@ FILMS['probleme-defi']=function(outils){
       for(let i=0;i<5;i++){ const t=aCs+i*.1; if(T>=t) caissePd64P(c,-40+i*108,178,92,T>=a25?'25':'',zoom(T,t,.3)); }
       et(c,T,a5,'5 caisses',60,228,50,BLEU); et(c,T,a25,'de 25 carottes',190,308,50,BLEU);
       if(T>=a65) pilePd64P(c,700,178,190,zoom(T,a65,.3)); et(c,T,a65,'65 restent sur place',840,228,48,ORANGE);
-      for(let i=0;i<4;i++){ const t=a4+i*.12; if(T>=t) avionPd64P(c,640+i*140,300,118,zoom(T,t,.3)); }
-      if(T<b15) et(c,T,aAv,`le reste${NBSP}: 4 avions`,840,380,48,ROSE); else for(let i=0;i<4;i++) et(c,T,b15+i*.08,'15',640+i*140,382,50,VERT);
-      ligneTA(c,T,520,462,[['1.',aPr,ORC],['5',aTo],['×',aTo+.15,J],['25',aTo+.3],['=',a125-.05],['125',a125],[`${NBSP}carottes`,a125+.4,BLC]],88,{maxW:1100});
-      if(T>=l2) ligneTA(c,T,520,562,[['2.',b2,ORC],['125',bCe],['−',bPa,J],['65',bPa+.2],['=',b60-.05],['60',b60]],88,{maxW:1100});
-      if(T>=b3) ligneTA(c,T,520,662,[['3.',b3,ORC],['60',b60b],['÷',bDi,J],['4',b4],['=',b15-.05],['15',b15,OK],[`${NBSP}par avion`,bAv,BLC]],88,{maxW:1100}); }
+      for(let i=0;i<4;i++){ const t=a4+i*.12; if(T>=t) avionPd64P(c,640+i*140,312,100,zoom(T,t,.3)); }
+      if(T<b15) et(c,T,aAv,`le reste${NBSP}: 4 avions`,840,388,46,ROSE); else for(let i=0;i<4;i++) et(c,T,b15+i*.08,'15',640+i*140,384,48,VERT);
+      ligneTA(c,T,-60,486,[['1.',aPr,ORC],['5',aTo],['×',aTo+.15,J],['25',aTo+.3],['=',a125-.05],['125',a125],[`${NBSP}carottes`,a125+.4,BLC]],86,{maxW:1150,align:'left'});
+      if(T>=l2) ligneTA(c,T,-60,581,[['2.',b2,ORC],['125',bCe],['−',bPa,J],['65',bPa+.2],['=',b60-.05],['60',b60]],86,{maxW:1150,align:'left'});
+      if(T>=b3) ligneTA(c,T,-60,676,[['3.',b3,ORC],['60',b60b],['÷',bDi,J],['4',b4],['=',b15-.05],['15',b15,OK],[`${NBSP}par avion`,bAv,BLC]],86,{maxW:1150,align:'left'}); }
     else { /* l'accroche : la banquise */
       banquisePd64P(c); carottierPd64P(c,130,600,.95);
+      c.fillStyle='rgba(73,80,87,.28)'; c.beginPath(); c.ellipse(950,690,230,26,-.12,0,7); c.fill();
       [[800,700,290],[915,660,250],[1010,626,215],[1090,598,185]].forEach(([x,y,h],i)=>manchotPd64P(c,x,y,h,{sens:-1,a:.12*Math.sin(T*1.6+i*1.7)}));
       parkaPd64P(c,500,690,.9,{mode:'carotte'});
       et(c,T,finTitre+.08,'Astrid',120,70,58,BLEU); et(c,T,tGl,'glaciologue',130,160,54,VERT);

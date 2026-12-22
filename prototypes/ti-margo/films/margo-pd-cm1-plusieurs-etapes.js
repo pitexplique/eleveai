@@ -68,9 +68,9 @@ const minePd61=i=>({haut:HAUTSPd61[(i*3)%7],peau:PEAUXPd61[(i*2)%5],cheveux:CHEV
 function joueusePd61(c,x,yBas,s,T,{maillot='#f06595',num='7',peau='#c68642',cheveux='#3b2314',ph=0}={}){ const b=Math.sin(T*4+ph);
   persoPd61(c,x,yBas-18*s,s,{haut:maillot,bas:'#212529',bottes:'#f8f9fa',peau,cheveux,coupe:'long',brasG:[[-96,-300+b*16],[-70,-236+b*30]],brasD:[[96,-300-b*16],[70,-236-b*30]]});
   c.save(); c.translate(x,yBas-18*s); c.scale(s,s);
-  c.fillStyle='#212529'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.arc(0,-478,47,Math.PI*1.02,Math.PI*1.98); c.closePath(); c.fill(); c.stroke(); c.fillStyle=maillot; c.fillRect(-4,-524,8,44);
+  c.fillStyle='#f8f9fa'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.ellipse(0,-474,50,64,0,Math.PI,Math.PI*2); c.closePath(); c.fill(); c.stroke(); c.fillStyle=maillot; c.beginPath(); c.roundRect(-9,-536,18,60,4); c.fill(); c.fillStyle='#212529'; c.fillRect(-52,-480,104,8);
   ecrire(c,num,0,-300,70,'#fff');
-  c.fillStyle='#212529'; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(sg*26,-104,24,20,0,0,7); c.fill(); }
+  c.fillStyle='#ffd43b'; c.strokeStyle='#212529'; c.lineWidth=3; for(const sg of [-1,1]){ c.beginPath(); c.roundRect(sg*26-24,-124,48,40,12); c.fill(); c.stroke(); }
   for(const sg of [-1,1]){ const fx=sg*30; c.fillStyle='#adb5bd'; c.fillRect(fx-30,0,60,7); c.fillStyle='#ffd43b'; c.strokeStyle='#495057'; c.lineWidth=3; for(const d of [-18,18]){ c.beginPath(); c.arc(fx+d,16,11,0,7); c.fill(); c.stroke(); } }
   c.restore(); }
 /* TI MARGO en roller : casque rouge à ÉTOILE jaune, genouillères, patins ; (x, yBas) le sol */
@@ -82,8 +82,9 @@ function margoRollerPd61(c,x,yBas,s,{maillot='#4dabf7'}={}){ const y0=yBas-24*s;
   c.restore(); }
 /* La SALLE de roller derby : gradins, parquet, piste ovale bleue bordée de blanc */
 function pistePd61(c,T,{gradins=true}={}){ c.fillStyle='#1b2a41'; c.fillRect(-50,-50,1160,830);
-  c.fillStyle='#2f4b6e'; for(let r=0;r<3;r++) c.fillRect(-50,150+r*62,1160,52);
-  if(gradins) for(let r=0;r<3;r++) for(let k=0;k<19;k++){ const i=r*19+k; bustePd61(c,20+k*56+(r%2)*28,158+r*62,13,{...minePd61(i)}); }
+  c.fillStyle='#2f4b6e'; for(let r=0;r<2;r++) c.fillRect(-50,150+r*62,1160,52);
+  c.fillStyle='#e9ecef'; c.fillRect(-50,292,1160,48); c.fillStyle='#e03131'; c.fillRect(-50,306,1160,10);
+  if(gradins) for(let r=0;r<2;r++) for(let k=0;k<19;k++){ const i=r*19+k; bustePd61(c,20+k*56+(r%2)*28,158+r*62,13,{...minePd61(i)}); }
   c.fillStyle='#c08a4a'; c.fillRect(-50,340,1160,440); c.strokeStyle='rgba(0,0,0,.15)'; c.lineWidth=3; for(let y=360;y<780;y+=34){ c.beginPath(); c.moveTo(-50,y); c.lineTo(1110,y); c.stroke(); }
   c.fillStyle='#4c6ef5'; c.beginPath(); c.ellipse(528,575,680,215,0,0,7); c.fill(); c.strokeStyle='#f8f9fa'; c.lineWidth=7; c.stroke();
   c.fillStyle='#c08a4a'; c.beginPath(); c.ellipse(528,575,330,64,0,0,7); c.fill(); c.stroke(); }
@@ -128,12 +129,12 @@ FILMS['plusieurs-etapes']=function(outils){
       ligneTA(c,T,470,610,[['?',cPt2+.4,J]],130);
       margoRollerPd61(c,905,706,.72); }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,130,[['15',q],['+',q,J],['12',q],['=',q],['27',q,OK]],130);
+      ardoise(c); ligneTA(c,T,528,130,[['2.',q,ORC],['15',q],['+',q,J],['12',q],['=',q],['27',q,OK]],130);
       piegeTA(c,T,'A',130,355,['les 15 points','oubliés'],LA,rOu,rDe+.3,{taille:80,r:44,maxW:800}); piegeTA(c,T,'B',130,575,['15 + 4,','puis × 3'],LB,rAj,rMu+.3,{taille:80,r:44,maxW:800}); }
     else if(T>=r3-.1){ /* 1. 3 × 4 = 12 ; 2. 15 + 12 = 27 */
       ardoise(c);
-      ligneTA(c,T,500,170,[['1.',r3-.2,ORC],['3',r3],['×',rF,J],['4',r4],['=',r12-.05],['12',r12]],120,{maxW:900});
-      ligneTA(c,T,500,320,[['2.',r15-.2,ORC],['15',r15],['+',rP,J],['12',r12b],['=',r27-.05],['27',r27,OK]],120,{maxW:900});
+      ligneTA(c,T,120,170,[['1.',r3-.2,ORC],['3',r3],['×',rF,J],['4',r4],['=',r12-.05],['12',r12]],120,{maxW:900,align:'left'});
+      ligneTA(c,T,120,320,[['2.',r15-.2,ORC],['15',r15],['+',rP,J],['12',r12b],['=',r27-.05],['27',r27,OK]],120,{maxW:900,align:'left'});
       et(c,T,rPt,`27${NBSP}points`,430,470,72,VERT,1);
       margoRollerPd61(c,880,706,.8); }
     else { /* déjà 15 points ; 3 passages à 4 points */

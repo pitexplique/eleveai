@@ -82,14 +82,16 @@ function pantinPd61P(c,x,yBas,s,T,type,{croix=null,danse=1,ph=0}={}){
   for(const sg of ['g','d']){ membre(M[sg],type==='mouton'?'#f1f3f5':C.corps,15); c.fillStyle=type==='mouton'?'#343a40':C.tete; c.beginPath(); c.arc(M[sg][2][0],M[sg][2][1],9,0,7); c.fill(); }
   /* la tête */
   const hy2=-228-bob; c.lineWidth=3; c.strokeStyle=C.bord;
-  if(type==='loup'){ c.fillStyle='#868e96'; for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*12,hy2-28); c.lineTo(sg*34,hy2-58); c.lineTo(sg*34,hy2-16); c.closePath(); c.fill(); c.stroke(); } }
+  if(type==='loup'){ c.fillStyle='#868e96'; for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*10,hy2-28); c.lineTo(sg*34,hy2-72); c.lineTo(sg*36,hy2-14); c.closePath(); c.fill(); c.stroke(); } }
   if(type==='cochon'){ c.fillStyle='#faa2c1'; for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*14,hy2-28); c.lineTo(sg*44,hy2-38); c.lineTo(sg*30,hy2-8); c.closePath(); c.fill(); c.stroke(); } }
   if(type==='mouton'){ c.fillStyle='#495057'; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(sg*40,hy2-4,16,8,sg*.3,0,7); c.fill(); } }
   c.fillStyle=C.tete; c.beginPath(); c.arc(0,hy2,34,0,7); c.fill(); c.stroke();
   if(type==='mouton'){ c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; for(const a of [-16,0,16]){ c.beginPath(); c.arc(a,hy2-30,12,0,7); c.fill(); c.stroke(); } }
-  if(type==='loup'){ c.fillStyle='#e9ecef'; c.beginPath(); c.ellipse(0,hy2+14,20,15,0,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,hy2+6,7,5,0,0,7); c.fill();
+  if(type==='loup'){ c.fillStyle='#868e96'; for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*26,hy2-6); c.lineTo(sg*48,hy2+18); c.lineTo(sg*22,hy2+18); c.closePath(); c.fill(); }
+    c.fillStyle='#e9ecef'; c.strokeStyle='#495057'; c.lineWidth=2.5; c.beginPath(); c.moveTo(-17,hy2+2); c.lineTo(17,hy2+2); c.quadraticCurveTo(15,hy2+44,9,hy2+52); c.quadraticCurveTo(0,hy2+58,-9,hy2+52); c.quadraticCurveTo(-15,hy2+44,-17,hy2+2); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,hy2+46,10,7,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-3,hy2+44,2.5,0,7); c.fill();
     for(const sg of [-1,1]){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(sg*13,hy2-10,6,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(sg*13,hy2-10,2.6,0,7); c.fill(); }
-    c.strokeStyle='#212529'; c.lineWidth=2.5; c.beginPath(); c.moveTo(-8,hy2+22); c.quadraticCurveTo(0,hy2+27,8,hy2+22); c.stroke(); }
+    c.strokeStyle='#212529'; c.lineWidth=2.5; c.beginPath(); c.moveTo(0,hy2+53); c.lineTo(0,hy2+58); c.moveTo(-8,hy2+62); c.quadraticCurveTo(0,hy2+56,8,hy2+62); c.stroke(); }
   if(type==='cochon'){ c.fillStyle='#f783ac'; c.strokeStyle='#a61e4d'; c.lineWidth=2.5; c.beginPath(); c.ellipse(0,hy2+10,16,11,0,0,7); c.fill(); c.stroke(); c.fillStyle='#a61e4d'; c.beginPath(); c.ellipse(-5,hy2+10,3,4.5,0,0,7); c.ellipse(5,hy2+10,3,4.5,0,0,7); c.fill();
     c.fillStyle='#212529'; c.beginPath(); c.arc(-13,hy2-10,4.5,0,7); c.arc(13,hy2-10,4.5,0,7); c.fill(); }
   if(type==='mouton'){ c.fillStyle='#fff'; c.beginPath(); c.arc(-12,hy2-6,6,0,7); c.arc(12,hy2-6,6,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(-12,hy2-6,3,0,7); c.arc(12,hy2-6,3,0,7); c.fill(); c.fillStyle='#ffc9c9'; c.beginPath(); c.ellipse(0,hy2+16,9,6,0,0,7); c.fill(); }
@@ -132,6 +134,7 @@ function rideauPd61P(c,x,y,w,h,z=1){ if(z<=0) return; const k=Math.min(1.08,z); 
   for(const sg of [-1,1]){ c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=3; c.beginPath(); c.moveTo(0,0); c.lineTo(sg*w/2,0); c.lineTo(sg*w/2,h); c.lineTo(sg*w*.3,h); c.quadraticCurveTo(sg*w*.2,h*.66,sg*w*.36,h*.56); c.quadraticCurveTo(sg*w*.12,h*.4,0,h*.12); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='#a51111'; c.lineWidth=3; c.beginPath(); c.moveTo(sg*w*.42,h*.2); c.lineTo(sg*w*.44,h*.95); c.stroke();
     c.fillStyle='#fcc419'; c.strokeStyle='#b07d00'; c.lineWidth=2; c.beginPath(); c.ellipse(sg*w*.4,h*.56,w*.13,6,0,0,7); c.fill(); c.stroke(); }
+  c.fillStyle='#b07d00'; c.strokeStyle='#5c3d00'; c.lineWidth=2; c.beginPath(); c.roundRect(-w/2-16,-14,w+32,8,4); c.fill(); c.stroke(); for(const sg of [-1,1]){ c.fillStyle='#fcc419'; c.beginPath(); c.arc(sg*(w/2+18),-10,7,0,7); c.fill(); c.stroke(); }
   c.fillStyle='#a51111'; c.strokeStyle='#5c0f0f'; c.lineWidth=3; c.beginPath(); c.moveTo(-w/2-4,-4); c.lineTo(w/2+4,-4); c.lineTo(w/2+4,h*.16); for(let i=4;i>0;i--){ const xa=-w/2-4+(w+8)*i/4, xb=-w/2-4+(w+8)*(i-1)/4; c.quadraticCurveTo((xa+xb)/2,h*.3,xb,h*.16); } c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='#fcc419'; c.lineWidth=4; c.beginPath(); c.moveTo(-w/2-4,h*.06); c.lineTo(w/2+4,h*.06); c.stroke();
   c.restore(); }
@@ -183,9 +186,9 @@ FILMS['plusieurs-etapes']=function(outils){
       piegeTA(c,T,'A',-54,480,['arrêté à l’étape 1'],R2('A'),uAr,uEt+.4,{taille:54}); piegeTA(c,T,'C',-54,620,['tout ajouté'],R2('C'),uAj,uDn+.4,{taille:56}); }
     else if(T>=q2){ /* 96 + 84 programmes imprimés, 125 donnés */
       et(c,T,sIm,'imprimés',120,50,52,BLEU);
-      if(T>=s96) programmesPd61P(c,-50,150,54,zoom(T,s96,.3)); et(c,T,s96,'96 le matin',190,150,52,BLEU);
-      if(T>=s84) programmesPd61P(c,-50,262,54,zoom(T,s84,.3)); et(c,T,s84,'84 l’après-midi',236,262,52,BLEU);
-      if(T>=sDo) bustePd61P(c,-50,372,24,{...minePd61P(3),z:zoom(T,sDo,.3)}); if(T>=sDo) programmesPd61P(c,-20,402,26,zoom(T,sDo+.1,.3)); et(c,T,s125,`donnés${NBSP}: 125`,210,380,52,ROSE);
+      if(T>=s96) programmesPd61P(c,-48,152,70,zoom(T,s96,.3)); et(c,T,s96,'96 le matin',205,150,52,BLEU);
+      if(T>=s84) programmesPd61P(c,-48,266,70,zoom(T,s84,.3)); et(c,T,s84,'84 l’après-midi',250,264,52,BLEU);
+      if(T>=sDo) bustePd61P(c,-50,380,30,{...minePd61P(3),z:zoom(T,sDo,.3)}); if(T>=sDo) programmesPd61P(c,-14,414,34,zoom(T,sDo+.1,.3)); et(c,T,s125,`donnés${NBSP}: 125`,220,388,52,ROSE);
       et(c,T,sCo,`il en reste${NBSP}?`,118,515,50,ORANGE);
       seraphinPd61P(c,370,715,.55,'droit'); pantinPd61P(c,370+170*.55,705,.4,T,'cochon',{croix:[370+170*.55,715-460*.55],danse:.6}); }
     else if(T>=rep1){ /* 1. 3 × 45 = 135 ; 2. 135 + 12 = 147 */
@@ -196,9 +199,9 @@ FILMS['plusieurs-etapes']=function(outils){
     else if(T>=q1){ /* 3 marionnettes à 45 €, 1 rideau à 12 € */
       portantPd61P(c,-80,350,30,318);
       ['loup','cochon','mouton'].forEach((ty,i)=>{ const t=q3+i*.15, x=10+i*130; if(T>=t){ const z=Math.min(1,zoom(T,t,.3)); c.save(); c.translate(x,40); c.scale(z,z); c.translate(-x,-40); pantinPd61P(c,x,300,.56,T,ty,{croix:[x,52],danse:0}); c.restore(); } });
-      et(c,T,qMa,'3 marionnettes',140,382,52,BLEU); et(c,T,q45,`45${NBSP}€ chacune`,140,468,52,ORANGE);
+      et(c,T,qMa,'3 marionnettes',112,382,48,BLEU); et(c,T,q45,`45${NBSP}€ chacune`,112,462,48,ORANGE);
       rideauPd61P(c,-30,548,110,120,zoom(T,qRi,.3)*(T>=qRi?1:0)); et(c,T,qRi,'1 rideau',170,570,50,ROSE); et(c,T,q12,`à 12${NBSP}€`,170,666,50,ORANGE);
-      seraphinPd61P(c,430,715,.55,'montre'); }
+      seraphinPd61P(c,384,715,.65,'droit'); pantinPd61P(c,384+170*.65,640,.36,T,'cochon',{croix:[384+170*.65,715-460*.65],danse:.6}); }
     else if(T>=l2){ /* la salle, puis les deux étapes */
       sallePd61P(c,T,-1,-1,-1,{brille:T<l3?b100:null});
       if(T<cRe){ et(c,T,a4,'4 rangées',95,60,54,BLEU); et(c,T,a25,`de 25 chaises`,490,60,54,BLEU); et(c,T,a18,`18 vides`,880,60,54,ORANGE); }

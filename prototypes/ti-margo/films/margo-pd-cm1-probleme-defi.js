@@ -97,9 +97,9 @@ FILMS['probleme-defi']=function(outils){
   const c6=mc('six'), cTr=mc('trous'), c2=mc('deux'), cCp=mc('coups'), c3=mc('trois'), cTr2=mc('trous',2), c5=mc('cinq'), cCp2=mc('coups',2);
   const ORC='#ffa94d';
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T<q){ /* l'accroche : le minigolf */
+    if(T<q5-.15){ /* l'accroche : le minigolf, gardé jusqu'à « cinq » */
       minigolfPd64(c,T); margoGolfPd64(c,150,712,1.15);
-      if(T<tMo) et(c,T,tMi,'le minigolf',528,72,72,ROSE); else et(c,T,tMo,'le moins de coups possible',528,72,58,VERT,1); }
+      if(T<tMo) et(c,T,tMi,'le minigolf',528,72,72,ROSE); else if(T<q) et(c,T,tMo,'le moins de coups possible',528,72,58,VERT,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       ligneTA(c,T,470,215,[['6',c6],['trous',cTr],['à',c2-.1,'#74c0fc'],['2',c2],['coups',cCp]],100,{maxW:840});
@@ -107,13 +107,13 @@ FILMS['probleme-defi']=function(outils){
       ligneTA(c,T,470,500,[['?',cCp2+.4,J]],130);
       margoGolfPd64(c,800,706,.78,{langue:false}); }
     else if(T>=LB-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,130,[['15',q],['+',q,J],['16',q],['=',q],['31',q,OK]],130);
+      ardoise(c); ligneTA(c,T,528,130,[['3.',q,ORC],['15',q],['+',q,J],['16',q],['=',q],['31',q,OK]],130);
       piegeTA(c,T,'B',130,355,['9 trous','× 7 coups'],LB,rCo,rTr+.3,{taille:80,r:44,maxW:800}); piegeTA(c,T,'C',130,575,['le début','oublié'],LC,rOu,rPa+.3,{taille:80,r:44,maxW:800}); }
     else if(T>=r5-.1){ /* 1. 5 × 3 = 15 ; 2. 4 × 4 = 16 ; 3. 15 + 16 = 31 */
       ardoise(c);
-      ligneTA(c,T,470,150,[['1.',r5-.2,ORC],['5',r5],['×',rF,J],['3',r3],['=',r15-.05],['15',r15]],116,{maxW:860});
-      ligneTA(c,T,470,290,[['2.',r4-.2,ORC],['4',r4],['×',rF2,J],['4',r4b],['=',r16-.05],['16',r16]],116,{maxW:860});
-      ligneTA(c,T,470,430,[['3.',rEn,ORC],['15',rEn+.15],['+',rEn+.3,J],['16',rEn+.45],['=',r31-.05],['31',r31,OK]],116,{maxW:860});
+      ligneTA(c,T,110,150,[['1.',r5-.2,ORC],['5',r5],['×',rF,J],['3',r3],['=',r15-.05],['15',r15]],116,{maxW:860,align:'left'});
+      ligneTA(c,T,110,290,[['2.',r4-.2,ORC],['4',r4],['×',rF2,J],['4',r4b],['=',r16-.05],['16',r16]],116,{maxW:860,align:'left'});
+      ligneTA(c,T,110,430,[['3.',rEn,ORC],['15',rEn+.15],['+',rEn+.3,J],['16',rEn+.45],['=',r31-.05],['31',r31,OK]],116,{maxW:860,align:'left'});
       et(c,T,rCp,`31${NBSP}coups`,400,570,72,VERT,1);
       margoGolfPd64(c,830,706,.72,{langue:false}); }
     else { /* 5 trous à 3 coups ; 4 trous à 4 coups */
