@@ -50,12 +50,13 @@ export const accesCahiers = (jour = new Date()) => {
   ];
 };
 export const ACCES_CAHIERS = [
+  // \u00a0 = espace insécable : sur téléphone, « 6ᵉ → 2ⁿᵈᵉ » et « Bac +1 » ne se coupent pas.
   // 22/12/2026 : PS, MS et GS ont leur cahier (« on a PS et GS ») ; « Maths et français » du 17/12.
   { href: "/cahier-vacances#ps-pdf", label: "Maternelle : PS, MS, GS", Icone: Shapes, couleur: "text-amber-500", fond: "bg-amber-100" },
-  { href: "/cahier-vacances#ecole", label: "École : CP → 6ᵉ", Icone: Backpack, couleur: "text-rose-600", fond: "bg-rose-100" },
-  { href: "/cahier-vacances#college", label: "Collège : 6ᵉ → 2ⁿᵈᵉ", Icone: School, couleur: "text-sky-600", fond: "bg-sky-100" },
-  { href: "/cahier-vacances#lycee", label: "Lycée → Bac +1", Icone: GraduationCap, couleur: "text-violet-700", fond: "bg-violet-100" },
-  { href: "/cahier-vacances#titre-pdf", label: "Maths et français : PS → 3ᵉ", Icone: BookOpen, couleur: "text-teal-700", fond: "bg-teal-100" },
+  { href: "/cahier-vacances#ecole", label: "École : CP\u00a0→\u00a06ᵉ", Icone: Backpack, couleur: "text-rose-600", fond: "bg-rose-100" },
+  { href: "/cahier-vacances#college", label: "Collège : 6ᵉ\u00a0→\u00a02ⁿᵈᵉ", Icone: School, couleur: "text-sky-600", fond: "bg-sky-100" },
+  { href: "/cahier-vacances#lycee", label: "Lycée → Bac\u00a0+1", Icone: GraduationCap, couleur: "text-violet-700", fond: "bg-violet-100" },
+  { href: "/cahier-vacances#titre-pdf", label: "Maths et français : PS\u00a0→\u00a03ᵉ", Icone: BookOpen, couleur: "text-teal-700", fond: "bg-teal-100" },
 ];
 
 export default function TuilesAcces({
@@ -74,16 +75,18 @@ export default function TuilesAcces({
       <ul className={`grid grid-cols-2 gap-2 sm:gap-3 ${acces.length % 4 !== 0 && acces.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
         {acces.map(({ href, label, Icone, couleur, fond }, i) => (
           <li key={href}>
+            {/* 22/12/2026 : sur téléphone (tuile de 168 px), l'icône inclinée mordait sur
+                « École : CP → 6ᵉ » : carte de 36 px au lieu de 40, 112 px pour le texte. */}
             <Link
               href={href}
-              className={`group relative flex h-14 items-center overflow-hidden rounded-2xl pl-3 pr-12 text-[13px] font-black leading-tight text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md sm:h-20 sm:pl-4 sm:pr-20 sm:text-base ${fond}`}
+              className={`group relative flex h-14 items-center overflow-hidden rounded-2xl pl-3 pr-11 text-[13px] font-black leading-tight text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md sm:h-20 sm:pl-4 sm:pr-20 sm:text-base ${fond}`}
             >
               {label}
               <span
                 aria-hidden
-                className={`absolute -bottom-1 right-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition group-hover:rotate-0 sm:right-3 sm:h-16 sm:w-16 ${i % 2 ? "rotate-6" : "-rotate-6"}`}
+                className={`absolute -bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-md transition group-hover:rotate-0 sm:right-3 sm:h-16 sm:w-16 ${i % 2 ? "rotate-6" : "-rotate-6"}`}
               >
-                <Icone className={`h-6 w-6 sm:h-9 sm:w-9 ${couleur}`} />
+                <Icone className={`h-5 w-5 sm:h-9 sm:w-9 ${couleur}`} />
               </span>
             </Link>
           </li>

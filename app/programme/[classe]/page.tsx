@@ -8,6 +8,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DOSSIER_VIDEO } from "@/app/accueil/AccueilCeo";
+import { CLASSES_VIDEO } from "@/lib/videos/galerie";
 import {
   LABEL_NIVEAU_LANGUE,
   NIVEAUX_HORS_CLASSE,
@@ -72,6 +74,10 @@ export default async function ProgrammePage({
   const nbMicros = matieres.reduce((s, m) => s + m.nbMicros, 0);
   const aLangues = Boolean(classe.anglais || classe.espagnol || classe.ia);
   const liensNotions = liensNotionsDeLaClasse(classe.slug);
+  // 22/12/2026 : la page de vidéos de la classe (/video/classe/<dossier>). Le dossier n'est
+  // pas toujours le slug (terminale-spe → terminale) ; pas de lien sans page de vidéos.
+  const dossierVideo = DOSSIER_VIDEO[classe.slug] ?? classe.slug;
+  const classeVideo = CLASSES_VIDEO.find((c) => c.dossier === dossierVideo);
 
   /* ⭐ LES QUATRE NIVEAUX, PAS CELUI DE LA CLASSE — décision du 29/08, et elle
      ne vient pas du SEO : un enfant bilingue en 5e lit du B2. Le niveau visé
@@ -171,6 +177,15 @@ export default async function ProgrammePage({
               {nbMicros} compétences au total
             </span>
           </div>
+
+          {classeVideo && (
+            <Link
+              href={`/video/classe/${dossierVideo}`}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-black text-white shadow-md shadow-rose-600/25 transition hover:bg-rose-500"
+            >
+              <span aria-hidden>▶</span> Les vidéos de maths de {classeVideo.long} →
+            </Link>
+          )}
 
           {/* Sous-nav façon IXL : le programme ┃ à côté */}
           <div className="mt-6 flex flex-wrap items-center gap-2 text-sm font-bold">

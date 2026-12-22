@@ -10,7 +10,9 @@ import Link from "next/link";
 import { DOSSIER_VIDEO } from "@/app/accueil/AccueilCeo";
 import { CLASSES_COACH } from "@/components/accueil/CoachChoisisTaClasse";
 import { ACCES_DIRECTS } from "@/components/accueil/TuilesAcces";
+import { hrefClassePays } from "@/app/pays/[pays]/vue-pays";
 import { PROGRAMME_CLASSES, listerNotionsAvecPage } from "@/lib/programme";
+import { CLASSES_PAYS, PAYS, programmesDuPays } from "@/lib/programmes-pays/pays";
 
 export const metadata: Metadata = {
   title: "Plan du site",
@@ -86,6 +88,18 @@ export default function PlanDuSitePage() {
     notions: notions.filter((n) => n.classeSlug === c.slug),
   }));
 
+  // Les pays (22/12/2026, Frédéric : « 2 3 4 5 6 ») : les classes dans l'ordre de l'école
+  // (CLASSES_PAYS), seulement celles qui ont une matrice ; une classe grisée n'a pas de page.
+  const pays = PAYS.map((p) => {
+    const pretes = new Set(programmesDuPays(p.slug).map((m) => m.cle));
+    return {
+      ...p,
+      groupes: CLASSES_PAYS[p.slug]
+        .map((g) => ({ titre: g.titre, classes: g.classes.filter((c) => pretes.has(c.cle)) }))
+        .filter((g) => g.classes.length > 0),
+    };
+  });
+
   return (
     <main className="min-h-screen bg-white text-slate-900 [color-scheme:light]">
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:pt-12">
@@ -150,6 +164,34 @@ export default function PlanDuSitePage() {
                     ))}
                   </ul>
                 )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-10" aria-labelledby="plan-pays">
+          <h2 id="plan-pays" className="text-2xl font-black">Les maths en français dans le monde</h2>
+          <p className="mt-1 max-w-3xl text-slate-700">
+            Le programme officiel de chaque pays, classe par classe, avec le coach qui le travaille.
+          </p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {pays.map((p) => (
+              <div key={p.slug} className="rounded-lg border border-slate-300 p-4">
+                <h3 className="text-xl font-black">
+                  <Link href={`/pays/${p.slug}`} className="hover:underline">{p.nom}</Link>
+                </h3>
+                <dl className="mt-2 space-y-1 text-sm">
+                  {p.groupes.map((g) => (
+                    <div key={g.titre} className="flex flex-wrap gap-x-3 gap-y-1">
+                      <dt className="font-bold text-slate-600">{g.titre} :</dt>
+                      {g.classes.map((c) => (
+                        <dd key={c.cle} className="font-bold">
+                          <Link href={hrefClassePays(p.slug, c.cle)} className={lien}>{c.court}</Link>
+                        </dd>
+                      ))}
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
           </div>
