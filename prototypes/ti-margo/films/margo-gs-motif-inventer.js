@@ -116,11 +116,15 @@ FILMS['motif-inventer']=function(outils){
     [A+5.75,A+7.55,[[750,475],[750,565],P0]],
     [A+8.3,A+9.15,[P0,[490,565],[490,655]]],
     [Q+.7,Q+1.3,[[490,655],[750,655]]],
-    [R+1.0,R+2.9,[[750,655],[750,565],P0]],
+    /* la rangée 2 finie, il sort du parcours : il va au fond du terrain, derrière la rangée 1 (plus petit), sa queue au-dessus des plots */
+    [WQ[5]+.35,WQ[5]+1.6,[[750,655],[760,345]]],
+    [R+.8,R+2.9,[[760,345],[750,565],P0]],
     [R+3.8,R+5.4,[P0,[200,745],[490,745],[490,835]]],
     [R+12.5,R+13.0,[[490,835],[750,835]]],
     [R+15.4,R+16.55,[[750,835],[750,745],[210,745],[210,835]]]];
   const SAUTS=[[tHop-.4,tHop,[210,835],[370,833],80],[tZig-.42,tZig,[370,833],[630,768],70],[tZag-.42,tZag,[630,768],[880,912],70]];
+  /* au fond du terrain (y < 470), il est plus petit */
+  const echY=y=>y>=470?128:mel(88,128,(y-345)/125);
   const VERS=[R+19.0,R+20.6], LOIN={x:880,sol:912,ech:128}, PRES={x:600,sol:1640,ech:230};
   function surLigne(pts,u){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); const s=u*L[L.length-1]; let i=1; while(i<pts.length-1&&L[i]<s) i++;
     const v=(s-L[i-1])/((L[i]-L[i-1])||1); return [mel(pts[i-1][0],pts[i][0],v),mel(pts[i-1][1],pts[i][1],v),pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]]; }
@@ -131,7 +135,7 @@ FILMS['motif-inventer']=function(outils){
     return {x:p[0],y:p[1],marche:null,dx:0,dy:0,saut:0}; }
   /* après le « zag », il regarde vers la droite (sa queue reste dans l'image), puis il vient vers nous */
   const plein=T=>{ if(T>=VERS[0]){ const u=passe(T,VERS[0],VERS[1]); return {x:mel(LOIN.x,PRES.x,u),sol:mel(LOIN.sol,PRES.sol,u),ech:mel(LOIN.ech,PRES.ech,u),ry:mel(.5,-.08,u)}; }
-    const o=ouTM(T); return {x:o.x,sol:o.y,ech:128,ry:o.marche!==null||o.saut>0?Math.max(-.6,Math.min(.6,o.dx*.01)):T>=tZag?.5:-.05}; };
+    const o=ouTM(T); return {x:o.x,sol:o.y,ech:echY(o.y),ry:o.marche!==null||o.saut>0?Math.max(-.6,Math.min(.6,o.dx*.01)):T>=tZag?.5:-.05}; };
 
   /* ---------- ses mains : des gestes [instant, cible] ; cible = [x, y] au pixel, ou 'R' (la main qui porte, à côté de lui) ---------- */
   const PORTE={g:[-144,-292],d:[144,-292]};
@@ -173,7 +177,7 @@ FILMS['motif-inventer']=function(outils){
   function placeVide(c,T,al){ if(al<=.02) return; const x=XS[0], y=YS[2]; c.save(); c.globalAlpha*=al; c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(x,y,RX+8,RY+10,0,0,2*PI); c.fill(); c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([14,10]); c.beginPath(); c.ellipse(x,y,RX+8,RY+10,0,0,2*PI); c.stroke(); c.restore(); if(al>.5) demandeCT(c,x,y-92,38,zoom(T,tPose,.4)); }
 
   /* ---------- les choix, posés sur l'herbe, devant le parcours ---------- */
-  const XC=[190,540,890], YC=915, CHX=['plot','cerceau','banc'];
+  const XC=[190,520,900], YC=915, CHX=['plot','cerceau','banc'];
   const choixDessin=(c,k,x,y,o)=>k==='plot'?plotPS(c,x,y+38,o):k==='cerceau'?cerceauPS(c,x,y+RY+4,o):bancPS(c,x,y+40,o);
   const choixSol=(c,k,x,y,o)=>{ c.save(); c.translate(x,y); c.scale(.8,.8); choixDessin(c,k,0,0,o); c.restore(); };
   const disques=XC.map((x,i)=>({type:'disque',x,y:YC,t:[120,230,200][i]})), DIRS={dirs:[PI,PI,PI],ep:6};
@@ -181,7 +185,7 @@ FILMS['motif-inventer']=function(outils){
   /* ---------- le film ---------- */
   const toileAV=document.createElement('canvas'); toileAV.width=LARGEUR; toileAV.height=HAUTEUR; toileAV.style.cssText='position:fixed;left:0;top:0;z-index:2;'; document.body.append(toileAV); const av=toileAV.getContext('2d');
   function dessiner(T){ const c=K.fond; av.clearRect(0,0,LARGEUR,HAUTEUR); toileAV.style.display=window.MINI?'none':'block';
-    TERRAIN(c); canardPS(c,T,440+70*Math.sin(T*.37),1305,1); canardPS(c,T,660-60*Math.sin(T*.29+1),1330,-1);
+    TERRAIN(c); canardPS(c,T,390+40*Math.sin(T*.37),1305,1); canardPS(c,T,630-45*Math.sin(T*.29+1),1330,-1);   /* jamais l'un sur l'autre */
     const nC=CER.filter(([a])=>T<a).length; porteCerceaux(c,T,nC);
     const pied=T>=VERS[0]?1e5:ouTM(T).y+4, enR=T>=r;
     /* les cadres des rangées : derrière Ti Margo */
@@ -212,7 +216,8 @@ FILMS['motif-inventer']=function(outils){
         if(o.marche!==null){ marcher(o.marche*1.25,P); fait=true; }
         if(o.saut>0){ P.sautY=o.saut/(.9*pl.ech); P.gesteD='ouverte'; P.md.set(.95,2.7,.3); P.mg.set(-.95,2.7,.3); P.cd.set(.85,2.0,.1); P.cg.set(-.85,2.0,.1); P.pg.y=.12; P.pd.y=.12; return true; }
         const md=cibleMain(T,'d'), mg=cibleMain(T,'g');
-        if(!md&&!mg) return fait;
+        /* pendant la question : les bras ouverts (jamais le poing au coin de la bouche) */
+        if(!md&&!mg){ if(!fait&&T>=q&&T<r){ g.ouvre(); return true; } return fait; }
         if(md) mainVersGF(P,md[0],md[1],pl,'poing'); else if(!fait){ g.ouvre(); }
         if(mg) mainGauchePS(P,mg[0],mg[1],pl);
         /* il se baisse quand une main descend vers le sol */
