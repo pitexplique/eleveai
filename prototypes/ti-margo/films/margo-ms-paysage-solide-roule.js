@@ -213,7 +213,7 @@ FILMS['solide-roule']=function(){
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.taille=.88; scene.x=X_MS(225); scene.y=H_MS(LEVE); scene.ySol=scene.y; scene.ry=.18; dessiner(T);
       const tient=(o,fin)=>T>=o.vient+.2&&T<fin;
       if(T<acc+1.4) g.salut(T-acc,1.5);
-      else if(T<ess-1.4) T<tPente-.3?g.ouvre():T<tCourse-.3?g.montre():T<tObj+.8?g.fier():g.reflechit();
+      else if(T<ess-1.4) T<tPente-.3?g.ouvre():T<tCourse-.3?g.montre():T<tObj+.8?g.fier():g.regarde();
       else if(T<q){
         if(tient(T_B,T_B.lache)) g.vers(...MAIN,'poing');
         else if(T>=T_B.lache&&T<T_B.lache+.5) g.vers(...MAIN,'ouverte');
@@ -229,6 +229,6 @@ FILMS['solide-roule']=function(){
       else if(T<r) T<K.finQ?g.montre():g.ouvre();
       else if(T<j) T<tBille-.3?g.regarde():T<tBrique-.3?g.fier():T<tHaut+.6?g.montre():g.fier();
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
-      if(window.MINI) g.reflechit(); } });
+      if(window.MINI) g.regarde(); } });
   f.question.rebours=12; return f;
 };
