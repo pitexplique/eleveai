@@ -150,7 +150,9 @@ FILMS['solide-nommer']=function(outils){
     /* 01b : sur la boîte au mot « cylindre », puis « Hop » vers l'arbre, et il grimpe */
     const j0=tCylR-.35, j1=tCylR+.35, h0=tHop-.1, h1=tHop+.55, g0=tGri-.5, g1=tArb+1.2;
     if(T<j0) return {x:surBu[0],y:surBu[1],pose:'assis',sens:1};
-    if(T<j1){ const u=passe(T,j0,j1), [x,y]=saut(surBu,surB,u,160); return {x,y,pose:'court',sens:1,a:.3*Math.sin(PI*u)+.5*u*u}; }
+    if(T<j1){ const u=passe(T,j0,j1), HAUT=[745,surBu[1]-60];   /* un arc par la droite : il passe AU-DESSUS du bout de la bûche (x > 680), puis descend sur la boîte */
+      if(u<.55){ const [x,y]=saut(surBu,HAUT,u/.55,70); return {x,y,pose:'court',sens:1,a:-.15*Math.sin(PI*u/.55)}; }
+      const v=(u-.55)/.45, [x,y]=saut(HAUT,surB,v,0); return {x,y,pose:'court',sens:1,a:.5*v*v}; }
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1};
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
