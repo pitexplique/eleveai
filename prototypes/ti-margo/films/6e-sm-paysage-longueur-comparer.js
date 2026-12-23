@@ -173,6 +173,10 @@ FILMS['longueur-comparer']=function(outils){
     } });
   /* la carte de la question 2 tient en 5 lignes : texte un peu plus petit (les deux questions) */
   { const css=document.createElement('style'); css.textContent='#carte .q{font-size:38px!important;line-height:1.12;}'; document.head.append(css); }
+  /* 23/12 (défaut de socle réglé EN LOCAL) : dans la fin (« Entraîne-toi… »), la main gauche, levée au repos, sortait par le bord gauche de l'écran ;
+     ici elle redescend près du corps, à la hanche (la main droite garde son geste, loin du cadre blanc) */
+  { const j0=film.jouer, tF=film.cuts[film.cuts.length-1];
+    film.jouer=function(P,T,cam){ const r=j0.apply(this,arguments); if(T>=tF&&!window.MINI){ P.mg.set(-.55,1.86,.36); P.cg.set(-.7,1.6,.12); } return r; }; }
   V.rendre();
   return film;
 };
