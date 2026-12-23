@@ -123,7 +123,7 @@ FILMS['solide-empreinte']=function(outils){
   const P_CONS=[[tBou0-.6,...D,0],[tCon0-.3,...D,0],[tCon0+.05,D[0]-3,D[1]+9,0],[tFai0-.25,D[0]-3,D[1]+9,0],[tFai0+.35,...D,260]];
   /* le cube, dans la réponse : appuyé, soulevé, posé un peu plus loin */
   const P_CUBE=[[tCam,...C,0],[r+3,...C,0],[r+3.3,C[0]-3,C[1]+9,0],[r+3.5,C[0]-3,C[1]+9,0],[r+3.8,...C,80],[r+4.25,CUBE2[0],CUBE2[1]-40,40],[r+4.5,...CUBE2,0]];
-  const lacheCube=r+4.55;
+  const lacheCube=f-.6;   /* la main reste posée sur le cube (le bras devant lui, comme on tient un objet posé) jusqu'au salut de la fin */
   /* la main : [x, y, poids] (poids 0 = la main est au repos) */
   function main(T){ if(T<q){ const w=passe(T,tBou0-1.2,tBou0-.6); return [...dessusCyl(...piste(T,P_CONS)),w]; }
     if(T<tCam) return null;
