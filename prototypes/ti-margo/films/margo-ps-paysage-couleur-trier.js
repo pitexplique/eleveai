@@ -185,7 +185,9 @@ FILMS['couleur-trier']=function(outils){
       /* salut LOCAL (le salut commun met la main trop près de la tête) : main bien à droite de la tête, levée moins haut (loin de l'étagère) */
       const salutL=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.33,2.2+.40*e,.28); P.cd.set(.98,1.9,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; }; camPS(cam); scene.sansCrayon=true; dessiner(T);
       const [x,va,o]=window.MINI?[XH,false,.2]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=o;
-      const queueL=()=>{ P.qEnroule=1.25; if(T>=q) P.qSway=-1.8; };   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
+      const queueL=()=>{ /* quand il se retourne près des cubes de droite, la queue s'enroule encore plus (elle ne passe ni sur le cube du fond ni derrière le cube tenu) */
+        const bosse=(a,b)=>douxE(entreE(T,a,a+.3))*(1-douxE(entreE(T,b-.35,b)));
+        P.qEnroule=1.25+.4*Math.max(bosse(ran+4.0,ran+5.5),bosse(ran+7.7,ran+9.7)); if(T>=q) P.qSway=-1.8; };   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
       queueL();
       if(va){ marcher(T,P); queueL();
         /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
