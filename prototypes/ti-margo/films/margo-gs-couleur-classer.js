@@ -118,5 +118,6 @@ FILMS['couleur-classer']=function(outils){
   miniShortGS(outils,q-.3,`Lequel va avec${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   return { clips,FIN,titre:'Les trésors de la plage',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
-    jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein}) };
+    /* geste LOCAL pendant la question : « je réfléchis », le poing posé sur la poitrine, loin de la bouche ouverte (le geste commun le posait contre la mâchoire) */
+    jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste:(P,T,g)=>{ if(window.MINI||T<q||T>=r) return false; g.reflechit(); P.md.set(.36,1.98,.82); P.cd.set(.8,1.56,.36); return true; }}) };
 };
