@@ -194,15 +194,15 @@ FILMS['solide-nommer']=function(outils){
   const tDit=mq('dit');
   function chloeQ1(c,T){ const u=lumGF(T,tDit,tDit+2.2,.35,.45); chloeSN(c,CHQ.x,CHQ.y,CHQ.s,T,{mg:REPOS[0],md:[mel(62,140,u),mel(MAINY,-420,u)]}); }
   /* Q2 : « Chloé pose trois objets sur la table » : elle va derrière chaque place, sort l'objet de sous le plan de travail
-     en le tenant des deux mains, par les côtés, et le pose devant elle */
+     en le tenant des deux mains, par les coins du bas, et le pose devant elle */
   const tPose=mq2('pose'), DP=1.15, tRet=tPose-.2+3*DP;
   const place=i=>i<0?CHQ.x:XQ[i];
   function q2etat(T){ const t0=tPose-.2; if(T<t0) return {x:CHQ.x,posés:0};
     if(T<tRet){ const i=Math.floor((T-t0)/DP), u=(T-t0)/DP-i, x=mel(place(i-1),place(i),passe(u,0,.3)), nom=C2[i], {w,h}=OBJ[nom];
       if(u<.3) return {x,posés:i};
       if(u>.88) return {x,posés:i+1};
-      const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,YC-40,passe(u,.3,.62))]:[XQ[i],mel(YC-40,YC+8,passe(u,.62,.88))];
-      return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+12,P[1]-h*ZQ*.5],[P[0]+w*ZQ/2-12,P[1]-h*ZQ*.5]]}}; }
+      const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,YC-22,passe(u,.3,.62))]:[XQ[i],mel(YC-22,YC+8,passe(u,.62,.88))];
+      return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+10,P[1]-12],[P[0]+w*ZQ/2-10,P[1]-12]]}}; }
     return {x:mel(place(2),CHQ.x,passe(T,tRet,tRet+.9)),posés:3}; }
   const mainLoc=(x,y,[hx,hy])=>[(hx-x)/CHQ.s,(hy-y)/CHQ.s];
   const ancre=(nom,x)=>{ const {w,h}=OBJ[nom]; return {type:'disque',x,y:YC+8-h*ZQ/2,t:Math.max(w,h)*ZQ*.92}; };
@@ -214,14 +214,14 @@ FILMS['solide-nommer']=function(outils){
     K.pastilles(c,T,0,C1.map((n,i)=>ancre(n,XQ[i])),DIRS); }
   function question2(c,T,enR){ MUR(c); const E=enR?{x:CHQ.x,posés:3}:q2etat(T), y=CHQ.y-5*Math.abs(Math.sin((E.x-CHQ.x)/45)), Pt=E.porte, sous=Pt&&Pt.P[1]>YC+8;
     const [mg,md]=Pt?Pt.mains.map(q=>mainLoc(E.x,y,q)):REPOS;
-    chloeSN(c,E.x,y,CHQ.s,T,{mg,md,bras:!Pt}); if(sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md,coudeBas:true}); }
+    chloeSN(c,E.x,y,CHQ.s,T,{mg,md,bras:!Pt}); if(sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md}); }
     TABLE(c);
     const lf=enR?0:lumGF(T,tFacQ2-.1,tFacQ2+1.3);
     const l=enR?[lumGF(T,tCerS-.1,tCubS+1.2),lumGF(T,tGlaS-.1,tCubsS+1.3),lumGF(T,tSucS-.1,tCubsS+1.3)]:cq2.map(t=>lumGF(T,t-.1,t+1.05));
     const fA=enR?lumGF(T,tFacS-.08,tCubS+1.2):lf, fC=enR?lumGF(T,tFac2S-.08,tCubsS+1.3):lf;
     const v=enR?1:0; if(E.posés>0) poser(c,'cereales',XQ[0],YC+8,ZQ,{l:l[0],voile:v,fa:enR?[fA,lumGF(T,tFacS+.25,tCubS+1.2),lumGF(T,tFacS+.5,tCubS+1.2)]:faces(lf)});
     if(E.posés>1) poser(c,'glacon',XQ[1],YC+8,ZQ,{l:l[1],voile:v,fa:faces(fC)}); if(E.posés>2) poser(c,'sucre',XQ[2],YC+8,ZQ,{l:l[2],voile:v,fa:faces(fC)});
-    if(Pt&&!sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md,coudeBas:true}); }
+    if(Pt&&!sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md}); }
     K.pastilles(c,T,1,C2.map((n,i)=>ancre(n,XQ[i])),DIRS); }
 
   /* ---------- 05 : le tableau des quatre solides, posés sur une planche ; Ti Margo, pouce levé ---------- */
