@@ -3,7 +3,7 @@
    00 : elle prend la grosse balle rouge sur la table et la tient (une boule).   01 : elle la repose ; une orange, puis une petite bille, posées à côté.
    02 : elle tient un dé ; un gros cube rouge, puis un petit glaçon sur sa soucoupe.
    Question : elle tient une boîte de conserve ; sur la table, BOUGIE (gauche), balle (milieu), dé (droite) → la bougie. 12 s de silence.
-   Réponse : le haut, le bas, puis le côté de la boîte brillent, aux mots ; la bougie fait de même et s'allume (halo doré, flamme qui grandit)
+   Réponse : le haut, le bas, puis le côté de la boîte brillent, aux mots ; la bougie fait de même ; mèche seule avant, sa flamme naît seulement
    à « La bougie aussi » ; puis la balle (ronde) et le dé (faces carrées). Fin « C'est fini. À bientôt ! » qui s'assombrit. */
 FILMS['solide-pareil']=function(){
   const PI=Math.PI;
@@ -171,7 +171,7 @@ FILMS['solide-pareil']=function(){
     /* 03 : la boîte tenue ; la bougie, la balle, le dé ; puis la réponse */
     const R=T>=r, ap=i=>douxE(entreE(T,tObjet-.3+i*.2,tObjet+.2+i*.2)), pa=R?(1-douxE(entreE(T,r,r+.5)))*luMS(T,tMontre-.3):luMS(T,tMontre-.3);
     const fin=tMemeR+1.3, partie=(t0)=>R?luMS(T,t0-.25,fin):0;
-    const lBou=R?luMS(T,tBougie-.35):0, fl=1+.35*(R?douxE(entreE(T,tAussi-.1,tAussi+.4)):0);
+    const lBou=R?luMS(T,tBougie-.35):0, fl=R?douxE(entreE(T,tAussi-.1,tAussi+.5)):0;   /* mèche seule jusqu'à « aussi », puis la flamme naît */
     const lBa=R?luMS(T,tBalleR-.3,tRondeR+1.0)*.6:0, lDe=R?luMS(T,tDeR-.3,tCarreesR+1.0)*.6:0, fDe=R?luMS(T,tFacesR-.3,tCarreesR+1.0):0;
     /* la bougie (gauche), la balle (milieu), le dé (droite) */
     if(ap(0)>.99) ombreT(fond,XC[0],BW*.6);
