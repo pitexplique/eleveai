@@ -142,9 +142,9 @@ FILMS['solide-nommer']=function(outils){
   /* l'écureuil : où il est à l'instant T (null = caché dans l'arbre) */
   const saut=(A,B,u,h)=>[mel(A[0],B[0],u),mel(A[1],B[1],u)-h*Math.sin(PI*u)];
   function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+30,HAUTB];
-    /* 00 : il descend du feuillage, tête en bas, puis saute sur la bûche */
+    /* 00 : il descend du feuillage à reculons (la tête en haut), puis saute sur la bûche */
     if(T<r){ const t0=tEcu0-.2, t1=t0+.7, t2=tAss0+.35; if(T<t0) return null;
-      if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(250,TRONC[1],u),pose:'grimpe',bas:true}; }
+      if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(250,TRONC[1],u),pose:'grimpe'}; }
       if(T<t2){ const u=passe(T,t1,t2), [x,y]=saut(TRONC,surBu,u,140); return {x,y,pose:'court',sens:-1,a:mel(-.7,-.1,Math.min(1,u*3))+.25*Math.sin(PI*u)}; }
       return {x:surBu[0],y:surBu[1],pose:'assis',sens:1}; }
     /* 01b : sur la boîte au mot « cylindre », puis « Hop » vers l'arbre, et il grimpe */
