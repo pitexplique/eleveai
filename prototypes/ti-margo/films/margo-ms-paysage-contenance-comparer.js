@@ -17,7 +17,7 @@ FILMS['contenance-comparer']=function(){
   const YT=860, YB=852;                                       /* le bord de la table ; le pied des objets posés dessus */
   const GX=[620,1215,1810], GW=150, GB=118, GH=250, GE=20;    /* les verres : milieux ; largeur en haut, en bas ; hauteur ; fond épais */
   const NIV=[.14,.5,.9];                                      /* un tout petit peu ; à moitié ; presque en haut */
-  const BX=[1110,1475,1840], BW=150, BH=300;                  /* les bouteilles de la question */
+  const BX=[1080,1440,1800], BW=150, BH=300;                  /* les bouteilles de la question */
   const LB=[.5,.1,.9];                                        /* à moitié ; presque vide (la bonne) ; presque pleine */
   const TAP=[682,312];                                        /* le bout du robinet */
   const SAC=700;                                              /* le sac, sous le robinet, à droite de Ti Margo */
@@ -150,7 +150,7 @@ FILMS['contenance-comparer']=function(){
   /* ---------- les instants ---------- */
   const seg=(T,S)=>{ for(const [t0,t1,a,b] of S) if(T>=t0&&T<t1){ const u=douxE(entreE(T,t0,t1)); return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]; } return null; };
   /* où est Ti Margo : [x, il marche ?] — il verse debout à gauche de chaque verre, son poing (et le pichet) à droite de lui */
-  const XV=GX.map(x=>x-422), XQ=330, OFF=225, FY=470;
+  const XV=GX.map(x=>x-400),   /* le poing gauche reste à plus de 30 px du verre précédent */ XQ=330, OFF=225, FY=470;
   const W1=[ver+4.45,ver+5.45], W2=[ver+9.4,ver+10.4], W3=[ver+15.45,ver+16.95];   /* W3 : il revient à gauche (les trois verres bien dégagés) */
   function ouEst(T){ if(T>=q) return [XQ,false];
     if(T<W1[0]) return [XV[0],false]; if(T<W1[1]) return [XV[0]+(XV[1]-XV[0])*douxE(entreE(T,...W1)),true];
@@ -235,6 +235,8 @@ FILMS['contenance-comparer']=function(){
       else if(T<r){ if(T<tVoici-.2) g.ouvre(); else if(T<K.fin('03-question')) g.regarde(); else { g.ouvre(); P.tetY=.12; P.regY=.1; } }
       else if(T<j){ if(T<r+2.4) g.ouvre(); else g.regarde(); }
       else { g.ouvre(); if(T>=tBye-.2) salut(T-tBye+.2,3.4); }
+      /* pendant les versées, le poing gauche contre le ventre : loin du verre précédent */
+      if(!va&&T>=P0[3]&&T<q){ P.mg.set(-.25,1.5,.55); P.cg.set(-.6,1.72,.25); }
       /* la main droite : le pichet (reposé à gauche, revenu là où il l'a pris : il ne passe sur aucun verre), puis la bouteille */
       let v=null, geste='poing';
       if(T<q){
