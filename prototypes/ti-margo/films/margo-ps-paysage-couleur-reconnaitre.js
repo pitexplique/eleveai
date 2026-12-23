@@ -20,7 +20,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   const QX=[860,1500], QW=300, QH=240;                                          /* la question : vert à gauche, rouge à droite */
   const COUL={rouge:['#e03131','#a51d1d','#ff6b6b'],bleu:['#1c7ed6','#0b4f8a','#4dabf7'],jaune:['#ffd43b','#c99700','#ffe066'],vert:['#2f9e44','#1b5e2a','#51cf66']};
   const ORDRE=['rouge','bleu','jaune','vert'];
-  const XH=250, XJ=1120, XV=600;                                                /* Ti Margo : chez lui ; au pot jaune ; au pot vert (le poing loin de sa tête) */
+  const XH=250, XJ=1080, XV=600;                                                /* Ti Margo : chez lui ; au pot jaune ; au pot vert (le poing loin de sa tête) */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,noms,pei,q,r,fin]=K.t;
   const m0=m('00-accroche'), tFais=m0('fais'), tVoici=m0('voici'), tPots=m0('pots'), tCouleur0=m0('couleur'), tNom=m0('nom');
   const m1=m('01-noms'), tC=[m1('rouge'),m1('bleu'),m1('jaune'),m1('vert')], tO=[m1('tomate'),m1('ciel'),m1('soleil'),m1('lherbe')];
@@ -186,13 +186,13 @@ FILMS['couleur-reconnaitre']=function(outils){
       const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?.6:.2;   /* il marche de trois quarts, le pinceau devant lui : la main reste loin du museau et le bras ne s'étire pas à l'arrêt */
       if(va){ marcher(T,P); const gs=geste(T); if(gs) vers(P,gs[0],gs[1]); return; }   /* en peignant l'herbe, il marche le pinceau tendu */
       if(window.MINI){ g.fier(); P.gesteD='poing'; return; }
-      if(T<acc+1.6) g.salut(T-acc,1.6);
+      if(T<acc+1.6){ g.salut(T-acc,1.6); P.md.x+=.3; }   /* le salut, le pinceau en main : la main un peu plus loin de la joue */
       else if(T<noms) T>=tVoici-.3&&T<tCouleur0-.3?g.montre():(T<tVoici?g.fier():g.ouvre());
       else if(T<pei) T<W1[0]?g.regarde():g.ouvre();
       else if(T<q){ if(T<FINS) g.regarde(); else T>=tJaune2b-.3?g.fier():g.regarde(); }
       else if(T<r) T<K.fin('03-question')?(T<tToi+.6?g.ouvre():g.montre()):(g.regarde(),P.tetZ=-.13,P.paupiere=-1.1);
       else if(T<fin) T<tCest-.3?g.ouvre():(T<W2[0]?g.montre():g.regarde());
-      else T<tBye-.2?g.fier():g.salut(T-tBye+.2,3.4);
+      else if(T<tBye-.2) g.fier(); else { g.salut(T-tBye+.2,3.4); P.md.x+=.3; }
       const gs=geste(T); if(gs) vers(P,gs[0],gs[1]);
       P.gesteD='poing'; } });
   f.question.rebours=12; return f;
