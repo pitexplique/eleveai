@@ -15,12 +15,12 @@ FILMS['couleur-reconnaitre']=function(outils){
   const DUR={'00-accroche':8.454,'01-noms':10.739,'02-peindre':8.582,'03-question':8.092,'03b-reponse':12.486,'04-fin':3.484};
   /* constantes lues par le décor : AVANT kitPS */
   const FE={x:840,y:80,w:940,h:390}, SOLEIL=[1520,262], RS=100;              /* la feuille au mur ; le soleil peint dessus */
-  const HERBE={x0:1380,x1:1660,y0:410,y1:464};                                 /* la place de l'herbe, sous le soleil */
+  const HERBE={x0:1000,x1:1750,y0:410,y1:464};                                 /* la place de l'herbe : tout le bas de la feuille */
   const PX=[800,1080,1360,1640], YT=850, PW=240, PH=190;                        /* les quatre pots sur la table */
   const QX=[860,1500], QW=300, QH=240;                                          /* la question : vert à gauche, rouge à droite */
   const COUL={rouge:['#e03131','#a51d1d','#ff6b6b'],bleu:['#1c7ed6','#0b4f8a','#4dabf7'],jaune:['#ffd43b','#c99700','#ffe066'],vert:['#2f9e44','#1b5e2a','#51cf66']};
   const ORDRE=['rouge','bleu','jaune','vert'];
-  const XH=250, XJ=1180, XV=720, XG=1180;                                       /* Ti Margo : chez lui ; au pot jaune ; au pot vert ; à l'herbe */
+  const XH=250, XJ=1180, XV=600;                                                /* Ti Margo : chez lui ; au pot jaune ; au pot vert (le poing loin de sa tête) */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,noms,pei,q,r,fin]=K.t;
   const m0=m('00-accroche'), tFais=m0('fais'), tVoici=m0('voici'), tPots=m0('pots'), tCouleur0=m0('couleur'), tNom=m0('nom');
   const m1=m('01-noms'), tC=[m1('rouge'),m1('bleu'),m1('jaune'),m1('vert')], tO=[m1('tomate'),m1('ciel'),m1('soleil'),m1('lherbe')];
@@ -34,7 +34,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   const TR=[pei+.5,pei+.9,pei+2.05,pei+2.55];                     /* le pinceau descend dans le jaune, y reste, remonte */
   const PS1=[tPeins2-.1,tPeins2+1.75], FINS=pei+6.0;              /* le soleil se peint ; le pinceau redescend */
   const W2=[tPotla+.6,tPotla+1.6], TV=[tPotla+1.7,tPotla+2.05,tVertR+1.2,tVertR+1.6];   /* au pot vert ; trempe */
-  const W3=[tVertR+1.65,tPeinsR+.1], PS2=[tPeinsR+.15,tPeinsR+1.85];                     /* à l'herbe ; peint */
+  const W3=[tVertR+1.65,tPeinsR+.1], PS2=[tPeinsR+.15,tPeinsR+2.15];                     /* le pinceau va à l'herbe ; il peint en marchant */
 
   function decor(c){ /* le coin peinture : mur crème, plinthe, parquet */
     c.fillStyle='#fff5e1'; c.fillRect(0,0,1920,790); c.fillStyle='rgba(255,236,200,.55)'; for(let x=0;x<1920;x+=120) c.fillRect(x,0,56,790);
@@ -60,7 +60,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     for(let x=HERBE.x0+10, k=0; x<=HERBE.x1-10; x+=26, k++){ c.moveTo(x,HERBE.y1-12); c.lineTo(x+(k%2?8:-6),HERBE.y0+(k%3)*8); } c.stroke();
     c.strokeStyle='#51cf66'; c.lineWidth=6; c.beginPath(); for(let x=HERBE.x0+23, k=0; x<=HERBE.x1-20; x+=52, k++){ c.moveTo(x,HERBE.y1-14); c.lineTo(x+4,HERBE.y0+16); } c.stroke(); c.restore(); }
   /* la place de l'herbe : des pointillés gris (rien de vert) */
-  function placeHerbe(c,z,l=0){ if(z<=0) return; c.save(); c.globalAlpha=z; if(l>0) lueurPS(c,(HERBE.x0+HERBE.x1)/2,(HERBE.y0+HERBE.y1)/2,200,70,l);
+  function placeHerbe(c,z,l=0){ if(z<=0) return; c.save(); c.globalAlpha=z; if(l>0) lueurPS(c,(HERBE.x0+HERBE.x1)/2,(HERBE.y0+HERBE.y1)/2,(HERBE.x1-HERBE.x0)/2+40,70,l);
     c.strokeStyle='#868e96'; c.lineWidth=5; c.setLineDash([18,14]); c.beginPath(); c.roundRect(HERBE.x0-10,HERBE.y0-6,HERBE.x1-HERBE.x0+20,HERBE.y1-HERBE.y0+8,14); c.stroke(); c.restore(); }
 
   /* ---------- la table et les pots (toile de devant) ---------- */
@@ -108,9 +108,11 @@ FILMS['couleur-reconnaitre']=function(outils){
   /* la couleur au bout des poils */
   const peinture=T=>T<TR[1]+.25?null:(T<q?'#ffd43b':(T<r||T<TV[1]+.25?'#ffd43b':'#2f9e44'));
   /* l'angle du pinceau et le point où va le poing (null : le geste de Ti Margo décide) */
-  const A_MAIN=.35, A_SOL=.75, A_HERBE=1.2;
+  const A_MAIN=.35, A_SOL=.75, A_HERBE=.9;
   const centreSol=[SOLEIL[0]-LP*Math.sin(A_SOL),SOLEIL[1]+LP*Math.cos(A_SOL)];
   const mix=(a,b,u)=>a+(b-a)*u;
+  const h0=[HERBE.x0-LP*Math.sin(A_HERBE),(HERBE.y0+HERBE.y1)/2+LP*Math.cos(A_HERBE)];   /* le poing quand les poils touchent le début de l'herbe */
+  const XG0=XV, XG1=XV+HERBE.x1-HERBE.x0;                                   /* Ti Margo marche avec son pinceau, le poing loin devant sa tête */
   function geste(T){ /* → [x, y, angle] */
     if(T>=pei&&T<q){ const potJ=[PX[2],YT-4-PH+38-LP];
       if(T<TR[0]) return null;
@@ -126,10 +128,9 @@ FILMS['couleur-reconnaitre']=function(outils){
       if(T<TV[0]) return null;
       if(T<TV[1]){ const u=douxE(entreE(T,TV[0],TV[1])); return [potV[0],potV[1]-60*(1-u),mix(A_MAIN,Math.PI,u)]; }
       if(T<TV[2]) return [potV[0]+Math.sin((T-TV[1])*9)*10,potV[1],Math.PI];
+      const pl=[potV[0]+40,potV[1]-80];
       if(T<TV[3]){ const u=douxE(entreE(T,TV[2],TV[3])); return [potV[0]+40*u,potV[1]-80*u,mix(Math.PI,A_MAIN,u)]; }
-      if(T<W3[1]) return null;
-      const h0=[HERBE.x0-LP*Math.sin(A_HERBE),(HERBE.y0+HERBE.y1)/2+LP*Math.cos(A_HERBE)];
-      if(T<PS2[0]) return [...h0,A_HERBE];
+      if(T<PS2[0]){ const u=douxE(entreE(T,W3[0],W3[1])); return [mix(pl[0],h0[0],u),mix(pl[1],h0[1],u)-50*Math.sin(Math.PI*u),mix(A_MAIN,A_HERBE,u)]; }
       if(T<PS2[1]){ const u=entreE(T,PS2[0],PS2[1]); return [h0[0]+(HERBE.x1-HERBE.x0)*u,h0[1]+Math.sin(u*Math.PI*6)*14,A_HERBE]; }
       if(T<PS2[1]+.5) return [h0[0]+HERBE.x1-HERBE.x0,h0[1],A_HERBE];
       return null; }
@@ -139,7 +140,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   function ouEst(T){ const va=(w,a,b)=>T>=w[0]&&T<w[1]?[a+(b-a)*entreE(T,w[0],w[1]),true]:null;
     if(T<q) return va(W1,XH,XJ)||[T<W1[0]?XH:XJ,false];
     if(T<r) return [XH,false];
-    return va(W2,XH,XV)||va(W3,XV,XG)||[T<W2[0]?XH:(T<W3[0]?XV:XG),false]; }
+    return va(W2,XH,XV)||va(PS2,XG0,XG1)||[T<W2[0]?XH:(T<PS2[0]?XV:XG1),false]; }
 
   function dessiner(T){ K.debut();
     if(T<q){
@@ -181,7 +182,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   const f=K.film({ titre:'Mes pots de peinture', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true; dessiner(T);
       const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?1.25:.2;
-      if(va){ marcher(T,P); return; }
+      if(va){ marcher(T,P); const gs=geste(T); if(gs) vers(P,gs[0],gs[1]); return; }   /* en peignant l'herbe, il marche le pinceau tendu */
       if(window.MINI){ g.fier(); P.gesteD='poing'; return; }
       if(T<acc+1.6) g.salut(T-acc,1.6);
       else if(T<noms) T>=tVoici-.3&&T<tCouleur0-.3?g.montre():(T<tVoici?g.fier():g.ouvre());
