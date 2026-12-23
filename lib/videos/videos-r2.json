@@ -33549,5 +33549,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_meme_regle&display=simple"
+ },
+ "margo-ps-plein-vide": {
+  "fichier": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-paysage.mp4",
+  "poster": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-paysage-miniature.vignette.webp",
+  "titre": "Mon verre de jus : plein, vide — Ti Margo — épisode 30 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_contenance_plein_vide&display=simple"
+ },
+ "margo-ps-plein-vide-short": {
+  "fichier": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-short.mp4",
+  "poster": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/30-ps-plein-vide/eleveai-maths-margo-ps-plein-vide-short-miniature.vignette.webp",
+  "titre": "Le seau de sable : plein, vide — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_contenance_plein_vide&display=simple"
  }
 }
