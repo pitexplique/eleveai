@@ -105,9 +105,9 @@ FILMS['contenance-comparer']=function(outils){
     c.fillStyle='#e7f5ff'; for(const d of [.3,.55,.8]){ const p=L[Math.round(i0+(i1-i0)*d)]; c.beginPath(); c.arc(p[0]+5,p[1],3,0,7); c.fill(); } c.restore(); }
 
   /* ---------- les instants : où est Ti Margo, les jets, les niveaux ---------- */
-  const XR=SC.map(x=>x-55), XQ=540, OFF=205, FY=1300;          /* Ti Margo quand il remplit le seau k ; pendant la question ; son poing */
+  const XR=SC.map((x,k)=>x-(k===2?80:55)), XQ=540, OFF=205, FY=1300;   /* Ti Margo quand il remplit le seau k (au seau 3, 25 px plus à gauche : la queue reste dans l'écran) ; pendant la question ; son poing */
   const PAS=[[acc+7.1,acc+7.7,XR[1]],[acc+8.85,acc+9.45,XR[2]],[acc+10.45,acc+11.15,XQ],[r+6.55,r+6.95,XR[1]],[r+8.35,r+9.05,XR[2]],[r+10.4,r+11.1,XQ]];
-  const ouEst=T=>{ let x=XR[0], va=false; for(const [a,b,w] of PAS){ x+=(w-x)*douxE(entreE(T,a,b)); if(T>a+.06&&T<b-.06) va=true; } return [x,va]; };
+  const ouEst=T=>{ let x=XR[0], va=false, gauche=false; for(const [a,b,w] of PAS){ if(T>a+.06&&T<b-.06){ va=true; gauche=w<x; } x+=(w-x)*douxE(entreE(T,a,b)); } return [x,va,gauche]; };
   /* les jets : [seau, début, fin, niveau de départ, niveau d'arrivée] */
   const JETS=[[0,acc+5.85,acc+7.0,0,NIV0[0]],[1,acc+7.85,acc+8.75,0,NIV0[1]],[2,acc+9.6,acc+10.3,0,NIV0[2]],[1,r+7.15,r+8.2,NIV0[1],NIV1],[2,r+9.15,r+10.2,NIV0[2],NIV1]];
   function niveau(k,T){ let v=0; for(const [s,a,b,n0,n1] of JETS) if(s===k&&T>=a) v=n0+(n1-n0)*douxE(entreE(T,a+.3,b-.05)); return v; }
@@ -141,7 +141,8 @@ FILMS['contenance-comparer']=function(outils){
       /* gestes LOCAUX (leçon 9) : ni « je réfléchis », ni main à l'oreille, ni pouce, ni « coucou » commun */
       g.reflechit=g.regarde; g.ecoute=g.regarde; g.fier=g.ouvre; g.oups=g.ouvre;
       camMSv(cam); mainD.g.scale.setScalar(1); scene.taille=.85; scene.y=0;
-      const [x,va]=ouEst(T); placerV(x,va?.3:.15); dessiner(T);
+      const [x,va,gauche]=ouEst(T); placerV(x,va?(gauche?-.15:.3):.15); dessiner(T);   /* vers la gauche : le visage reste vers nous */
+      if(!va){ P.qSway=-.6; P.qEnroule=1.25; }   /* debout : la queue serrée */
       if(va) marcher(T,P); else g.ouvre();
       if(T>=q&&T<r) { P.tetY=.05; P.regY=0; }
       /* le poing tient la lance, loin de la tête ; « coucou » : il la lève un peu, toujours loin de la tête */
