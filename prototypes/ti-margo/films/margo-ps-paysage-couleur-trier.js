@@ -100,16 +100,16 @@ FILMS['couleur-trier']=function(outils){
     for(let i=0;i<3;i++){ const z=tl*(mz*co-mx*si), k=(8.4-z)/8.4; mx=((X_PS(px)*k-scene.x)/tl-mz*si)/co; P.md.set(mx,((2.265+(540-py)/PPU_PS*k)-scene.y)/tl,mz); }
     P.cd.set(.31+(P.md.x-.31)*.5+.16,Math.min(2.1,P.md.y*.5+.75),.2); P.tetY=.3; P.regY=.3; }
   const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
-  const ATT=6, PRE=540, VSOUS=60, VDX=110;                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
+  const ATT=6, PRE=540, VSOUS=60, VDX=128;                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
 
   /* ---------- les trois cubes à ranger : F = par terre, S = dans la caisse ; tg = il le prend, tr = il le lâche ---------- */
-  const F1=[1090,702], F2=[1638,702], F3=[1755,702];
+  const F1=[1090,702], F2=[1628,702], F3=[1740,702];
   const S1=[RX-2,662], S2=[BX-2,662], S3=[RX+52,654];
   const up=(p,y)=>[p[0],y], h=p=>[p[0],p[1]-ATT], bas=p=>[p[0],p[1]-ATT-10];   /* bas : le cube lâché 10 px au-dessus de sa place */
   const tg1=ran-.33, tr1=ran+1.45, tg2=ran+4.25, tr2=ran+5.78, tg3=ran+7.95, tr3=ran+11.45;
   /* la marche : [début, fin, x départ, x arrivée, orientation] */
   const MARCHE=[[acc+9.35,ran-.75,XH,910,1.25],[ran+.3,ran+1.0,910,643,-1.25],[ran+1.72,ran+3.9,643,1490,1.25],[ran+4.65,ran+5.3,1490,1242,-1.25],
-    [ran+6.0,ran+7.05,1242,1570,1.25],[ran+8.55,ran+11.0,1570,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
+    [ran+6.0,ran+7.05,1242,1540,1.25],[ran+8.55,ran+11.0,1540,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
   /* la main : [début, fin, point de départ, point d'arrivée] (hors de ces moments, le geste de Ti Margo décide) */
   const L1=up(F1,620), L2=up(F2,620), L3=up(F3,610), H0=[400,690], HUP=[410,640], CH=[BX-VDX,600], CS_=[BX-VDX,626];   /* la voiture : le poing tient l'ARRIÈRE de la voiture, à mi-hauteur (VDX, VSOUS) */
   const SEG=[
