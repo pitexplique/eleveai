@@ -79,7 +79,7 @@ FILMS['jusqu-a-20']=function(outils){
   const FILE=[...COL.map(x=>[x,RANGS[0]]),...COL.map(x=>[x,RANGS[1]])];
   const BERGE=[640,800,960], YB=EAU[1]+62, DEP=[1160,1300,1440];   /* sur la berge (le milieu du corps) ; DEP = d'où ils arrivent en courant */
   const RANG3=[[340,R3],[490,R3],[640,R3]];
-  const BULLE=[530,400];
+  const BULLE=[530,400], BULLE_R=[715,335];   /* pendant la réponse : entre les ardoises B et C, loin de la pastille B et des têtes */
   /* les trois de la berge : ils courent (accroche), sautent dans l'eau à leur mot (onze, douze, treize), puis nagent jusqu'au troisième rang */
   const COURSE=[tTrois0-2.1,tTrois0-.35], NAGE=[tTout-.3,tMaman+.4];
   function nouveau(T,i){ const tq=T>=r?tN[i]:1e9;
@@ -115,7 +115,7 @@ FILMS['jusqu-a-20']=function(outils){
       if(enR&&!fini){ ploufCN(c,BERGE[i],R3,entreE(T,tN[i]+.3,tN[i]+1.1)); ploufCN(c,P.x,P.y,entreE(T,tPlouf[i]-.05,tPlouf[i]+.75),.8); } });
     /* les nombres : 10 au-dessus de la file, puis 11, 12, 13 dans la même bulle ; dans l'accroche, 10 puis 3 au-dessus des trois coureurs */
     if(!enQ){ if(T>=tDix0) bulleNbGS(c,...BULLE,10,{r:44,z:zoom(T,tDix0,.3)}); if(T>=tTrois0){ const P=N[1]; bulleNbGS(c,P.x,P.y-120,3,{r:40,z:zoom(T,tTrois0,.3)}); } }
-    if(enR&&!fini&&T>=tDixR){ let n=10; tN.forEach((t,k)=>{ if(T>=t) n=11+k; }); bulleNbGS(c,...BULLE,n,{r:46,z:zoom(T,n===10?tDixR:tN[n-11],.3),lueur:lumGF(T,tTreize2-.1,tTreize2+1.2)}); }
+    if(enR&&!fini&&T>=tDixR){ let n=10; tN.forEach((t,k)=>{ if(T>=t) n=11+k; }); bulleNbGS(c,...BULLE_R,n,{r:46,z:zoom(T,n===10?tDixR:tN[n-11],.3),lueur:lumGF(T,tTreize2-.1,tTreize2+1.2)}); }
     if(enQ&&!fini){ const [,,L,tOk,bonne]=K.Qs[0];
       XS.forEach((x,k)=>{ const ok=enR&&k===bonne?lumGF(T,tOk-.05,1e9,.3):0, pale=enR&&k!==bonne?passe(T,tOk,tOk+.3):0; ardoiseCN(c,x,YS,T>=noms[k]?[3,13,12][k]:'',{z:T<L[k]?0:zoom(T,L[k],.3),l:ok,pale}); });
       K.pastilles(c,T,0,ANCRES,O); } }
