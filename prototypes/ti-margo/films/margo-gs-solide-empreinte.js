@@ -111,11 +111,11 @@ FILMS['solide-empreinte']=function(outils){
   const GRAND={x:820,sol:1780,ech:205,ry:-.08}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const RC=78, HTC=180, TCU=150, RB=62;
   const D=[532,1611];        /* au début : le disque de la boîte de conserve (sous sa main) */
-  const C=[500,1328];        /* dans la réponse : le carré du cube (sous sa main) */
-  const BAL=[205,1690], BAL2=[330,1715], PCREUX=24;
+  const C=[470,1300];        /* dans la réponse : le carré du cube (sous sa main) */
+  const BAL=[205,1690], BAL2=[85,1720], PCREUX=24;
   const CUBE0=[230,1190];    /* au début, le cube attend à gauche */
-  const D2=[200,1040], CONS2=[380,1000];   /* dans la réponse : la boîte de conserve debout à côté de son disque */
-  const CUBE2=[565,1598];    /* le cube posé à côté, près de Ti Margo, après avoir laissé le carré */
+  const CONS2=[370,1800];   /* dans la réponse : le disque reste à sa place (D) ; la boîte de conserve est posée debout juste à côté, en bas */
+  const CUBE2=[660,1465];    /* le cube posé à droite du carré, entre le carré et le disque, près de Ti Margo */
   /* la main gauche de Ti Margo tient le dessus de l'objet (son milieu) */
   const dessusCyl=(gx,gy,z)=>{ const [bx,by]=base(gx,gy,z), H=KV*HTC; return [bx+KA*H,by-H]; };
   const dessusCube=(gx,gy,z)=>{ const [bx,by]=base(gx,gy,z), H=KV*TCU; return [bx+KA*H,by-H]; };
@@ -141,7 +141,7 @@ FILMS['solide-empreinte']=function(outils){
       cylSE(c,...base(gx,gy,z),RC,HTC,{l:Math.max(lO(2),lumGF(T,tBou0-.1,tBou0+.9)),haut:lumGF(T,tBou0-.08,tBou0+.9),ombre:z<2}); return; }
     /* la réponse, près de Ti Margo */
     const [gx,gy,z]=piste(T,P_CUBE), enfonce=gy>C[1]+1||z>2||T>=r+3.5, ro=passe(T,tPetR-.7,tPetR-.05), [bx,by]=[mel(BAL[0],BAL2[0],ro),mel(BAL[1],BAL2[1],ro)];
-    creuxSE(c,rond(...D2,RC),{l:lumGF(T,tDisR-.15,tDisR+1.2)*.8,bord:lumGF(T,tDisR-.08,tDisR+1.2)});
+    creuxSE(c,rond(...D,RC),{l:lumGF(T,tDisR-.15,tDisR+1.2)*.8,bord:lumGF(T,tDisR-.08,tDisR+1.2)});
     if(ro>0) creuxSE(c,rond(...BAL,PCREUX),{l:lumGF(T,tPetR-.1,tCreR+1)*.8,bord:lumGF(T,tPetR-.08,tCreR+1)});
     if(enfonce) creuxSE(c,carre(...C,TCU),{l:Math.max(lumGF(T,tCarR-.2,tCarR+1.2),lumGF(T,tCar2R-.15,tCar2R+1.2))*.8,bord:Math.max(lumGF(T,tCarR-.08,tCarR+1.2),lumGF(T,tCar2R-.08,tCar2R+1.2))});
     /* les traces de la mouette, puis la mouette */
@@ -151,14 +151,14 @@ FILMS['solide-empreinte']=function(outils){
     cubeSE(c,...base(gx,gy,z),TCU,CUBE,{l:lumGF(T,tCubR-.1,tCubR+.9),fa:lumGF(T,tFacR-.08,tCarsR+.8),ombre:z<2});
     if(g) mouetteSE(c,g.x,g.y,{...g,k:1.15}); }
 
-  /* la mouette arrive par la gauche (« Oh ! ») et marche jusqu'au milieu du carré ; elle laisse ses pas sur le sable */
-  const M0=-150, M1=C[0]-30, YM=C[1]+16, tM0=tOhR-.2, tM1=tCar2R-.25, PASL=42;
+  /* la mouette arrive par la gauche (« Oh ! ») et marche jusqu'à la moitié droite du carré (ses pas restent visibles à gauche) ; elle laisse ses pas sur le sable */
+  const M0=-150, M1=C[0]+40, YM=C[1]+16, tM0=tOhR-.2, tM1=tCar2R-.25, PASL=42;
   const PAS=[]; for(let x=M0+PASL/2,i=0;x<=M1+PASL*.5;x+=PASL,i++){ const u=(x-M0)/(M1-M0); PAS.push([x+(i%2?6:-6),YM+(i%2?8:-8),tM0+(tM1-tM0)*Math.min(1,Math.max(0,u))]); }
   function mouette(T){ if(T<tM0) return null; const u=Math.min(1,(T-tM0)/(tM1-tM0)), x=mel(M0,M1,u); return {x,y:YM,marche:u<1,pas:(x-M0)/(PASL*2)}; }
 
   /* ---------- la question : en haut, sur le sable ---------- */
   const YB=850, XC=[220,560,880];
-  const ANCRES=[{type:'disque',x:XC[0]+15,y:YB-43,t:2*95+16},{type:'disque',x:XC[1]+16,y:YB-45,t:2*85+130},{type:'disque',x:XC[2]+13,y:YB-38,t:170*1.45}];
+  const ANCRES=[{type:'disque',x:XC[0]+15,y:YB-43,t:2*95+16},{type:'disque',x:XC[1]+16,y:YB-45,t:2*85+130},{type:'disque',x:XC[2]+13,y:YB-38,t:170*1.75}];
 
   /* ---------- la carte : les mêmes dessins ---------- */
   const css=document.createElement('style');
