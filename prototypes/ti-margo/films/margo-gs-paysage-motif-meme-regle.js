@@ -255,7 +255,7 @@ FILMS['motif-meme-regle']=function(outils){
 
   /* ---------- 05 : trois tableaux, une idée chacun : des perles, des gestes, des jouets ---------- */
   const P5=j=>[606,46+j*330,1264,318], X5=[803,958,1113,1363,1518,1673];
-  const FOND5=decorGF(c=>{ murSalle(c,SOL); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(586,30,1304,1020,18); c.fill(); c.stroke();
+  const FOND5=decorGF(c=>{ murSalle(c,SOL); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(589,33,1298,1014,18); c.fill(); c.stroke();
     for(let j=0;j<3;j++){ const [x,y,w,h]=P5(j); c.save(); c.shadowColor='rgba(50,25,5,.5)'; c.shadowBlur=18; c.fillStyle='#f4ede2'; c.beginPath(); c.roundRect(x,y,w,h,18); c.fill(); c.restore(); c.strokeStyle='#8a5a33'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); }
     /* la petite étagère des jouets */ const [x,y,w,h]=P5(2); c.fillStyle='#c8915a'; c.strokeStyle='#6b3f1a'; c.lineWidth=5; c.beginPath(); c.roundRect(x+40,y+h-62,w-80,18,4); c.fill(); c.stroke(); },true);
   /* un ballon rouge et blanc ; un cube en bois bleu ; (x, yb) = le point posé */
@@ -276,7 +276,7 @@ FILMS['motif-meme-regle']=function(outils){
       else JOUETS.forEach((k,i)=>k==='ballon'?ballonMR(c,X5[i],y+h-62,62):cubeMR(c,X5[i],y+h-62,108)); } }
 
   /* ---------- Ti Margo ---------- */
-  const TMQ={x:222,sol:1045,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
+  const TMQ={x:200,sol:1045,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
   const HOP0=.15, HOP1=1.55;
   const entree=T=>({...TMS,x:mel(1430,TMS.x,passe(T,HOP0,HOP1)),ry:mel(-1.0,TMS.ry,passe(T,HOP1-.1,HOP1+.4))});
   /* pendant un tour, au mur des questions, Ti Margo fait un petit pas vers la droite : de dos, sa queue ne touche jamais le bord gauche */
@@ -289,6 +289,8 @@ FILMS['motif-meme-regle']=function(outils){
   /* ses gestes en 3D, au mot dit : [instant, geste] ; chacun dure au plus 1 s, et laisse 0,3 s avant le suivant */
   const DANSE_R1=S3.map((t,i)=>[t,i<2?'saute':'tourne']), DANSE_Q2=G2.map((t,i)=>[t,DANSE2[i]]), DANSE_R2=[[tLeveR,'leve'],[B4[0],'baisse'],[B4[1],'baisse']];
   const t0D=tFinQ+.3, DANSE_FIN=[[t0D,'saute'],[t0D+.8,'saute'],[t0D+1.6,'tourne'],[t0D+2.5,'saute'],[t0D+3.3,'saute'],[t0D+4.1,'tourne']];
+  /* pendant qu'on cherche : les poings sur les hanches, la tête qui penche un peu (jamais une main près du visage) */
+  function attendTM(P,T){ P.md.set(.62,1.5,.3); P.mg.set(-.62,1.5,.3); P.cd.set(.85,1.68,.3); P.cg.set(-.85,1.68,.3); P.gesteD='poing'; P.jaw=.12; P.tetZ=.1*Math.sin(T*1.3); }
   function actif(T,L){ for(let i=L.length-1;i>=0;i--){ const [t,k]=L[i], n=L[i+1]?L[i+1][0]:1e9; if(T>=t-.3&&T<Math.min(n-.3,t+1.05)) return [k,t]; } return null; }
   function poseTM(P,T,k,t){ if(k==='saute'){ const u=entreE(T,t-.3,t+.55), air=Math.sin(PI*Math.max(0,Math.min(1,(u-.18)/.7))), acc=u<.18?Math.sin(PI*u/.18):u>.88?Math.sin(PI*(1-u)/.12)*.6:0;
         P.sautY=air*.72; P.hanche-=acc*.2; P.ecrase=air>0?-.05*air:acc*.06; P.md.set(.96,2.3+air*.9,.3); P.mg.set(-.96,2.3+air*.9,.3); P.gesteD='ouverte'; P.jaw=.3+air*.4; P.pg.y=air*.14; P.pd.y=air*.14; P.qEnroule=1-air*.4; }
@@ -315,9 +317,9 @@ FILMS['motif-meme-regle']=function(outils){
     jouer:jouerGF(K,dessiner,{acc,qs:[[q1,r1,q2],[q2,r2,tFinQ]],f,plein,
       geste:(P,T,g)=>{ if(window.MINI) return false; if(T>=f) return false; if(T>=ap){ g.pouce(); return true; }
         if(T>=tFinQ){ const a=actif(T,DANSE_FIN); if(a) poseTM(P,T,...a); else ACTIONS.danse.f(T-t0D,P); return true; }
-        if(T>=q2){ const a=actif(T,T<r2?DANSE_Q2:DANSE_R2); if(a){ poseTM(P,T,...a); return true; } if(T<r2){ if(T<G2[0]-.3) g.ouvre(); else g.reflechit(); } else g.fier(); return true; }
+        if(T>=q2){ const a=actif(T,T<r2?DANSE_Q2:DANSE_R2); if(a){ poseTM(P,T,...a); return true; } if(T<r2){ if(T<G2[0]-.3) g.ouvre(); else attendTM(P,T); } else g.fier(); return true; }
         if(T>=r1){ const a=actif(T,DANSE_R1); if(a){ poseTM(P,T,...a); return true; } g.ouvre(); return true; }
-        if(T>=q1) return false;
+        if(T>=q1){ attendTM(P,T); return true; }
         if(T<HOP1+.1){ marcher(T*1.3,P); P.sautY=Math.abs(Math.sin(T*PI*2.6))*.28; return true; }
         if(T<HOP1+1.6){ g.salut(T-HOP1-.1,1.5); return true; }
         { const a=actif(T,[[tDanse0+.1,'saute']]); if(a){ poseTM(P,T,...a); return true; } }
