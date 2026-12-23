@@ -234,7 +234,7 @@ FILMS['solide-nommer']=function(outils){
     const [x,y,w,h]=PAN; forme(c,'#8b5a2b','#5c3317',6,boite(x-14,y-14,w+28,h+28,22)); forme(c,'#fff9f0','#5c3317',4,boite(x,y,w,h,14));
     for(const v of YA){ forme(c,'#c8924f','#6b4420',4,boite(x+30,v,w-60,24,6)); c.fillStyle='rgba(255,255,255,.3)'; c.fillRect(x+40,v+5,w-80,5); }
     g=c.createLinearGradient(0,940,0,1080); g.addColorStop(0,'#ced4da'); g.addColorStop(1,'#adb5bd'); c.fillStyle=g; c.fillRect(0,940,1920,140); c.fillStyle='#868e96'; c.fillRect(0,932,1920,10); },true);
-  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+185,500]];
+  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+225,550]];   /* le pouce levé plus écarté et plus bas : à plus de 40 px de l'œil */
   function appris(c,T){ D05(c); const lO=lumGF(T,tBouA-.1,tCubA-.4), lG=lumGF(T,tCubA-.1,tCylA-.4), fG=lumGF(T,tFacA-.08,tCylA-.4), lC=lumGF(T,tCylA-.1,tPavA-.4), bC=lumGF(T,tBtsA-.08,tPavA-.4), cC=lumGF(T,tCotA-.08,tPavA-.4), lB=lumGF(T,tPavA-.1), fB=lumGF(T,tFac2A-.08);
     poser(c,'orange',XA[0],YA[0],ZA,{l:lO}); poser(c,'glacon',XA[1],YA[0],ZA,{l:lG,fa:faces(fG)}); poser(c,'conserve',XA[0],YA[1],ZA,{l:lC,bouts:bC,cote:cC}); poser(c,'boiteSucre',XA[1],YA[1],ZA,{l:lB,fa:faces(fB)}); }
 
@@ -264,6 +264,7 @@ FILMS['solide-nommer']=function(outils){
   /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras plus écarté, main moins haute, paume à plus de 40 px de la tête */
   const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
   const joue0=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
-  const joue=(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); };
+  /* miniature : pouce levé LOCAL, bras écarté (le fier commun approche le pouce de la mâchoire) */
+  const joue=(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI){ P.gesteD='pouce'; P.md.set(1.3,2.2,.45); P.cd.set(.95,1.68,.14); return; } if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); };
   return { clips,FIN,titre:'La cuisine de la cheffe',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:joue };
 };
