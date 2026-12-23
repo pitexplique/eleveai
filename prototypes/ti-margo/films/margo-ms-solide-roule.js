@@ -100,7 +100,7 @@ FILMS['solide-roule']=function(outils){
     return { long:L[L.length-1], at(s){ s=Math.max(0,Math.min(L[L.length-1],s)); let i=1; while(i<L.length-1&&L[i]<s) i++; const u=(s-L[i-1])/Math.max(1e-6,L[i]-L[i-1]); return [lerp(P[i-1][0],P[i][0],u),lerp(P[i-1][1],P[i][1],u)]; } }; }
   const prof=u=>{ u=Math.max(0,Math.min(1,u)); return u<.45?u*u/.45:.45+(1-.45)*(1-Math.pow(1-(u-.45)/.55,2)); };
   const CH_H=chemin([[620,Y_HAUT],[560,Y_CRETE+2],[345,Y_BAS],[165,Y_BAS]]);           /* le hérisson : vers la gauche (il s'arrête loin du bord de l'image) */
-  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+90,Y_CRETE+2],[470,Y_BAS],[480,Y_BAS]]);   /* la balle : en biais, vers la droite (à 40 px au moins des piquants du hérisson et de l'orange, sur tout le trajet) */
+  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+100,Y_CRETE+2],[470,Y_BAS],[480,Y_BAS]]);   /* la balle : en biais, vers la droite (à 40 px au moins des piquants du hérisson et de l'orange, sur tout le trajet) */
   const CH_O=chemin([[XQ[1],Y_HAUT],[XQ[1]+15,Y_CRETE+2],[735,Y_BAS],[760,Y_BAS]]);   /* l'orange : elle part la première, la balle la suit */
   /* la taille grandit un peu en descendant (la boule vient vers nous) */
   const grand=y=>1+.05*entreE(y,Y_HAUT,Y_BAS);
