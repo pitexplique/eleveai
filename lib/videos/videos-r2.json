@@ -33279,5 +33279,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_pareil&display=simple"
+ },
+ "margo-gs-masse-ranger": {
+  "fichier": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-paysage.mp4",
+  "poster": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-paysage-miniature.vignette.webp",
+  "titre": "Les valises du bagagiste : du léger au lourd — Ti Margo — épisode 46 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_ranger&display=simple"
+ },
+ "margo-gs-masse-ranger-short": {
+  "fichier": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-short.mp4",
+  "poster": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/46-gs-masse-ranger/eleveai-maths-margo-gs-masse-ranger-short-miniature.vignette.webp",
+  "titre": "Les cailloux de la loutre : le plus lourd — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_ranger&display=simple"
  }
 }
