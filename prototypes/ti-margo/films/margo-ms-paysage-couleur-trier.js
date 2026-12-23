@@ -19,7 +19,7 @@ FILMS['couleur-trier']=function(){
   const tBye=K.m('04-fin')('bientot');
 
   /* ---------- la chambre : mur rayé, fenêtre, plancher, un grand tapis beige ---------- */
-  function decor(c){ chambreMS(c,{sol:380,fenetre:[650,50,330,240]}); tapisMS(c,1270,525,690,115,'#f3e6d4','#c9a27a'); }
+  function decor(c){ chambreMS(c,{sol:380,fenetre:[1460,45,320,195]}); tapisMS(c,1270,525,690,115,'#f3e6d4','#c9a27a'); }
 
   /* ---------- les jouets : (x, yBas) = le bas, posé ; s = la taille ; l = halo doré ---------- */
   function camion(c,x,y,s,l=0){ const [co,tr]=COUL.rouge; if(l>0) lueurMS(c,x,y-80*s,175*s,125*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round';
@@ -106,7 +106,7 @@ FILMS['couleur-trier']=function(){
     /* les jouets en vol, devant tout */
     J.forEach((o,k)=>{ if(E[k].ou==='vol') jouet(o,E[k]); });
     if(B&&B.ou!=='panier'){ fond.save(); fond.globalAlpha=B.z; balle(fond,B.x,B.y,B.rr,'bleu',B.l); fond.restore(); }
-    if(T<acc+6) ceintureMS(fond,1720,200,.85);
+    if(T<acc+6) ceintureMS(fond,1060,200,.85);
     K.nuit(T); }
 
   miniMS(r-1.5,'Je range par <span style="color:#7048e8">couleur</span> !',{x:600,w:1300,y:14,fs:96,bas:822,px:600,pw:1300});
