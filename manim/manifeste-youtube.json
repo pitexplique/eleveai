@@ -175966,6 +175966,143 @@
       ]
     },
     {
+      "id": "margo-gs-motif-sonore",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_sonore",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/58-gs-motif-sonore/eleveai-maths-margo-gs-motif-sonore-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/58-gs-motif-sonore/eleveai-maths-margo-gs-motif-sonore-paysage-miniature.png",
+      "titre": "Les sons du batteur : le motif qu'on entend — Ti Margo — épisode 58 · Maths grande section",
+      "accroche": "Moussa est batteur : il joue de la batterie dans un groupe. Boum ! Tching ! Avec Ti Margo, on ferme les yeux, et on ouvre grand les oreilles !\n\nDans cette vidéo :\n• une règle, ça se voit, et ça s'entend aussi\n• j'écoute ce qui revient\n• et je peux le dessiner\n\n⏸ 2 questions-pauses : l'enfant écoute, et tape la musique sur ses genoux, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_sonore&display=simple\n\n🦎 Épisode 58 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sons du batteur"
+        ],
+        [
+          "00:16",
+          "Boum et tching"
+        ],
+        [
+          "00:31",
+          "La musique a une règle"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif sonore",
+        "rythme",
+        "musique",
+        "algorithme",
+        "batteur",
+        "batterie",
+        "oiseaux",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Écoute bien. Boum (le tambour), boum, tching (la cymbale). Boum, boum… Quel son vient après ?",
+          "choix": [
+            "le tambour",
+            "la cymbale",
+            "les mains"
+          ],
+          "reponse": 1,
+          "explication": "Boum, boum, tching. Deux tambours, une cymbale, et on recommence. Après deux boum, c'est tching ! Avec le tambour, il y aurait trois boum. Et les mains ne jouent pas dans cette musique."
+        },
+        {
+          "t": "01:34",
+          "question": "Moussa joue, et Ti Margo tape dans ses mains : clap, boum, tching. Clap, boum, tching. La carte rouge montre : les mains, la cymbale, le tambour. La verte : les mains, le tambour, le tambour. La bleue : les mains, le tambour, la cymbale. Quelle carte montre leur musique ?",
+          "choix": [
+            "la carte rouge",
+            "la carte verte",
+            "la carte bleue"
+          ],
+          "reponse": 2,
+          "explication": "Clap : les mains. Boum : le tambour. Tching : la cymbale. C'est la carte bleue ! Sur la rouge, la cymbale est avant le tambour. Et sur la verte, il n'y a pas de cymbale."
+        }
+      ],
+      "centres": [
+        "musique",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-sonore-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_sonore",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-sonore",
+      "fichier": "gs/maths/ti-margo/58-gs-motif-sonore/eleveai-maths-margo-gs-motif-sonore-short.mp4",
+      "miniature": "gs/maths/ti-margo/58-gs-motif-sonore/eleveai-maths-margo-gs-motif-sonore-short-miniature.png",
+      "titre": "La musique de la forêt : quelle carte ? — grande section #Shorts",
+      "accroche": "Chut… Écoute la forêt ! Le pic-vert tape sur le tronc : toc ! Et le coucou chante : coucou !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_sonore&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif sonore",
+        "rythme",
+        "musique",
+        "algorithme",
+        "batteur",
+        "batterie",
+        "oiseaux",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Toc, toc, coucou. Toc, toc, coucou. La carte jaune montre : pic-vert, pic-vert, coucou. La rose : pic-vert, coucou, coucou. La bleue : pic-vert, coucou. Quelle carte montre cette musique ?",
+          "choix": [
+            "la carte jaune",
+            "la carte rose",
+            "la carte bleue"
+          ],
+          "reponse": 0,
+          "explication": "Toc : le pic-vert. Toc : encore le pic-vert. Coucou : le coucou ! C'est la carte jaune. Sur la rose, le coucou chante deux fois. Et sur la bleue, le pic-vert tape une seule fois."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
