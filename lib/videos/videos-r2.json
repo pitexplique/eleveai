@@ -33333,5 +33333,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_date&display=simple"
+ },
+ "margo-ms-couleur-reconnaitre": {
+  "fichier": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-paysage.mp4",
+  "poster": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-paysage-miniature.vignette.webp",
+  "titre": "Le marché aux fleurs : le bon objet, la bonne couleur — Ti Margo, épisode 42 · Moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_couleur_reconnaitre&display=simple"
+ },
+ "margo-ms-couleur-reconnaitre-short": {
+  "fichier": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-short.mp4",
+  "poster": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/42-ms-couleur-reconnaitre/eleveai-maths-margo-ms-couleur-reconnaitre-short-miniature.vignette.webp",
+  "titre": "Le caméléon : orange, comme une carotte — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_couleur_reconnaitre&display=simple"
  }
 }
