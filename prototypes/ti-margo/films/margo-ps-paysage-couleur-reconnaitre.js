@@ -147,7 +147,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       soleil(fond,T<PS1[0]?0:entreE(T,PS1[0],PS1[1]),Math.max(luPS(T,tSoleil2-.2,tSoleil2+1.2)*.6,luPS(T,tSoleil2b-.3,tSoleil2b+1.4)));
       /* les images au-dessus des pots : elles arrivent au mot, partent quand Ti Margo se met en route */
       const zI=1-entreE(T,W1[0]+.3,W1[0]+.9);
-      if(zI>0) for(let i=0;i<4;i++){ const z=Math.min(zI,douxE(entreE(T,tO[i]-.25,tO[i]+.1))*(1+.15*Math.sin(Math.PI*entreE(T,tO[i]-.25,tO[i]+.35)))); image(fond,i,PX[i],548,76,z,luPS(T,tO[i]-.1,tO[i]+1)*.7); }
+      if(zI>0) for(let i=0;i<4;i++){ const z=Math.min(zI,douxE(entreE(T,tO[i]-.25,tO[i]+.1))*(1+.15*Math.sin(Math.PI*entreE(T,tO[i]-.25,tO[i]+.35)))); image(fond,i,PX[i],548,76,z,luPS(T,tO[i]-.1,tO[i]+.8,.3)*.7); }
       if(T<acc+3.5) ceinturePS(fond,560,150,.6);
       table(dev,650,1890);
       ORDRE.forEach((n,i)=>{ let l=0, s=1;
@@ -177,7 +177,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     for(let i=0;i<3;i++){ const z=tl*(mz*co-mx*si), k=(8.4-z)/8.4; mx=((X_PS(px)*k-scene.x)/tl-mz*si)/co; P.md.set(mx,((2.265+(540-py)/PPU_PS*k)-scene.y)/tl,mz); }
     P.cd.set(.31+(P.md.x-.31)*.5+.16,Math.min(2.1,P.md.y*.5+.75),.2); P.tetY=.3; P.regY=.3; }
 
-  miniPS(noms+10.45,'<span style="color:#e03131">Rouge</span>, <span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span>, <span style="color:#2f9e44">vert</span> !',{x:860,w:900,y:30,fs:92});
+  miniPS(noms+10.5,'<span style="color:#e03131">Rouge</span>, <span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span>, <span style="color:#2f9e44">vert</span> !',{x:860,w:900,y:30,fs:92});
   const f=K.film({ titre:'Mes pots de peinture', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true; dessiner(T);
       const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?1.25:.2;
