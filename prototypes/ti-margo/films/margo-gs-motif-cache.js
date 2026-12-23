@@ -119,7 +119,7 @@ FILMS['motif-cache']=function(outils){
     return {x:mel(CR_PARK[0],CR_ROC[0],u),y:mel(CR_PARK[1],CR_ROC[1],u),pas:u*16,leve:mel(.15,1,tu)*(1-.85*si),a:-PI/2*tu*(1-passe(T,tVa1,tVa1+.5))}; }
 
   /* ---------- Ti Margo ---------- */
-  const GRAND={x:400,sol:1720,ech:205,ry:.1}, PETIT={x:160,sol:1650,ech:150,ry:.14}, MG=[200,1330];
+  const HMG=[622,1160], GRAND={x:400,sol:1720,ech:205,ry:.1}, PETIT={x:160,sol:1650,ech:150,ry:.14}, MG=[200,1330];
   function mainGaucheCS(P,px,py,{sol,ech}){ const D=HAUTEUR/(ech*2*Math.tan(20*PI/180)), Y=(sol-HAUTEUR/2)/ech, tl=.9, mz=.5, co=Math.cos(scene.ry), si=Math.sin(scene.ry); let mx=-1, k=1; for(let i=0;i<3;i++){ k=(D-tl*(mz*co-mx*si))/D; mx=(((px-LARGEUR/2)/ech*k-scene.x)/tl-mz*si)/co; } P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,1.62,.2); }
   const plein=T=>T>=f||T<q?GRAND:PETIT;
 
@@ -132,10 +132,13 @@ FILMS['motif-cache']=function(outils){
       let vole=0; for(let j=1;j<3;j++){ const t0=tG(j-1); if(T<t0) continue; vole++; const u=entreE(T,t0,t0+.55), x=mel(MG[0]+8,XS[j],u), y=mel(MG[1]+92,YS[0],u)-Math.sin(PI*u)*260;
         galetCS(c,x,y,{s:mel(.42,SI,u),ombre:u>=1,l:lumGF(T,tGal0,tGal0+1)}); }
       seauCS(c,...MG,lumGF(T,tPose-.1,tGal0+.8),3-vole);
-      /* le doigt de Ti Margo : il vient de la gauche et suit le tracé de l'étoile */
+      /* Ti Margo lève le doigt ; une traînée d'étincelles va de son doigt au tracé de l'étoile */
       const tr=entreE(T,tDess,tEt0+.35), en=1-passe(T,tDess-.8,tDess-.1), so=passe(T,tEt0+.45,tEt0+1.1);
       if(T>tDess-.8&&so<1){ const ep=k=>{ const a=-PI/2+(k%10)*PI/5, rr=k%2?ETR*.44:ETR; return [XS[0]+SI*Math.cos(a)*rr,YS[0]+SI*(Math.sin(a)*rr+ETR*.06)]; };
-        const v=Math.min(tr,.9999)*10, k=Math.floor(v), [ax,ay]=ep(k), [bx,by]=ep(k+1); doigtGF(c,mel(ax,bx,v-k)-520*(en+so),mel(ay,by,v-k),1.1,PI,{qui:'margo'}); } if(T>tOh-.2) crabeCS(c,cr.x,cr.y,{s:CRS,pas:cr.pas,leve:1,T,l:lumGF(T,tCrabe0,tCrabe0+1)}); return; }
+        const v=Math.min(tr,.9999)*10, k=Math.floor(v), [ax,ay]=ep(k), [bx,by]=ep(k+1); const px=mel(ax,bx,v-k), py=mel(ay,by,v-k), al=(1-en)*(1-so); c.save(); c.globalAlpha=al;
+          /* la traînée d'étincelles : de son doigt levé jusqu'à la pointe du tracé ; c'est lui qui dessine */
+          for(let i=0;i<14;i++){ const w=((i/14)+T*1.6)%1, x=mel(HMG[0],px,w), y=mel(HMG[1],py,w)-Math.sin(PI*w)*120, rr=5+7*Math.sin(PI*w); c.fillStyle=i%2?'#ffe066':'#fab005'; c.shadowColor='#ffd43b'; c.shadowBlur=14; c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); }
+          c.shadowBlur=24; c.fillStyle='#fff3bf'; c.beginPath(); c.arc(px,py,13,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(px,py,7,0,7); c.fill(); c.restore(); } if(T>tOh-.2) crabeCS(c,cr.x,cr.y,{s:CRS,pas:cr.pas,leve:1,T,l:lumGF(T,tCrabe0,tCrabe0+1)}); return; }
     const enR=T>=r, rev=T>=tLeve;
     sillonCS(c,SILLON);
     if(enR){ for(let i=0;i<3;i++) cadreCS(c,i,(i===0?lumGF(T,tDeuxG-.1,1e9,.4):i===2?lumGF(T,tRec,1e9,.4):lumGF(T,tLa+.1,1e9,.4))*.9); }
@@ -157,6 +160,6 @@ FILMS['motif-cache']=function(outils){
   miniShortGS(outils,q-.3,`Sous le crabe${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><defs><linearGradient id="sableCS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b47a"/><stop offset="1" stop-color="#efd6a4"/></linearGradient><clipPath id="cadreCS"><rect width="1000" height="560" rx="40"/></clipPath></defs><g clip-path="url(#cadreCS)"><rect width="1000" height="560" fill="url(#sableCS)"/>${cm.svg()}</g></svg>`);
   return { clips,FIN,titre:'Le crabe sur la frise',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
     jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,
-      geste:(P,T,g)=>{ if(window.MINI) return false; if(T<q){ mainGaucheCS(P,...MG,GRAND); return false; }
+      geste:(P,T,g)=>{ if(window.MINI) return false; if(T<q){ mainGaucheCS(P,...MG,GRAND); if(T>=tDess-.3&&T<tEt0+1.1){ g.montre(); return true; } return false; }
         if(T>=tAllez-.1&&T<f){ g.montre(); return true; } return false; }}) };
 };
