@@ -13,7 +13,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   /* constantes lues par le décor : AVANT kitPSv */
   const BR=800, SP=1.2;                                   /* le dessus de la branche ; la taille du perroquet */
   const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[915,1300,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle), à droite dans l'herbe */
-  const XM=240;                                           /* Ti Margo, en bas à gauche */
+  const XM=230;                                           /* Ti Margo, en bas à gauche */
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tRegarde=m0('regarde'), tPerroquet=m0('perroquet'), tPlumes=m0('plumes'), tCouleurs=m0('couleurs'), tC=[m0('rouge'),m0('bleu'),m0('jaune')];
   const mq=m('01-question'), tToi=mq('toi'), tCherche=mq('cherche'), tBleueQ=mq('bleue',1), tOu=mq('ou'), tMontre=mq('montre');
@@ -47,7 +47,7 @@ FILMS['couleur-reconnaitre']=function(outils){
 
   /* ---------- le perroquet : (x, y) = ses pattes ; phi = il se penche ; tete = il penche la tête ; aile 0 repliée → 1 battante ;
      queue = l'angle de la queue (0 pendante) ; kR, kB, kJ = la couleur dite grandit ; lR, lB, lJ = sa lueur ; bec = la plume tenue ---------- */
-  function perroquet(c,x,y,{phi=0,tete=0,aile=0,queue=0,kR=1,kB=1,kJ=1,lR=0,lB=0,lJ=0,T=0,bec=null,lBec=0}={}){
+  function perroquet(c,x,y,{phi=0,tete=0,aile=0,queue=0,kR=1,kB=1,kJ=1,lR=0,lB=0,lJ=0,T=0,bec=null,lBec=0,haut=0}={}){
     c.save(); c.translate(x,y); c.rotate(phi); c.scale(SP,SP); c.lineJoin='round'; c.lineCap='round';
     const zoomA=(k,cx,cy,f)=>{ c.save(); c.translate(cx,cy); c.scale(k,k); c.translate(-cx,-cy); f(); c.restore(); };
     const QB=[-12,-70];
@@ -69,7 +69,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       if(bec!==null) plume(c,150+LPL/SP*.42*Math.cos(bec),-318+LPL/SP*.42*Math.sin(bec),bec,'bleue',{L:LPL/SP,l:lBec});
       c.restore(); });
     /* l'aile bleue : repliée sur le flanc, ou qui bat */
-    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)); c.save(); c.translate(-22,-262); c.rotate(rw);
+    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)), rw2=rw+(2.95+.22*Math.sin(T*18)-rw)*haut;   /* haut : l'aile bat levée, loin de Ti Margo */ c.save(); c.translate(-22,-262); c.rotate(rw2);
       if(lB>0) haloPS(c,cc=>{ cc.moveTo(-40,10); cc.quadraticCurveTo(-60,120,-6,232); cc.quadraticCurveTo(50,130,44,8); cc.quadraticCurveTo(0,-14,-40,10); cc.closePath(); },lB,{ep:24});
       c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=5; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(-28+k*24,60); c.quadraticCurveTo(-24+k*20,140,-10+k*12,200-k*20); c.stroke(); } c.restore(); });
@@ -92,9 +92,10 @@ FILMS['couleur-reconnaitre']=function(outils){
     if(T<r||T<V0[0]) return base;
     if(T<V0[1]){ const u=douxE(entreE(T,V0[0],V0[1])), [x,y]=lerp(PERCHE,LEVE,u); return {...base,x,y,aile:1}; }
     if(T<V1[1]){ const u=douxE(entreE(T,V1[0],V1[1])), [x,y]=lerp(LEVE,VOL,u), ph=PHI*douxE(Math.min(1,u*1.4));
-      return {x:x+40*Math.sin(Math.PI*u),y,phi:ph,tete:TETE*douxE(Math.max(0,(u-.3)/.7)),aile:1,queue:KQ*ph,tient:false,w:PB[2]}; }
-    if(T<PE[2]) return {x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PHI,tete:TETE,aile:1,queue:KQ*PHI,tient:T>=PE[1],w:PB[2]};
-    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), [x,y]=lerp(VOL,PERCHE,u); return {x:x-60*Math.sin(Math.PI*u),y,phi:PHI*(1-u),tete:TETE*(1-u),aile:u<.9?1:0,queue:KQ*PHI*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
+      return {haut:1,x:x+40*Math.sin(Math.PI*u),y,phi:ph,tete:TETE*douxE(Math.max(0,(u-.3)/.7)),aile:1,queue:KQ*ph,tient:false,w:PB[2]}; }
+    if(T<PE[2]) return {haut:1,x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PHI,tete:TETE,aile:1,queue:KQ*PHI,tient:T>=PE[1],w:PB[2]};
+    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), x=VOL[0]+(PERCHE[0]-VOL[0])*douxE(Math.max(0,(u-.45)/.55)), y=VOL[1]+(PERCHE[1]-VOL[1])*douxE(Math.min(1,u/.7));   /* il remonte d'abord tout droit, loin de Ti Margo, puis rentre vers la branche */
+      return {haut:u<.75?1:Math.max(0,(.95-u)/.2),x,y,phi:PHI*(1-u),tete:TETE*(1-u),aile:u<.9?1:0,queue:KQ*PHI*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
     return {...base,tient:true}; }
 
   /* les deux plumes tombent pendant la pause, avant la question */
@@ -115,7 +116,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     const tete=T>=tCherche-.2&&T<r?.22*Math.sin((T-tCherche)*1.6)*douxE(entreE(T,tCherche-.2,tCherche+.4)):(T>=r&&T<r+1?.22*Math.sin((T-tCherche)*1.6)*(1-entreE(T,r,r+1)):0);
     const k=t=>1+.18*Math.sin(Math.PI*entreE(T,t-.15,t+.55)), lu=t=>luPS(T,t-.15,t+1.1);
     const aileA=T<r?.5*Math.max(0,Math.sin(Math.PI*entreE(T,tPlumes-.2,tCouleurs+.6))):0;
-    perroquet(dev,p.x,p.y,{phi:p.phi,tete:tete+p.tete,aile:Math.max(p.aile,aileA),queue:p.queue,T,
+    perroquet(dev,p.x,p.y,{phi:p.phi,tete:tete+p.tete,aile:Math.max(p.aile,aileA),haut:p.haut||0,queue:p.queue,T,
       kR:k(tC[0]),kB:k(tC[1]),kJ:k(tC[2]),lR:luPS(T,tC[0]-.15,tC[1]-.35,.25),lB:luPS(T,tC[1]-.15,tC[2]-.35,.25),lJ:luPS(T,tC[2]-.15,tC[2]+.9,.3),
       bec:p.tient?p.w-p.phi-tete-p.tete:null,lBec:R?luPS(T,tPlumeR-.25)*.8:0});
     K.nuit(T); }
