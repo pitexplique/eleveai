@@ -50,7 +50,7 @@ FILMS['contenance-ranger']=function(outils){
      (x, y) = ses pattes ; dir = -1 tourné vers la gauche ; vol 0 → 1 : ailes ouvertes qui battent ; boit 0 → 1 : il se penche (corps au plus
      de 29°, jamais tête en bas) et baisse la tête au bout de son cou ; renvoie le bout du bec à l'écran */
   function merlePM(c,x,y,s,{dir=-1,vol=0,T=0,boit=0}={}){ const be=.5*boit, co=Math.cos(be), si=Math.sin(be), R=([u,v])=>[u*co-v*si,u*si+v*co];
-    const dip=[10*boit,92*boit]   /* au plus bas, le bec touche l'eau du pot jaune */, H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66]));
+    const dip=[10*boit,80*boit]   /* au plus bas, le bec touche l'eau du pot jaune */, H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66]));
     c.save(); c.translate(x,y); c.scale(s*dir,s); c.lineJoin='round'; c.lineCap='round';
     if(vol<.5){ c.strokeStyle='#f59f00'; c.lineWidth=4; for(const u of [-6,6]){ c.beginPath(); c.moveTo(u,-14); c.lineTo(u,0); c.moveTo(u,0); c.lineTo(u+8,0); c.stroke(); } }
     c.save(); c.rotate(be);
