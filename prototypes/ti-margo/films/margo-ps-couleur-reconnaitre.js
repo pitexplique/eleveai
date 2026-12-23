@@ -13,7 +13,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   /* constantes lues par le décor : AVANT kitPSv */
   const BR=800, SP=1.2;                                   /* le dessus de la branche ; la taille du perroquet */
   const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[935,1300,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle), à droite dans l'herbe */
-  const XM=270;                                           /* Ti Margo, en bas à gauche */
+  const XM=250;                                           /* Ti Margo, en bas à gauche */
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tRegarde=m0('regarde'), tPerroquet=m0('perroquet'), tPlumes=m0('plumes'), tCouleurs=m0('couleurs'), tC=[m0('rouge'),m0('bleu'),m0('jaune')];
   const mq=m('01-question'), tToi=mq('toi'), tCherche=mq('cherche'), tBleueQ=mq('bleue',1), tOu=mq('ou'), tMontre=mq('montre');
@@ -78,7 +78,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   /* ---------- le vol de la réponse ---------- */
   /* il quitte d'abord la branche (il monte, tout droit), puis il descend en se penchant un peu et baisse la tête vers la plume ;
      il la prend par le tuyau, le bec vers le bas : la plume part devant, sous sa tête, loin de son œil, puis elle pend ; la queue suit le corps */
-  const PHI=.45, TETE=1.25, KQ=-1.33;
+  const PHI=.3, TETE=1.4, KQ=-1.33;
   const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
   const becLoc=(()=>{ const h=rot([140,-43],TETE); return rot([10+h[0],-275+h[1]],PHI).map(v=>v*SP); })();   /* la pointe du bec, tête baissée, corps penché */
   const PRISE=[PB[0]-.42*LPL*Math.cos(PB[2]),PB[1]-.42*LPL*Math.sin(PB[2])];   /* le tuyau de la plume, que le bec attrape */
