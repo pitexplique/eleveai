@@ -228,12 +228,12 @@ FILMS['duree']=function(outils){
     const post=(x,y,a,g)=>[x+Math.cos(a)*g*XP(H),y+Math.sin(a)*g*XP(H)];
     const lach=passe(T,tTourne2+.75,tTourne2+1.15), reprend=passe(T,tCouche-.45,tCouche-.05)*(1-passe(T,tCouche+.65,tCouche+1.05));
     const RG=[1110-96,1010-262], RD=[1110+98,1010-264];
-    const hG=post(G.x,G.y,G.a,1), hD=post(S2X[1],S2Y-H/2,aD,-1), kG=Math.max(1-lach,reprend);
+    const lG=55*Math.sin(PI*passe(T,tTourne2,tTourne2+.7)), lD=55*Math.sin(aD), hG=post(G.x,G.y-lG,G.a,T>=tCouche-.5?-1:1), hD=post(S2X[1],S2Y-H/2-lD,aD,-1), kG=Math.max(1-lach,reprend);
     const mains=[[mel(RG[0],hG[0],kG),mel(RG[1],hG[1],kG)],[mel(RD[0],hD[0],1-lach),mel(RD[1],hD[1],1-lach)]];
     const lPeu=lumGF(T,tPeu-.15,tBros2-.4,.3), lTout=lumGF(T,tTout2-.1,s2+DUR['02-comparer']+.6,.3), lLong=lumGF(T,tLong2-.2);
     leilaDU(c,1110,1010,1.02,T,{mains,rit:lumGF(T,tFini2,tPeu+.6),derriere:()=>{ meubleDU(c,700,1490,S2Y,1000);
-      sablierDU(c,G.x,G.y-55*Math.sin(PI*passe(T,tTourne2,tTourne2+.7)),H,{a:G.a,q:qGauche(T),filet:T>=tFlux2-.05&&T<tStop?1:0,T,lumH:lPeu});
-      sablierDU(c,S2X[1],S2Y-H/2-55*Math.sin(aD),H,{a:aD,q:qFlux2(T),filet:T>=tFlux2-.05&&T<tVide2?1:0,T,lumH:lTout,lueur:lLong}); }}); }
+      sablierDU(c,G.x,G.y-lG,H,{a:G.a,q:qGauche(T),filet:T>=tFlux2-.05&&T<tStop?1:0,T,lumH:lPeu});
+      sablierDU(c,S2X[1],S2Y-H/2-lD,H,{a:aD,q:qFlux2(T),filet:T>=tFlux2-.05&&T<tVide2?1:0,T,lumH:lTout,lueur:lLong}); }}); }
   /* le mouchoir (main droite) : au repos, puis au bout du nez */
   const MOUCHE=[[tMouche-.3,0],[tMouche+.15,1],[tCest2-.1,1],[tCest2+.4,0]];
   function mainMouchoir(P,T,cfg){ const u=kf(T,MOUCHE)[0], [nx,ny]=ecran(tete,NEZ), rx=cfg.x+.9*.9*cfg.ech*Math.cos(cfg.ry), ry=cfg.sol-2.05*.9*cfg.ech;
