@@ -12,8 +12,8 @@ FILMS['couleur-reconnaitre']=function(outils){
   const DUR={'00-accroche':9.955,'01-question':10.169,'01b-reponse':11.209,'02-fin':3.484};
   /* constantes lues par le décor : AVANT kitPSv */
   const BR=800, SP=1.2;                                   /* le dessus de la branche ; la taille du perroquet */
-  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[760,1250,Math.PI-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle : le tuyau à droite) */
-  const XM=300;                                           /* Ti Margo, en bas à gauche */
+  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[935,1300,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle), à droite dans l'herbe */
+  const XM=270;                                           /* Ti Margo, en bas à gauche */
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tRegarde=m0('regarde'), tPerroquet=m0('perroquet'), tPlumes=m0('plumes'), tCouleurs=m0('couleurs'), tC=[m0('rouge'),m0('bleu'),m0('jaune')];
   const mq=m('01-question'), tToi=mq('toi'), tCherche=mq('cherche'), tBleueQ=mq('bleue',1), tOu=mq('ou'), tMontre=mq('montre');
@@ -77,8 +77,8 @@ FILMS['couleur-reconnaitre']=function(outils){
 
   /* ---------- le vol de la réponse ---------- */
   /* il quitte d'abord la branche (il monte, tout droit), puis il descend en se penchant un peu et baisse la tête vers la plume ;
-     il la prend par le tuyau : elle pend SOUS son bec, loin de son œil ; la queue suit le corps */
-  const PHI=.6, TETE=1.1;
+     il la prend par le tuyau, le bec vers le bas : la plume part devant, sous sa tête, loin de son œil, puis elle pend ; la queue suit le corps */
+  const PHI=.45, TETE=1.25, KQ=-1.33;
   const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
   const becLoc=(()=>{ const h=rot([140,-43],TETE); return rot([10+h[0],-275+h[1]],PHI).map(v=>v*SP); })();   /* la pointe du bec, tête baissée, corps penché */
   const PRISE=[PB[0]-.42*LPL*Math.cos(PB[2]),PB[1]-.42*LPL*Math.sin(PB[2])];   /* le tuyau de la plume, que le bec attrape */
@@ -92,9 +92,9 @@ FILMS['couleur-reconnaitre']=function(outils){
     if(T<r||T<V0[0]) return base;
     if(T<V0[1]){ const u=douxE(entreE(T,V0[0],V0[1])), [x,y]=lerp(PERCHE,LEVE,u); return {...base,x,y,aile:1}; }
     if(T<V1[1]){ const u=douxE(entreE(T,V1[0],V1[1])), [x,y]=lerp(LEVE,VOL,u), ph=PHI*douxE(Math.min(1,u*1.4));
-      return {x:x+40*Math.sin(Math.PI*u),y,phi:ph,tete:TETE*douxE(Math.max(0,(u-.3)/.7)),aile:1,queue:-.8*ph,tient:false,w:PB[2]}; }
-    if(T<PE[2]) return {x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PHI,tete:TETE,aile:1,queue:-.8*PHI,tient:T>=PE[1],w:PB[2]};
-    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), [x,y]=lerp(VOL,PERCHE,u); return {x:x-60*Math.sin(Math.PI*u),y,phi:PHI*(1-u),tete:TETE*(1-u),aile:u<.9?1:0,queue:-.8*PHI*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
+      return {x:x+40*Math.sin(Math.PI*u),y,phi:ph,tete:TETE*douxE(Math.max(0,(u-.3)/.7)),aile:1,queue:KQ*ph,tient:false,w:PB[2]}; }
+    if(T<PE[2]) return {x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PHI,tete:TETE,aile:1,queue:KQ*PHI,tient:T>=PE[1],w:PB[2]};
+    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), [x,y]=lerp(VOL,PERCHE,u); return {x:x-60*Math.sin(Math.PI*u),y,phi:PHI*(1-u),tete:TETE*(1-u),aile:u<.9?1:0,queue:KQ*PHI*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
     return {...base,tient:true}; }
 
   /* les deux plumes tombent pendant la pause, avant la question */
