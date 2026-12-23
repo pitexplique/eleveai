@@ -232,7 +232,7 @@ FILMS['bande-20']=function(outils){
     lolaB(c,{...o,tenu}); cartes(c,T,enR); }
 
   /* ---------- Q2 : trois grands sièges A rouge 9, B bleu 20, C vert 19 ; Ti Margo à gauche avec son billet ; Lola à droite ---------- */
-  const R2={xs:[540,765,990],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1200,y:1056,s:.95};   /* Lola entre l'accoudoir du siège vert et la carte, à 40 px de l'un et 20 px de l'autre */
+  const R2={xs:[555,760,965],yb:880,w:180,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1175,y:1056,s:.92};   /* Lola entre l'accoudoir du siège vert et la carte, à 30 px au moins de l'un et de l'autre */
   const ANC2=R2.xs.map((x,i)=>{ const yt=G2[i].yt, h=R2.yb-yt; return {type:'rectangle',x,y:yt+h/2,t:R2.w,r:R2.w/h}; });
   const TMq={x:250,sol:1060,ech:125,ry:.22}, BIL=[95,880];
   /* le billet de Ti Margo (rose, bords crantés) ; « 19 » à son mot */
