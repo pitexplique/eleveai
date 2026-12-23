@@ -108,14 +108,14 @@ FILMS['solide-empreinte']=function(outils){
     /* des coquillages */ for(const [x,y,a] of [[90,980,.3],[1010,1010,-.4],[960,620,.2],[120,1860,0]]){ c.save(); c.translate(x,y); c.rotate(a); forme(c,'#ffe3e3','#c2255c',3,d=>{ d.moveTo(-18,8); d.quadraticCurveTo(-20,-16,0,-20); d.quadraticCurveTo(20,-16,18,8); d.closePath(); }); c.strokeStyle='#c2255c'; c.lineWidth=2; for(const u of [-9,0,9]){ c.beginPath(); c.moveTo(0,8); c.lineTo(u,-16); c.stroke(); } c.restore(); } },true);
 
   /* ---------- les places : la même plage avant et après la question ---------- */
-  const GRAND={x:795,sol:1780,ech:205,ry:-.08}, PETIT={x:176,sol:1650,ech:150,ry:.14};
+  const GRAND={x:820,sol:1780,ech:205,ry:-.08}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const RC=78, HTC=180, TCU=150, RB=62;
   const D=[532,1611];        /* au début : le disque de la boîte de conserve (sous sa main) */
   const C=[470,1300];        /* dans la réponse : le carré du cube (sous sa main) */
   const BAL=[205,1690], BAL2=[85,1720], PCREUX=24;
   const CUBE0=[230,1190];    /* au début, le cube attend à gauche */
   const CONS2=[370,1800];   /* dans la réponse : le disque reste à sa place (D) ; la boîte de conserve est posée debout juste à côté, en bas */
-  const CUBE2=[645,1455];    /* le cube posé à droite du carré, entre le carré et le disque, près de Ti Margo */
+  const CUBE2=[660,1465];    /* le cube posé à droite du carré, entre le carré et le disque, près de Ti Margo */
   /* la main gauche de Ti Margo tient le dessus de l'objet (son milieu) */
   const dessusCyl=(gx,gy,z)=>{ const [bx,by]=base(gx,gy,z), H=KV*HTC; return [bx+KA*H,by-H]; };
   const dessusCube=(gx,gy,z)=>{ const [bx,by]=base(gx,gy,z), H=KV*TCU; return [bx+KA*H,by-H]; };
@@ -179,8 +179,8 @@ FILMS['solide-empreinte']=function(outils){
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, mo=Math.max(0,1-4*t,1-4*(d-t)); /* la main qui monte ou descend passe plus loin de la tête */
-    P.md.x+=.16+.06*mo; P.md.y+=.45; P.cd.x+=.08+.03*mo; P.tourneD*=.28; } };
+  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, mo=Math.max(0,1-4*t,1-4*(d-t)); /* coucou à hauteur de la joue, à côté de la tête (là où la tête est étroite) ; la main qui monte ou descend passe plus loin */
+    P.md.x+=.12+.04*mo; P.md.y-=.1; P.cd.x+=.02; P.tourneD*=.28; } };
   /* la miniature : le pouce levé, bras écarté, loin de la joue */
   const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
