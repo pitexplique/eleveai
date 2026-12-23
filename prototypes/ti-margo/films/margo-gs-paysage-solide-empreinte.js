@@ -189,10 +189,10 @@ FILMS['solide-empreinte']=function(outils){
   const FEN=[1330,70,490,490];
   const MUR=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,YF); g.addColorStop(0,'#f8edd6'); g.addColorStop(1,'#ecdab6'); c.fillStyle=g; c.fillRect(0,0,1920,YF+20);
     c.fillStyle='rgba(190,150,90,.16)'; for(let x=0;x<1920;x+=120) c.fillRect(x,0,6,YF);
-    /* l'étagère des rouleaux de tissu, à gauche */ for(const y of [236,452]){ forme(c,'#a0673a','#5c3317',5,boite(40,y,620,20,4)); for(const x of [200,640]) forme(c,'#8b5a2b','#5c3317',4,d=>{ d.moveTo(x-8,y+20); d.lineTo(x+8,y+20); d.lineTo(x,y+44); d.closePath(); }); }
+    /* l'étagère des rouleaux de tissu, à gauche */ for(const y of [236,420]){   /* (23/12) étagère basse 32 px plus haut : les doigts du coucou passent loin dessous */  forme(c,'#a0673a','#5c3317',5,boite(40,y,620,20,4)); for(const x of [640]) forme(c,'#8b5a2b','#5c3317',4,d=>{ d.moveTo(x-8,y+20); d.lineTo(x+8,y+20); d.lineTo(x,y+44); d.closePath(); }); }
     const rouleau=(x,y,r,k,k2)=>{ forme(c,k,'#343a40',4,ell(x,y-r,r)); c.strokeStyle=k2; c.lineWidth=5; c.beginPath(); for(let i=0;i<=40;i++){ const a=i*.5, q=r*.85*(1-i/44); c.lineTo(x+Math.cos(a)*q,y-r+Math.sin(a)*q); } c.stroke(); forme(c,'#c8924f','#5c3317',3,ell(x,y-r,r*.18)); };
     [[110,52,'#f03e3e','#ffc9c9'],[220,46,'#ffd43b','#fff3bf'],[322,50,'#40c057','#d3f9d8'],[430,48,'#9775fa','#e5dbff'],[540,54,'#ff922b','#ffe8cc']].forEach(([x,r,k,k2])=>rouleau(x,236,r,k,k2));
-    [[120,48,'#ff8fc0','#ffdeeb'],[228,54,'#20c997','#c3fae8'],[340,46,'#f59f00','#fff3bf'],[446,52,'#e64980','#ffdeeb'],[556,46,'#74c0fc','#e7f5ff']].forEach(([x,r,k,k2])=>rouleau(x,452,r,k,k2));
+    [[120,48,'#ff8fc0','#ffdeeb'],[228,54,'#20c997','#c3fae8'],[340,46,'#f59f00','#fff3bf'],[446,52,'#e64980','#ffdeeb'],[556,46,'#74c0fc','#e7f5ff']].forEach(([x,r,k,k2])=>rouleau(x,420,r,k,k2));
     /* la fenêtre, à droite */ const [fx,fy,fw,fh]=FEN; forme(c,'#8b5a2b','#5c3317',6,boite(fx,fy,fw,fh,12)); g=c.createLinearGradient(0,fy,0,fy+fh); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); forme(c,g,null,0,boite(fx+18,fy+18,fw-36,fh-36,6));
     forme(c,'rgba(255,255,255,.95)',null,0,ell(fx+150,fy+110,52,24)); forme(c,'rgba(255,255,255,.95)',null,0,ell(fx+200,fy+96,44,26)); forme(c,'rgba(255,255,255,.9)',null,0,ell(fx+360,fy+150,40,18));
     forme(c,'#8ce99a',null,0,d=>{ d.moveTo(fx+18,fy+fh-18); d.quadraticCurveTo(fx+200,fy+fh-110,fx+fw-18,fy+fh-60); d.lineTo(fx+fw-18,fy+fh-18); d.closePath(); });
