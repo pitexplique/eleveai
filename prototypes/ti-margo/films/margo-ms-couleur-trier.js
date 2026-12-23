@@ -5,7 +5,7 @@
    Fin « C'est fini. À bientôt ! ». */
 FILMS['couleur-trier']=function(outils){
   const COUL={vert:['#40c057','#1e6b30'],rouge:['#e03131','#9b1c1c']};
-  const SOU=[540,560], PL=[255,445,645], SLOT=870, CX=[190,540,890], CY=1020, NEN=[150,470], RC=115, SB=85/115;
+  const SOU=[540,560], PL=[232,450,645], SLOT=870, CX=[190,540,890], CY=1020, NEN=[150,470], RC=115, SB=85/115;
   const DUR={'00-accroche':13.688,'01-question':9.659,'01b-reponse':12.213,'02-fin':3.484};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tMare=m0('mare'), tGren=m0('grenouille'), tFeu=m0('feuille'), tPom=m0('pomme'), tEns=m0('ensemble'), tPourq=m0('pourquoi'), tVertes=m0('vertes');
@@ -73,8 +73,8 @@ FILMS['couleur-trier']=function(outils){
 
   /* ---------- où est chacun ---------- */
   const YS=SOU[1]+10;   /* le bas des objets posés sur la souche */
-  function posGren(T){ const u1=entreE(T,tGren-.45,tGren+.15); if(T<r){ if(u1<=0) return [NEN[0],NEN[1]+8,.9,0]; const [x,y]=volMA([NEN[0],NEN[1]+8],[PL[0],YS],u1,170); return [x,y,.9+.3*douxE(u1),u1<1?1:0]; }
-    const u2=entreE(T,tElles+.3,tElles+1.1), top=YS-2*SB*RC+4; if(u2<=0) return [PL[0],YS,1.2,0]; const [x,y]=volMA([PL[0],YS],[SLOT,top],u2,190); return [x,y,1.2,u2<1?1:0]; }
+  function posGren(T){ const u1=entreE(T,tGren-.45,tGren+.15); if(T<r){ if(u1<=0) return [NEN[0],NEN[1]+8,.9,0]; const [x,y]=volMA([NEN[0],NEN[1]+8],[PL[0],YS],u1,170); return [x,y,.9+.2*douxE(u1),u1<1?1:0]; }
+    const u2=entreE(T,tElles+.3,tElles+1.1), top=YS-2*SB*RC+4; if(u2<=0) return [PL[0],YS,1.1,0]; const [x,y]=volMA([PL[0],YS],[SLOT,top],u2,290); return [x,y,1.1,u2<1?1:0]; }   /* saut haut : elle passe au-dessus de la feuille et de la pomme sans les toucher */
   function posBallon(T){ const u=T>=r?entreE(T,tVa-.4,tElles+.2):0; if(u<=0) return [CX[2],CY,1]; const [x,y]=volMA([CX[2],CY],[SLOT,YS],u,170); return [x,y,1+(SB-1)*douxE(u)]; }
 
   function dessiner(T){ K.debut(); const R=T>=r, Q=T>=q;
