@@ -208,7 +208,7 @@ FILMS['solide-roule']=function(){
     { const u=R?entreE(T,T_R.cales,T_R.cales+.7):0; if(ap(2)>.99) cale44(fond,2.5,SQ+80,u); if(ap(1)>.99) cale44(fond,1.5,SQ+64,u); if(ap(0)>.99) cale44(fond,.5,SQ+110,u); }
     K.nuit(T); }
 
-  miniMS(q+9.5,'Qu\'est-ce qui <span style="color:#e8590c">roule</span> ?',{x:700,w:1000,y:14,fs:92,bas:16,px:760,pw:900});
+  miniMS(q+9.5,'Qu\'est-ce qui <span style="color:#e8590c">roule</span> ?',{x:700,w:1000,y:14,fs:92,bas:16,px:700,pw:1060});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.taille=.88; scene.x=X_MS(225); scene.y=H_MS(LEVE); scene.ySol=scene.y; scene.ry=.18; dessiner(T);
       const tient=(o,fin)=>T>=o.vient+.2&&T<fin;
