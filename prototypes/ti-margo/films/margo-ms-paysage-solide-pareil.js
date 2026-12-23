@@ -104,7 +104,8 @@ FILMS['solide-pareil']=function(){
   /* un cylindre debout : 'boite' (boîte de conserve : métal, étiquette bleue à l'épi de maïs) ou 'bougie' (cire rose, mèche, flamme) ; (x, yb) = le milieu du bas ;
      haut, bas, cote (0 → 1) : le haut, le bas, le côté brillent ; flamme = la taille de la flamme (bougie) */
   function cyl45(c,x,yb,w,h,sorte,{l=0,z=1,haut=0,bas=0,cote=0,flamme=1,T=0}={}){ if(z<=0) return; const k=Math.min(1.12,z), rx=w/2, ry=w*.18, bg=sorte==='bougie';
-    if(l>0) lueurMS(c,x,yb-(h*.5+(bg?34:0))*k,(rx+44)*k,(h*.5+(bg?92:70))*k,l);
+    const fh=bg&&flamme>0;   /* halo agrandi vers la flamme seulement quand elle brûle : avant, même halo que la boîte */
+    if(l>0) lueurMS(c,x,yb-(h*.5+(fh?34:0))*k,(rx+44)*k,(h*.5+(fh?92:70))*k,l);
     c.save(); c.globalAlpha*=Math.min(1,z); c.translate(x,yb); c.scale(k,k); c.lineJoin='round'; c.lineCap='round';
     const tr=bg?'#a61e4d':'#495057';
     const cote_=()=>{ c.beginPath(); c.moveTo(-rx,-h); c.lineTo(-rx,0); c.ellipse(0,0,rx,ry,0,PI,0,true); c.lineTo(rx,-h); c.ellipse(0,-h,rx,ry,0,0,PI,false); c.closePath(); };
