@@ -154,11 +154,11 @@ FILMS['solide-empreinte']=function(outils){
       for(const [u,v] of [[22,-318],[28,-323],[30,-315]]) forme(c,'rgba(176,86,40,.55)',null,0,ell(g*u,v,2.2)); }
     forme(c,'#e0a37f',null,0,ell(0,-324,5,4)); forme(c,'#fff','#8a3020',3,d=>{ d.moveTo(-15,-311); d.quadraticCurveTo(0,-296,15,-311); d.closePath(); });
     c.restore(); }
-  /* un bras : de l'épaule S à la main M (pixels). La longueur s'adapte (le bras vient vers nous quand il est court) ; le coude part vers l'extérieur
+  /* un bras : de l'épaule S à la main M (pixels). La longueur s'adapte (le bras vient vers nous quand il est court) ; le coude pend sous l'épaule, plutôt vers l'extérieur
      (g = +1 son bras droit, à droite de l'écran), jamais devant le visage V. */
   function brasSE(c,S,M,g,V){ const dx=M[0]-S[0], dy=M[1]-S[1], D=Math.max(1,Math.hypot(dx,dy)), L=Math.max(.56*D,52*JS), mx=(S[0]+M[0])/2, my=(S[1]+M[1])/2, e=Math.sqrt(Math.max(0,L*L-D*D/4)), px=-dy/D, py=dx/D;
     const Es=[[mx+px*e,my+py*e],[mx-px*e,my-py*e]], rV=50*JS+14;
-    const note=E=>{ let n=g*(E[0]-S[0])<0?300:0; for(const [A,B] of [[S,E],[E,M]]) for(let k=0;k<=10;k++){ const x=mel(A[0],B[0],k/10), y=mel(A[1],B[1],k/10); if(Math.hypot(x-V[0],y-V[1])<rV) n+=1000; } return n-E[1]*.02; };
+    const note=E=>{ let n=(g*(E[0]-S[0])<-30?120:0)+(E[1]<S[1]+10?400:0); for(const [A,B] of [[S,E],[E,M]]) for(let k=0;k<=10;k++){ const x=mel(A[0],B[0],k/10), y=mel(A[1],B[1],k/10); if(Math.hypot(x-V[0],y-V[1])<rV) n+=1000; } return n-E[1]*.02; };
     const E=Es.sort((a,b)=>note(a)-note(b))[0];
     c.save(); c.lineCap='round'; c.lineJoin='round'; for(const [k,w] of [[CHEMB,30*JS/2*1.07],[CHEM,23*JS/2*1.07]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...S); c.lineTo(...E); c.lineTo(...M); c.stroke(); }
     forme(c,PEAU,PEAUB,3.5,ell(M[0],M[1],15*JS,14*JS)); forme(c,'rgba(255,255,255,.3)',null,0,ell(M[0]-4*JS,M[1]-3*JS,7*JS,5*JS)); c.restore(); }
