@@ -74,7 +74,9 @@ FILMS['longueur-comparer']=function(outils){
       else { const x0=120; if(T>=m1(2)){ smAFil(c,x0,x0+120*K6,470,MOI); smAFil(c,x0,x0+95*K6,540,LUI);
           etiqCraie(c,'le mien',x0+120*K6+20,410,44,MOI); etiqCraie(c,'le sien',x0+95*K6+120,540,44,LUI); }
         if(T>=m1(12)){ const u=alAp(T,m1(12),.5); c.save(); c.globalAlpha=u; c.strokeStyle=OK; c.lineWidth=7; c.strokeRect(x0+95*K6+6,445,(120-95)*K6-6,50); c.restore();
-          etiqCraie(c,'il dépasse !',600,410,52*alZ(T,m1(12)),OK); /* sur la ligne de « le mien », juste à sa gauche */ } } }
+          /* 23/12 (relecture HD) : « il dépasse ! » grossissait vers la droite et couvrait le « l » de « le mien » ; son bord droit reste maintenant à 24 px de « le mien », il grossit vers la gauche */
+          { const zt=52*alZ(T,m1(12)); c.font=`800 ${zt}px "Segoe UI"`; const wd=c.measureText('il dépasse !').width+24; c.font='800 44px "Segoe UI"'; const wm=c.measureText('le mien').width+24;
+            etiqCraie(c,'il dépasse !',x0+120*K6+20-wm/2-24-wd/2,410,zt,OK); } /* sur la ligne de « le mien », juste à sa gauche */ } } }
     if(T>=finR&&T<com){ if(T<ouf){ /* la réponse au tableau : 1,2 m = 120 cm ; 120 > 95, à l'échelle */
         rsLigne(c,T,[{s:'1,2 m',t:finR,coul:MOI},{s:'=',t:finR},{s:'120 cm',t:finR,coul:MOI}],528,90,84);
         alBarre(c,120,190,120*K5,64,{coul:MOI,txt:'120 cm',taille:44}); alBarre(c,120,290,95*K5,64,{coul:LUI,txt:'95 cm',taille:44});

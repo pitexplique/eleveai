@@ -95,7 +95,8 @@ FILMS['longueur-probleme']=function(outils){
           c.fillStyle='#2b8a3e'; c.fillRect(760,640,250,14); smACerf(c,880,500,1.05); etiqCraie(c,'à hauteur',880,250,44*alZ(T,m1(10)),JA); etiqCraie(c,'des genoux ?',880,300,44*alZ(T,m1(10)),JA); } } }
     if(T>=finR&&T<com){ if(T<ouf){ /* la réponse au tableau : 3 m = 300 cm ; 300 + 75 = 375 cm = 3,75 m, à l'échelle */
         rsLigne(c,T,[{s:'3 m',t:finR,coul:FIL},{s:'=',t:finR},{s:'300 cm',t:finR,coul:FIL}],528,80,80);
-        rsLigne(c,T,[{s:'300',t:mr(7),coul:FIL},{s:'+',t:mr(8)},{s:'75',t:mr(9),coul:BOUT},{s:'=',t:mr(10)},{s:'375 cm',t:mr(10),coul:OK}],528,200,80);
+        /* 23/12 (relecture HD) : smALigne au lieu de rsLigne, sinon « =375 cm » collé pendant que le résultat grossit */
+        smALigne(c,T,[{s:'300',t:mr(7),coul:FIL},{s:'+',t:mr(8)},{s:'75',t:mr(9),coul:BOUT},{s:'=',t:mr(10)},{s:'375 cm',t:mr(10),coul:OK}],528,200,80);
         const x0=153; alBarre(c,x0,300,300*K,64,{coul:FIL,txt:'300 cm',taille:44});
         if(T>=mr(9)) alBarre(c,x0+300*K,300,75*K,64,{coul:BOUT,txt:'75 cm',taille:36});
         if(T>=mr(10)) rsCote(c,x0,x0+375*K,398,'',{dir:1});
