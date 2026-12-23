@@ -18,7 +18,7 @@ FILMS['plein-vide']=function(outils){
   /* constantes lues par le décor : AVANT kitPSv */
   const DUNE=1460, YS=1452;                                    /* le haut de la dune ; le milieu du pied des objets posés dessus */
   const WX=820, ST={tw:170,bw:136,h:125};                      /* le seau de l'accroche (et le château) */
-  const QX=[250,830], SQ={tw:250,bw:200,h:240};                /* la question : vide à gauche, plein à droite */
+  const QX=[250,880], SQ={tw:250,bw:200,h:240};                /* la question : vide à gauche, plein à droite */
   const XA=430, XC=590, XQ=540;                                /* Ti Margo : à la pelle ; au château ; pendant la question */
   const ROUGE={co:'#e03131',tr:'#8f1717',bord:'#ff8787',dedans:'#9b1c1c',fond:'#ff8787'};
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
@@ -140,7 +140,7 @@ FILMS['plein-vide']=function(outils){
   /* le seau : on s'approche, on le soulève, on le retourne, on le pose, on le soulève (château), il penche vers nous */
   const W=[6.45,7.05];                                             /* Ti Margo va de XA à XC */
   const S0=[7.05,7.4], S1=[7.45,7.75], S2=[7.75,8.45], S3=[8.45,8.75], S4=[8.85,9.25], S5=[10.65,11.25];
-  const CB=[WX,YS-ST.h/2], CL=[830,1290], CD=[850,1177];
+  const CB=[WX,YS-ST.h/2], CL=[830,1290], CD=[885,1177];
   function seauEtat(T){ /* [cx, cy, psi, tau, sable, tas] */
     const plein=niveau(T), tas=plein>=1?1:0;
     if(T<S1[0]) return [...CB,0,0,plein,tas];
@@ -158,7 +158,7 @@ FILMS['plein-vide']=function(outils){
     const p=pelleEtat(T); if(p) return [p[0],p[1]];
     if(T>=PEL_FIN&&T<W[0]) return [HIDE[0],HIDE[1]];
     if(T>=S0[0]&&T<S0[1]) return [CB[0]+(-150)*(1-douxE(entreE(T,S0[0],S0[1]))),CB[1]+60*(1-douxE(entreE(T,S0[0],S0[1])))];
-    if(T>=S0[1]){ const s=seauEtat(T); return [s[0],s[1]]; }
+    if(T>=S0[1]){ const s=seauEtat(T), v=douxE(entreE(T,S5[0],S5[1])); return [s[0]-78*v,s[1]+6*v]; }   /* seau penché : tenu par le bord gauche, l ouverture reste visible */
     return null; }
   const ouEst=T=>T>=q?[XQ,false]:(T<W[0]?[XA,false]:(T<W[1]?[XA+(XC-XA)*entreE(T,W[0],W[1]),true]:[XC,false]));
 
@@ -199,7 +199,7 @@ FILMS['plein-vide']=function(outils){
       else if(T<r){ if(T>=K.fin('01-question')){ P.tetZ=-.13; P.paupiere=-1.1; } }
       else if(T<fin){ if(T>=tSeaula) P.tetZ=-.1; }
       else if(T>=tBye-.2) salut(T-tBye+.2,3.4);
-      P.qSway=-1.5;   /* la queue rentrée derrière lui : elle ne cache ni le seau, ni le château */
+      P.qSway=T<q?-1.5:-2.2;   /* la queue rentrée derrière lui : elle ne cache ni le seau, ni le château */
       const d=vise(T); if(d) versV(P,d[0],d[1]); } });
   f.question.rebours=12; return f;
 };
