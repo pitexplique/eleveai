@@ -111,11 +111,11 @@ FILMS['couleur-reconnaitre']=function(outils){
     const k=t=>1+.18*Math.sin(Math.PI*entreE(T,t-.15,t+.55)), lu=t=>luPS(T,t-.15,t+1.1);
     const aileA=T<r?.5*Math.max(0,Math.sin(Math.PI*entreE(T,tPlumes-.2,tCouleurs+.6))):0;
     perroquet(dev,p.x,p.y,{phi:p.phi,tete,aile:Math.max(p.aile,aileA),queue:p.queue,T,
-      kR:k(tC[0]),kB:k(tC[1]),kJ:k(tC[2]),lR:luPS(T,tC[0]-.15,tC[1]-.35,.25),lB:luPS(T,tC[1]-.15,tC[2]-.35,.25),lJ:lu(tC[2]),
+      kR:k(tC[0]),kB:k(tC[1]),kJ:k(tC[2]),lR:luPS(T,tC[0]-.15,tC[1]-.35,.25),lB:luPS(T,tC[1]-.15,tC[2]-.35,.25),lJ:luPS(T,tC[2]-.15,tC[2]+.9,.3),
       bec:p.tient?p.w-p.phi-tete:null,lBec:R?luPS(T,tPlumeR-.25)*.8:0});
     K.nuit(T); }
 
-  miniPSv(acc+9.9,'<span style="color:#e03131">Rouge</span>,<br><span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span> !',{y:1110,fs:76,x:600,w:420});
+  miniPSv(acc+9.9,'<span style="color:#e03131">Rouge</span>,<br><span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span> !',{y:1110,fs:76,x:665,w:385});
   const f=K.film({ titre:'La plume du perroquet', cuts:[],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T); placerV(XM,.15);
       if(window.MINI){ g.fier(); return; }
