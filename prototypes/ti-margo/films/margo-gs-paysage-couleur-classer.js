@@ -242,6 +242,9 @@ FILMS['couleur-classer']=function(outils){
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-235,-147); c.scale(.735,.735); MUR(c); etagereCC(c); TABLE(c);
     boiteCC(c,BR,{dedans:d=>ROUGES.forEach(([type,x,y,t])=>piece(d,{type,x,y,t},'rouge'))}); boiteCC(c,BB,{dedans:d=>BLEUS.forEach(F=>piece(d,F,'bleu'))}); c.restore(); demandeCT(c,500,300,70,1); }
   miniPaysageGS(outils,s1+.5,`Ranger par couleur${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
-  const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
+  /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras plus écarté, main moins haute, paume à plus de 40 px de la tête */
+  const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
+  const joue0=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
+  const joue=(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); };
   return { clips,FIN,titre:'Les boîtes du fabricant de jeux',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:joue };
 };
