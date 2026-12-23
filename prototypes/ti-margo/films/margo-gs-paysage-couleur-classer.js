@@ -131,7 +131,7 @@ FILMS['couleur-classer']=function(outils){
     c.strokeStyle='rgba(60,30,10,.35)'; c.lineWidth=4; for(let x=0;x<1920;x+=160){ c.beginPath(); c.moveTo(x,YC+42); c.lineTo(x,1080); c.stroke(); } },true);
 
   /* ---------- 00 et la fin : l'atelier, Ti Margo à gauche, Malik à droite ---------- */
-  const ML={x:1650,y:1140,s:1.75};
+  const ML={x:1610,y:1140,s:1.75};   /* 1610 : le coude du salut reste à 60 px du bord droit */
   const TAS={x:800,w:510,h:250}, VIDES=[{x:1170,w:220,h:200},{x:1400,w:220,h:200}];
   const PIECES0=[['rouge','carre',625,705,74,.2],['bleu','disque',715,700,80],['jaune','triangle',807,712,88,0],['vert','rectangle',905,700,100,.15],['rouge','triangle',990,712,82,.3],
     ['bleu','carre',625,800,72,-.25],['vert','disque',717,800,76],['jaune','carre',807,800,72,.4],['rouge','disque',897,800,74],['bleu','triangle',987,808,84,PI]];
