@@ -179,8 +179,8 @@ FILMS['solide-empreinte']=function(outils){
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, mo=Math.max(0,1-4*t,1-4*(d-t)); /* coucou à hauteur de la joue, à côté de la tête (là où la tête est étroite) ; la main qui monte ou descend passe plus loin */
-    P.md.x+=.12+.04*mo; P.md.y-=.1; P.cd.x+=.02; P.tourneD*=.28; } };
+  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, mo=Math.max(0,1-3*t,1-3*(d-t)); /* coucou haut, au niveau du haut de la tête (là où elle est étroite) ; la main qui monte ou descend passe plus loin */
+    P.md.x+=.13+.06*mo; P.md.y+=.6; P.cd.x+=.065; P.tourneD*=.28; } };
   /* la miniature : le pouce levé, bras écarté, loin de la joue */
   const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
