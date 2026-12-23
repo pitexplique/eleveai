@@ -189,7 +189,7 @@ FILMS['motif-intrus']=function(outils){
       for(const [k,w] of [['#a86f00',27*s],['#fcc419',20*s]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(ex,ey); c.quadraticCurveTo(kx,ky,hx,hy2); c.stroke(); }
       const an=Math.atan2(hy2-ky,hx-kx); c.save(); c.translate(hx,hy2); c.rotate(an); c.fillStyle='#4263eb'; c.strokeStyle='#1c3a9e'; c.lineWidth=3; c.beginPath(); c.roundRect(-20*s,-15*s,16*s,30*s,5); c.fill(); c.stroke(); c.restore();
       if(i===0) secateurIN(c,hx,hy2,aSec??(an-.2),ferme,s*.95);
-      c.fillStyle='#f59f00'; c.strokeStyle='#8f4d00'; c.lineWidth=4; c.beginPath(); c.arc(hx,hy2,20*s,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(hx+Math.cos(an+g*1.2)*14*s,hy2+Math.sin(an+g*1.2)*14*s,8*s,0,7); c.fill(); c.stroke(); });
+      c.fillStyle='#8d5a2b'; c.strokeStyle='#4a2a0e'; c.lineWidth=4; c.beginPath(); c.arc(hx,hy2,20*s,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(hx+Math.cos(an+g*1.2)*14*s,hy2+Math.sin(an+g*1.2)*14*s,8*s,0,7); c.fill(); c.stroke(); });
     c.restore(); }
   const CO={x:560,y:1010,s:1.55};
   function parc(c,T,{salut=0}={}){ PARC(c); const fin=T>=f; grandArbre(c,lumGF(T,tArb-.1,tArb+1.1)); plateBande(c,lumGF(T,tFle-.1,tFle+1.1)); deuxBuissons(c,lumGF(T,tBui-.1,tBui+1.3)); brouette(c);
@@ -305,7 +305,7 @@ FILMS['motif-intrus']=function(outils){
       if(j===2){ const t0=tJaiA+.15, t1=t0+.45, t2=t1+.05, t3=t2+.55; c.save(); c.beginPath(); c.rect(x,y,w,yb-y-4); c.clip(); if(T<t1) tulipeIN(c,'bleue',X5[3],yb+170*passe(T,t0,t1),{s:S5}); c.restore();
         if(T>=t2) tulipeIN(c,'jaune',X5[3],yb,{s:S5,h:passe(T,t2,t3),l:lumGF(T,t3-.1,1e9,.3)}); cadreIN(c,X5[0]-60,y+20,X5[1]+60,yb+20,lumGF(T,t3+.1,1e9,.4)*.85); cadreIN(c,X5[2]-60,y+20,X5[3]+60,yb+20,lumGF(T,t3+.3,1e9,.4)*.85); }
       c.fillStyle='#7a4b2a'; c.fillRect(X5[0]-70,yb-6,X5[3]-X5[0]+140,20);
-      if(j===0){ const ts=[0,1,2,3].map(i=>tMontreA+i*.3); doigtSuit(c,T,X5,ts,yb-26,tObjA+.6,{s:.68,cadre,d:330}); } } }
+      if(j===0){ const ts=[0,1,2,3].map(i=>tMontreA+i*.3); doigtSuit(c,T,X5,ts,yb-60,tObjA+.6,{s:.95,cadre,d:330}); } } }
 
   /* ---------- Ti Margo ---------- */
   const TMP={x:1560,sol:1010,ech:182,ry:-.05}, CACHE={x:-1500,sol:1010,ech:182,ry:0}, APP={x:246,sol:1005,ech:164,ry:.12};
