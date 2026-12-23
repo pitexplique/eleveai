@@ -58,16 +58,16 @@ FILMS['couleur-trier']=function(){
     c.fillStyle=bo; c.strokeStyle=tr; c.lineWidth=6; c.beginPath(); c.roundRect(x-203,RIM-14,406,30,15); c.fill(); c.stroke(); }
 
   /* ---------- où est chaque jouet : par terre (désordre), en vol, dans son panier ---------- */
-  const J=[{n:'camion',p:'rouge',sol:[1760,585],dx:-102,t:[tRouge1b-1.05,tRouge1b+.05]},
-    {n:'balle',p:'rouge',sol:[1450,550],dx:2,dy:-42,t:[tBal2-.35,tBal2+.6]},
+  const J=[{n:'camion',p:'rouge',sol:[1760,585],dx:-102,h:140,t:[tRouge1b-1.05,tRouge1b+.05]},
+    {n:'balle',p:'rouge',sol:[1450,550],dx:2,dy:-42,h:170,t:[tBal2-.35,tBal2+.6]},
     {n:'bateau',p:'bleu',sol:[720,597],dx:-78,t:[tBleu1b-1.05,tBleu1b+.05]},
-    {n:'chapeau',p:'rouge',sol:[980,550],dx:108,t:[tChap2-.3,tChap2+.65]},
+    {n:'chapeau',p:'rouge',sol:[980,550],dx:108,h:250,t:[tChap2-.3,tChap2+.65]},
     {n:'canard',p:'jaune',sol:[1220,590],dx:0,t:[tJaune1b-1.05,tJaune1b+.05]}];
   function etat(o,T){ const u=entreE(T,...o.t), [x0,y0]=o.sol, x1=PX[o.p]+o.dx;
     if(u<=0){ const w=luMS(T,tDes-.25,tDes+.9)*Math.sin((T-tDes)*11+o.sol[0])*.07; return {x:x0,y:y0,s:1,a:w,ou:'sol'}; }
     const y1=FOND_P+(o.dy||0);
     if(u>=1) return {x:x1,y:y1,s:SK,a:0,ou:'panier'};
-    const [x,y]=volMA([x0,y0],[x1,y1],u,330); return {x,y,s:1+(SK-1)*douxE(u),a:0,ou:u>.8?'panier':'vol'}; }
+    const [x,y]=volMA([x0,y0],[x1,y1],u,o.h||330);   /* sous la fenêtre : les jouets de droite sautent bas */ return {x,y,s:1+(SK-1)*douxE(u),a:0,ou:u>.8?'panier':'vol'}; }
   /* la lueur de chaque jouet, quand la voix le nomme */
   function lum(o,T){ let l=0;
     if(o.n==='camion') l=Math.max(luMS(T,tCam1-.3,tRouge1b+.6)*.85,luMS(T,tCam2-.3,tMemes-.4)*.85);
@@ -115,7 +115,9 @@ FILMS['couleur-trier']=function(){
 
   miniMS(r-1.5,'Je range par <span style="color:#7048e8">couleur</span> !',{x:600,w:1300,y:14,fs:96,bas:822,px:600,pw:1300});
   const f=K.film({ cuts:[q,j],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.y=0; scene.ry=.18; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T);
+      /* « je réfléchis » LOCAL : la main reste loin du visage, sous la mâchoire et vers l'extérieur */
+      g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.y=0; scene.ry=.18; dessiner(T);
       const B=balleQ(T), tient=B&&B.ou==='main';
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<ran) T<tDes-.6?g.ouvre():T<tRange0-.3?g.oups():T<tPan0-.3?g.reflechit():g.montre();
