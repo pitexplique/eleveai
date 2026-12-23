@@ -59,10 +59,10 @@ FILMS['couleur-trier']=function(){
 
   /* ---------- où est chaque jouet : par terre (désordre), en vol, dans son panier ---------- */
   const J=[{n:'camion',p:'rouge',sol:[1760,585],dx:-102,t:[tRouge1b-1.05,tRouge1b+.05]},
-    {n:'balle',p:'rouge',sol:[1500,550],dx:2,dy:-42,t:[tBal2-.35,tBal2+.6]},
+    {n:'balle',p:'rouge',sol:[1450,550],dx:2,dy:-42,t:[tBal2-.35,tBal2+.6]},
     {n:'bateau',p:'bleu',sol:[720,597],dx:-78,t:[tBleu1b-1.05,tBleu1b+.05]},
-    {n:'chapeau',p:'rouge',sol:[990,550],dx:108,t:[tChap2-.3,tChap2+.65]},
-    {n:'canard',p:'jaune',sol:[1245,590],dx:0,t:[tJaune1b-1.05,tJaune1b+.05]}];
+    {n:'chapeau',p:'rouge',sol:[980,550],dx:108,t:[tChap2-.3,tChap2+.65]},
+    {n:'canard',p:'jaune',sol:[1220,590],dx:0,t:[tJaune1b-1.05,tJaune1b+.05]}];
   function etat(o,T){ const u=entreE(T,...o.t), [x0,y0]=o.sol, x1=PX[o.p]+o.dx;
     if(u<=0){ const w=luMS(T,tDes-.25,tDes+.9)*Math.sin((T-tDes)*11+o.sol[0])*.07; return {x:x0,y:y0,s:1,a:w,ou:'sol'}; }
     const y1=FOND_P+(o.dy||0);
