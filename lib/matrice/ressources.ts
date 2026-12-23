@@ -1704,6 +1704,10 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * 23/12 (push n° 2 : GS 46, 47, 49, 50 ; MS 42) : + 8 vidéos de grande section (du léger
      * au lourd, même masse, hier aujourd'hui demain, la date du jour) et 2 de moyenne section
      * (les couleurs).
+     * 23/12 (push n° 3 : GS 51, 52, 54-58 ; MS 43-45 ; PS 28, 30) : + 14 vidéos de grande
+     * section (les mois, la durée, le motif caché, l'intrus, le motif qui grandit, le motif
+     * sonore, la même règle), 6 de moyenne section (trier par couleur, le même solide, ce qui
+     * roule) et 4 de petite section (reconnaître une couleur, plein et vide).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
