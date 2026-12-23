@@ -24,7 +24,7 @@ FILMS['plein-vide']=function(outils){
   const QX=[960,1560], QW=260, QB=214, QH=370, QE=30;      /* la question : vide à gauche, plein à droite */
   const PT={x0:60,x1:760,y:700};                           /* le plan de travail du fond */
   const BX=680;                                            /* la bouteille sur le plan de travail (milieu) */
-  const XB=660, XM=445, XQ=300;                            /* Ti Margo : près du verre ; près de la bouteille ; pendant la question */
+  const XB=660, XM=445, XQ=340;                            /* Ti Margo : près du verre ; près de la bouteille ; pendant la question */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,rem,boi,q,r,fin]=K.t;
   const m0=m('00-accroche'), tSoif=m0('soif'), tPrends=m0('prends'), tVide0=m0('vide'), tDedans=m0('dedans');
   const m1=m('01-remplir'), tVerse=m1('verse'), tGlou=[m1('glou'),m1('glou',2),m1('glou',3)], tCa=m1('ca'), tHaut=m1('haut'), tPlein1=m1('plein');
@@ -197,9 +197,9 @@ FILMS['plein-vide']=function(outils){
   const f=K.film({ titre:'Mon verre de jus', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true;
       g.fier=g.ouvre; g.ecoute=g.regarde; g.reflechit=g.regarde;   /* leçon 9 : aucun geste commun qui approche le visage (« fier » monte le pouce près du menton) */
-      const [x,va,sens]=ouEst(T), w=boit(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?.6*sens:(T<q?.4+.2*w:.2);   /* tourné vers son verre : la queue passe derrière lui (elle ne cache ni le verre ni la bouteille) */
+      const [x,va,sens]=ouEst(T), w=boit(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?(sens<0?.4-.9*Math.min(1,entreE(T,W1[0],W1[1])*1.6):.6):(T<q?.4+.2*w:.2);   /* vers la bouteille : il se tourne peu à peu, la queue ne balaie pas le verre */   /* tourné vers son verre : la queue passe derrière lui (elle ne cache ni le verre ni la bouteille) */
       dessiner(T);
-      if(va){ marcher(T,P); return; }
+      if(va){ marcher(T,P); P.qSway=-2.2; return; }   /* en marchant aussi, la queue reste derrière lui */
       if(T<acc+1.6){ g.salut(T-acc,1.6); P.md.x+=.3; }
       else if(T<L0[0]){ /* « J'ai soif » : il s'évente, la main loin de la tête, la bouche ouverte */
         P.gesteD='ouverte'; P.md.set(1.15,2.78,.25); P.cd.set(1.0,2.05,.1); P.tourneD=Math.sin(T*13)*.5; P.jaw=.7; P.tetZ=.06; P.paupiere=-.6; }
