@@ -111,11 +111,17 @@ FILMS['couleur-trier']=function(outils){
     muret(dev);
     vase(dev,VJ,{l:R?luPS(T,tFleurs-.25)*.9:0,pa:pq}); vase(dev,VR,{pa:pq});
     if(T>=tHaut1&&T<tR1) rose(); if(T>=tHaut2&&T<tR2) jaune();
+    /* quand la fleur tenue monte dans son bouquet, elle passe DERRIÈRE les fleurs déjà là : on repeint leurs têtes et le haut
+       de leurs tiges (au-dessus de la bouche du vase) par-dessus elle — elle ne couvre ni ne barre aucune fleur */
+    const devant=(vx,nom)=>{ dev.save(); dev.beginPath(); dev.rect(0,0,1080,YMV-12); dev.clip();
+      for(const [hx,hy] of TETES(vx)){ const [bx,by]=basTige(vx,hx); fleur(dev,hx,hy,bx,by,nom); } dev.restore(); };
+    if(T>=tIns1+.3&&T<tR1) devant(VR,'rose'); if(T>=tIns2+.3&&T<tR2) devant(VJ,'jaune');
     K.nuit(T); }
 
   miniPSv(q-.5,'Un bouquet <span style="color:#d6336c">rose</span>,<br>un bouquet <span style="color:#e8a400">jaune</span> !',{y:230,fs:76,x:90,w:900});
   const f=K.film({ titre:'Les deux bouquets', cuts:[],
-    jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T); placerV(540,.15);
+    jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T);
+      const gl=window.MINI?0:douxE(entreE(T,tBye-.9,tBye-.2)); placerV(540-45*gl,.15);   /* au revoir : 45 px vers la gauche (la main qui salue reste loin de sa tête) */
       /* au repos, les deux mains derrière le muret (la droite ne va jamais vers un vase pendant la question) */
       const repos=()=>{ P.md.set(.42,1.2,.32); P.cd.set(.56,1.72,.1); P.gesteD='ouverte'; P.mg.set(-.42,1.2,.32); P.cg.set(-.56,1.72,.1); };
       const salut=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.46,1.62+.22*e,.62); P.cd.set(.62,1.5,.2); P.tetZ=0; P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
@@ -125,8 +131,8 @@ FILMS['couleur-trier']=function(outils){
       else if(T<q){ P.tetY=.15; }
       else if(T<r){ if(T>=K.fin('01-question')){ P.tetZ=-.13; P.paupiere=-1.1; } }
       else if(T<fin){ if(T>=tR2) P.tetZ=-.1; }
-      else if(T>=tBye-.2){ /* au revoir : la main monte au-dessus du col du vase rose, devant l'épaule, à droite du visage (sans le toucher) */
-        const t=T-tBye+.2, e=lisse(t*4)*lisse((3.4-t)*4); P.tetZ=0; versV(P,640+72*e,1500-408*e,false); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.3*e; }
+      else if(T>=tBye-.2){ /* au revoir (salut LOCAL) : la main monte au-dessus du col du vase rose, à plus de 40 px de la tête (il a glissé de 45 px à gauche, museau tourné à gauche), avant les tiges roses */
+        const t=T-tBye+.2, e=lisse(t*4)*lisse((3.4-t)*4); P.tetZ=0; P.tetY=-.18; versV(P,640+52*e,1500-410*e,false); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.24*e; }
       const d=viseD(T); if(d) versV(P,d[0],d[1],false);
       const gg=viseG(T); if(gg) versV(P,gg[0],gg[1],true); } });
   f.question.rebours=12; return f;
