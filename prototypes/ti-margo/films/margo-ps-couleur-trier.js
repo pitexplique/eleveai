@@ -86,9 +86,14 @@ FILMS['couleur-trier']=function(outils){
   const viseD=T=>T>=tIns1&&T<tR1?etat(T,P1,M1,IN_R,1,tIns1,tR1).main:vise(SEGD,T);
   const viseG=T=>T>=tIns2&&T<tR2?etat(T,P2,M2,IN_L,-1,tIns2,tR2).main:vise(SEGG,T);
   /* la fleur tenue : la tige passe par le poing (hp) ; elle rejoint sa place dans le bouquet juste avant d'être lâchée */
-  function tenue(hp,e,vx,T,tR){ const d=[Math.sin(e.th),-Math.cos(e.th)], H=[hp[0]+e.a*d[0],hp[1]+e.a*d[1]], B=[hp[0]-e.b*d[0],hp[1]-e.b*d[1]];
-    const [hx,hy]=NEUVE(vx), bx=basTige(vx,hx)[0], by=YMV+10; if(T<tR-.2) return [H,B]; const w=douxE(entreE(T,tR-.2,tR)); return [lerp(H,[hx,hy],w),lerp(B,[bx,by],w)]; }
+  function tenue(hp,e,vx,T,tR,tI){ const d=[Math.sin(e.th),-Math.cos(e.th)]; let H=[hp[0]+e.a*d[0],hp[1]+e.a*d[1]], B=[hp[0]-e.b*d[0],hp[1]-e.b*d[1]];
+    const [hx,hy]=NEUVE(vx), bx=basTige(vx,hx)[0], by=YMV+10;
+    /* en montant dans le bouquet : la tête monte TOUT DROIT derrière les fleurs (de devant le vase jusqu'à sa place en haut), la tige passe par le poing */
+    if(tI!==undefined&&T>=tI+.55){ const sg=vx<540?-1:1, H0=[M0(vx)[0]+145*Math.sin(sg*PENCHE),M0(vx)[1]-145*Math.cos(sg*PENCHE)];
+      H=lerp(H0,[hx,hy],douxE(entreE(T,tI+.55,tR-.2))); const dx=hp[0]-H[0], dy=hp[1]-H[1], n=Math.hypot(dx,dy)||1; B=[hp[0]+e.b*dx/n,hp[1]+e.b*dy/n]; }
+    if(T<tR-.2) return [H,B]; const w=douxE(entreE(T,tR-.2,tR)); return [lerp(H,[hx,hy],w),lerp(B,[bx,by],w)]; }
   const repos0={th:0,a:100,b:0};
+  const M0=vx=>vx<540?M2:M1;   /* la main à côté du vase, quand la fleur penche */
 
   function dessiner(T){ K.debut(); const R=T>=r;
     if(T<acc+3.5) ceinturePS(fond,860,300,.6);
@@ -104,8 +109,8 @@ FILMS['couleur-trier']=function(outils){
     const rangee=(vx,nom,l,pa,avec)=>{ const tt=[...TETES(vx)]; if(avec) tt.unshift(NEUVE(vx)); for(const [hx,hy] of tt){ const [bx,by]=basTige(vx,hx); fleur(dev,hx,hy,bx,by,nom,{l:l*.8,pa}); } };
     rangee(VJ,'jaune',lJaune,pq,T>=tR2); rangee(VR,'rose',lRose,pq,T>=tR1);
     /* les fleurs tenues (devant le muret quand la main est haute ; derrière quand elle plonge) */
-    const rose=()=>{ const [H,B]=tenue(hD,T>=tIns1?etat(T,P1,M1,IN_R,1,tIns1,tR1):repos0,VR,T,tR1); fleur(dev,...H,...B,'rose',{l:luPS(T,tRose0-.15,tJaune0-.35)*.8}); };
-    const jaune=()=>{ const [H,B]=tenue(hG,T>=tIns2?etat(T,P2,M2,IN_L,-1,tIns2,tR2):repos0,VJ,T,tR2); fleur(dev,...H,...B,'jaune',{l:lTenue}); };
+    const rose=()=>{ const [H,B]=tenue(hD,T>=tIns1?etat(T,P1,M1,IN_R,1,tIns1,tR1):repos0,VR,T,tR1,tIns1); fleur(dev,...H,...B,'rose',{l:luPS(T,tRose0-.15,tJaune0-.35)*.8}); };
+    const jaune=()=>{ const [H,B]=tenue(hG,T>=tIns2?etat(T,P2,M2,IN_L,-1,tIns2,tR2):repos0,VJ,T,tR2,tIns2); fleur(dev,...H,...B,'jaune',{l:lTenue}); };
     /* en montant de derrière le muret : avant le muret (il la cache) ; ensuite devant tout */
     if(T>=tApp1&&T<tHaut1) rose(); if(T>=tApp2&&T<tHaut2) jaune();
     muret(dev);
@@ -121,7 +126,7 @@ FILMS['couleur-trier']=function(outils){
   miniPSv(q-.5,'Un bouquet <span style="color:#d6336c">rose</span>,<br>un bouquet <span style="color:#e8a400">jaune</span> !',{y:230,fs:76,x:90,w:900});
   const f=K.film({ titre:'Les deux bouquets', cuts:[],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T);
-      const gl=window.MINI?0:douxE(entreE(T,tBye-.9,tBye-.2)); placerV(540-45*gl,.15);   /* au revoir : 45 px vers la gauche (la main qui salue reste loin de sa tête) */
+      const gl=window.MINI?0:douxE(entreE(T,tBye-.9,tBye-.2)); placerV(540-60*gl,.15);   /* au revoir : 60 px vers la gauche (la main qui salue reste loin de sa tête) */
       /* au repos, les deux mains derrière le muret (la droite ne va jamais vers un vase pendant la question) */
       const repos=()=>{ P.md.set(.42,1.2,.32); P.cd.set(.56,1.72,.1); P.gesteD='ouverte'; P.mg.set(-.42,1.2,.32); P.cg.set(-.56,1.72,.1); };
       const salut=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.46,1.62+.22*e,.62); P.cd.set(.62,1.5,.2); P.tetZ=0; P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
@@ -131,8 +136,8 @@ FILMS['couleur-trier']=function(outils){
       else if(T<q){ P.tetY=.15; }
       else if(T<r){ if(T>=K.fin('01-question')){ P.tetZ=-.13; P.paupiere=-1.1; } }
       else if(T<fin){ if(T>=tR2) P.tetZ=-.1; }
-      else if(T>=tBye-.2){ /* au revoir (salut LOCAL) : la main monte au-dessus du col du vase rose, à plus de 40 px de la tête (il a glissé de 45 px à gauche, museau tourné à gauche), avant les tiges roses */
-        const t=T-tBye+.2, e=lisse(t*4)*lisse((3.4-t)*4); P.tetZ=0; P.tetY=-.18; versV(P,640+52*e,1500-410*e,false); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.24*e; }
+      else if(T>=tBye-.2){ /* au revoir (salut LOCAL) : la main monte au-dessus du col du vase rose, à plus de 40 px de la tête (il a glissé de 60 px à gauche, museau tourné à gauche), avant les tiges roses */
+        const t=T-tBye+.2, e=lisse(t*4)*lisse((3.4-t)*4); P.tetZ=0; P.tetY=-.18; versV(P,630+50*e,1500-410*e,false); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.24*e; }
       const d=viseD(T); if(d) versV(P,d[0],d[1],false);
       const gg=viseG(T); if(gg) versV(P,gg[0],gg[1],true); } });
   f.question.rebours=12; return f;
