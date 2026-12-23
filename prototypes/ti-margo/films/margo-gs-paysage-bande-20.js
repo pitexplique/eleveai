@@ -229,9 +229,9 @@ FILMS['bande-20']=function(outils){
     lolaB(c,{...o,tenu}); cartes(c,T,enR); }
 
   /* ---------- Q2 : trois grands sièges A rouge 9, B bleu 20, C vert 19 ; Ti Margo à gauche avec son billet ; Lola à droite ---------- */
-  const R2={xs:[540,770,1000],yb:880,w:196,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1182,y:1056,s:1.02};
+  const R2={xs:[565,790,1015],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1182,y:1056,s:1.02};
   const ANC2=R2.xs.map((x,i)=>{ const yt=G2[i].yt, h=R2.yb-yt; return {type:'rectangle',x,y:yt+h/2,t:R2.w,r:R2.w/h}; });
-  const TMq={x:190,sol:1060,ech:125,ry:.22}, BIL=[86,668];
+  const TMq={x:250,sol:1060,ech:125,ry:.22}, BIL=[95,880];
   /* le billet de Ti Margo (rose, bords crantés) ; « 19 » à son mot */
   function billetB(c,x,y,{n=null,dz=1,l=0,dl=[]}={}){ c.save(); c.translate(x,y); c.rotate(-.08);
     if(l>.01){ c.save(); c.globalAlpha=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=30; c.strokeStyle='#ffd43b'; c.lineWidth=12; c.strokeRect(-62,-38,124,76); c.restore(); }
@@ -306,7 +306,7 @@ FILMS['bande-20']=function(outils){
       const G=GF[2], ya=G.yc-.3*RF.w-14; mainVers(P,-1,[RF.xs[2]-.44*RF.w,ya],TMs); mainVers(P,1,[RF.xs[2]+.44*RF.w,ya],TMs); P.gesteD='ouverte';
       P.regY=.1; if(T>=tChut-.1){ P.tetX=-.08; P.jaw=.36; } return true; }
     if(T>=q2&&T<CUT2){ /* il tient son billet dans la main gauche (à gauche de l'écran), loin de sa tête ; la main droite pend */
-      mainVers(P,-1,[BIL[0]+14,BIL[1]+44],TMq); P.gesteD='ouverte'; P.md.set(.86,1.85,.3); P.cd.set(.7,1.5,.12); P.regX=.2; P.regY=.2; return true; }
+      mainVers(P,-1,[BIL[0],BIL[1]-40],TMq); P.gesteD='ouverte'; P.md.set(.86,1.85,.3); P.cd.set(.7,1.5,.12); P.regX=.2; P.regY=.2; return true; }
     return false; }
   const qs=[[q1,r1,K.fin('03b-reponse')+.8],[q2,r2,CUT2]];
   function jouer(P,T,cam){ const g=Object.assign(gestes(P,T),gestesB(P,T)), pl=plein(T), i=qs.findIndex(([a,,b])=>T>=a&&T<b), Q=qs[i]; K.plein(!!pl); K.nuit(T);
