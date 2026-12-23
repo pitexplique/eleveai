@@ -175827,6 +175827,145 @@
       ]
     },
     {
+      "id": "margo-gs-duree",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_duree",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/52-gs-duree/eleveai-maths-margo-gs-duree-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/52-gs-duree/eleveai-maths-margo-gs-duree-paysage-miniature.png",
+      "titre": "Le sablier de la dentiste : ça dure longtemps ? — Ti Margo — épisode 52 · Maths grande section",
+      "accroche": "Leïla est dentiste : elle soigne les dents. Elle dit qu'il faut se brosser les dents assez longtemps. Mais comment savoir ? Avec Ti Margo, on apprend avec un sablier !\n\nDans cette vidéo :\n• le sablier montre le temps qui passe\n• certaines choses durent plus longtemps que d'autres\n\n⏸ 2 questions-pauses : l'enfant regarde le sable, ou s'imagine en train de le faire, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_duree&display=simple\n\n🦎 Épisode 52 de Ti Margo d'EleveAI en grande section, série « Le temps ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le sablier de la dentiste"
+        ],
+        [
+          "00:19",
+          "Le sable coule"
+        ],
+        [
+          "00:36",
+          "Se moucher, se brosser les dents"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "durée",
+        "plus long",
+        "plus court",
+        "sablier",
+        "temps",
+        "dentiste",
+        "se brosser les dents",
+        "orage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Trois sabliers : dans le bleu, presque tout le sable est en haut ; dans le rouge, tout le sable est en bas ; dans le vert, il en reste la moitié en haut. Dans quel sablier le temps est-il fini ?",
+          "choix": [
+            "le sablier bleu",
+            "le sablier rouge",
+            "le sablier vert"
+          ],
+          "reponse": 1,
+          "explication": "Dans le sablier rouge, il n'y a plus de sable en haut : le temps est fini. Dans le bleu, on vient de commencer. Et dans le vert, le sable coule encore."
+        },
+        {
+          "t": "01:34",
+          "question": "C'est le soir. Qu'est-ce qui dure le plus longtemps : dormir toute la nuit, se brosser les dents, ou mettre son bonnet ?",
+          "choix": [
+            "dormir toute la nuit",
+            "se brosser les dents",
+            "mettre son bonnet"
+          ],
+          "reponse": 0,
+          "explication": "Dormir toute la nuit, c'est très long : du soir jusqu'au matin ! Se brosser les dents, c'est bien plus court. Et mettre son bonnet, hop, c'est déjà fait !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-duree-short",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_duree",
+      "type": "short",
+      "renvoie_vers": "margo-gs-duree",
+      "fichier": "gs/maths/ti-margo/52-gs-duree/eleveai-maths-margo-gs-duree-short.mp4",
+      "miniature": "gs/maths/ti-margo/52-gs-duree/eleveai-maths-margo-gs-duree-short-miniature.png",
+      "titre": "L'orage d'été : qu'est-ce qui dure le moins longtemps ? — grande section #Shorts",
+      "accroche": "Oh, un orage ! Ti Margo est bien à l'abri, dans la maison. Il regarde par la fenêtre.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_duree&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "durée",
+        "plus long",
+        "plus court",
+        "sablier",
+        "temps",
+        "dentiste",
+        "se brosser les dents",
+        "orage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Dans le ciel, qu'est-ce qui dure le moins longtemps : la pluie, l'arc-en-ciel, ou l'éclair ?",
+          "choix": [
+            "la pluie",
+            "l'arc-en-ciel",
+            "l'éclair"
+          ],
+          "reponse": 2,
+          "explication": "L'éclair… flash ! C'est déjà fini ! La pluie tombe longtemps : plic, ploc, plic, ploc. Et l'arc-en-ciel, on a le temps de le regarder."
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
