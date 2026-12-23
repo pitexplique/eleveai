@@ -46,7 +46,7 @@ FILMS['bande-20']=function(outils){
     c.beginPath(); c.moveTo(0,EAU[1]+6); for(let x=0;x<=1080;x+=120) c.quadraticCurveTo(x+60,EAU[1]-10,x+120,EAU[1]+6); c.lineTo(1080,1920); c.lineTo(0,1920); c.closePath(); c.fill();
     forme(c,'#c2a378',null,0,d=>{ d.moveTo(380,1920); d.quadraticCurveTo(520,1500,640,1300); d.lineTo(760,1300); d.quadraticCurveTo(700,1560,760,1920); d.closePath(); });
     /* les roseaux à gauche */ for(let i=0;i<9;i++){ const x=30+i*26, h=220+(i%3)*50; c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.beginPath(); c.moveTo(x,1080+h*.2); c.quadraticCurveTo(x+8,1080-h*.3,x+4,1080-h*.6); c.stroke(); if(i%2) forme(c,'#8b5a2b','#5c3317',2,ell(x+4,1080-h*.6,7,22)); }
-    for(const [x,y,k] of [[160,1500,'#fff'],[900,1820,'#ffd43b'],[120,1760,'#ff8fc0'],[960,1240,'#fff']]){ for(let a=0;a<5;a++) forme(c,k,null,0,ell(x+Math.cos(a*1.26)*12,y+Math.sin(a*1.26)*12,9)); forme(c,'#fab005',null,0,ell(x,y,7)); }
+    for(const [x,y,k] of [[70,1330,'#fff'],[900,1820,'#ffd43b'],[120,1760,'#ff8fc0'],[960,1240,'#fff']]){ for(let a=0;a<5;a++) forme(c,k,null,0,ell(x+Math.cos(a*1.26)*12,y+Math.sin(a*1.26)*12,9)); forme(c,'#fab005',null,0,ell(x,y,7)); }
     for(const [x,y,w] of [[300,1880,90],[860,1600,70]]) forme(c,'#adb5bd','#495057',4,ell(x,y,w,w*.45)); },true);
 
   /* ---------- un kayak vu de côté : (x, y) = le milieu de la coque à la ligne d'eau ; proue à droite ---------- */
@@ -75,7 +75,7 @@ FILMS['bande-20']=function(outils){
   const YK=[168,322,476,630,784,938], XK=300, NK=[15,16,17,18,19,20], IV=3;
   const plaqueXY=(x,y)=>[x-LONG/2+PX,y-14-PH/2];
   /* le départ : chaque kayak file vers la droite (un peu décalés), les pagaies tournent */
-  const DEP=[.12,0,.2,.06,.16,.08], dxK=(T,k)=>{ const u=T-tPar-.1-DEP[k]; return u<=0?0:420*Math.pow(u,1.6); };
+  const DEP=[.12,0,.2,.06,.16,.08], dxK=(T,k)=>{ const u=T-tPar-.1-DEP[k]; return u<=0?0:170*Math.pow(u,1.5); };   /* assez lent : les kayaks restent dans l'image jusqu'à 56 s environ */
   function kayaks(c,T,{lk=()=>0,lp=()=>0,num=()=>null,dz=()=>1,dl=()=>[],bouge=()=>0}={}){ YK.forEach((y0,k)=>{ const dx=dxK(T,k), x=XK+dx, b=bouge(k), y=y0+b*3*Math.sin(T*12);
       const rame=dx>0?.5*Math.sin((T-tPar)*9+k*1.3):-.38+.04*Math.sin(T*1.6+k);
       if(x-LONG/2>1100) return;
@@ -92,7 +92,7 @@ FILMS['bande-20']=function(outils){
     c.translate(XP,y); c.scale(k,k); plaqueK(c,0,0,BW,BH,{n,l,manque,fantome}); c.restore(); }
 
   /* ---------- le héron, debout sur la rive (à droite) ; la libellule près des roseaux ---------- */
-  function heronK(c,x0,y0,T){ c.save(); c.translate(x0,y0); c.scale(.85,.85); const x=0, y=0, b=Math.sin(T*1.3)*3; c.lineCap='round';
+  function heronK(c,x0,y0,T){ c.save(); c.translate(x0,y0); c.scale(.78,.78);   /* .78 : le bec reste dans l'image, l'aile à 40 px de la queue de Ti Margo */ const x=0, y=0, b=Math.sin(T*1.3)*3; c.lineCap='round';
     c.strokeStyle='#f59f00'; c.lineWidth=7; for(const g of [-1,1]){ c.beginPath(); c.moveTo(x+g*10,y-170); c.lineTo(x+g*14,y); c.stroke(); }
     forme(c,'#ced4da','#495057',4,ell(x,y-205,62,40,-.25)); forme(c,'#868e96','#495057',3,d=>{ d.moveTo(x-30,y-214); d.quadraticCurveTo(x-80,y-196,x-96,y-170); d.quadraticCurveTo(x-60,y-182,x-20,y-190); d.closePath(); });
     c.strokeStyle='#495057'; c.lineWidth=17; c.beginPath(); c.moveTo(x+38,y-228); c.quadraticCurveTo(x+64,y-280+b,x+40,y-318+b); c.stroke(); c.strokeStyle='#e9ecef'; c.lineWidth=11; c.stroke();
@@ -108,11 +108,11 @@ FILMS['bande-20']=function(outils){
     for(let i=0;i<5;i++) for(let j=0;j<3;j++){ c.fillStyle=(i+j)%2?'#212529':'#fff'; c.fillRect(-130+i*26,-214+j*32,26,32); } c.restore(); c.strokeStyle='#212529'; c.lineWidth=3; c.stroke(); c.restore(); }
 
   /* ---------- l'image ---------- */
-  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1170], HERON=[992,1660];
+  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1170], HERON=[975,1660], LIB=[900,1100];   /* la libellule à droite : le drapeau ne passe jamais sur elle */
   function dessiner(T){ const c=K.fond; RIV(c);
     const enQ=T>=q&&T<tCam, enR=T>=r;
-    if(!enQ){ heronK(c,...HERON,T); libelluleK(c,118,1150,T); }
-    else libelluleK(c,118,1150,T);
+    if(!enQ){ heronK(c,...HERON,T); libelluleK(c,...LIB,T); }
+    else libelluleK(c,...LIB,T);
     /* les numéros : 15, 16, 17 à l'accroche ; 19 au mot de la question ; 20 au mot « vingt » ; 18 se colle au mot de la réponse */
     const tN=[t0[0],t0[1],t0[2],tDhR,tDnQ,cq[2]];
     const lk=k=>k===IV?Math.max(lumGF(T,tOh0-.1,tOh0+1),lumGF(T,tEntQ-.1,tDnQ+.9)):lumGF(T,tKay0-.1,tKay0+.9);
@@ -133,9 +133,9 @@ FILMS['bande-20']=function(outils){
   const plaqueSvg=n=>`<svg width="330" height="186" viewBox="0 0 330 186" style="display:block"><rect x="45" y="13" width="240" height="160" rx="14" fill="#fff" stroke="#1d2b53" stroke-width="7"/><text x="165" y="96" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI" font-weight="900" font-size="118" fill="#1d2b53">${n}</text></svg>`;
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:tCam,choix:[18,8,20].map((n,i)=>[plaqueSvg(n),cq[i]])});
   /* la miniature : les kayaks 15, 16, 17 et celui qui a perdu son numéro, un « ? » sur sa plaque (aucune réponse) */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.86,.86); c.translate(-20,-60); RIV(c);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.875,.875); c.translate(-20,-25); c.save(); c.scale(1.09,1); RIV(c); c.restore();   /* la rivière remplit les 1000 px ; le canard 15 entier en haut, le 4e kayak entier en bas */
     YK.slice(0,4).forEach((y,k)=>{ coqueK(c,XK+120,y,COQUES[k]); pagayeurK(c,XK+120,y,PAG[k],-.38); const [px,py]=plaqueXY(XK+120,y); c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(px,py+PH/2); c.lineTo(px,y-16); c.stroke(); plaqueK(c,px,py,PW,PH,{n:k<3?NK[k]:null}); });
-    c.restore(); const [px,py]=plaqueXY(XK+120,YK[3]); demandeCT(c,(px-20)*.86,(py-60)*.86,44,1); }
+    c.restore(); const [px,py]=plaqueXY(XK+120,YK[3]); demandeCT(c,(px-20)*.875,(py-25)*.875,44,1); }
   miniShortGS(outils,q-.3,`Quel numéro${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
 
   /* ---------- Ti Margo : gestes LOCAUX (la main toujours à plus de 40 px de la tête) ---------- */
@@ -146,8 +146,8 @@ FILMS['bande-20']=function(outils){
   const gestesK=(P,T)=>({
     ouvre(){ P.gesteD='ouverte'; P.md.set(1.05,1.92+Math.sin(T*3)*.05,.5); P.cd.set(.82,1.5,.2); P.tetY=.08+Math.sin(T*1.7)*.07; },
     montre(){ P.gesteD='index'; P.md.set(1.32,2.62+Math.sin(T*3)*.04,.42); P.cd.set(1.0,1.9,.1); P.tetX=-.1; P.regX=-.2; P.regY=.25; },
-    fier(){ P.gesteD='pouce'; P.md.set(1.3,2.35+Math.sin(T*4)*.05,.45); P.cd.set(.95,1.75,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; },
-    salut(t,d=1.4){ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.3,2.15+.6*e,.3); P.cd.set(1.0,1.85,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; },
+    fier(){ P.gesteD='pouce'; P.md.set(1.3,2.2+Math.sin(T*4)*.04,.45); P.cd.set(.95,1.68,.14);   /* fier LOCAL validé (pouce à 72 px au moins de la tête) */ P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; },
+    salut(t,d=1.4){ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; },   /* salut LOCAL validé */
     reflechit(){ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; } });
   const qs=[[q,r,tCam]];
   function jouer(P,T,cam){ const g=Object.assign(gestes(P,T),gestesK(P,T)), pl=plein(T), Q=T>=q&&T<tCam?qs[0]:null; K.plein(true); K.nuit(T);
