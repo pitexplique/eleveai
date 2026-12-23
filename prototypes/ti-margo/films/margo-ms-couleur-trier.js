@@ -74,7 +74,7 @@ FILMS['couleur-trier']=function(outils){
   /* ---------- où est chacun ---------- */
   const YS=SOU[1]+10;   /* le bas des objets posés sur la souche */
   function posGren(T){ const u1=entreE(T,tGren-.45,tGren+.15); if(T<r){ if(u1<=0) return [NEN[0],NEN[1]+8,.9,0]; const [x,y]=volMA([NEN[0],NEN[1]+8],[PL[0],YS],u1,170); return [x,y,.9+.2*douxE(u1),u1<1?1:0]; }
-    const u2=entreE(T,tElles+.3,tElles+1.1), top=YS-2*SB*RC+4; if(u2<=0) return [PL[0],YS,1.1,0]; const v=douxE(Math.max(0,Math.min(1,u2))), vx=douxE(v), x=PL[0]+(SLOT-PL[0])*vx, y=YS+(top-YS)*v-Math.sin(Math.PI*v)*260; return [x,y,1.1,u2<1?1:0]; }   /* saut haut : elle passe au-dessus de la feuille et de la pomme sans les toucher */
+    const u2=entreE(T,tElles+.3,tElles+1.1), top=YS-2*SB*RC+4; if(u2<=0) return [PL[0],YS,1.1,0]; const v=douxE(Math.max(0,Math.min(1,u2))), vx=douxE(Math.max(0,Math.min(1,(v-.15)/.7))), x=PL[0]+(SLOT-PL[0])*vx, y=YS+(top-YS)*v-Math.sin(Math.PI*v)*260; return [x,y,1.1,u2<1?1:0]; }   /* saut haut : elle passe au-dessus de la feuille et de la pomme sans les toucher */
   function posBallon(T){ const u=T>=r?entreE(T,tVa-.4,tElles+.2):0; if(u<=0) return [CX[2],CY,1]; const [x,y]=volMA([CX[2],CY],[SLOT,YS],u,170); return [x,y,1+(SB-1)*douxE(u)]; }
 
   function dessiner(T){ K.debut(); const R=T>=r, Q=T>=q;
