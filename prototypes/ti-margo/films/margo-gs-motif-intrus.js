@@ -137,7 +137,7 @@ FILMS['motif-intrus']=function(outils){
   /* la miniature : l'eau, la corde et les neuf flotteurs ; rien ne montre l'intrus */
   const cm=toileSvgPI(); cm.save(); cm.strokeStyle='#495057'; cm.lineWidth=12; cm.beginPath(); cm.moveTo(0,290); cm.lineTo(1000,290); cm.stroke(); cm.strokeStyle='#f8f9fa'; cm.lineWidth=6; cm.stroke(); cm.restore();
   KF.forEach((k,i)=>flotteurPI(cm,k,76+i*106,290,{r:46}));
-  miniShortGS(outils,q-.3,`L'intrus${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><clipPath id="cadrePI"><rect width="1000" height="560" rx="40"/></clipPath><g clip-path="url(#cadrePI)"><rect width="1000" height="560" fill="#3bc9db"/><path d="M60 120 q 20 -12 40 0 M300 430 q 20 -12 40 0 M700 140 q 20 -12 40 0 M820 450 q 20 -12 40 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>${cm.svg()}</g></svg>`);
+  miniShortGS(outils,q-.3,`L'intrus${NBSP}?`,`<svg width="1000" height="500" viewBox="0 0 1000 500"><clipPath id="cadrePI"><rect width="1000" height="500" rx="40"/></clipPath><g clip-path="url(#cadrePI)"><rect width="1000" height="500" fill="#3bc9db"/><path d="M60 120 q 20 -12 40 0 M300 430 q 20 -12 40 0 M700 140 q 20 -12 40 0 M820 450 q 20 -12 40 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>${cm.svg()}</g></svg>`);
   return { clips,FIN,titre:'La ligne de la piscine',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
     jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,
       geste:(P,T,g)=>{ if(window.MINI) return false; if(T<q){ if(T>=tReg0-.2&&T<tRegle0+1){ g.montre(); return true; } return false; }
