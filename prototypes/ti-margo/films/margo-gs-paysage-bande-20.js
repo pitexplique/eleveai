@@ -232,7 +232,7 @@ FILMS['bande-20']=function(outils){
     lolaB(c,{...o,tenu}); cartes(c,T,enR); }
 
   /* ---------- Q2 : trois grands sièges A rouge 9, B bleu 20, C vert 19 ; Ti Margo à gauche avec son billet ; Lola à droite ---------- */
-  const R2={xs:[565,790,1015],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1240,y:1056,s:1.02};   /* 1240 : son bras ne passe pas sur l'accoudoir du siège vert */
+  const R2={xs:[540,765,990],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1200,y:1056,s:.95};   /* Lola entre l'accoudoir du siège vert et la carte, à 40 px de l'un et 20 px de l'autre */
   const ANC2=R2.xs.map((x,i)=>{ const yt=G2[i].yt, h=R2.yb-yt; return {type:'rectangle',x,y:yt+h/2,t:R2.w,r:R2.w/h}; });
   const TMq={x:250,sol:1060,ech:125,ry:.22}, BIL=[95,880];
   /* le billet de Ti Margo (rose, bords crantés) ; « 19 » à son mot */
@@ -270,11 +270,15 @@ FILMS['bande-20']=function(outils){
     /* la même nuit et la même lumière que le décor, seulement sur ce qui vient d'être dessiné */
     const nuit=passe(T,tChut-.05,tChut+.7), pr=passe(T,tFilm-.1,tCom+.1), fl=1+.08*Math.sin(T*23)+.05*Math.sin(T*37);
     c.save(); c.globalCompositeOperation='source-atop'; if(nuit>.01){ c.fillStyle=`rgba(8,6,22,${.62*nuit})`; c.fillRect(0,0,LARGEUR,HAUTEUR); }
-    if(pr>.01){ c.globalAlpha=pr; const rg=c.createRadialGradient(960,1250,100,960,1250,1100); rg.addColorStop(0,`rgba(170,205,255,${.32*fl})`); rg.addColorStop(1,'rgba(170,205,255,0)'); c.fillStyle=rg; c.fillRect(0,0,LARGEUR,HAUTEUR); } c.restore(); }
+    if(pr>.01){ c.globalAlpha=pr; const rg=c.createRadialGradient(960,1250,100,960,1250,1100); rg.addColorStop(0,`rgba(170,205,255,${.32*fl})`); rg.addColorStop(1,'rgba(170,205,255,0)'); c.fillStyle=rg; c.fillRect(0,0,LARGEUR,HAUTEUR); } c.restore();
+    /* sous le coussin, de part et d'autre du pied : le décor par-dessus (les orteils de Ti Margo restent cachés derrière le siège) */
+    const ys=yc+hc-2, yf=yb+14; c.save(); c.beginPath(); c.rect(x-.37*w,ys,.74*w,yf-ys); c.moveTo(x-.2*w,yb-hb); c.lineTo(x+.2*w,yb-hb); c.lineTo(x+.28*w,yb); c.lineTo(x-.28*w,yb); c.closePath(); c.clip('evenodd');
+    MUR(c); solB(c,yb); nuitFilmB(c,T); c.restore(); }
   function filmB(c,T){ MUR(c); solB(c,RF.yb);
     rangeeB(c,RF,T,{plaque:i=>({n:N2[i]})});
-    lolaB(c,{...LF,T,lampe:{cote:-1,a:PI*.62,on:0}});
-    const nuit=passe(T,tChut-.05,tChut+.7), pr=passe(T,tFilm-.1,tCom+.1), fl=1+.08*Math.sin(T*23)+.05*Math.sin(T*37);
+    lolaB(c,{...LF,T,lampe:{cote:-1,a:PI*.62,on:0}}); nuitFilmB(c,T); }
+  /* la nuit de la salle, la cabine qui s'allume, le faisceau du projecteur (sur le décor, et sur le cache sous le siège vert) */
+  function nuitFilmB(c,T){ const nuit=passe(T,tChut-.05,tChut+.7), pr=passe(T,tFilm-.1,tCom+.1), fl=1+.08*Math.sin(T*23)+.05*Math.sin(T*37);
     if(nuit>.01){ c.fillStyle=`rgba(8,6,22,${.62*nuit})`; c.fillRect(0,0,1920,1080); }
     if(pr>.01){ c.save(); c.globalAlpha=pr; /* la fenêtre de la cabine s'allume ; le faisceau du projecteur vient vers nous, au-dessus des têtes */
       forme(c,'#fff3bf',null,0,ell(CAB[0]+40,CAB[1]+2,12)); const L=[CAB[0]+40,CAB[1]+2], g=c.createLinearGradient(L[0],L[1],L[0]-260,1080); g.addColorStop(0,`rgba(255,250,225,${.5*fl})`); g.addColorStop(1,'rgba(200,225,255,.06)'); c.fillStyle=g;
