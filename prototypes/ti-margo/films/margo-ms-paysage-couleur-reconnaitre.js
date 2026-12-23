@@ -7,7 +7,7 @@ FILMS['couleur-reconnaitre']=function(){
   /* les couleurs franches : [remplissage, trait] */
   const COUL={rose:['#f06595','#a61e4d'],orange:['#fd7e14','#a63c06'],jaune:['#fcc419','#a87900'],bleu:['#339af0','#1864ab'],blanc:['#ffffff','#868e96'],rouge:['#e03131','#9b1c1c'],violet:['#845ef7','#5f3dc4']};
   const TOP=700, XC=[1050,1400,1750], JAR=[720,690], CX=[970,1240,1510,1780], CY=385, CW=240, CH=430;
-  const SEAUX=[[930,'rose'],[1170,'orange'],[1410,'jaune'],[1650,'violet']];
+  const SEAUX=[[1020,'rose'],[1250,'orange'],[1480,'jaune'],[1710,'violet']];   /* loin du bocal : le bouquet fini ne touche pas le premier seau */
   const K=kitMS({'00-accroche':11.241,'01-noms':11.387,'02-chercher':16.188,'03-question':13.758,'03b-reponse':15.428,'04-fin':3.484},
     {marche:c=>decor(c,true),etal:c=>decor(c,false)},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,noms,cher]=K.t;
