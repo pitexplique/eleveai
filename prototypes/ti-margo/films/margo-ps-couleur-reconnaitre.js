@@ -12,7 +12,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   const DUR={'00-accroche':9.955,'01-question':10.169,'01b-reponse':11.209,'02-fin':3.484};
   /* constantes lues par le décor : AVANT kitPSv */
   const BR=800, SP=1.2;                                   /* le dessus de la branche ; la taille du perroquet */
-  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[860,1250,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle) */
+  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[760,1250,Math.PI-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle : le tuyau à droite) */
   const XM=300;                                           /* Ti Margo, en bas à gauche */
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tRegarde=m0('regarde'), tPerroquet=m0('perroquet'), tPlumes=m0('plumes'), tCouleurs=m0('couleurs'), tC=[m0('rouge'),m0('bleu'),m0('jaune')];
@@ -76,20 +76,25 @@ FILMS['couleur-reconnaitre']=function(outils){
     c.restore(); }
 
   /* ---------- le vol de la réponse ---------- */
-  const PIQUE=2.2;                                                    /* il plonge la tête la première ; la queue se dresse vers le haut (elle passe par la droite, loin de la plume jaune) */
+  /* il quitte d'abord la branche (il monte, tout droit), puis il descend en se penchant un peu et baisse la tête vers la plume ;
+     il la prend par le tuyau : elle pend SOUS son bec, loin de son œil ; la queue suit le corps */
+  const PHI=.6, TETE=1.1;
   const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
-  const becLoc=rot([150,-318],PIQUE).map(v=>v*SP);
-  const PRISE=[PB[0]-.42*LPL*Math.cos(PB[2]),PB[1]-.42*LPL*Math.sin(PB[2])];   /* le bout de la plume que le bec attrape */
+  const becLoc=(()=>{ const h=rot([140,-43],TETE); return rot([10+h[0],-275+h[1]],PHI).map(v=>v*SP); })();   /* la pointe du bec, tête baissée, corps penché */
+  const PRISE=[PB[0]-.42*LPL*Math.cos(PB[2]),PB[1]-.42*LPL*Math.sin(PB[2])];   /* le tuyau de la plume, que le bec attrape */
   const VOL=[PRISE[0]-becLoc[0],PRISE[1]-becLoc[1]];                 /* ses pattes quand il tient la plume en volant */
-  const V1=[tHerbe+.35,tHerbe+1.25], PE=[V1[1],V1[1]+.45,V1[1]+.8], V2=[V1[1]+.8,V1[1]+2.0];   /* plonge ; prend la plume ; remonte */
+  const LEVE=[PERCHE[0]+20,PERCHE[1]-80];                             /* il s'élève au-dessus de la branche */
+  const V0=[tHerbe+.3,tHerbe+.65], V1=[V0[1],tHerbe+1.45], PE=[V1[1],V1[1]+.45,V1[1]+.8], V2=[V1[1]+.8,V1[1]+2.0];   /* décolle ; descend ; prend la plume ; remonte */
   const W_PEND=1.45;                                                  /* la plume pend du bec, une fois perché */
   const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
-  function ouPerroquet(T){ /* → {x, y, phi, aile, queue, tient, w = l'angle de la plume tenue} */
-    const base={x:PERCHE[0],y:PERCHE[1],phi:0,aile:0,queue:0,tient:false,w:W_PEND};
-    if(T<r||T<V1[0]) return base;
-    if(T<V1[1]){ const u=douxE(entreE(T,V1[0],V1[1])), [x,y]=lerp(PERCHE,VOL,u); return {x:x-110*Math.sin(Math.PI*u),y,phi:PIQUE*u,aile:1,queue:-Math.PI*Math.min(1,u*2.5)-PIQUE*u,tient:false,w:PB[2]}; }
-    if(T<PE[2]) return {x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PIQUE,aile:1,queue:-Math.PI-PIQUE,tient:T>=PE[1],w:PB[2]};
-    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), [x,y]=lerp(VOL,PERCHE,u); return {x:x-150*Math.sin(Math.PI*u),y,phi:PIQUE*(1-u),aile:u<.9?1:0,queue:-Math.PI*(1-Math.max(0,(u-.6)/.4))-PIQUE*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
+  function ouPerroquet(T){ /* → {x, y, phi, tete, aile, queue, tient, w = l'angle de la plume tenue} */
+    const base={x:PERCHE[0],y:PERCHE[1],phi:0,tete:0,aile:0,queue:0,tient:false,w:W_PEND};
+    if(T<r||T<V0[0]) return base;
+    if(T<V0[1]){ const u=douxE(entreE(T,V0[0],V0[1])), [x,y]=lerp(PERCHE,LEVE,u); return {...base,x,y,aile:1}; }
+    if(T<V1[1]){ const u=douxE(entreE(T,V1[0],V1[1])), [x,y]=lerp(LEVE,VOL,u), ph=PHI*douxE(Math.min(1,u*1.4));
+      return {x:x+40*Math.sin(Math.PI*u),y,phi:ph,tete:TETE*douxE(Math.max(0,(u-.3)/.7)),aile:1,queue:-.8*ph,tient:false,w:PB[2]}; }
+    if(T<PE[2]) return {x:VOL[0],y:VOL[1]+5*Math.sin((T-PE[0])*12),phi:PHI,tete:TETE,aile:1,queue:-.8*PHI,tient:T>=PE[1],w:PB[2]};
+    if(T<V2[1]){ const u=douxE(entreE(T,V2[0],V2[1])), [x,y]=lerp(VOL,PERCHE,u); return {x:x-60*Math.sin(Math.PI*u),y,phi:PHI*(1-u),tete:TETE*(1-u),aile:u<.9?1:0,queue:-.8*PHI*(1-u),tient:true,w:PB[2]+(W_PEND-PB[2])*Math.min(1,u*1.8)}; }
     return {...base,tient:true}; }
 
   /* les deux plumes tombent pendant la pause, avant la question */
@@ -110,9 +115,9 @@ FILMS['couleur-reconnaitre']=function(outils){
     const tete=T>=tCherche-.2&&T<r?.22*Math.sin((T-tCherche)*1.6)*douxE(entreE(T,tCherche-.2,tCherche+.4)):(T>=r&&T<r+1?.22*Math.sin((T-tCherche)*1.6)*(1-entreE(T,r,r+1)):0);
     const k=t=>1+.18*Math.sin(Math.PI*entreE(T,t-.15,t+.55)), lu=t=>luPS(T,t-.15,t+1.1);
     const aileA=T<r?.5*Math.max(0,Math.sin(Math.PI*entreE(T,tPlumes-.2,tCouleurs+.6))):0;
-    perroquet(dev,p.x,p.y,{phi:p.phi,tete,aile:Math.max(p.aile,aileA),queue:p.queue,T,
+    perroquet(dev,p.x,p.y,{phi:p.phi,tete:tete+p.tete,aile:Math.max(p.aile,aileA),queue:p.queue,T,
       kR:k(tC[0]),kB:k(tC[1]),kJ:k(tC[2]),lR:luPS(T,tC[0]-.15,tC[1]-.35,.25),lB:luPS(T,tC[1]-.15,tC[2]-.35,.25),lJ:luPS(T,tC[2]-.15,tC[2]+.9,.3),
-      bec:p.tient?p.w-p.phi-tete:null,lBec:R?luPS(T,tPlumeR-.25)*.8:0});
+      bec:p.tient?p.w-p.phi-tete-p.tete:null,lBec:R?luPS(T,tPlumeR-.25)*.8:0});
     K.nuit(T); }
 
   miniPSv(acc+9.9,'<span style="color:#e03131">Rouge</span>,<br><span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span> !',{y:1110,fs:76,x:665,w:385});
@@ -122,7 +127,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T>=tRegarde-.3&&T<tPlumes-.3?g.montre():(T>=tC[0]-.3?g.montre():g.ouvre());
       else if(T<r) T<K.fin('01-question')?(T<tToi+.6?g.ouvre():g.regarde()):(g.regarde(),P.tetZ=-.13,P.paupiere=-1.1);
-      else if(T<fin) T<tCest-.3?g.ouvre():(T<V1[0]?g.montre():(T<V2[1]?g.regarde():g.fier()));
+      else if(T<fin) T<tCest-.3?g.ouvre():(T<V0[0]?g.montre():(T<V2[1]?g.regarde():g.fier()));
       else T<tBye-.2?g.fier():g.salut(T-tBye+.2,3.4); } });
   f.question.rebours=12; return f;
 };
