@@ -151,7 +151,7 @@ FILMS['bande-20']=function(outils){
     lolaB(c,o); }
 
   /* ---------- 01 et 02 : la rangée de 11 à 20 ; Lola au bout de la rangée, à droite ---------- */
-  const R10={xs:NOMS.map((_,i)=>110+155*i),yb:840,w:150}, L10={x:1792,y:1058,s:1.1}, G10=R10.xs.map(x=>geoS(x,R10.yb,R10.w));
+  const R10={xs:NOMS.map((_,i)=>110+155*i),yb:840,w:150}, L10={x:1750,y:1058,s:1.1}, G10=R10.xs.map(x=>geoS(x,R10.yb,R10.w));
   const yDos10=G10[0].yc-.45*R10.w;
   function arcB(c,x0,x1,y,u){ if(u<=.02) return; c.save(); c.globalAlpha=Math.min(1,u); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; c.shadowColor='#ff9f1c'; c.shadowBlur=12;
     c.beginPath(); c.moveTo(x0+18,y); c.quadraticCurveTo((x0+x1)/2,y-56,x1-18,y); c.stroke(); c.fillStyle='#ffd43b'; c.beginPath(); c.moveTo(x1-18,y+3); c.lineTo(x1-36,y-14); c.lineTo(x1-12,y-18); c.closePath(); c.fill(); c.restore(); }
@@ -229,7 +229,9 @@ FILMS['bande-20']=function(outils){
     if(enR) arcB(c,RQ.xs[3],RQ.xs[4],GQ[0].py-GQ[0].ph/2-8,lumGF(T,tDsR2+.1,1e9,.3));
     const G=GQ[IV], tenu=plaque?d=>{ if(plaque.plat>.02){ d.save(); d.translate(plaque.x,plaque.y); d.scale(1,mel(1,.3,plaque.plat)); plaqueB(d,0,0,G.pw,G.ph,{dos:true}); d.restore(); }
       else plaqueB(d,plaque.x,plaque.y,G.pw,G.ph,plaque.face?{n:16,sx:plaque.sx,l:lumGF(T,tSeiR-.05,tSeiR+.8)}:{dos:true,sx:plaque.sx}); }:null;
-    lolaB(c,{...o,tenu}); cartes(c,T,enR); }
+    lolaB(c,{...o,tenu});
+    if(plaque&&plaque.plat<=.02) tenu(c);   /* (23/12) la plaque debout repeinte PAR-DESSUS l'avant-bras de Lola : il ne cache jamais le « 1 » de 16 */
+    cartes(c,T,enR); }
 
   /* ---------- Q2 : trois grands sièges A rouge 9, B bleu 20, C vert 19 ; Ti Margo à gauche avec son billet ; Lola à droite ---------- */
   const R2={xs:[580,770,960],yb:880,w:170,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1170,y:1056,s:.88};   /* Lola entre l'accoudoir du siège vert et la carte, à 30 px au moins de l'un et de l'autre */
@@ -334,7 +336,7 @@ FILMS['bande-20']=function(outils){
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:1,finR:qs[0][2],choix:[6,16,18].map((n,i)=>[plaqueSvg(n),cq1[i]])}),
     question({qc:'04-question',rc:'04b-reponse',bonne:2,finR:CUT2,choix:[[QC.rouge,9],[QC.bleu,20],[QC.vert,19]].map(([C,n],i)=>[siegeSvg(C,n),cq2[i]])})];
   /* la miniature : les sièges 14, 15, (vide), 17, 18, la plaque par terre, et un « ? » (aucune réponse) */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-10,-430); c.scale(.98,.98); MUR(c); solB(c,RQ.yb);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-10,-450); c.scale(.98,.98); MUR(c); solB(c,RQ.yb);
     rangeeB(c,RQ,0,{plaque:i=>i===IV?{vide:true}:{n:NQ[i]}}); plaqueSolB(c,...SOL16,GQ[IV].pw,GQ[IV].ph); c.restore(); demandeCT(c,505,90,62,1); }
   miniPaysageGS(outils,s1+.5,`Quel numéro${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Les sièges du cinéma',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,CUT2,ap,f],question:questions[0],questions,jouer };
