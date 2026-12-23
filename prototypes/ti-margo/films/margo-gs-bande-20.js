@@ -92,12 +92,12 @@ FILMS['bande-20']=function(outils){
     c.translate(XP,y); c.scale(k,k); plaqueK(c,0,0,BW,BH,{n,l,manque,fantome}); c.restore(); }
 
   /* ---------- le héron, debout sur la rive (à droite) ; la libellule près des roseaux ---------- */
-  function heronK(c,x,y,T){ const b=Math.sin(T*1.3)*3; c.lineCap='round';
+  function heronK(c,x0,y0,T){ c.save(); c.translate(x0,y0); c.scale(.85,.85); const x=0, y=0, b=Math.sin(T*1.3)*3; c.lineCap='round';
     c.strokeStyle='#f59f00'; c.lineWidth=7; for(const g of [-1,1]){ c.beginPath(); c.moveTo(x+g*10,y-170); c.lineTo(x+g*14,y); c.stroke(); }
     forme(c,'#ced4da','#495057',4,ell(x,y-205,62,40,-.25)); forme(c,'#868e96','#495057',3,d=>{ d.moveTo(x-30,y-214); d.quadraticCurveTo(x-80,y-196,x-96,y-170); d.quadraticCurveTo(x-60,y-182,x-20,y-190); d.closePath(); });
     c.strokeStyle='#495057'; c.lineWidth=17; c.beginPath(); c.moveTo(x+38,y-228); c.quadraticCurveTo(x+64,y-280+b,x+40,y-318+b); c.stroke(); c.strokeStyle='#e9ecef'; c.lineWidth=11; c.stroke();
     forme(c,'#e9ecef','#495057',3,ell(x+42,y-328+b,19,16)); forme(c,'#212529',null,0,d=>{ d.moveTo(x+30,y-338+b); d.quadraticCurveTo(x+20,y-350+b,x+8,y-348+b); d.lineTo(x+30,y-334+b); d.closePath(); });
-    forme(c,'#f59f00','#a86f00',2,d=>{ d.moveTo(x+56,y-332+b); d.lineTo(x+108,y-322+b); d.lineTo(x+56,y-322+b); d.closePath(); }); forme(c,'#212529',null,0,ell(x+48,y-332+b,3.5)); }
+    forme(c,'#f59f00','#a86f00',2,d=>{ d.moveTo(x+56,y-332+b); d.lineTo(x+108,y-322+b); d.lineTo(x+56,y-322+b); d.closePath(); }); forme(c,'#212529',null,0,ell(x+48,y-332+b,3.5)); c.restore(); }
   function libelluleK(c,x,y,T){ const yy=y+6*Math.sin(T*2.2), a=.5+.4*Math.sin(T*40); c.save(); c.translate(x,yy);
     for(const g of [-1,1]) for(const v of [-1,1]) forme(c,'rgba(208,235,255,.85)','#4dabf7',2,ell(g*4,v*16*a-2,26,7,v*(.25+.2*a)*g));
     c.strokeStyle='#1c7ed6'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(-40,0); c.lineTo(10,0); c.stroke(); forme(c,'#1971c2',null,0,ell(16,0,9,8)); c.restore(); }
@@ -108,7 +108,7 @@ FILMS['bande-20']=function(outils){
     for(let i=0;i<5;i++) for(let j=0;j<3;j++){ c.fillStyle=(i+j)%2?'#212529':'#fff'; c.fillRect(-130+i*26,-214+j*32,26,32); } c.restore(); c.strokeStyle='#212529'; c.lineWidth=3; c.stroke(); c.restore(); }
 
   /* ---------- l'image ---------- */
-  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1170], HERON=[968,1660];
+  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1170], HERON=[992,1660];
   function dessiner(T){ const c=K.fond; RIV(c);
     const enQ=T>=q&&T<tCam, enR=T>=r;
     if(!enQ){ heronK(c,...HERON,T); libelluleK(c,118,1150,T); }
