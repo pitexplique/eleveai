@@ -47,10 +47,10 @@ FILMS['contenance-ranger']=function(outils){
     c.restore(); }
 
   /* ---------- le merle (noir, bec jaune-orangé, cercle jaune autour de l'œil), de profil ----------
-     (x, y) = ses pattes ; dir = -1 tourné vers la gauche ; vol 0 → 1 : ailes ouvertes qui battent ; boit 0 → 1 : il se penche (corps au plus
-     de 29°, jamais tête en bas) et baisse la tête au bout de son cou ; renvoie le bout du bec à l'écran */
-  function merlePM(c,x,y,s,{dir=-1,vol=0,T=0,boit=0}={}){ const be=.5*boit, co=Math.cos(be), si=Math.sin(be), R=([u,v])=>[u*co-v*si,u*si+v*co];
-    const dip=[10*boit,80*boit]   /* au plus bas, le bec touche l'eau du pot jaune */, H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66]));
+     (x, y) = ses pattes ; dir = -1 tourné vers la gauche ; vol 0 → 1 : ailes ouvertes qui battent ; boit 0 → 1 : il penche tout le corps en avant
+     (au plus 43°, queue relevée, jamais tête en bas), le cou reste COURT ; la tête reste au ras de l'ouverture, seul le bec plonge ; renvoie le bout du bec */
+  function merlePM(c,x,y,s,{dir=-1,vol=0,T=0,boit=0}={}){ const be=.75*boit, co=Math.cos(be), si=Math.sin(be), R=([u,v])=>[u*co-v*si,u*si+v*co];
+    const dip=[2*boit,5*boit*boit], H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66])), hr=be*1.6;   /* hr : la tête tourne, le bec pique vers le bas */
     c.save(); c.translate(x,y); c.scale(s*dir,s); c.lineJoin='round'; c.lineCap='round';
     if(vol<.5){ c.strokeStyle='#f59f00'; c.lineWidth=4; for(const u of [-6,6]){ c.beginPath(); c.moveTo(u,-14); c.lineTo(u,0); c.moveTo(u,0); c.lineTo(u+8,0); c.stroke(); } }
     c.save(); c.rotate(be);
@@ -59,14 +59,14 @@ FILMS['contenance-ranger']=function(outils){
     if(vol>.02){ const b=Math.sin(T*16)*28*vol; forme(c,'#343a40','#000',2,d=>{ d.moveTo(-26,-46); d.quadraticCurveTo(-66,-84-b,-52,-116-b); d.quadraticCurveTo(-6,-96-b*.6,14,-48); d.closePath(); });   /* une aile large, plumes vers l'arrière */ }
     else forme(c,'#343a40','#000',2,ell(-8,-42,28,14,-.25));
     c.restore();
-    /* le cou (il s'allonge quand il boit) et la tête */
+    /* le cou (court) et la tête */
     const N=R([22,-54]); c.strokeStyle='#212529'; c.lineWidth=26; c.beginPath(); c.moveTo(...N); c.lineTo(...H); c.stroke();
-    c.save(); c.translate(...H); c.rotate(be*1.6);
+    c.save(); c.translate(...H); c.rotate(hr);
     forme(c,'#212529','#000',2,ell(0,0,20));
     forme(c,'#ffa94d','#d9480f',2,d=>{ d.moveTo(15,-6); d.lineTo(40,2); d.lineTo(15,8); d.closePath(); });
     c.strokeStyle='#fcc419'; c.lineWidth=3; c.beginPath(); c.arc(4,-4,6,0,7); c.stroke(); forme(c,'#fff',null,0,ell(5,-4,2.6)); c.restore();
     c.restore();
-    const bt=(([u,v])=>[H[0]+u,H[1]+v])((([u,v])=>[u*Math.cos(be*1.6)-v*Math.sin(be*1.6),u*Math.sin(be*1.6)+v*Math.cos(be*1.6)])([40,2]));
+    const bt=(([u,v])=>[H[0]+u,H[1]+v])((([u,v])=>[u*Math.cos(hr)-v*Math.sin(hr),u*Math.sin(hr)+v*Math.cos(hr)])([40,2]));
     return [x+bt[0]*s*dir,y+bt[1]*s]; }
 
   /* ---------- le jardin ---------- */
@@ -110,7 +110,7 @@ FILMS['contenance-ranger']=function(outils){
   function etatMerle(T){ if(T<VOL1[0]) return null;
     if(T<VOL1[1]){ const u=entreE(T,VOL1[0],VOL1[1]), e=douxE(u); return {p:bez([-120,190],SUR_BR,[320,200],e),dir:1,vol:1-passe(T,VOL1[1]-.2,VOL1[1]),boit:0}; }
     if(T<VOL2[0]) return {p:SUR_BR,vol:0,boit:0,hoche:1,dir:1};   /* posé comme il est arrivé, tourné vers l'arbre ; il se retourne en s'envolant */
-    if(T<VOL2[1]){ const u=douxE(entreE(T,VOL2[0],VOL2[1])); return {p:bez(SUR_BR,SUR_POT,[360,330],u),vol:Math.min(1,u*6,(1-u)*6),boit:0}; }   /* elle quitte le bout de la branche vers la gauche : rien devant elle */
+    if(T<VOL2[1]){ const u=douxE(entreE(T,VOL2[0],VOL2[1])); return {p:bez(SUR_BR,SUR_POT,[360,160],u),vol:Math.min(1,u*6,(1-u)*6),boit:0}; }   /* il MONTE d'abord au-dessus de la branche (corps et queue à 24 px au moins du bois), puis descend vers le pot jaune */
     /* il boit : il se penche au mot « boit », puis à chaque « glou » */
     const dips=[tBoit,...tGlou].map(t=>Math.sin(PI*entreE(T,t-.2,t+.35))), base=passe(T,tBoit-.3,tBoit)*.55;
     return {p:SUR_POT,vol:0,boit:Math.min(1,base+.45*Math.max(...dips))}; }
@@ -125,8 +125,10 @@ FILMS['contenance-ranger']=function(outils){
     const M=etatMerle(T), surPot=M&&M.p===SUR_POT;
     XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],niveauP(i,T),{l:Math.max(lt,lpots*.6,lq[i],lr[i]),haut:lh[i],ride:ride(i,T)}));
     gouttesPM(c,T); grosseGoutte(c,T);
-    if(M){ const hoche=M.hoche?Math.sin(T*3)*2:0; merlePM(c,M.p[0],M.p[1]+hoche,SM,{dir:M.dir||-1,vol:M.vol,T,boit:M.boit});
-      /* il boit : toute sa tête reste visible (rien ne la cache), le bec descend jusqu'à l'eau */ }
+    if(M){ const hoche=M.hoche?Math.sin(T*3)*2:0;
+      /* il boit : la tête reste au-dessus de l'ouverture ; le bout du bec qui entre dans le pot est caché par la paroi de devant (sous la lèvre avant) */
+      c.save(); if(surPot){ const X0=XP[0]-WP/2+6, X1=XP[0]+WP/2-6, Y0=YM-HP; c.beginPath(); c.rect(0,0,1080,1920); c.moveTo(X0,Y0); for(let x=X0;x<=X1;x+=4) c.lineTo(x,Y0+10*Math.sqrt(Math.max(0,1-((x-XP[0])/(WP/2))**2))); c.lineTo(X1,Y0); c.lineTo(X1,YM); c.lineTo(X0,YM); c.closePath(); c.clip('evenodd'); }
+      merlePM(c,M.p[0],M.p[1]+hoche,SM,{dir:M.dir||-1,vol:M.vol,T,boit:M.boit}); c.restore(); }
     if(enQ&&T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,PI/2,PI/2]}); }
 
   /* ---------- la carte : les mêmes pots ---------- */
@@ -137,7 +139,7 @@ FILMS['contenance-ranger']=function(outils){
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : les trois pots sous la pluie, le merle sur la branche, un « ? » */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.9; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(500-540*s,-250*s); c.scale(s,s);
-    CIEL(c); nuagesPM(c,0); JARDIN(c); XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],NIVP[i])); merlePM(c,650,430,SM,{dir:-1,vol:1,T:.3}); c.restore();   /* le merle en vol, tout entier dans l'image */ demandeCT(c,880,120,66,1); }
+    CIEL(c); nuagesPM(c,0); JARDIN(c); XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],NIVP[i])); merlePM(c,650,480,SM,{dir:-1,vol:1,T:.3}); c.restore();   /* le merle en vol, tout entier dans l'image, loin du dessous de la branche */ demandeCT(c,880,120,66,1); }
   miniShortGS(outils,q-.3,`Le plus rempli${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=f||T<q?GRAND:PETIT;
@@ -146,7 +148,8 @@ FILMS['contenance-ranger']=function(outils){
     g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.12,2.22+Math.sin(T*4)*.04,.45); P.cd.set(.88,1.68,.14); P.tetZ=-.08; }; g.montre=()=>{ P.gesteD='index'; P.md.set(1.15,2.5+Math.sin(T*3)*.04,.4); P.cd.set(.92,1.86,.1); };
     return false; }
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste});
+  const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
   return { clips,FIN,titre:"L'eau de pluie du merle",ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
-    /* salut LOCAL : la main qui fait coucou reste loin de la tête */
-    jouer:(P,T,cam)=>{ joue(P,T,cam); if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.42; P.cd.x+=.22; } } };
+    /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras écarté, main moins haute, paume à plus de 40 px de la tête */
+    jouer:(P,T,cam)=>{ joue(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); } };
 };
