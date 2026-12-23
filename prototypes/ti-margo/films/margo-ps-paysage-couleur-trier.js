@@ -187,7 +187,7 @@ FILMS['couleur-trier']=function(outils){
       const [x,va,o]=window.MINI?[XH,false,.2]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=o;
       const queueL=()=>{ /* quand il se retourne près des cubes de droite, la queue s'enroule encore plus (elle ne passe ni sur le cube du fond ni derrière le cube tenu) */
         const bosse=(a,b)=>douxE(entreE(T,a,a+.3))*(1-douxE(entreE(T,b-.35,b)));
-        P.qEnroule=1.25+.4*Math.max(bosse(ran+4.0,ran+5.5),bosse(ran+7.05,ran+9.7)); if(T>=q) P.qSway=-1.8; };   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
+        P.qEnroule=1.25+.4*Math.max(bosse(ran+4.0,ran+5.5),bosse(ran+6.5,ran+9.7)); if(T>=q) P.qSway=-1.8; };   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
       queueL();
       if(va){ marcher(T,P); queueL();
         /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
