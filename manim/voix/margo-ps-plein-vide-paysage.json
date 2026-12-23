@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! J'ai soif. Je prends un verre. Il est vide : il n'y a rien dedans.",
+  "01-remplir": "Je verse du jus d'orange. Glou, glou, glou. Ça monte, ça monte, jusqu'en haut ! Mon verre est plein.",
+  "02-boire": "Je bois. Mmm ! Et maintenant ? Il n'y a plus rien : mon verre est vide.",
+  "03-question": "À toi ! Voici deux verres de lait. Quel verre est plein ? Montre avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. Dans ce verre-là, le lait monte jusqu'en haut : il est plein ! Dans l'autre, il n'y a rien : il est vide.",
+  "04-fin": "C'est fini. À bientôt !"
+}

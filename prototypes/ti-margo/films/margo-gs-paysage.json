@@ -63,6 +63,12 @@
     "motif-evolutif": "56",
     "motif-meme-regle": "57",
     "motif-sonore": "58",
-    "motif-inventer": "59"
+    "motif-inventer": "59",
+    "couleur-classer": "60",
+    "solide-nommer": "61",
+    "solide-empreinte": "62",
+    "contenance-ranger": "63",
+    "jusqu-a-20": "64",
+    "bande-20": "65"
   }
 }

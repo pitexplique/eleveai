@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Oh là là, ma chambre est en désordre ! Je range par couleur. Trois paniers : un rouge, un bleu, un jaune.",
+  "01-ranger": "Le camion est rouge : dans le panier rouge. Le bateau est bleu : dans le panier bleu. Le canard est jaune : dans le panier jaune.",
+  "02-regle": "Dans le panier rouge, il y a un camion, une balle, un chapeau. Ce ne sont pas les mêmes jouets. Mais ils sont tous rouges ! Je regarde la couleur.",
+  "03-question": "À toi ! Voici une balle bleue. Attention au piège ! Dans quel panier est-ce que je la range ? Montre le panier avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. Il y a déjà une balle dans le panier rouge. Mais cette balle est bleue ! Je regarde la couleur : elle va dans le panier bleu.",
+  "04-fin": "C'est fini. À bientôt !"
+}

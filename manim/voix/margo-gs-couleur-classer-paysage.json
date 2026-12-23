@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis chez Malik. Malik fabrique des jeux de société, avec des pièces de toutes les formes et de toutes les couleurs. Aujourd'hui, on range les pièces dans des boîtes.",
+  "01-couleur": "Dans cette boîte, Malik a mis un carré rouge, un triangle rouge, un disque rouge. Ce ne sont pas les mêmes formes. Mais elles sont toutes rouges : c'est la boîte du rouge.",
+  "02-deux": "Dans cette autre boîte, c'est plus difficile. Il n'y a que des triangles, et ils sont tous bleus. Pour aller dedans, il faut être un triangle, et être bleu !",
+  "03-question": "Question ! Voici la boîte du vert : un carré vert, un disque vert, un rectangle vert. Quelle pièce va dedans ? Regarde ce qui est pareil ! Puis choisis. A : le triangle jaune. B : le triangle vert. C : le carré bleu.",
+  "03b-reponse": "Réponse B ! Dans cette boîte, tout est vert : on a rangé par couleur. Le triangle vert va dedans, même si c'est une autre forme. Le triangle jaune n'est pas vert. Et le carré bleu non plus.",
+  "04-question": "Question ! Maintenant, la boîte des carrés jaunes. Quelle pièce va dedans ? Regarde la forme, et la couleur ! Puis choisis. A : le carré jaune, tout penché. B : le carré rouge. C : le disque jaune.",
+  "04b-reponse": "Réponse A ! Il est penché, mais c'est bien un carré : quatre côtés pareils. Et il est jaune ! Le carré rouge a la bonne forme, mais pas la bonne couleur. Le disque jaune a la bonne couleur, mais pas la bonne forme. Toutes les pièces sont rangées : on peut jouer !",
+  "05-appris": "Ce que tu as appris ! Pour ranger, je regarde ce qui est pareil : la couleur, la forme, ou les deux à la fois !",
+  "06-fin": "C'est fini. À bientôt !"
+}

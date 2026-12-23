@@ -1,6 +1,8 @@
 # Ti Margo MATERNELLE : les 14 micros ajoutées le 22/12 (couleurs, plein et vide, solides, nombres de 11 à 20) — 28 voix
 
-⏳ **À VALIDER par Frédéric.** Écrit le 23/12/2026 sur son ordre (« lance les voix des 28 films de maternelle »). Aucun JSON de voix, aucun WAV, aucun film avant son accord. Les films attendront un autre ordre.
+✅ **VALIDÉ par Frédéric le 23/12/2026** (« Validé, enregistre »), sans retouche. Voix enregistrées le 23/12 : Julie, débit −18 en PS et MS, −6 en GS ; instants des mots dans les six `*-cues.js`. Les films attendront un autre ordre.
+
+> ⚠️ **Voix, 23/12** : dans `margo-ms-couleur-reconnaitre-short.json`, « orange… et hop » est écrit « orange . et hop » (mêmes mots ; Julie lit « … » + minuscule comme une virgule) : 1,56 s de silence. Ne pas l'écraser en régénérant le JSON depuis ce tableau.
 
 Les micros viennent de `lib/tutor-v4/questionBank/maternelle/couleurs-contenances-solides.ts` (ajoutées le 22/12 pour les programmes des pays). Chaque film reprend les objets et les pièges de la banque du coach.
 

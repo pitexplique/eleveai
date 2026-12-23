@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis à la ferme, chez Gisèle. Gisèle est fermière : elle trait les vaches, et elle verse le lait dans des bouteilles. Aujourd'hui, on va ranger des bouteilles, de la moins remplie à la plus remplie.",
+  "01-pareilles": "Les bouteilles sont toutes pareilles. Alors je regarde où monte le lait. Dans celle-ci, il monte un peu. Dans celle-là, à la moitié. Et dans la dernière, presque jusqu'en haut.",
+  "02-ranger": "Je les range : la moins remplie, celle du milieu, la plus remplie. Ça monte un peu plus à chaque bouteille, comme un escalier !",
+  "03-question": "Question ! Gisèle a rangé quatre bouteilles dans chaque caisse. Dans quelle caisse sont-elles rangées de la moins remplie à la plus remplie ? Cherche l'escalier qui monte ! Puis choisis. A : la caisse rouge. B : la caisse verte. C : la caisse bleue.",
+  "03b-reponse": "Réponse C ! Dans la caisse bleue, le lait monte un peu plus à chaque bouteille : un escalier qui monte. Dans la rouge, ça descend : c'est rangé à l'envers. Et dans la verte, ça monte, puis ça redescend.",
+  "04-question": "Question ! Attention, ces trois verres ne sont pas pareils : un étroit, un très large, un moyen. Le lait monte aussi haut dans les trois. Où y a-t-il le plus de lait ? Puis choisis. A : le verre étroit. B : le verre très large. C : le verre moyen.",
+  "04b-reponse": "Réponse B ! Le lait monte aussi haut partout. Mais le verre très large est le plus gros : il contient le plus de lait. Regarde : je le verse dans le verre étroit… Oh, ça déborde !",
+  "05-appris": "Ce que tu as appris ! Avec des récipients pareils, je regarde où ça monte. Mais attention : un verre plus large peut contenir plus, même à la même hauteur !",
+  "06-fin": "C'est fini. À bientôt !"
+}

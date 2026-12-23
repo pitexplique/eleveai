@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Je joue à « même forme ». Je tiens une balle : elle est toute ronde, c'est une boule. Je cherche ce qui a la même forme.",
+  "01-boule": "Une orange : toute ronde aussi. Même forme ! Une petite bille : toute petite, mais toute ronde. Même forme ! La taille ne compte pas.",
+  "02-cube": "Maintenant, je tiens un dé. Ses faces sont plates, et carrées. Ce gros cube rouge, c'est la même forme, en plus gros. Et ce glaçon ? La même forme, en tout petit !",
+  "03-question": "À toi ! Je tiens une boîte de conserve. Quel objet a la même forme ? La taille et la couleur ne comptent pas. Montre-le avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. La boîte de conserve est plate en haut, plate en bas, et arrondie sur le côté. La bougie aussi ! Même forme. La balle est toute ronde. Et le dé a des faces carrées.",
+  "04-fin": "C'est fini. À bientôt !"
+}

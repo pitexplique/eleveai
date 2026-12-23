@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Sur la plage, j'ai trouvé des trésors : une étoile de mer, un coquillage, une fleur. Ils vont ensemble.",
+  "01-question": "Question ! Qu'est-ce qui va avec mes trésors ? Regarde bien ce qui est pareil ! Puis choisis. A : le crabe vert. B : le coquillage blanc. C : le crabe rose.",
+  "01b-reponse": "Réponse C ! Ce ne sont pas les mêmes choses, mais tout est rose ! Le crabe rose va avec eux. Le coquillage blanc ressemble à mon coquillage, mais il n'est pas rose. Et le crabe vert non plus.",
+  "02-fin": "C'est fini. À bientôt !"
+}

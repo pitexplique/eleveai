@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! C'est l'heure de ranger. Les cubes rouges vont dans la caisse rouge. Les cubes bleus vont dans la caisse bleue.",
+  "01-ranger": "Ce cube est rouge : hop, dans la caisse rouge. Ce cube est bleu : hop, dans la caisse bleue. Et celui-ci ? Rouge : avec les rouges !",
+  "02-pareil": "Dans la caisse rouge, tout est rouge. Dans la caisse bleue, tout est bleu. C'est bien rangé !",
+  "03-question": "À toi ! Voici une petite voiture jaune. Dans quelle caisse est-ce que je la range ? Montre avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. La voiture est jaune. Elle va dans la caisse jaune ! Ce n'est pas un cube, mais c'est la même couleur.",
+  "04-fin": "C'est fini. À bientôt !"
+}

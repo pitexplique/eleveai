@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Je suis au marché aux fleurs. Je fais un bouquet pour la fête. Je choisis les couleurs, et je dis leur nom.",
+  "01-noms": "Rose, comme un flamant rose. Orange, comme une carotte. Jaune, comme le soleil. Bleu, comme le ciel.",
+  "02-chercher": "Je veux une fleur orange. Ici, c'est une fleur, mais elle est rose. Là, c'est orange, mais c'est une carotte ! Et là : une fleur, et elle est orange. Je la prends !",
+  "03-question": "À toi ! Maintenant, je veux une fleur rose. Attention : il faut une fleur, et elle doit être rose. Où est-elle ? Montre-la avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. Ici, c'est rose, mais c'est un ballon. Là, c'est une fleur, mais elle est jaune. La fleur rose, c'est celle-là ! Mon bouquet est prêt.",
+  "04-fin": "C'est fini. À bientôt !"
+}

@@ -31,6 +31,9 @@
     "motif-memoire": "24",
     "parcours": "25",
     "jour-nuit": "26",
-    "avant-apres": "27"
+    "avant-apres": "27",
+    "couleur-reconnaitre": "28",
+    "couleur-trier": "29",
+    "plein-vide": "30"
   }
 }

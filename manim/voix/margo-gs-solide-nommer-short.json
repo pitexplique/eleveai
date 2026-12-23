@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Dans la forêt, regarde cette bûche. Deux bouts plats, tout ronds, et un côté arrondi : c'est un cylindre ! Un écureuil s'assoit dessus.",
+  "01-question": "Question ! Dans mon sac, j'ai trois objets. Lequel est un cylindre, comme la bûche ? Puis choisis. A : le dé. B : la boîte de conserve. C : la balle.",
+  "01b-reponse": "Réponse B ! La boîte de conserve a deux bouts plats, et un côté arrondi, comme la bûche : c'est un cylindre. Le dé est un cube. Et la balle est une boule. Hop, l'écureuil grimpe dans l'arbre !",
+  "02-fin": "C'est fini. À bientôt !"
+}

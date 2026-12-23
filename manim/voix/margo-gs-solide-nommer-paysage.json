@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans la cuisine d'un restaurant, avec Chloé. Chloé est cheffe : elle prépare les repas. Elle me demande des objets par leur forme. Aujourd'hui, on apprend le nom de ces formes.",
+  "01-noms": "L'orange est toute ronde, sans face plate : c'est une boule. Le glaçon a des faces carrées, toutes pareilles : c'est un cube. La boîte de conserve a deux bouts plats, en forme de disque, et un côté arrondi : c'est un cylindre.",
+  "02-pave": "Et la boîte de sucre ? Ses faces sont des rectangles : c'est un pavé.",
+  "03-question": "Question ! Chloé dit : donne-moi l'objet qui a la forme d'un cylindre ! Lequel est-ce ? Cherche les deux bouts plats, et le côté arrondi ! Puis choisis. A : le glaçon. B : l'orange. C : le rouleau de papier.",
+  "03b-reponse": "Réponse C ! Le rouleau de papier a deux bouts plats, en forme de disque, et un côté arrondi : c'est un cylindre. Le glaçon est un cube. Et l'orange est une boule.",
+  "04-question": "Question ! Chloé pose trois objets sur la table. Deux ont la forme d'un cube. Lequel n'est pas un cube ? Regarde bien les faces ! Puis choisis. A : la boîte de céréales. B : le glaçon. C : le morceau de sucre.",
+  "04b-reponse": "Réponse A ! La boîte de céréales a des faces en rectangle : c'est un pavé, pas un cube. Le glaçon et le morceau de sucre ont des faces carrées, toutes pareilles : ce sont deux cubes. Le repas est prêt !",
+  "05-appris": "Ce que tu as appris ! Une boule est toute ronde. Un cube a des faces carrées, toutes pareilles. Un cylindre a deux bouts plats, et un côté arrondi. Et un pavé a des faces en rectangle !",
+  "06-fin": "C'est fini. À bientôt !"
+}

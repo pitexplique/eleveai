@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! À la plage, j'appuie des objets dans le sable mouillé. Le bout de ma boîte de conserve fait un disque !",
+  "01-question": "Question ! Maintenant, je veux faire un carré dans le sable. Quel objet est-ce que j'appuie ? Puis choisis. A : la balle. B : la boîte de conserve. C : le cube.",
+  "01b-reponse": "Réponse C ! Le cube a des faces carrées : il laisse un carré. La boîte de conserve laisse un disque. Et la balle est toute ronde : elle fait juste un petit creux. Oh, une mouette se promène sur mon carré !",
+  "02-fin": "C'est fini. À bientôt !"
+}

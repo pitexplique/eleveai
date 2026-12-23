@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis au marché, avec Ali. Ali est maraîcher : il fait pousser des légumes, et il les vend. Ses radis, il les attache par dix : ça fait une botte. Aujourd'hui, on va compter plus loin que dix !",
+  "01-botte": "Je compte une botte : un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix. Dix radis ! Une botte, c'est toujours dix.",
+  "02-continuer": "À côté de la botte, il y a deux radis tout seuls. Je ne recompte pas la botte : je dis dix, et je continue. Onze, douze ! Il y a douze radis.",
+  "03-question": "Question ! Voici une botte de radis, et quatre radis à côté. Combien y a-t-il de radis en tout ? Dis dix, puis continue avec ton doigt ! Puis choisis. A : quatre. B : treize. C : quatorze.",
+  "03b-reponse": "Réponse C ! La botte, c'est dix. Je continue : onze, douze, treize, quatorze. Quatorze radis ! Si tu as dit quatre, tu as oublié les dix radis de la botte.",
+  "04-question": "Question ! Ali prépare deux bottes de radis. Combien y a-t-il de radis ? Chaque botte, c'est dix ! Puis choisis. A : vingt. B : deux. C : dix-neuf.",
+  "04b-reponse": "Réponse A ! La première botte, c'est dix. Je continue sur la deuxième : onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt. Vingt radis ! Deux, c'est le nombre de bottes, pas le nombre de radis.",
+  "05-appris": "Ce que tu as appris ! Quand j'ai déjà dix, je ne recompte pas : je dis dix, et je continue. Onze, douze, treize, et jusqu'à vingt !",
+  "06-fin": "C'est fini. À bientôt !"
+}

@@ -45,6 +45,11 @@
     "moments": "38",
     "ordre": "39",
     "jours": "40",
-    "saisons": "41"
+    "saisons": "41",
+    "couleur-reconnaitre": "42",
+    "couleur-trier": "43",
+    "solide-roule": "44",
+    "solide-pareil": "45",
+    "contenance-comparer": "46"
   }
 }

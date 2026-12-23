@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! C'est la course de kayak sur la rivière ! Les kayaks sont rangés dans l'ordre : quinze, seize, dix-sept . Oh ! Un kayak a perdu son numéro.",
+  "01-question": "Question ! Il est entre dix-sept et dix-neuf. Quel est son numéro ? Puis choisis. A : dix-huit. B : huit. C : vingt.",
+  "01b-reponse": "Réponse A ! Dix-sept, dix-huit, dix-neuf : il porte le dix-huit ! Huit, c'est un seul chiffre : il manque le un devant. Et vingt vient après dix-neuf. Partez ! Allez, les kayaks !",
+  "02-fin": "C'est fini. À bientôt !"
+}

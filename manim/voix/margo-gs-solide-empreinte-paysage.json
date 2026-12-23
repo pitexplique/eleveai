@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans l'atelier de Jules. Jules décore des tissus : il trempe des objets dans la peinture, et il les pose sur le tissu. Aujourd'hui, on va deviner quelle trace laisse chaque objet.",
+  "01-cube": "Jules trempe le dessous d'un cube dans la peinture bleue. Il le pose, et il le soulève. Regarde la trace : un carré ! La face du cube est un carré.",
+  "02-conserve": "Maintenant, le bout d'une boîte de conserve. Tchac ! La trace est un disque. Le bout de la boîte est un disque.",
+  "03-question": "Question ! Jules trempe le dessous d'une boîte à chaussures. Quelle trace va-t-elle laisser ? Regarde bien le dessous de la boîte ! Puis choisis. A : un carré. B : un rectangle. C : un disque.",
+  "03b-reponse": "Réponse B ! Le dessous de la boîte est plat, avec deux côtés longs, et deux côtés courts : c'est un rectangle. Tchac ! Voilà sa trace. Le carré, c'est la trace du cube. Et le disque, celle de la boîte de conserve.",
+  "04-question": "Question ! Sur le tissu, voici une trace : un disque. Quel objet l'a laissée ? Pose chaque objet dans ta tête ! Puis choisis. A : la bougie. B : le dé. C : la brique.",
+  "04b-reponse": "Réponse A ! Le bout de la bougie est plat, et tout rond : il laisse un disque. Le dé laisse un carré. Et la brique laisse un rectangle. Le tissu est fini : quel beau rideau !",
+  "05-appris": "Ce que tu as appris ! Une face plate laisse une trace : le cube laisse un carré, le cylindre laisse un disque, et le pavé laisse un rectangle !",
+  "06-fin": "C'est fini. À bientôt !"
+}

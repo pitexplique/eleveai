@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis au cinéma, avec Lola. Lola est ouvreuse : elle aide chacun à trouver son siège. Sur chaque siège, il y a un numéro. Aujourd'hui, on va lire les nombres de onze à vingt.",
+  "01-lire": "Voici la rangée. Onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt. Chaque nombre a sa place, et le suivant vient juste après.",
+  "02-ecrire": "Regarde quatorze : il s'écrit avec le chiffre un, puis le chiffre quatre. Et seize ? Le chiffre un, puis le chiffre six. De onze à dix-neuf, ils commencent tous par le chiffre un !",
+  "03-question": "Question ! Un numéro est tombé du siège, entre quinze et dix-sept . Quel nombre va sur ce siège ? Lis la rangée avec ton doigt ! Puis choisis. A : six. B : seize. C : dix-huit.",
+  "03b-reponse": "Réponse B ! Quinze, seize, dix-sept . Le siège vide, c'est seize ! Six, c'est un seul chiffre : il manque le un devant. Et dix-huit vient après dix-sept .",
+  "04-question": "Question ! Mon billet dit : dix-neuf. Écoute bien : dix-neuf. Quel siège est le mien ? Lis bien les chiffres ! Puis choisis. A : le siège rouge. B : le siège bleu. C : le siège vert.",
+  "04b-reponse": "Réponse C ! Dix-neuf s'écrit avec le chiffre un, puis le chiffre neuf : c'est le siège vert. Le siège rouge, c'est neuf, tout seul. Et le siège bleu, c'est vingt. Chut, le film commence !",
+  "05-appris": "Ce que tu as appris ! De onze à vingt, chaque nombre a sa place. De onze à dix-neuf, ils commencent par le chiffre un, et je lis le chiffre d'après !",
+  "06-fin": "C'est fini. À bientôt !"
+}
