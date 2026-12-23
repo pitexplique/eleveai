@@ -118,7 +118,7 @@ FILMS['couleur-trier']=function(outils){
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T); placerV(540,.15);
       /* au repos, les deux mains derrière le muret (la droite ne va jamais vers un vase pendant la question) */
       const repos=()=>{ P.md.set(.42,1.2,.32); P.cd.set(.56,1.72,.1); P.gesteD='ouverte'; P.mg.set(-.42,1.2,.32); P.cg.set(-.56,1.72,.1); };
-      const salut=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.7,1.95+.55*e,.45); P.cd.set(.72,1.86,.08); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
+      const salut=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.46,1.62+.22*e,.62); P.cd.set(.62,1.5,.2); P.tetZ=0; P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
       g.ouvre(); repos();
       if(window.MINI){ P.tetZ=-.1; return; }
       if(T<acc+1.4) salut(T-acc,1.4);
