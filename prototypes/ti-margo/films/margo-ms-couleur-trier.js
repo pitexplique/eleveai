@@ -103,7 +103,10 @@ FILMS['couleur-trier']=function(outils){
 
   miniMSv(q+9.5,'Qu\'est-ce qui <span style="color:#7048e8">va avec</span> ?',{y:215,fs:56,x:130,w:820});
   const f=K.film({ titre:'Au bord de la mare', cuts:[q],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T);
+      /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille pendant le silence) */
+      g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; };
+      g.ecoute=g.montre; camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T<tGren-.3?g.ouvre():T<tPourq-.3?g.montre():T<tVertes-.3?g.reflechit():g.fier();
       else if(T<r) T<K.fin('01-question')?g.montre():g.ecoute();
