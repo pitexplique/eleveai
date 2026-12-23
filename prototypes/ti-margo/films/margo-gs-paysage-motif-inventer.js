@@ -67,7 +67,7 @@ FILMS['motif-inventer']=function(outils){
   function cadreIV(c,x0,y0,x1,y1,l,r=30){ if(l<=.02) return; c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ff9500'; c.shadowBlur=26; for(const [k,w] of [['#e8590c',14],['#ffe34d',7]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.roundRect(x0,y0,x1-x0,y1-y0,r); c.stroke(); c.shadowBlur=0; } c.restore(); }
 
   /* ---------- le tampon : (x, y) = le bas du caoutchouc ; tenu = la main serre le haut du manche (on ne dessine pas la boule, la main est dessus) ---------- */
-  const HT=106;   /* du bas du tampon à la main */
+  const HT=90;   /* du bas du tampon à la main */
   function tamponIV(c,k,x,y,{l=0,tenu=false,ecrase=0}={}){ const [f,b]=DES[k]; c.save(); c.translate(x,y); c.lineJoin='round';
     if(l>.02){ c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=36; c.strokeStyle='#ffd43b'; c.lineWidth=10; c.beginPath(); c.roundRect(-46,-48,92,52,10); c.stroke(); c.beginPath(); c.roundRect(-18,-HT+(tenu?12:-8),36,HT-(tenu?58:38),10); c.stroke(); c.restore(); }
     /* le manche, puis la boule (si personne ne le tient) */
@@ -134,45 +134,47 @@ FILMS['motif-inventer']=function(outils){
     /* les bras : manches orange cernées, mains */ const w=Math.sin(T*9), ba=Math.abs(Math.sin(T*7));
     let M=[[-58,-170],[58,-170]], C=[[-56,-232],[56,-232]];
     if(pose==='parle'){ const b=Math.sin(T*3.2)*6; M=[[-44,-196+b],[44,-196-b]]; C=[[-66,-226],[66,-226]]; }
-    if(pose==='salut'){ M[1]=[96+w*12,-404]; C[1]=[90,-322]; }
+    if(pose==='salut'){ M[1]=[96+w*12,-330]; C[1]=[90,-322]; }
     if(pose==='bravo'){ const e=8+14*ba; M=[[-e,-232],[e,-232]]; C=[[-66,-212],[66,-212]]; }
     [-1,1].forEach((g,i)=>{ const [hx,hy]=M[i], [kx,ky]=C[i]; for(const [k,lw] of [['#b34700',24],['#ff922b',18]]){ c.strokeStyle=k; c.lineWidth=lw; c.beginPath(); c.moveTo(g*36,-280); c.quadraticCurveTo(kx,ky,hx,hy); c.stroke(); }
       c.fillStyle='#c98a5e'; c.strokeStyle='#7a4a28'; c.lineWidth=3; c.beginPath(); c.arc(hx,hy,16,0,7); c.fill(); c.stroke(); });
     c.restore(); }
 
   /* ---------- la grande table, DEVANT Ti Margo (toile de devant) : le tissu blanc, les dessins tamponnés, le plateau des tampons ---------- */
-  const XP=i=>430+110*i, YP=765, RP=44, SYP=.76;                         /* les neuf places sur le tissu */
+  const XP=i=>430+104*i, YP=765, RP=44, SYP=.76;                         /* les neuf places sur le tissu */
   const KP=['etoile','coeur','coeur','etoile','coeur','coeur','etoile','coeur','coeur'];
-  const PLAT=[['etoile',1422],['lune',1495],['coeur',1568],['soleil',1641]], YPL=724;   /* le plateau : les tampons debout */
+  const PLAT=[['etoile',1384],['lune',1464],['soleil',1544],['coeur',1624]], YPL=744;   /* le plateau : les tampons debout */
   function tableIV(c){ c.save(); c.lineJoin='round';
     /* les pieds, le dessous */ c.fillStyle='#8a5a33'; c.strokeStyle='#4a2c14'; c.lineWidth=5; for(const x of [360,1500]){ c.beginPath(); c.rect(x,TN+40,44,1080-TN-40); c.fill(); c.stroke(); }
     /* le plateau de la table (vu un peu de dessus) et son épaisseur */ c.fillStyle='#d9a066'; c.beginPath(); c.moveTo(360,TF); c.lineTo(1960,TF); c.lineTo(1990,TN); c.lineTo(330,TN); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#b9793f'; c.beginPath(); c.rect(330,TN,1660,46); c.fill(); c.stroke(); c.strokeStyle='rgba(92,51,23,.35)'; c.lineWidth=3; for(const y of [TF+30,TF+70,TF+105]){ c.beginPath(); c.moveTo(360-(y-TF)*.23,y); c.lineTo(1960,y); c.stroke(); }
-    /* le tissu blanc */ c.fillStyle='#fffdf8'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(382,TF+12); c.lineTo(1352,TF+12); c.lineTo(1356,TN-12); c.lineTo(376,TN-12); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle='rgba(173,181,189,.35)'; c.lineWidth=2; for(let y=TF+24;y<TN-14;y+=10){ c.beginPath(); c.moveTo(384,y); c.lineTo(1352,y); c.stroke(); }
-    /* le plateau des tampons */ c.fillStyle='#a9744f'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.moveTo(1384,TF+8); c.lineTo(1680,TF+8); c.lineTo(1688,YPL+14); c.lineTo(1376,YPL+14); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    /* le tissu blanc */ c.fillStyle='#fffdf8'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(382,TF+12); c.lineTo(1314,TF+12); c.lineTo(1318,TN-12); c.lineTo(376,TN-12); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle='rgba(173,181,189,.35)'; c.lineWidth=2; for(let y=TF+24;y<TN-14;y+=10){ c.beginPath(); c.moveTo(384,y); c.lineTo(1314,y); c.stroke(); }
+    /* le plateau des tampons */ c.fillStyle='#a9744f'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.moveTo(1346,TF+8); c.lineTo(1658,TF+8); c.lineTo(1664,YPL+14); c.lineTo(1340,YPL+14); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   /* l'éclat du coup de tampon */
   function coupIV(c,x,y,T,t){ if(T<t||T>t+.5) return; const u=(T-t)/.5; c.save(); c.globalAlpha=1-u; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; for(let k=0;k<8;k++){ const a=k*PI/4, r0=RP*1.1+u*30, r1=r0+18; c.beginPath(); c.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0*SYP); c.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1*SYP); c.stroke(); } c.restore(); }
 
   /* ---------- Ti Margo derrière la table : où il est, ce que font ses mains ---------- */
-  const TAB={sol:SOL,ech:200}, XPLAT=1532, GX=[XP(1),XP(4),XP(7)];
+  const TAB={sol:SOL,ech:200}, XPLAT=1504, GX=[XP(1),XP(4),XP(7)];
   /* les coups de tampon : [instant, place, main] ; main 'g' = l'étoile (à gauche), 'd' = le cœur (à droite) */
   const COUPS=[[tEt1b,0,'g'],[tCos1,1,'d'],[tCos1+.6,2,'d'],[E[0],3,'g'],[E[1],4,'d'],[E[2],5,'d'],[E[3],6,'g'],[E[4],7,'d'],[E[5],8,'d']];
   const tPrisG=tEt1, tPrisD=tCo1;
   /* les marches : [départ, arrivée, x0, x1] */
   const WALK0=acc+.05, WALK1=acc+1.5;
-  const MARCHES=[[WALK0,WALK1,2120,XPLAT],[tEns+.15,tEt1b-.42,XPLAT,GX[0]],[s2+.35,s2+1.6,GX[0],GX[1]],[E[2]+.3,E[3]-.4,GX[1],GX[2]],[E[5]+.45,E[5]+1.25,GX[2],XPLAT]];
+  const MARCHES=[[WALK0,WALK1,2120,XPLAT],[tEns+.15,tEt1b-.42,XPLAT,GX[0]],[s2+.35,s2+1.6,GX[0],GX[1]],[E[2]+.3,E[3]-.4,GX[1],GX[2]]];   /* il reste à GX[2] jusqu'à la question : le cœur tenu ne passe jamais sur les tampons du plateau */
   function xTM(T){ let x=MARCHES[0][2]; for(const [a,b,x0,x1] of MARCHES){ if(T<a) return x; if(T<b) return mel(x0,x1,(T-a)/(b-a)); x=x1; } return x; }
   const marcheTM=T=>MARCHES.find(([a,b])=>T>=a&&T<b);
   /* la main 'g' ou 'd' au pixel près (null = sa pose ordinaire) */
-  const REPOS={g:-112,d:112}, YREP=560;
+  const REPOS={g:-130,d:130}, YREP=620;   /* les poings, tampons tenus, loin des joues ; le bas du tampon au-dessus des dessins et des cadres */
+  const RV={g:[XPLAT-196,690],d:[XPLAT+200,690]}, MONTRE=[XPLAT-250,600];   /* mains vides posées sur le bord de la table, de part et d'autre du plateau ; la main gauche qui montre Nour */
   function mainTM(T,h){ const x=xTM(T), tp=h==='g'?tPrisG:tPrisD, kp=h==='g'?'etoile':'coeur', xk=PLAT.find(p=>p[0]===kp)[1];
-    if(T<tp-.45||T>=q1) return null;
+    if(T<WALK1||T>=q1) return null;
+    if(T<tp-.45){ if(h==='d') return RV.d; const u=passe(T,tNour0-.5,tNour0-.1)*(1-passe(T,tSty+.6,tSty+1)); return [mel(RV.g[0],MONTRE[0],u),mel(RV.g[1],MONTRE[1],u)]; }
     const rep=[x+REPOS[h],YREP];
-    if(T<tp+.5){ const u=passe(T,tp-.45,tp-.05), v=passe(T,tp+.1,tp+.5), top=[xk,YPL-HT]; if(T<tp+.1) return [mel(x+REPOS[h]*.6,top[0],u),mel(640,top[1],u)]; return [mel(top[0],rep[0],v),mel(top[1],rep[1],v)]; }
+    if(T<tp+.5){ const u=passe(T,tp-.45,tp-.05), v=passe(T,tp+.1,tp+.5), top=[xk,YPL-HT]; if(T<tp+.1) return [mel(RV[h][0],top[0],u),mel(RV[h][1],top[1],u)]; return [mel(top[0],rep[0],v),mel(top[1],rep[1],v)]; }
     const L=COUPS.filter(e=>e[2]===h); let hand=rep;
-    for(let j=0;j<L.length;j++){ const [t,i]=L[j], a=t-.36, b=t+.34; if(T<a||T>=b+.25) continue; const haut=[XP(i),YP-HT-48], bas=[XP(i),YP-HT];
-      const prev=j>0&&L[j-1][0]>t-1.1?[XP(L[j-1][1]),YP-HT-48]:rep, next=j<L.length-1&&L[j+1][0]<t+1.1?[XP(L[j+1][1]),YP-HT-48]:rep;
+    for(let j=0;j<L.length;j++){ const [t,i]=L[j], a=t-.36, b=t+.34; if(T<a||T>=b+.25) continue; const haut=[XP(i),YP-HT-30], bas=[XP(i),YP-HT];
+      const prev=j>0&&L[j-1][0]>t-1.1?[XP(L[j-1][1]),YP-HT-30]:rep, next=j<L.length-1&&L[j+1][0]<t+1.1?[XP(L[j+1][1]),YP-HT-30]:rep;
       if(T<t-.12){ const u=passe(T,a,t-.12); hand=[mel(prev[0],haut[0],u),mel(prev[1],haut[1],u)]; }
       else if(T<t){ const u=entreE(T,t-.12,t); hand=[haut[0],mel(haut[1],bas[1],u*u)]; }
       else if(T<t+.1) hand=bas;
@@ -193,7 +195,7 @@ FILMS['motif-inventer']=function(outils){
     if(T>=s1){ const fin2=T>=s2+9.5;
       COUPS.forEach(([t,i])=>{ if(T<t) return; const g=Math.floor(i/3), lt=[E[6],E[7],E[8]][g];
         dessinIV(av,KP[i],XP(i),YP,RP,{sy:SYP,l:Math.max(lumGF(T,t,t+.9,.12),lumGF(T,tMotif-.1,tMotif+1.6))}); coupIV(av,XP(i),YP,T,t); });
-      for(let g=0;g<3;g++) cadreIV(av,XP(3*g)-53,TF+16,XP(3*g+2)+53,TN-16,lumGF(T,[E[6],E[7],E[8]][g]-.05,1e9,.35)*.9,24);
+      for(let g=0;g<3;g++) cadreIV(av,XP(3*g)-50,TF+22,XP(3*g+2)+50,TN-14,lumGF(T,[E[6],E[7],E[8]][g]-.05,1e9,.35)*.9,24);
       void fin2; }
     const ltp=Math.max(lumGF(T,tArt-.1,tRegle0+.8),lumGF(T,tChoi-.1,tEt1-.2));
     for(const [k,x] of PLAT){ const pris=(k==='etoile'&&T>=tPrisG)||(k==='coeur'&&T>=tPrisD); if(pris&&T<q1) continue; tamponIV(av,k,x,YPL,{l:Math.max(ltp,k==='etoile'?lumGF(T,tEt1-.1,tEt1+.9):k==='coeur'?lumGF(T,tCo1-.1,tCo1+.9):0)}); }
@@ -315,11 +317,11 @@ FILMS['motif-inventer']=function(outils){
       if(T>=q1) return false;
       const pl=plein(T), mv=marcheTM(T); let pris=false;
       if(mv) marcher((T-mv[0])*1.1,P);
-      if(T<acc+1.6&&T>=WALK0){ g.salut(Math.max(0,T-acc),WALK1-acc); return true; }
+      if(T<WALK1&&T>=WALK0){ g.salut(Math.max(0,T-acc),WALK1-acc); return true; }
       const pd=mainTM(T,'d'), pg=mainTM(T,'g');
-      if(!pd&&!pg&&!mv){ if(T>=tNour0-.2&&T<tSty+.6){ g.montre(); P.regX=-.1; P.regY=-.4; return true; } return false; }
+      if(!pd&&!pg&&!mv) return false;
       if(pd){ mainVersGF(P,pd[0],pd[1],pl,'poing'); pris=true; } else if(!mv) g.ouvre();
       if(pg){ mainGaucheIV(P,pg[0],pg[1],pl); pris=true; }
-      if(pris){ P.regX=.25; P.regY=0; } return true; }});
+      if(pris&&T>=tPrisG-.45){ P.regX=.25; P.regY=0; } return true; }});
   return { clips,FIN,titre:'Les tissus de la styliste',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,tFinQ,ap,f],question:questions[0],questions,jouer:J };
 };
