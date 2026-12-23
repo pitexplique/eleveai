@@ -176103,6 +176103,143 @@
       ]
     },
     {
+      "id": "margo-gs-motif-meme-regle",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_meme_regle",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/57-gs-motif-meme-regle/eleveai-maths-margo-gs-motif-meme-regle-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/57-gs-motif-meme-regle/eleveai-maths-margo-gs-motif-meme-regle-paysage-miniature.png",
+      "titre": "La danse de la chorégraphe : la même règle — Ti Margo — épisode 57 · Maths grande section",
+      "accroche": "Ilona est chorégraphe : elle invente des danses. Et tu sais comment elle fait ? Elle regarde un collier ! Avec Ti Margo, on danse avec la règle d'un collier.\n\nDans cette vidéo :\n• avec des perles, des gestes ou des jouets, on peut faire la même règle\n• les objets changent, la règle reste\n\n⏸ 2 questions-pauses : l'enfant danse pour essayer, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_meme_regle&display=simple\n\n🦎 Épisode 57 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La danse de la chorégraphe"
+        ],
+        [
+          "00:18",
+          "La rouge, je saute ; la bleue, je tourne"
+        ],
+        [
+          "00:39",
+          "Des perles, des gestes : la même règle"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "la même règle",
+        "algorithme",
+        "danse",
+        "chorégraphe",
+        "collier",
+        "panda",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Ce collier fait : jaune, jaune, verte. Jaune, jaune, verte. La carte grise danse : je saute, je tourne, je tourne. La rose : je saute, je tourne. L'orange : je saute, je saute, je tourne. Quelle danse a la même règle ?",
+          "choix": [
+            "la carte grise",
+            "la carte rose",
+            "la carte orange"
+          ],
+          "reponse": 2,
+          "explication": "Jaune, jaune, verte. Je saute, je saute, je tourne ! Deux pareils, puis un autre : c'est la même règle. Sur la grise, il y a un saut, et deux tours. Et sur la rose, un saut, un tour : il manque un saut !"
+        },
+        {
+          "t": "01:44",
+          "question": "Ma danse : je lève les bras, je me baisse, je me baisse, deux fois. Le collier du coussin jaune fait : rouge, bleue, bleue. Celui du coussin vert : rouge, bleue. Celui du coussin violet : rouge, rouge, bleue. Quel collier a la même règle ?",
+          "choix": [
+            "le collier sur le coussin jaune",
+            "le collier sur le coussin vert",
+            "le collier sur le coussin violet"
+          ],
+          "reponse": 0,
+          "explication": "Je lève les bras : rouge. Je me baisse, je me baisse : bleue, bleue. C'est la même règle ! Sur le coussin vert, il y a une seule bleue. Et sur le violet, il y a deux rouges."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-meme-regle-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_meme_regle",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-meme-regle",
+      "fichier": "gs/maths/ti-margo/57-gs-motif-meme-regle/eleveai-maths-margo-gs-motif-meme-regle-short.mp4",
+      "miniature": "gs/maths/ti-margo/57-gs-motif-meme-regle/eleveai-maths-margo-gs-motif-meme-regle-short-miniature.png",
+      "titre": "Le goûter du panda : la même règle — grande section #Shorts",
+      "accroche": "Regarde ce panda : avant de manger, il range son goûter en ligne. Bambou, bambou, pomme !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_meme_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif",
+        "la même règle",
+        "algorithme",
+        "danse",
+        "chorégraphe",
+        "collier",
+        "panda",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Le panda fait : bambou, bambou, pomme, deux fois. Ti Margo a des fleurs et des cailloux. Sur la feuille jaune : fleur, caillou, caillou. Sur la rouge : fleur, fleur, caillou. Sur la bleue : fleur, caillou. Quelle ligne a la même règle que celle du panda ?",
+          "choix": [
+            "la feuille jaune",
+            "la feuille rouge",
+            "la feuille bleue"
+          ],
+          "reponse": 1,
+          "explication": "Bambou, bambou, pomme. Fleur, fleur, caillou. Deux pareils, puis un autre : c'est la même règle ! Sur la jaune, il y a une fleur, et deux cailloux. Et sur la bleue, une seule fleur."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
