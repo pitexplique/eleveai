@@ -127,7 +127,12 @@ FILMS['couleur-reconnaitre']=function(outils){
 
   miniPSv(acc+9.9,'<span style="color:#e03131">Rouge</span>,<br><span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span> !',{y:1110,fs:76,x:665,w:385});
   const f=K.film({ titre:'La plume du perroquet', cuts:[],
-    jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T); placerV(XM,.15);
+    jouer(P,T,cam){ const g=gestesPS(P,T);
+      /* gestes LOCAUX : la main reste à plus de 40 px de la tête (coucou, montrer, pouce) ; le coucou commun touchait presque l'œil */
+      g.salut=(t,d=1.4)=>{ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.42,2.1+.55*e,.3); P.cd.set(1.08,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.25*e; };
+      g.montre=()=>{ P.gesteD='index'; P.md.set(1.32,2.62+Math.sin(T*3)*.04,.42); P.cd.set(1.0,1.9,.1); P.tetX=-.1; P.regX=-.2; P.regY=.25; };
+      g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.3,2.35+Math.sin(T*4)*.05,.45); P.cd.set(.95,1.75,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; };
+      camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T); placerV(XM,.15);
       if(window.MINI){ g.fier(); return; }
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T>=tRegarde-.3&&T<tPlumes-.3?g.montre():(T>=tC[0]-.3?g.montre():g.ouvre());
