@@ -345,7 +345,7 @@ FILMS['duree']=function(outils){
   function geste(P,T,g){ const cfg=plein(T);
     if(T<s1){ if(T>=tAah-.12&&T<tAah+1.35){ P.jaw=1.05; P.tetX=-.1; P.regX=-.15; return true; } if(T>=tSav-.5&&T<tAuj-.3){ g.reflechit(); return true; } return false; }
     if(T<s2){ mainBrosse(P,T,cfg,BROSSE1); const u=kf(T,BROSSE1)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42);
-      if(T>=tTourne1-.45&&T<tTourne1+1.25){ const [x,yb,h]=SB1, a=PI*passe(T,tTourne1,tTourne1+.8); mainVersGF(P,x-XP(h),yb-h/2-55*Math.sin(a),cfg,'poing'); }
+      if(T>=tTourne1-.45&&T<tTourne1+.4){ const [x,yb,h]=SB1, a=PI*passe(T,tTourne1,tTourne1+.8), a2=Math.min(a,PI/2); /* la main suit le montant gauche qui tourne avec le sablier, puis lâche */ mainVersGF(P,x-Math.cos(a2)*XP(h),yb-h/2-55*Math.sin(a)-Math.sin(a2)*XP(h),cfg,'poing'); }
       else if(T>=tFini1-.2){ P.gesteD='pouce'; P.md.set(.9,2.4,.45); P.cd.set(.74,1.75,.14); } else { P.gesteD='poing'; P.md.set(.9,2.1,.36); } return true; }
     if(T<q1){ mainBrosse(P,T,cfg,BROSSE2); mainMouchoir(P,T,cfg); const u=kf(T,BROSSE2)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42); if(kf(T,MOUCHE)[0]>.5){ P.paupiere=-1.25; } return true; }
     if(T>=finR2&&T<f){ g.pouce(); P.jaw=Math.max(P.jaw,.5); return true; }
