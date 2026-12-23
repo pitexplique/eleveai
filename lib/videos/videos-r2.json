@@ -33441,5 +33441,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_duree&display=simple"
+ },
+ "margo-ms-couleur-trier": {
+  "fichier": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-paysage.mp4",
+  "poster": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-paysage-miniature.vignette.webp",
+  "titre": "Les trois paniers : ranger par couleur — Ti Margo — épisode 43 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_couleur_trier&display=simple"
+ },
+ "margo-ms-couleur-trier-short": {
+  "fichier": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-short.mp4",
+  "poster": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/43-ms-couleur-trier/eleveai-maths-margo-ms-couleur-trier-short-miniature.vignette.webp",
+  "titre": "Au bord de la mare : ranger par couleur — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_couleur_trier&display=simple"
  }
 }
