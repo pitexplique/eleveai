@@ -75,7 +75,7 @@ FILMS['bande-20']=function(outils){
   const YK=[168,322,476,630,784,938], XK=300, NK=[15,16,17,18,19,20], IV=3;
   const plaqueXY=(x,y)=>[x-LONG/2+PX,y-14-PH/2];
   /* le départ : chaque kayak file vers la droite (un peu décalés), les pagaies tournent */
-  const DEP=[.12,0,.2,.06,.16,.08], dxK=(T,k)=>{ const u=T-tPar-.1-DEP[k]; return u<=0?0:170*Math.pow(u,1.5); };   /* assez lent : les kayaks restent dans l'image jusqu'à 56 s environ */
+  const DEP=[.12,0,.2,.06,.16,.08], dxK=(T,k)=>{ const u=T-tPar-.1-DEP[k]; return u<=0?0:110*Math.pow(u,1.5); };   /* lent : les kayaks restent dans l'image plus de 4 s après « Partez ! » */
   function kayaks(c,T,{lk=()=>0,lp=()=>0,num=()=>null,dz=()=>1,dl=()=>[],bouge=()=>0}={}){ YK.forEach((y0,k)=>{ const dx=dxK(T,k), x=XK+dx, b=bouge(k), y=y0+b*3*Math.sin(T*12);
       const rame=dx>0?.5*Math.sin((T-tPar)*9+k*1.3):-.38+.04*Math.sin(T*1.6+k);
       if(x-LONG/2>1100) return;
