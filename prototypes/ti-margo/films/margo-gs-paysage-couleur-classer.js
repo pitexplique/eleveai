@@ -5,8 +5,8 @@
    Les boîtes sont ouvertes vers nous : un bord de bois, le fond en feutre, le couvercle ouvert derrière ; les pièces de bois sont POSÉES
    à plat dans le fond (rien ne flotte). Une pièce qui change de place, un couvercle qui s'ouvre : c'est MALIK, avec ses mains (la main touche toujours l'objet).
    01 : la boîte du rouge (carré, triangle, disque rouges) ; Malik ouvre le couvercle.  02 : la boîte des triangles bleus (trois tailles).
-   Questions : Malik reste là, derrière son plateau, les mains sur le bord ; à la réponse, il prend la pièce, la lève, marche avec jusqu'à la boîte et la pose
-   (elle passe au-dessus du plateau, jamais sur une autre pièce, et entre par la case vide du haut).
+   Questions : Malik est debout entre la boîte et le plateau (visage et buste visibles) ; à la réponse, il lève la pièce au-dessus du plateau, l'amène devant
+   son ventre, la change de main et la pose dans la case vide (jamais sur une autre pièce ; ses bras ne passent jamais devant son visage).
    Q1 : la boîte du vert (carré, disque, rectangle verts) ; A triangle jaune, B triangle vert, C carré bleu → B (il entre dans la boîte).
    Q2 : la boîte des carrés jaunes ; A carré jaune penché, B carré rouge, C disque jaune → A (il se redresse et entre) ; Malik ferme le couvercle.
    Ceinture blanche. Compte à rebours 10 s. Rien à lire ; « 4 » seulement quand la voix le dit.
@@ -64,8 +64,11 @@ FILMS['couleur-classer']=function(outils){
       forme(c,'#e9ecef','#868e96',2.5,boite(8,-222,14,34,2)); c.strokeStyle='#868e96'; c.lineWidth=2; for(let v=-216;v<-192;v+=6){ c.beginPath(); c.moveTo(8,v); c.lineTo(15,v); c.stroke(); }
       forme(c,'#0b7285',null,0,d=>{ d.moveTo(-22,-292); d.lineTo(0,-266); d.lineTo(22,-292); d.closePath(); }); }
     /* les bras : épaule → coude → main ; manches bleu canard cernées */
-    const brasCC=(g,[hx,hy])=>{ const sx=g*44, sy=-276, L1=98, L2=92, dx=hx-sx, dy=hy-sy, D=Math.min(L1+L2-1,Math.hypot(dx,dy)), a0=Math.atan2(dy,dx), cA=Math.acos(Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)));
-      const E=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort(coude==='haut'?(p,q)=>p[1]-q[1]:coude==='dedans'?(p,q)=>g*p[0]-g*q[0]:(p,q)=>g*q[0]-g*p[0])[0];   /* le coude : dehors (défaut), en haut, ou vers le corps */ hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
+    const brasCC=(g,[hx,hy])=>{ const sx=g*44, sy=-276, L1=82, L2=78, dx=hx-sx, dy=hy-sy, D=Math.min(L1+L2-1,Math.hypot(dx,dy)), a0=Math.atan2(dy,dx), cA=Math.acos(Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)));
+      hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
+      const Es=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]);
+      /* le coude : choisi par coude(…) (jamais devant le visage, jamais sur une pièce), sinon vers l'extérieur */
+      const E=typeof coude==='function'?coude(Es,g,[sx,sy],[hx,hy]):Es.sort((p,q)=>g*q[0]-g*p[0])[0];
       c.lineCap='round'; for(const [k,w] of [['#0b7285',32],['#15aabf',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.25)',null,0,ell(hx-4,hy-3,7,5)); };
     if(bras&&bras!=='d') brasCC(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasCC(1,coucou>0?[mel(md[0],88+v,coucou),mel(md[1],-440,coucou)]:md); }
@@ -79,25 +82,36 @@ FILMS['couleur-classer']=function(outils){
       forme(c,'#8a5230',null,0,ell(0,-324,6,5)); forme(c,'#fff','#7a2e1e',3,d=>{ d.moveTo(-15,-312); d.quadraticCurveTo(0,-297,15,-312); d.closePath(); });
       c.restore(); }
     c.restore(); }
-  /* une pièce portée par Malik (main gauche posée sur le haut de la pièce) : la main va du bord du plateau à la pièce (a0 → a1) ;
-     b0 → b1 : il la lève au-dessus du plateau (lev), marche avec elle jusqu'au-dessus de la case vide, la descend dedans ; puis il revient (b1 → b1 + 1,3).
-     X0 = où il est au départ ; la pièce reste à OFF px à sa gauche quand il marche (jamais devant sa tête). Renvoie la pièce F, sa place X, ses deux mains. */
-  const LEV=560, OFF=205, REPQ=1180, MQ={y:1140,s:1.85};
-  const rebord=X=>{ const y=hautB(PQ)+6, lo=PQ.x-PQ.w/2+34, hi=PQ.x+PQ.w/2-34, k=v=>Math.max(lo,Math.min(hi,v)); return [[k(X-85),y],[k(X+80),y]]; };
-  function porteCC(T,F0,F1,X0,[a0,a1,b0,b1],hh){ const u=entreE(T,b0,b1), pl=douxE(entreE(u,0,.22)), pw=douxE(entreE(u,.22,.8)), pd=douxE(entreE(u,.8,1));
-    const F={...F0,x:mel(F0.x,F1.x,pw),y:pd>0?mel(LEV,F1.y,pd):mel(F0.y,LEV,pl),a:mel(F0.a||0,F1.a||0,u)}, Xa=F1.x+OFF, q=passe(T,b1+.05,b1+1.3);
-    const X=T<b1?mel(X0,Xa,pw):mel(Xa,REPQ,q), pas=T<b1?pw:q, bob=(pas>0&&pas<1)?-7*Math.abs(Math.sin(PI*4*pas)):0;
-    const v=T<b1?passe(T,a0,a1):1-q;
-    return {F,X,bob,v,G:[F.x,F.y-hh]}; }
-  /* la main gauche : v = 0 pendante derrière le plateau ; 0 → .5 elle monte au-dessus du bord ; .5 → 1 elle vient en avant, sur la pièce (G) */
-  const HAUTM=585, PEND=X=>[X-62,MQ.y-190];
-  const mainG=(X,v,G)=>{ const P0=PEND(X); if(v<.5){ const w=douxE(v*2); return {devant:false,m:[mel(P0[0],mel(X-150,G[0],.5),w),mel(P0[1],HAUTM,w)]}; }
-    const w=douxE(v*2-1), H=[mel(X-150,G[0],.5),HAUTM]; return {devant:true,m:[mel(H[0],G[0],w),mel(H[1],G[1],w)]}; };
-  /* Malik derrière le plateau : le corps (avant la table et les boîtes), puis les bras (par-dessus, les mains sur le bord ou sur la pièce) */
-  /* le bras droit pend toujours (derrière le plateau) ; le gauche aussi au repos, il passe devant seulement quand il est au-dessus du bord */
-  const locQ=(X,bob)=>([px,py])=>[(px-X)/MQ.s,(py-MQ.y-bob)/MQ.s];
-  const corpsQ=(c,T,P)=>{ const M=mainG(P.X,P.v,P.G), loc=locQ(P.X,P.bob); malikCC(c,P.X,MQ.y+P.bob,MQ.s,T,{bras:M.devant?'d':true,mg:loc(M.m),md:[62,-112],coude:'dedans'}); };
-  const brasQ=(c,T,P)=>{ const M=mainG(P.X,P.v,P.G); if(M.devant) malikCC(c,P.X,MQ.y+P.bob,MQ.s,T,{corps:false,bras:'g',mg:locQ(P.X,P.bob)(M.m),coude:'haut'}); };
+  /* le coude d'un bras de Malik placé en (X, Y), échelle s : on essaie les deux coudes possibles ; un bras (épaule → coude → main) qui passe devant le visage
+     coûte 1000, un coude passé de l'autre côté du corps (bras croisé) 300, un bras sur une pièce (zones = rectangles en pixels) 50 ; sinon le coude le plus bas */
+  const coudeCC=(X,Y,s,zones=[])=>(Es,g,S,H)=>{ const P=([u,v])=>[X+u*s,Y+v*s], V=P([0,-334]), rV=46*s+30;
+    const note=E=>{ let n=g*E[0]<30?300:0; for(const [A,B] of [[S,E],[E,H]]) for(let k=0;k<=10;k++){ const [x,y]=P([mel(A[0],B[0],k/10),mel(A[1],B[1],k/10)]); if(Math.hypot(x-V[0],y-V[1])<rV) n+=1000;
+      for(const [x0,y0,x1,y1] of zones) if(x>x0-26&&x<x1+26&&y>y0-26&&y<y1+26){ n+=50; break; } } return n-E[1]*.01; };
+    return Es.slice().sort((p,q)=>note(p)-note(q))[0]; };
+  const zonesP=L=>L.map(G=>{ const w=G.t/2, h=G.type==='rectangle'?G.t/3.6:G.type==='triangle'?G.t*.58:G.t/2*(G.a?1.36:1); return [G.x-w*(G.a?1.36:1),G.y-h,G.x+w*(G.a?1.36:1),G.y+(G.type==='triangle'?G.t*.3:h)]; });
+  /* ---------- Malik pendant les questions : debout dans l'espace entre la boîte et le plateau, visage et buste visibles ----------
+     La pièce : la main droite la prend (posée dessus), la lève au-dessus du plateau, l'amène devant le ventre de Malik (sous son menton) ;
+     la main gauche la prend par le côté, la droite la lâche ; la gauche l'emmène dans la case vide, par le côté de la boîte. */
+  const MQ={x:630,y:1100,s:1.85}, LEV=630, MIL=750;
+  /* la hauteur de la pièce portée : au-dessus du plateau (lev), puis devant le ventre de Malik (MIL, loin de son menton), puis à la hauteur de la case vide */
+  const yTrajet=(x,lev)=>x>=770?lev:x>=680?mel(lev,MIL,douxE((770-x)/90)):x>=560?MIL:x>=480?mel(MIL,LEV,douxE((560-x)/80)):LEV;
+  const PENDQ=g=>[MQ.x+g*107,MQ.y-218], WQ=g=>g>0?[MQ.x+250,640]:[505,600];
+  const clampU=v=>Math.min(1,Math.max(0,v));
+  /* une main : v = 0 pendante → 1 sur la prise G ; via = en passant par le point W (au-dessus des pièces) */
+  const mainQ=(g,v,G,via)=>{ const P0=PENDQ(g); if(!via) return [mel(P0[0],G[0],douxE(v)),mel(P0[1],G[1],douxE(v))]; const W=WQ(g);
+    return v<.5?[mel(P0[0],W[0],douxE(v*2)),mel(P0[1],W[1],douxE(v*2))]:[mel(W[0],G[0],douxE(v*2-1)),mel(W[1],G[1],douxE(v*2-1))]; };
+  function porteCC(T,F0,F1,[a0,a1,b0,b1],hh,hw,lev=LEV){ const u=entreE(T,b0,b1), pl=douxE(entreE(u,0,.18)), pw=douxE(entreE(u,.18,.88)), pd=douxE(entreE(u,.88,1));
+    const x=mel(F0.x,F1.x,pw), y=pw<=0?mel(F0.y,lev,pl):pd>0?mel(LEV,F1.y,pd):yTrajet(x,lev), F={...F0,x,y,a:mel(F0.a||0,F1.a||0,u)};
+    const cote=clampU((MQ.x+150-x)/100), GD=[mel(x,x+hw,cote),mel(y-hh,y-8,cote)], GG=[x-hw,y-8];
+    const vD=T<b0?passe(T,a0,a1):1-clampU((MQ.x-30-x)/100), vG=T<b1?clampU((MQ.x+20-x)/50):1-passe(T,b1+.05,b1+.75);
+    return {F,vD,vG,md:mainQ(1,vD,GD,T<b0),mg:mainQ(-1,vG,GG,T>=b1)}; }
+  /* le corps (avant la table et les boîtes) avec les bras au repos, pendants ; puis les bras qui travaillent, par-dessus */
+  const locQ=([px,py])=>[(px-MQ.x)/MQ.s,(py-MQ.y)/MQ.s];
+  const corpsQ=(c,T,P)=>malikCC(c,MQ.x,MQ.y,MQ.s,T,{bras:P.vD>0&&P.vG>0?false:P.vD>0?'g':P.vG>0?'d':true,mg:[-58,-118],md:[58,-118]});
+  const brasQ=(c,T,P,zones)=>{ const co=coudeCC(MQ.x,MQ.y,MQ.s,zones);
+    if(P.vG>0) malikCC(c,MQ.x,MQ.y,MQ.s,T,{corps:false,bras:'g',mg:locQ(P.mg),coude:co});
+    if(P.vD>0) malikCC(c,MQ.x,MQ.y,MQ.s,T,{corps:false,bras:'d',md:locQ(P.md),coude:co}); };
+  const REPOSQ={vD:0,vG:0};
 
   /* ---------- le décor : le mur de l'atelier, la fenêtre, l'étagère des jeux finis ; la grande table ---------- */
   const JEUX=[[640,150,'#f03e3e'],[810,130,'#3b8ef0'],[960,160,'#40c057'],[1140,140,'#ffd43b']];
@@ -132,7 +146,7 @@ FILMS['couleur-classer']=function(outils){
     malikCC(c,ML.x,ML.y,ML.s,T,{coucou:T>=f?1:lumGF(T,tJouer-.2,1e9,.4),bras:false}); TABLE(c);
     RANGEES.forEach(([B,k,ty],i)=>boiteCC(c,B,{ouvre:0,lum:lr,etiquette:etiq(k,ty)}));
     boiteCC(c,BJ,{ouvre:fe,lum:lr,etiquette:etiq('jaune','carre'),dedans:d=>[0,1,2,3].forEach(i=>piece(d,{type:'carre',x:caseB(BJ,i%2,i>>1,2,2)[0],y:caseB(BJ,i%2,i>>1,2,2)[1],t:58},'jaune'))});
-    const loc=([px,py])=>[(px-ML.x)/ML.s,(py-ML.y)/ML.s]; malikCC(c,ML.x,ML.y,ML.s,T,{corps:false,mg:loc([hx,hy+6]),coucou:T>=f?1:lumGF(T,tJouer-.2,1e9,.4)}); }
+    const loc=([px,py])=>[(px-ML.x)/ML.s,(py-ML.y)/ML.s]; malikCC(c,ML.x,ML.y,ML.s,T,{corps:false,mg:loc([hx,hy+6]),coude:coudeCC(ML.x,ML.y,ML.s),coucou:T>=f?1:lumGF(T,tJouer-.2,1e9,.4)}); }
 
   /* ---------- 01 et 02 : Malik entre ses deux boîtes ---------- */
   const MC={x:1000,y:1140,s:1.85}, BR={x:620,w:560,h:262}, BB={x:1380,w:560,h:262};
@@ -145,7 +159,7 @@ FILMS['couleur-classer']=function(outils){
     /* Malik ouvre lui-même chaque couvercle : la main gauche le rouge, la droite le bleu ; elle tient le bord libre, le lève, puis revient.
        Au repos ses bras pendent derrière les boîtes ; le bras qui travaille passe devant. */
     const poids=(t0,t1)=>T<t1?passe(T,t0-.55,t0):1-passe(T,t1+.05,t1+.7), wL=poids(s1+.5,s1+1.4), wR=poids(s2-.05,s2+.85);
-    const main=(B,o,w,Rp,dx)=>{ const [X,py]=bordB(B,o,dx); return [mel(Rp[0],X,w),mel(Rp[1],py+4,w)]; };
+    const main=(B,o,w,Rp,dx)=>{ const [X,py]=bordB(B,o,dx); return [mel(Rp[0],X,w*w),mel(Rp[1],py+4,Math.sqrt(w))]; };   /* la main monte d'abord le long du corps, puis va au couvercle : jamais sur les pièces */
     malikCC(c,MC.x,MC.y,MC.s,T,{bras:wL>0&&wR>0?false:wL>0?'d':wR>0?'g':true,mg:locM(REPOS[0]),md:locM(REPOS[1])}); TABLE(c);
     /* 01 : les pièces rouges, une à une ; « pas les mêmes formes » : leurs bords ; « toutes rouges » ; « la boîte du rouge » */
     const lF=lumGF(T,tFor1-.1,tFor1+1.1), lT=lumGF(T,tTou1-.1,tRou1+1.2), lb1=lumGF(T,tBoi1-.1,tBoi1+1.4);
@@ -154,15 +168,16 @@ FILMS['couleur-classer']=function(outils){
     /* 02 : que des triangles (leurs côtés), tous bleus (ils brillent) */
     const lc=Math.max(lumGF(T,tTri2-.1,tTri2+1.2),lumGF(T,tTri2b-.1,tTri2b+1)), lB=Math.max(lumGF(T,tBle2-.1,tBle2+1.2),lumGF(T,tBle2b-.1)), lb2=lumGF(T,tDed2-.15,tDed2+1);
     boiteCC(c,BB,{ouvre:oB,lum:lb2,dedans:d=>BLEUS.forEach(F=>piece(d,F,'bleu',{l:lB,cotes:cotesGF(3,[0,1,2],lc)}))});
-    if(wL>0) malikCC(c,MC.x,MC.y,MC.s,T,{corps:false,bras:'g',coude:'dedans',mg:locM(main(BR,oR,wL,REPOS[0],245))});
-    if(wR>0) malikCC(c,MC.x,MC.y,MC.s,T,{corps:false,bras:'d',coude:'dedans',md:locM(main(BB,oB,wR,REPOS[1],-245))}); }
+    const co=coudeCC(MC.x,MC.y,MC.s);   /* la main tient le couvercle à 150 px du bord intérieur : loin du visage */
+    if(wL>0) malikCC(c,MC.x,MC.y,MC.s,T,{corps:false,bras:'g',coude:co,mg:locM(main(BR,oR,wL,REPOS[0],130))});
+    if(wR>0) malikCC(c,MC.x,MC.y,MC.s,T,{corps:false,bras:'d',coude:co,md:locM(main(BB,oB,wR,REPOS[1],-130))}); }
 
   /* ---------- les questions : la boîte à gauche, les trois pièces sur un plateau (la carte est à droite, x > 1280) ---------- */
-  const BQ={x:280,w:460,h:340}, PQ={x:1005,w:510,h:220}, cel=(i,j)=>caseB(BQ,i,j,2,2), [XS,YS]=cel(1,0), YP=caseB(PQ,0,0,1,1)[1];
+  const BQ={x:280,w:460,h:340}, PQ={x:1030,w:490,h:220}, cel=(i,j)=>caseB(BQ,i,j,2,2), [XS,YS]=cel(1,0), YP=caseB(PQ,0,0,1,1)[1];
   const VERTS=[['carre',...cel(0,0),120],['rectangle',...cel(0,1),160],['disque',...cel(1,1),120]].map(([type,x,y,t])=>({type,x,y,t,r:1.8}));
-  const TRI_H=140*Math.sqrt(3)/2, C1=[['jaune',{type:'triangle',x:850,y:YP+TRI_H/6,t:140}],['vert',{type:'triangle',x:1005,y:YP+TRI_H/6,t:140}],['bleu',{type:'carre',x:1160,y:YP,t:115}]];
+  const TRI_H=140*Math.sqrt(3)/2, C1=[['jaune',{type:'triangle',x:880,y:YP+TRI_H/6,t:140}],['vert',{type:'triangle',x:1030,y:YP+TRI_H/6,t:140}],['bleu',{type:'carre',x:1180,y:YP,t:115}]];
   const JAUNES=[cel(0,0),cel(0,1),cel(1,1)].map(([x,y])=>({type:'carre',x,y,t:110}));
-  const C2=[['jaune',{type:'carre',x:850,y:YP,t:110,a:.5}],['rouge',{type:'carre',x:1005,y:YP,t:110}],['jaune',{type:'disque',x:1160,y:YP,t:125}]];
+  const C2=[['jaune',{type:'carre',x:880,y:YP,t:110,a:.5}],['rouge',{type:'carre',x:1030,y:YP,t:110}],['jaune',{type:'disque',x:1180,y:YP,t:125}]];
   const DANS1={type:'triangle',x:XS,y:YS+TRI_H/6,t:140}, DANS2={type:'carre',x:XS,y:YS,t:110};
   const O1={dirs:[2,2,2]}, O2={dirs:[2,2,2],tourne:[1,0,0]};   /* les pastilles sous leur pièce */
   function question1(c,T,enR){ MUR(c); etagereCC(c);
@@ -170,7 +185,7 @@ FILMS['couleur-classer']=function(outils){
     const lq=[tCarQ,tRecQ,tDisQ].map((t,i)=>enR?lv:lumGF(T,t-.1,t+1.05));
     const lc=enR?[lumGF(T,tJauR-.1,tJauR+1.5),Math.max(lv,lumGF(T,tTriR-.1,tTriR+.9)),lumGF(T,tBleR-.1,tBleR+1.5)]:cq1.map(t=>lumGF(T,t-.1,t+1.05)), lf=enR?lumGF(T,tForR-.1,tForR+1.3):0;
     const B=C1[1][1], quand=[tTriR-1.25,tTriR-.55,tTriR-.45,tVaR+.55];
-    const P=enR?porteCC(T,B,DANS1,REPQ,quand,TRI_H*2/3-10):{F:B,X:REPQ,bob:0,v:0,G:[B.x,B.y]}, dessinB=d=>piece(d,P.F,'vert',{l:lc[1],cotes:cotesGF(3,[0,1,2],lf)});
+    const P=enR?porteCC(T,B,DANS1,quand,TRI_H*2/3-10,50):{F:B,...REPOSQ}, dessinB=d=>piece(d,P.F,'vert',{l:lc[1],cotes:cotesGF(3,[0,1,2],lf)});
     corpsQ(c,T,P); TABLE(c);
     boiteCC(c,BQ,{lum:lb,dedans:d=>{ VERTS.forEach((G,i)=>piece(d,G,'vert',{l:lq[i]})); if(enR&&T>=quand[3]) dessinB(d); }});
     boiteCC(c,PQ,{plateau:true,dedans:d=>C1.forEach(([k,G],i)=>{ if(i!==1||!enR) piece(d,G,k,{l:lc[i]}); })});
@@ -181,17 +196,16 @@ FILMS['couleur-classer']=function(outils){
     const lc=enR?[Math.max(lumGF(T,tCarS-.1,tCarS+.6),lumGF(T,tJauS-.1,tJauS+1.4)),lumGF(T,tRouS-.15,tRouS+3),lumGF(T,tDisS-.1,tDisS+3)]:cq2.map(t=>lumGF(T,t-.1,t+1.05));
     const lcot=enR?lumGF(T,t4-.08,tJauS-.2):0, lfr=enR?lumGF(T,tForS-.1,tForS+1.4):0, ltr=enR?lumGF(T,tFor2S-.1,tFor2S+1.2):0;
     /* le carré penché : Malik vient devant lui, pose la main dessus, le redresse (rotation pure), lâche ; puis il le reprend, marche et le pose dans la boîte */
-    const A0=C2[0][1], XA=A0.x+175, dr=passe(T,tPen+.55,tCarS-.12), A1={...A0,a:mel(A0.a,0,dr)}, P2=[tJauS+.15,tJauS+.6,tJauS+.65,tRouS-.3];
+    const A0=C2[0][1], dr=passe(T,tPen+.55,tCarS-.12), A1={...A0,a:mel(A0.a,0,dr)}, P2=[tJauS+.15,tJauS+.6,tJauS+.65,tRouS-.3];
     const dessinA=(d,F)=>piece(d,F,'jaune',{l:lc[0],cotes:cotesGF(4,[0,1,2,3],lcot)});
-    let P; if(!enR) P={F:A0,X:REPQ,bob:0,v:0,G:[A0.x,A0.y]};
-    else if(T<P2[0]){ const st=passe(T,tPen-1.7,tPen-1.0), X=mel(REPQ,XA,st), v=T<tCarS+.11?passe(T,tPen-.95,tPen-.25):1-passe(T,tCarS+.16,tCarS+.76);
-      P={F:A1,X,bob:(st>0&&st<1)?-7*Math.abs(Math.sin(PI*2*st)):0,v,G:[A1.x,A1.y-mel(64,45,dr)]}; }
-    else P=porteCC(T,{...A0,a:0},DANS2,XA,P2,45);
+    let P; if(!enR) P={F:A0,...REPOSQ};
+    else if(T<P2[0]){ const v=T<tCarS+.11?passe(T,tPen-.95,tPen-.25):1-passe(T,tCarS+.16,tCarS+.76); P={F:A1,vD:v,vG:0,md:mainQ(1,v,[A1.x,A1.y-mel(64,45,dr)],true)}; }
+    else P=porteCC(T,{...A0,a:0},DANS2,P2,47,58,680);   /* le carré jaune est le premier : il n'a rien à enjamber, il reste bas */
     const dansBoite=enR&&T>=P2[3];
     corpsQ(c,T,P); TABLE(c);
     boiteCC(c,BQ,{lum:lb,dedans:d=>{ JAUNES.forEach(G=>piece(d,G,'jaune',{l:lj,cotes:cotesGF(4,[0,1,2,3],lfr)})); if(dansBoite) dessinA(d,P.F); }});
     boiteCC(c,PQ,{plateau:true,dedans:d=>C2.forEach(([k,G],i)=>{ if(i===0&&enR) return; piece(d,G,k,{l:lc[i],cotes:i===1?cotesGF(4,[0,1,2,3],lfr):[],tour:i===2?ltr:0}); })});
-    if(enR&&!dansBoite){ dessinA(c,P.F); if(T<P2[0]&&T>=t4&&T<tJauS-.2) bulleNbGS(c,P.F.x,P.F.y,4,{r:46,z:zoom(T,t4,.3)}); }
+    if(enR&&!dansBoite){ dessinA(c,P.F); if(T<P2[0]&&T>=t4&&T<tJauS-.2) bulleNbGS(c,P.F.x,P.F.y-125,4,{r:46,z:zoom(T,t4,.3)}); }   /* le « 4 » au-dessus du carré, pas dessus */
     K.pastilles(c,T,1,C2.map(v=>v[1]),O2); brasQ(c,T,P); }
 
   /* ---------- 05 : deux tableaux et Ti Margo, pouce levé ---------- */
