@@ -43,7 +43,9 @@ FILMS['longueur-mesurer']=function(outils){
   const [acc,dou,q,r,ouf,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['05-abonne']+.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  /* 23/12 (défaut de socle réglé ici) : le bureau et la plante étaient coupés par les bords ; réduits, rentrés dans le cadre, montrés seulement en plan large */
+  const CL=poserClasse(); CL.bureau.scale.setScalar(.6); CL.bureau.position.x=-1.912; CL.pot.scale.setScalar(.5); CL.pot.position.set(2.74,0,-3.9);   /* plante petite, posée au pied du mur, à droite de la queue (relecture : la queue passait devant) */
+  const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); finShortAl();
   { const css=document.createElement('style'); css.textContent='#cq{font-size:54px!important;line-height:1.12;}#pause{font-size:52px!important;line-height:1.12;}#carte .choix span{font-size:.9em;}'; document.head.append(css); }
 
@@ -119,7 +121,9 @@ FILMS['longueur-mesurer']=function(outils){
       const g=gestes(P,T); dessiner(T); majFinAl(T,m5(6),m5(9));
       const dansQ=T>=q&&T<finR, dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansQ&&!dansF&&!window.MINI;
-      cadrer(cam,{gros,large:dansQ||dansF});
+      cadrer(cam,{gros,large:dansQ||dansF}); CL.bureau.visible=CL.pot.visible=(dansQ||dansF)&&!window.MINI;
+      /* 23/12 : la bonne réponse grossit au plus de 4 % (short.js : 14 %, elle touchait les bords de la carte) — la propriété CSS scale compense */
+      { const z=a=>T<tB?1:1+a*Math.sin(Math.min(1,(T-tB)/.8)*Math.PI), e=document.getElementById(['cA','cB','cC'][0]); if(e) e.style.scale=String(z(.04)/z(.14)); }
 
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.montre();
