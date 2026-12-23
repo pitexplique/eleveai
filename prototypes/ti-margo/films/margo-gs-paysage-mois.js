@@ -297,10 +297,10 @@ FILMS['mois']=function(outils){
   const DEV=(()=>{ const cv=document.createElement('canvas'); cv.width=1920; cv.height=1080; cv.style.cssText='position:fixed;left:0;top:0;z-index:3;pointer-events:none;'; document.body.append(cv); return cv.getContext('2d'); })();
   const XP=255, XM=540, tW0=tFroidS-1.3, tW1=tFroidS-.2, tG=tMets-.25, tC=tMant-.1, tEnf0=tC, tEnf1=tC+.5, tB0=tEnf1+.35, tB1=tChapS-.15;
   /* la main droite de Ti Margo (pixels) : elle va saisir le manteau sur le côté (G0), puis le ramène contre son corps (G1) ; le manteau suit la main */
-  const PRISE=[-120*KO,150*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM+130,720], REPOS=[XM+70,830];
+  const PRISE=[-120*KO,150*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM+90,720], REPOS=[XM+70,830];
   function mainR2(T){ if(T<tG){ const u=passe(T,tW1,tG); return [mel(REPOS[0],G0[0],u),mel(REPOS[1],G0[1],u)]; } const u=passe(T,tG,tC); return [mel(G0[0],G1[0],u),mel(G0[1],G1[1],u)]; }
   function reponse2(c,T){ CAB(c); flocDehors(c,T); roue2(c,T,true);
-    const L=[lumGF(T,tChapS-.1,finR2,.3),0,lumGF(T,tSandS-.1,finR2,.3)], va=1-passe(T,tC-.05,tC+.3);
+    const L=[lumGF(T,tChapS-.1,finR2,.3),0,lumGF(T,tSandS-.1,finR2,.3)], va=1-passe(T,tC-.05,tC+.12);
     PAT.forEach((px,i)=>{ if(L[i]>.01) halo(c,L[i],()=>forme(c,'rgba(255,212,59,.7)',null,0,ell(...LUE2[i]))); if(i!==1) OBJ[i](c,px,RAIL2+24,KO); });
     /* le manteau : à sa patère, puis dans la main de Ti Margo, qui l'enfile */
     if(va>.01){ /* le manteau suit la main qui le tient, devant Ti Margo */ const tenu=T>=tG, cc=tenu?DEV:c, [hx,hy]=tenu?mainR2(T):G0; cc.save(); cc.globalAlpha=va; manteauSM(cc,hx-PRISE[0],hy-PRISE[1],KO); cc.restore(); }
@@ -311,7 +311,7 @@ FILMS['mois']=function(outils){
     florianSM(c,FLD.x,FLD.y,FLD.s,T,{mains:mainsFlo(FLD.x,FLD.y,FLD.s,T,{jum:passe(T,finR2+1.2,finR2+1.8)*(1-passe(T,tBrr-.2,tBrr+.3))}),jum:passe(T,finR2+1.2,finR2+1.8)*(1-passe(T,tBrr-.2,tBrr+.3)),rit:lumGF(T,tBrr,tPieds+1,.3,.4)*.6+.2}); }
 
   /* ---------- 05 : ce que tu as appris : quatre panneaux, l'arbre de chaque saison ---------- */
-  const PB=[610,165,1280,720], AW=292, AH=600, AXA=[0,1,2,3].map(i=>PB[0]+18+i*(AW+22)), AYA=PB[1]+60;
+  const PB=[600,165,1280,720], AW=292, AH=600, AXA=[0,1,2,3].map(i=>PB[0]+18+i*(AW+22)), AYA=PB[1]+60;
   const D05=decorGF(c=>{ foretSM(c,'printemps'); c.save(); c.globalAlpha=.5; c.fillStyle='#fff9ef'; c.fillRect(0,0,1920,1080); c.restore(); forme(c,'#8a5530','#4d2c12',8,boite(...PB,26)); },true);
   function appris(c,T){ D05(c);
     SAISONS.forEach((s,i)=>{ const l=Math.max(lumGF(T,SA[i]-.08,1e9,.25),lum(T,tChangeA+i*.28,.35)); const on=passe(T,SA[i]-.15,SA[i]+.2);
