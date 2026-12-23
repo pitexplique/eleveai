@@ -174,7 +174,7 @@ FILMS['solide-roule']=function(){
     const t=T-o.lache-CHUTE, s=CH.long*prof(t/o.roule[1]), [x,y]=CH.at(s); return {x,y,th:s/R,z:1,pose:true}; }
   /* un pavé tenu, lâché (« Toc »), qui reste au bord ; puis il retourne dans la caisse : {x, y, z, sq, derr} */
   function paveEn(T,o,hh){ const H=[MAIN[0],MAIN[1]+hh+6], L=[XL,crete(D0)[1]];
-    const P=o.p||120, FOND=[OUV[0],BORD+5+hh+PROF[1]*-P];   /* le pavé caché au fond : le haut de sa face arrière sous le bord */
+    const P=o.p||120, FOND=[CAISSE[0],BORD+5+hh+PROF[1]*-P];   /* le pavé caché au fond, au milieu de la caisse (il y tient en largeur) : le haut de sa face arrière sous le bord */
     if(T<o.vient+VOL){ const {p:[x,y],derr}=sortie(entreE(T,o.vient,o.vient+VOL),FOND,H,HAUT); return {x,y,z:1,sq:0,derr}; }
     if(T<o.lache) return {x:H[0],y:H[1],z:1,sq:0};
     if(T<o.lache+CHUTE){ const u=(T-o.lache)/CHUTE; return {x:lerp(H[0],L[0],u),y:lerp(H[1],L[1],u*u),z:1,sq:0}; }
@@ -198,7 +198,7 @@ FILMS['solide-roule']=function(){
         (o.derr?dans:devant).push(()=>{ if(o.pose) ombreB(fond,o.x,CH_O.sol(o.x),RO); boule44(fond,o.x,o.y,RO,o.th,'orange',{l:lo,z:o.z}); }); }
       /* la boîte à chaussures */
       if(T>=T_X.vient){ const o=paveEn(T,T_X,105), fa=luMS(T,tPlate-.3,tPartout+1.0);
-        (o.derr?dans:devant).push(()=>pave44(fond,o.x,o.y,200,105,120,0,BOITE,{z:o.z,sq:o.sq,fa})); }
+        (o.derr?dans:devant).push(()=>pave44(fond,o.x,o.y,184,105,120,0,BOITE,{z:o.z,sq:o.sq,fa})); }
       caisse44(fond,...CAISSE,'interieur'); sousBord(fond,()=>dans.forEach(f=>f())); caisse44(fond,...CAISSE,'jouets'); caisse44(fond,...CAISSE,'devant'); devant.forEach(f=>f());
       if(T<acc+6) ceintureMS(fond,900,290,.85);
       K.nuit(T); return; }
