@@ -145,7 +145,7 @@ FILMS['motif-sonore']=function(outils){
      Dessiné en coordonnées « naturelles » (le sol de la scène à y = 1000, Moussa au milieu x = 640), puis posé avec G = {x0, y0, s}. */
   const DRUM=[380,700,280], CYM=[930,560,150], LB=135;
   /* les poses de chaque main : [x, y, angle de la baguette] ; g = la main du tambour (à gauche), d = la main de la cymbale (à droite) */
-  const POSE={g:{lev:[540,560,-133*PI/180],hit:[520,640,-207.6*PI/180],air:[500,392,-135*PI/180]},d:{lev:[752,540,-48*PI/180],hit:[760,618,-33*PI/180],air:[780,392,-45*PI/180]}};
+  const POSE={g:{lev:[540,560,-133*PI/180],hit:[520,640,-207.6*PI/180],air:[500,392,-135*PI/180]},d:{lev:[752,540,-48*PI/180],hit:[760,618,-33*PI/180],air:[780,392,-30*PI/180]}};
   const melP=(a,b,u)=>[mel(a[0],b[0],u),mel(a[1],b[1],u),mel(a[2],b[2],u)];
   function tabouretSO(c){ c.save(); c.lineCap='round'; c.strokeStyle='#212529'; c.lineWidth=12; c.beginPath(); c.moveTo(640,780); c.lineTo(640,950); c.moveTo(640,948); c.lineTo(574,1000); c.moveTo(640,948); c.lineTo(706,1000); c.stroke();
     c.fillStyle='#343a40'; c.strokeStyle='#101214'; c.lineWidth=5; c.beginPath(); c.ellipse(640,772,96,24,0,0,2*PI); c.fill(); c.stroke(); c.restore(); }
