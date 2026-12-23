@@ -141,21 +141,21 @@ FILMS['motif-inventer']=function(outils){
     c.restore(); }
 
   /* ---------- la grande table, DEVANT Ti Margo (toile de devant) : le tissu blanc, les dessins tamponnés, le plateau des tampons ---------- */
-  const XP=i=>430+104*i, YP=765, RP=44, SYP=.76;                         /* les neuf places sur le tissu */
+  const XP=i=>430+100*i, YP=765, RP=42, SYP=.76;                         /* les neuf places sur le tissu */
   const KP=['etoile','coeur','coeur','etoile','coeur','coeur','etoile','coeur','coeur'];
-  const PLAT=[['etoile',1384],['lune',1464],['soleil',1544],['coeur',1624]], YPL=744;   /* le plateau : les tampons debout */
+  const XPLAT=1500, YPL=760, PLAT=[['etoile',XPLAT-130,YPL],['coeur',XPLAT+130,YPL],['lune',1760,770],['soleil',1845,770]];   /* le plateau : étoile et cœur, un de chaque côté de Ti Margo ; la lune et le soleil debout sur la table, au bout (rien ne passe sur eux) */
   function tableIV(c){ c.save(); c.lineJoin='round';
     /* les pieds, le dessous */ c.fillStyle='#8a5a33'; c.strokeStyle='#4a2c14'; c.lineWidth=5; for(const x of [360,1500]){ c.beginPath(); c.rect(x,TN+40,44,1080-TN-40); c.fill(); c.stroke(); }
     /* le plateau de la table (vu un peu de dessus) et son épaisseur */ c.fillStyle='#d9a066'; c.beginPath(); c.moveTo(360,TF); c.lineTo(1960,TF); c.lineTo(1990,TN); c.lineTo(330,TN); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#b9793f'; c.beginPath(); c.rect(330,TN,1660,46); c.fill(); c.stroke(); c.strokeStyle='rgba(92,51,23,.35)'; c.lineWidth=3; for(const y of [TF+30,TF+70,TF+105]){ c.beginPath(); c.moveTo(360-(y-TF)*.23,y); c.lineTo(1960,y); c.stroke(); }
-    /* le tissu blanc */ c.fillStyle='#fffdf8'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(382,TF+12); c.lineTo(1314,TF+12); c.lineTo(1318,TN-12); c.lineTo(376,TN-12); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle='rgba(173,181,189,.35)'; c.lineWidth=2; for(let y=TF+24;y<TN-14;y+=10){ c.beginPath(); c.moveTo(384,y); c.lineTo(1314,y); c.stroke(); }
-    /* le plateau des tampons */ c.fillStyle='#a9744f'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.moveTo(1346,TF+8); c.lineTo(1658,TF+8); c.lineTo(1664,YPL+14); c.lineTo(1340,YPL+14); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    /* le tissu blanc */ c.fillStyle='#fffdf8'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(382,TF+12); c.lineTo(1290,TF+12); c.lineTo(1294,TN-12); c.lineTo(376,TN-12); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle='rgba(173,181,189,.35)'; c.lineWidth=2; for(let y=TF+24;y<TN-14;y+=10){ c.beginPath(); c.moveTo(384,y); c.lineTo(1290,y); c.stroke(); }
+    /* le plateau des tampons */ c.fillStyle='#a9744f'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.moveTo(XPLAT-190,TF+8); c.lineTo(XPLAT+190,TF+8); c.lineTo(XPLAT+196,YPL+14); c.lineTo(XPLAT-196,YPL+14); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   /* l'éclat du coup de tampon */
   function coupIV(c,x,y,T,t){ if(T<t||T>t+.5) return; const u=(T-t)/.5; c.save(); c.globalAlpha=1-u; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; for(let k=0;k<8;k++){ const a=k*PI/4, r0=RP*1.1+u*30, r1=r0+18; c.beginPath(); c.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0*SYP); c.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1*SYP); c.stroke(); } c.restore(); }
 
   /* ---------- Ti Margo derrière la table : où il est, ce que font ses mains ---------- */
-  const TAB={sol:SOL,ech:200}, XPLAT=1504, GX=[XP(1),XP(4),XP(7)];
+  const TAB={sol:SOL,ech:200}, GX=[XP(1),XP(4),XP(7)];
   /* les coups de tampon : [instant, place, main] ; main 'g' = l'étoile (à gauche), 'd' = le cœur (à droite) */
   const COUPS=[[tEt1b,0,'g'],[tCos1,1,'d'],[tCos1+.6,2,'d'],[E[0],3,'g'],[E[1],4,'d'],[E[2],5,'d'],[E[3],6,'g'],[E[4],7,'d'],[E[5],8,'d']];
   const tPrisG=tEt1, tPrisD=tCo1;
@@ -166,7 +166,7 @@ FILMS['motif-inventer']=function(outils){
   const marcheTM=T=>MARCHES.find(([a,b])=>T>=a&&T<b);
   /* la main 'g' ou 'd' au pixel près (null = sa pose ordinaire) */
   const REPOS={g:-130,d:130}, YREP=620;   /* les poings, tampons tenus, loin des joues ; le bas du tampon au-dessus des dessins et des cadres */
-  const RV={g:[XPLAT-196,690],d:[XPLAT+200,690]}, MONTRE=[XPLAT-250,600];   /* mains vides posées sur le bord de la table, de part et d'autre du plateau ; la main gauche qui montre Nour */
+  const RV={g:[XPLAT-50,700],d:[XPLAT+50,700]}, MONTRE=[XPLAT-260,530];   /* mains vides posées sur le bord de la table, devant lui, entre les deux tampons ; la main gauche qui montre Nour (le bras passe au-dessus du tampon étoile) */
   function mainTM(T,h){ const x=xTM(T), tp=h==='g'?tPrisG:tPrisD, kp=h==='g'?'etoile':'coeur', xk=PLAT.find(p=>p[0]===kp)[1];
     if(T<WALK1||T>=q1) return null;
     if(T<tp-.45){ if(h==='d') return RV.d; const u=passe(T,tNour0-.5,tNour0-.1)*(1-passe(T,tSty+.6,tSty+1)); return [mel(RV.g[0],MONTRE[0],u),mel(RV.g[1],MONTRE[1],u)]; }
@@ -195,10 +195,10 @@ FILMS['motif-inventer']=function(outils){
     if(T>=s1){ const fin2=T>=s2+9.5;
       COUPS.forEach(([t,i])=>{ if(T<t) return; const g=Math.floor(i/3), lt=[E[6],E[7],E[8]][g];
         dessinIV(av,KP[i],XP(i),YP,RP,{sy:SYP,l:Math.max(lumGF(T,t,t+.9,.12),lumGF(T,tMotif-.1,tMotif+1.6))}); coupIV(av,XP(i),YP,T,t); });
-      for(let g=0;g<3;g++) cadreIV(av,XP(3*g)-50,TF+22,XP(3*g+2)+50,TN-14,lumGF(T,[E[6],E[7],E[8]][g]-.05,1e9,.35)*.9,24);
+      for(let g=0;g<3;g++) cadreIV(av,XP(3*g)-48,TF+22,XP(3*g+2)+48,TN-14,lumGF(T,[E[6],E[7],E[8]][g]-.05,1e9,.35)*.9,24);
       void fin2; }
     const ltp=Math.max(lumGF(T,tArt-.1,tRegle0+.8),lumGF(T,tChoi-.1,tEt1-.2));
-    for(const [k,x] of PLAT){ const pris=(k==='etoile'&&T>=tPrisG)||(k==='coeur'&&T>=tPrisD); if(pris&&T<q1) continue; tamponIV(av,k,x,YPL,{l:Math.max(ltp,k==='etoile'?lumGF(T,tEt1-.1,tEt1+.9):k==='coeur'?lumGF(T,tCo1-.1,tCo1+.9):0)}); }
+    for(const [k,x,yk] of PLAT){ const pris=(k==='etoile'&&T>=tPrisG)||(k==='coeur'&&T>=tPrisD); if(pris&&T<q1) continue; tamponIV(av,k,x,yk,{l:Math.max(ltp,k==='etoile'?lumGF(T,tEt1-.1,tEt1+.9):k==='coeur'?lumGF(T,tCo1-.1,tCo1+.9):0)}); }
     /* les tampons dans les mains */
     for(const [h,k,tp] of [['g','etoile',tPrisG],['d','coeur',tPrisD]]){ if(T<tp||T>=q1) continue; const p=mainTM(T,h); if(!p) continue; tamponIV(av,k,p[0],p[1]+HT,{tenu:true,ecrase:appuie(T,h)}); } }
 
