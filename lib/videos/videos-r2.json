@@ -33495,5 +33495,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_sonore&display=simple"
+ },
+ "margo-ps-couleur-reconnaitre": {
+  "fichier": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-paysage.mp4",
+  "poster": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-paysage-miniature.vignette.webp",
+  "titre": "Mes pots de peinture : rouge, bleu, jaune, vert — Ti Margo — épisode 28 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_reconnaitre&display=simple"
+ },
+ "margo-ps-couleur-reconnaitre-short": {
+  "fichier": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-short.mp4",
+  "poster": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/28-ps-couleur-reconnaitre/eleveai-maths-margo-ps-couleur-reconnaitre-short-miniature.vignette.webp",
+  "titre": "La plume du perroquet : rouge, bleu, jaune — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_reconnaitre&display=simple"
  }
 }
