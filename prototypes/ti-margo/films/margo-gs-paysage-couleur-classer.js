@@ -71,7 +71,8 @@ FILMS['couleur-classer']=function(outils){
       const E=typeof coude==='function'?coude(Es,g,[sx,sy],[hx,hy]):Es.sort((p,q)=>g*q[0]-g*p[0])[0];
       c.lineCap='round'; for(const [k,w] of [['#0b7285',32],['#15aabf',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.25)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras&&bras!=='d') brasCC(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasCC(1,coucou>0?[mel(md[0],88+v,coucou),mel(md[1],-440,coucou)]:md); }
+    if(bras&&bras!=='d') brasCC(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; const W=[165,-330], k1=Math.min(1,coucou*2), k2=Math.max(0,coucou*2-1);   /* la main monte par l'extérieur (loin de la joue), puis salue au-dessus de l'épaule */
+      brasCC(1,coucou>0?(coucou<.5?[mel(md[0],W[0],k1),mel(md[1],W[1],k1)]:[mel(W[0],100+v,k2),mel(W[1],-440,k2)]):md); }
     if(corps){ /* la tête : cheveux noirs frisés, petite barbe, grand sourire */
       c.save(); c.translate(0,h); forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4)); for(const g of [-1,1]) forme(c,PEAU,PEAUB,3,ell(g*45,-334,8,11));
       forme(c,PEAU,PEAUB,3,ell(0,-336,42,44));
@@ -95,7 +96,7 @@ FILMS['couleur-classer']=function(outils){
   const MQ={x:630,y:1100,s:1.85}, LEV=630, MIL=750;
   /* la hauteur de la pièce portée : au-dessus du plateau (lev), puis devant le ventre de Malik (MIL, loin de son menton), puis à la hauteur de la case vide */
   const yTrajet=(x,lev)=>x>=770?lev:x>=680?mel(lev,MIL,douxE((770-x)/90)):x>=560?MIL:x>=480?mel(MIL,LEV,douxE((560-x)/80)):LEV;
-  const PENDQ=g=>[MQ.x+g*107,MQ.y-218], WQ=g=>g>0?[MQ.x+250,640]:[505,600];
+  const PENDQ=g=>[MQ.x+g*107,MQ.y-218], WQ=g=>g>0?[MQ.x+250,640]:[545,705];   /* la main gauche revient sous le menton, jamais à hauteur du visage */
   const clampU=v=>Math.min(1,Math.max(0,v));
   /* une main : v = 0 pendante → 1 sur la prise G ; via = en passant par le point W (au-dessus des pièces) */
   const mainQ=(g,v,G,via)=>{ const P0=PENDQ(g); if(!via) return [mel(P0[0],G[0],douxE(v)),mel(P0[1],G[1],douxE(v))]; const W=WQ(g);
