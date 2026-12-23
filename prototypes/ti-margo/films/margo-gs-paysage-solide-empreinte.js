@@ -314,7 +314,7 @@ FILMS['solide-empreinte']=function(outils){
   const D05=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#f8edd6'); g.addColorStop(1,'#ecdab6'); c.fillStyle=g; c.fillRect(0,0,1920,1080); c.fillStyle='rgba(190,150,90,.16)'; for(let x=0;x<1920;x+=120) c.fillRect(x,0,6,1080);
     const [x,y,w,h]=PAN; forme(c,'#8b5a2b','#5c3317',6,boite(x-14,y-14,w+28,h+28,22)); forme(c,'#fdfdfb','#ced4da',3,boite(x,y,w,h,10)); c.strokeStyle='rgba(173,181,189,.18)'; c.lineWidth=2; for(let v=y+12;v<y+h;v+=12){ c.beginPath(); c.moveTo(x+4,v); c.lineTo(x+w-4,v); c.stroke(); }
     g=c.createLinearGradient(0,940,0,1080); g.addColorStop(0,'#d9a77a'); g.addColorStop(1,'#c58a55'); c.fillStyle=g; c.fillRect(0,940,1920,140); c.fillStyle='#a0673a'; c.fillRect(0,932,1920,10); },true);
-  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+185,500]];
+  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+210,525]];
   function appris(c,T){ D05(c); const lf=lumGF(T,tFacA-.1,tTraA-.15), lt=lumGF(T,tTraA-.1,tCubA-.15);
     const L=[[tCubA,tCarA,tCylA],[tCylA,tDisA,tPavA],[tPavA,tRecA,1e9]];
     COL5.forEach(([n,x],i)=>{ const [a,b,e]=L[i], lo=lumGF(T,a-.1,e-.2), lb=Math.max(lt,lumGF(T,b-.08,e-.2));
@@ -349,6 +349,8 @@ FILMS['solide-empreinte']=function(outils){
   miniPaysageGS(outils,s1+.5,`Quelle trace${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
   const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.42; P.cd.x+=.22; } };
+  /* la miniature : le pouce levé, bras écarté, loin de la joue */
+  const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
-  return { clips,FIN,titre:'Les tampons du décorateur de tissus',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); } };
+  return { clips,FIN,titre:'Les tampons du décorateur de tissus',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); pouceMini(P); } };
 };
