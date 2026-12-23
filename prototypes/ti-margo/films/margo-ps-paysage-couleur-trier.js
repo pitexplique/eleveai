@@ -100,11 +100,10 @@ FILMS['couleur-trier']=function(outils){
     for(let i=0;i<3;i++){ const z=tl*(mz*co-mx*si), k=(8.4-z)/8.4; mx=((X_PS(px)*k-scene.x)/tl-mz*si)/co; P.md.set(mx,((2.265+(540-py)/PPU_PS*k)-scene.y)/tl,mz); }
     P.cd.set(.31+(P.md.x-.31)*.5+.16,Math.min(2.1,P.md.y*.5+.75),.2); P.tetY=.3; P.regY=.3; }
   const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
-  const ATT=6, PRE=540, VSOUS=60, VDX=150;   /* VDX : le poing tient le bout arrière de la voiture (on le voit) */                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
+  const ATT=6, PRE=540, VSOUS=60, VDX=128, VDXM=22;   /* VDX : le poing tient le bout arrière de la voiture ; VDXM : en marchant, la voiture 22 px plus loin du poing (on voit le poing) */                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
 
   /* ---------- les trois cubes à ranger : F = par terre, S = dans la caisse ; tg = il le prend, tr = il le lâche ---------- */
   const F1=[1055,702], F2=[1580,702], F3=[1700,702];
-  const DEVF3=T=>T<ran+6.9;   /* le cube rouge du fond est peint DEVANT la queue tant qu'il ne le prend pas (sa queue passe derrière lui quand il se retourne) */
   const S1=[RX-2,662], S2=[BX1-2,662], S3=[RX+52,654];
   const up=(p,y)=>[p[0],y], h=p=>[p[0],p[1]-ATT], bas=p=>[p[0],p[1]-ATT-10];   /* bas : le cube lâché 10 px au-dessus de sa place */
   const tg1=ran-.33, tr1=ran+1.45, tg2=ran+4.25, tr2=ran+5.78, tg3=ran+7.95, tr3=ran+11.45;
@@ -155,7 +154,7 @@ FILMS['couleur-trier']=function(outils){
       const l1=luPS(T,tRouge1-.15,tr1+.3), l2=luPS(T,tBleu1-.15,tr2+.3), p3=luPS(T,tCelui-.15,tRouge1c-.2), l3=luPS(T,tRouge1c-.15,tr3+.4);
       const objs=[[F1,S1,tg1,tr1,'rouge',Math.max(l1,lCubR)],[F2,S2,tg2,tr2,'bleu',Math.max(l2,lCubB)],[F3,S3,tg3,tr3,'rouge',Math.max(l3,lCubR),p3]].map(([F,S,tg,tr,nom,l,pa=0])=>{ const [p,e]=ou(F,S,tg,tr,T,hp); return {p,e,nom,l,pa,tr}; });
       /* par terre (derrière Ti Margo) */
-      for(const o of objs) if(o.e==='sol') cube(o.tr===tr3&&DEVF3(T)?dev:fond,o.p[0],o.p[1],o.nom,{l:o.l,pa:o.pa,sol:true});
+      for(const o of objs) if(o.e==='sol') cube(fond,o.p[0],o.p[1],o.nom,{l:o.l,pa:o.pa,sol:true});
       const descend=o=>DESCEND.some(([a,b])=>T>=a&&T<b+.2&&Math.abs(b-o.tr)<.01);
       /* dans la main, derrière les caisses (Ti Margo est derrière elles) */
       for(const o of objs) if(o.e==='main'&&!descend(o)) cube(dev,o.p[0],o.p[1],o.nom,{l:o.l,pa:o.pa});
@@ -169,7 +168,8 @@ FILMS['couleur-trier']=function(outils){
       const pq=R?0:luPS(T,tCaisseQ-.2,tDoigt+1.1)*.55;
       const lJ=R?luPS(T,tCaisseR-.25):0, lCubJ=R?luPS(T,tMeme-.15):0, pCubJ=R?luPS(T,tCubeR-.2,tMeme-.3)*.8:0;
       const lV=Math.max(luPS(T,tJauneQ-.15,tJauneQ+1.3),R?luPS(T,tJauneR-.15,tJauneR+1.5):0,lCubJ);
-      const [p,e]=ou(null,[BX,585],0,trV,T,[hp[0]+VDX,hp[1]-VSOUS-ATT]);
+      const wk=R?douxE(entreE(T,r+2.5,r+2.8))*(1-douxE(entreE(T,r+5.1,r+5.4))):0;
+      const [p,e]=ou(null,[BX,585],0,trV,T,[hp[0]+VDX+VDXM*wk,hp[1]-VSOUS-ATT]);
       const desc=R&&T>=r+5.55;
       if(e==='main'&&!desc) voiture(dev,p[0],p[1],{l:lV});
       caisseFond(dev,RXQ,'vert',{pa:pq}); caisseFond(dev,BX,'jaune',{pa:pq,l:lJ});
@@ -183,9 +183,10 @@ FILMS['couleur-trier']=function(outils){
   const f=K.film({ titre:'Les caisses de couleur', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T);
       /* salut LOCAL (le salut commun met la main trop près de la tête) : main bien à droite de la tête, levée moins haut (loin de l'étagère) */
-      const salutL=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.33,2.2+.46*e,.28); P.cd.set(.98,1.9,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; }; camPS(cam); scene.sansCrayon=true; dessiner(T);
+      const salutL=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.33,2.2+.40*e,.28); P.cd.set(.98,1.9,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; }; camPS(cam); scene.sansCrayon=true; dessiner(T);
       const [x,va,o]=window.MINI?[XH,false,.2]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=o;
-      if(va){ marcher(T,P);
+      P.qSway=-1.8;   /* tout le film : la queue rentrée derrière lui (elle ne cache pas le cube du fond quand il se retourne, elle reste loin de la voiture) */
+      if(va){ marcher(T,P); P.qSway=-1.8;
         /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
         if([[tg1,tr1],[tg2,tr2],[tg3,tr3],[q,trV]].some(([a,b])=>T>=a&&T<b)){ P.md.set(.4,2.3,.15); P.cd.set(.62,1.85,.05); P.gesteD='poing'; }
         if(T>=q&&T<trV&&va){ P.md.y=1.99; P.cd.set(.6,1.55,.08); }   /* le poing tient l'arrière de la voiture : toit à plus de 60 px sous le menton, poing visible au-dessus des caisses */
