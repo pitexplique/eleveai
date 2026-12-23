@@ -82,8 +82,8 @@ FILMS['couleur-classer']=function(outils){
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   /* les trésors dans le rond, sur deux rangs ; la place libre en bas à droite, à la hauteur du crabe rose, qui attend dehors, à droite du rond */
   const ST=.85, SC=.75, TRESORS=[[etoileTP,230,557,120,112],[coquillageTP,470,562,120,104],[fleurTP,330,725,108,108]];
-  const CH=[[crabeTP,'vert',125,915,SC],[coquillageTP,'blanc',335,922,ST],[crabeTP,'rose',950,725,SC]], DANS=[640,725];
-  const ANCRES=[{type:'disque',x:125,y:915,t:130},{type:'disque',x:335,y:922,t:130},{type:'disque',x:950,y:725,t:150}];
+  const CH=[[crabeTP,'vert',125,915,SC],[coquillageTP,'blanc',335,922,ST],[crabeTP,'rose',950,690,SC]], DANS=[595,690];   /* posé dans le rond : ses pattes droites à 100 px de la corde */
+  const ANCRES=[{type:'disque',x:125,y:915,t:130},{type:'disque',x:335,y:922,t:130},{type:'disque',x:950,y:690,t:150}];
   /* le crabe rose marche DE CÔTÉ (corps horizontal, il ne tourne pas), tout droit vers la gauche ; la porte du rond s'efface devant lui puis se retrace */
   const MARCHE=[tCrabe-.25,tEux+.4];
   function crabeRose(T){ const [t0,t1]=MARCHE, u=passe(T,t0+.25,t1-.25); return {x:mel(CH[2][2],DANS[0],u),y:DANS[1],a:0,pas:T>=t0&&T<t1?(T-t0)*1.4:0}; }
@@ -101,7 +101,10 @@ FILMS['couleur-classer']=function(outils){
     CH.forEach(([d,k,x,y,sc],i)=>{ let l=enR?0:lumGF(T,noms[i]-.1,noms[i]+1.05);
       if(enR){ if(i===0) l=lumGF(T,tVert-.1,tVert+1.4); if(i===1) l=lumGF(T,tBlanc-.1,tBlanc+1.6); if(i===2) l=Math.max(lumGF(T,tRose-.1,tRose+1.2),lumGF(T,MARCHE[0],MARCHE[1]+.6)); }
       if(i===2&&enR){ const P=crabeRose(T); poser(c,d,P.x,P.y,k,{l,a:P.a,pas:P.pas,rx:125,ry:100,s:sc}); } else poser(c,d,x,y,k,{l,rx:125,ry:100,s:sc}); });
-    if(T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,PI/2,PI/2]}); }   /* chaque pastille juste sous son choix, loin du rond */
+    /* chaque pastille juste sous son choix, loin du rond ; la pastille C s'efface quand le crabe rose part */
+    if(T<f){ const O={dirs:[PI/2,PI/2,PI/2]}, e=enR?passe(T,MARCHE[0]-.15,MARCHE[0]+.35):0;
+      if(e<1){ c.save(); c.globalAlpha=1-e; K.pastilles(c,T,0,ANCRES,O); c.restore(); }
+      if(e>0) K.pastilles(c,T,0,ANCRES.slice(0,2),O); } }   /* chaque pastille juste sous son choix, loin du rond */
 
   /* ---------- la carte : les mêmes dessins ---------- */
   const css=document.createElement('style');
