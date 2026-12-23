@@ -40,8 +40,8 @@ FILMS['duree']=function(outils){
     ARC.forEach((k,i)=>{ c.strokeStyle=k; c.lineWidth=b+1; c.beginPath(); c.arc(x,y,R-b/2-i*b,PI,2*PI); c.stroke(); }); c.restore(); }
   /* la pluie : des gouttes qui tombent dans la boîte [x, y, w, h] ; dens = la quantité (0 → 1), fin = l'instant où on n'en lance plus */
   function pluieOE(c,x,y,w,h,T,{dens=1,fin=1e9,v=900,n=26,k=1}={}){ c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); c.strokeStyle='#4dabf7'; c.lineCap='round'; c.lineWidth=7*k;
-    const per=(h+80*k)/v; for(let i=0;i<n;i++){ const ph=((i*.618)%1)*per, nT=Math.floor((T+ph)/per), t0=nT*per-ph; if(t0>fin) continue; const u=(T-t0)/per; if(i/n>dens) continue;
-      const xx=x+((i*0.381+nT*.23)%1)*w, yy=y-60*k+u*(h+80*k); c.beginPath(); c.moveTo(xx,yy); c.lineTo(xx-6*k,yy+30*k); c.stroke(); } c.restore(); }
+    const per=(h+80*k)/v, fr=z=>{ const s=Math.sin(z)*43758.5453; return s-Math.floor(s); }; for(let i=0;i<n;i++){ const ph=fr(i*12.9898+.7)*per, nT=Math.floor((T+ph)/per), t0=nT*per-ph; if(t0>fin) continue; const u=(T-t0)/per; if(i/n>dens) continue;
+      const xx=x+fr(i*12.9898+nT*78.233)*w, yy=y-60*k+u*(h+80*k); c.beginPath(); c.moveTo(xx,yy); c.lineTo(xx-6*k,yy+30*k); c.stroke(); } c.restore(); }
 
   /* ---------- les trois tableaux : le même dessin dans la scène et dans la carte ----------
      ciel(c, i, w, h, T, o) : le ciel du tableau i dans la boîte (0, 0, w, h). o : pluie (0 → 1), stop (fin de la pluie), flash, eclat (l'éclair), brille (l'arc-en-ciel), plocs. */
@@ -54,7 +54,7 @@ FILMS['duree']=function(outils){
     /* le sol : l'herbe (une flaque sous la pluie) */
     c.fillStyle=i===2?'#3b5d33':'#69b34c'; c.fillRect(0,sol,w,h-sol); c.fillStyle=i===2?'#2f4a29':'#58a03d'; c.fillRect(0,sol,w,8*k);
     if(i===0){ const fx=w/2, fy=sol+(h-sol)*.5; forme(c,'#74c0fc','#1c7ed6',3*k,ell(fx,fy,w*.32,(h-sol)*.26));
-      pluieOE(c,0,h*.22,w,sol-h*.22+6,T,{fin:stop,k:k*.95,n:Math.round(22*w/320)});
+      pluieOE(c,0,h*.22,w,sol-h*.22+6,T,{fin:stop,k:k*.95,n:Math.round(34*w/320)});
       for(const tp of plocs){ const u=entreE(T,tp,tp+.7); if(u>0&&u<1){ c.save(); c.globalAlpha=1-u; c.strokeStyle='#e7f5ff'; c.lineWidth=5*k; c.beginPath(); c.ellipse(fx,fy,w*.08+w*.2*u,(h-sol)*.06+(h-sol)*.15*u,0,0,7); c.stroke(); c.restore(); } }
       const nx=w/2, ny=h*.16; nuageOE(c,nx-w*.18+eclaircie*-w*.4,ny,k*1.05,mix('#868e96','#f1f3f5',eclaircie),mix('#495057','#ced4da',eclaircie)); nuageOE(c,nx+w*.2+eclaircie*w*.45,ny+h*.04,k*.95,mix('#adb5bd','#ffffff',eclaircie),mix('#495057','#ced4da',eclaircie)); }
     if(i===1){ nuageOE(c,w*.16,sol-6*k,k*.55,'#ffffff'); nuageOE(c,w*.84,sol-6*k,k*.55,'#ffffff');
@@ -129,7 +129,7 @@ FILMS['duree']=function(outils){
     [0,1,2].forEach(i=>tableauOE(c,i,T,E[i],{lueur:L[i]})); K.pastilles(c,T,0,PT,OP); }
 
   /* ---------- le film ---------- */
-  const clair=T=>T>=finR?passe(T,finR,finR+1.2):0;
+  const clair=T=>T>=finR?1:0;
   function dessiner(T){ const c=K.fond;
     if(T<q||T>=finR){ const k=clair(T); cielDehors(c,T,k); devant=d=>maisonDevant(d,T,k); }
     else { dedans(c,T); devant=d=>couvertureOE(d,PETIT,PETIT.sol+30); } }
