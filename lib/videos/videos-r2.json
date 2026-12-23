@@ -33297,5 +33297,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_ranger&display=simple"
+ },
+ "margo-gs-jours": {
+  "fichier": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-paysage.mp4",
+  "poster": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-paysage-miniature.vignette.webp",
+  "titre": "La météo de la semaine : hier, aujourd'hui, demain — Ti Margo — épisode 49 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_jours&display=simple"
+ },
+ "margo-gs-jours-short": {
+  "fichier": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-short.mp4",
+  "poster": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-short-miniature.vignette.webp",
+  "titre": "Ma semaine de sport : qu'est-ce que j'ai fait hier ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_jours&display=simple"
  }
 }

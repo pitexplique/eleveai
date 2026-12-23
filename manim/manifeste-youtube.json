@@ -174991,6 +174991,145 @@
       ]
     },
     {
+      "id": "margo-gs-jours",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_jours",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-paysage-miniature.png",
+      "titre": "La météo de la semaine : hier, aujourd'hui, demain — Ti Margo — épisode 49 · Maths grande section",
+      "accroche": "Gabriel présente la météo, à la télévision : il dit s'il va faire beau, ou s'il va pleuvoir. Avec Ti Margo, on apprend les jours de la semaine avec lui !\n\nDans cette vidéo :\n• hier, c'est le jour juste avant\n• demain, c'est le jour juste après\n• et après dimanche, c'est lundi\n\n⏸ 2 questions-pauses : l'enfant avance d'une case avec son doigt, ou dit les jours dans sa tête, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_jours&display=simple\n\n🦎 Épisode 49 de Ti Margo d'EleveAI en grande section, série « Le temps ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La météo de la semaine"
+        ],
+        [
+          "00:16",
+          "Les sept jours de la semaine"
+        ],
+        [
+          "00:35",
+          "Hier et demain"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "jours de la semaine",
+        "hier",
+        "aujourd'hui",
+        "demain",
+        "temps",
+        "présentateur météo",
+        "météo",
+        "sport",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Mercredi, il y a du soleil. Jeudi, des nuages. Vendredi, la pluie. Samedi, la neige. Aujourd'hui, c'est jeudi. Quel temps fera-t-il demain ?",
+          "choix": [
+            "du soleil",
+            "de la neige",
+            "de la pluie"
+          ],
+          "reponse": 2,
+          "explication": "Aujourd'hui, c'est jeudi. Demain, c'est le jour juste après : vendredi. Il va pleuvoir ! Le soleil, c'était hier, mercredi. Et la neige, ce sera samedi : pas tout de suite."
+        },
+        {
+          "t": "01:37",
+          "question": "Aujourd'hui, c'est dimanche. La semaine est finie ! Demain, ce sera quel jour ?",
+          "choix": [
+            "lundi",
+            "samedi",
+            "mercredi"
+          ],
+          "reponse": 0,
+          "explication": "Après dimanche, une nouvelle semaine commence : c'est lundi ! Samedi, c'était hier. Et mercredi, il faut encore attendre un peu."
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "cinema-series"
+      ]
+    },
+    {
+      "id": "margo-gs-jours-short",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_jours",
+      "type": "short",
+      "renvoie_vers": "margo-gs-jours",
+      "fichier": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-short.mp4",
+      "miniature": "gs/maths/ti-margo/49-gs-jours/eleveai-maths-margo-gs-jours-short-miniature.png",
+      "titre": "Ma semaine de sport : qu'est-ce que j'ai fait hier ? — grande section #Shorts",
+      "accroche": "Ti Margo adore le sport ! Cette semaine, il fait un sport différent chaque jour.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_jours&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "jours de la semaine",
+        "hier",
+        "aujourd'hui",
+        "demain",
+        "temps",
+        "présentateur météo",
+        "météo",
+        "sport",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Lundi, je nage. Mardi, je danse. Mercredi, je fais du judo. Jeudi, je grimpe. Aujourd'hui, c'est mercredi. Qu'est-ce que j'ai fait hier ?",
+          "choix": [
+            "du judo",
+            "de la danse",
+            "de l'escalade"
+          ],
+          "reponse": 1,
+          "explication": "Hier, c'est le jour juste avant. Avant mercredi, c'est mardi : j'ai dansé ! Le judo, c'est aujourd'hui. Et l'escalade, c'est demain."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
