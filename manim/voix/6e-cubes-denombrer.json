@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Compter les cubes d'un empilement. Je compte étage par étage, et je n'oublie pas ceux qui sont cachés.",
+  "01-situation": "Je te présente Olivier. Il est cariste : avec son chariot élévateur, il empile des caisses dans un grand entrepôt. Et le chat de l'entrepôt adore dormir tout en haut !",
+  "02-faces": "Sur le dessin, je vois des faces. Mais une caisse peut montrer trois faces, ou aucune ! Compter les faces, ça ne marche pas .",
+  "03-etages": "Alors je compte par étages. Un étage de 4 caisses sur 3 : 4 fois 3, 12 caisses. Deux étages pareils : 2 fois 12, 24 caisses.",
+  "04-caches": "Les caisses du dessous portent celles du dessus. Si je vois une caisse en haut, il y a forcément des caisses sous elle, même si on ne les voit pas .",
+  "05-question": "Question ! Olivier empile un bloc de caisses : 5 de long, 2 de large, et 3 étages. Combien de caisses en tout ? A : 22 caisses. B : 10 caisses. C : 30 caisses. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . Un étage : 5 fois 2, 10 caisses. Trois étages : 3 fois 10, 30 caisses. A ne compte que les caisses qu'on voit. B oublie les étages du dessus.",
+  "06-piege": "Attention au piège ! Dans une pyramide, chaque étage est plus petit que celui du dessous. Je ne multiplie pas : je compte chaque étage, puis j'additionne.",
+  "07-question": "Question ! Une pyramide de caisses : 9 au sol, 4 au premier étage, et 1 tout en haut, avec le chat dessus. Combien de caisses ? A : 14 caisses. B : 9 caisses. C : 27 caisses. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A . J'additionne les étages : 9, plus 4, plus 1 : 14 caisses. B ne compte que le sol. C multiplie, comme si chaque étage avait 9 caisses.",
+  "08-defi": "À toi de jouer ! Une pyramide plus haute, de 4 étages. Au sol, un carré de 4 caisses sur 4. Puis 3 sur 3, puis 2 sur 2, et 1 tout en haut. Combien de caisses ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Étage par étage : 4 fois 4, 16. 3 fois 3, 9. 2 fois 2, 4. Et 1. En tout : 16 plus 9 plus 4 plus 1, 30 caisses. Le chat a une belle vue !",
+  "09-finale": "Ce que tu as appris. Je ne compte pas les faces : je compte les cubes, étage par étage. Pour un pavé : un étage, fois le nombre d'étages. Et je pense aux cubes cachés, qui portent ceux du dessus.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Lire et écrire les grands nombres. On range les chiffres par groupes de 3 : les unités, les mille, les millions.",
+  "01-situation": "Je te présente Bastien. Il est apiculteur : il élève des abeilles et récolte leur miel. En été, une ruche abrite environ 50 000 abeilles. Bastien a 40 ruches. Combien d'abeilles en tout ?",
+  "02-classes": "40 fois 50 000 : 2 000 000. Pour le lire, je fais des groupes de 3 chiffres, en partant de la droite. Le premier groupe, ce sont les unités. Le deuxième, les mille. Le troisième, les millions. Bastien a 2 millions d'abeilles !",
+  "03-lire": "En une saison, ses abeilles visitent 12 450 000 fleurs. Je découpe : 12, puis 450, puis 000. Je lis chaque groupe, puis le nom de sa classe : 12 millions 450 mille.",
+  "04-zeros": "Attention aux zéros qu'on n'entend pas . 3 millions 5 : à l'oral, rien entre les deux. Mais à l'écrit, chaque groupe a 3 chiffres, sauf le premier à gauche. Je remplis avec des zéros : 3 000 005.",
+  "05-question": "Question ! Une colonie géante compte 3 millions 40 mille 5 abeilles. Comment s'écrit ce nombre en chiffres ? A : 3 400 005. B : 340 005. C : 3 040 005. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . Les millions : 3. Les mille : 40, écrit sur 3 chiffres, 040. Les unités : 5, écrit 005. Donc 3 040 005. A met 400 mille au lieu de 40 mille. B oublie le groupe des millions.",
+  "06-piege": "Attention au piège ! On ne découpe pas depuis la gauche. 1 008 600 : je pars de la droite, 600, puis 008, puis 1. C'est 1 million 8 mille 600. Depuis la gauche, je me tromperais de classe.",
+  "07-question": "Question ! En une saison, les abeilles de Bastien volent 2 070 300 kilomètres en tout. Comment se lit ce nombre ? A : 2 millions 70 mille 300. B : 2 millions 700 mille 300. C : 207 mille 300. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A . Depuis la droite : 300, puis 070, puis 2. 2 millions 70 mille 300. B lit 700 mille, mais le groupe des mille est 070. C oublie les millions.",
+  "08-defi": "À toi de jouer ! Dans le monde, il y a environ 100 millions de ruches. Écris ce nombre en chiffres. Combien de zéros y a-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le groupe des millions : 100. Puis 000 pour les mille, et 000 pour les unités. 100 000 000 : il y a 8 zéros !",
+  "09-finale": "Ce que tu as appris. Je découpe en groupes de 3 chiffres, en partant de la droite : unités, mille, millions. Je lis chaque groupe, puis le nom de sa classe. Et un groupe vide s'écrit avec des zéros.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

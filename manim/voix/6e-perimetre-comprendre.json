@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Le périmètre, c'est la longueur du tour d'une figure. Il se mesure avec une unité de longueur.",
+  "01-situation": "Je te présente Ophélie. Elle élève des chèvres, et ses chèvres adorent s'échapper ! Pour les garder, il faut une clôture tout autour du pré.",
+  "02-tour": "La longueur de clôture, c'est le périmètre du pré. Je fais le tour, et j'additionne tous les côtés. Un pré de 30 mètres sur 20 : 30 plus 20 plus 30 plus 20, 100 mètres.",
+  "03-unite": "Le périmètre est une longueur : il se dit en mètres, en centimètres, en kilomètres. Les mètres carrés, c'est pour l'aire : la surface d'herbe que les chèvres broutent.",
+  "04-escalier": "Un coin du pré est en escalier. Astuce : je pousse chaque petit morceau de clôture vers l'extérieur… et je retrouve le tour d'un rectangle ! L'escalier a le même périmètre que le grand rectangle.",
+  "05-question": "Question ! Quelle écriture peut être le périmètre d'un pré ? A : 24 mètres carrés. B : 24 mètres cubes. C : 24 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . Un périmètre est une longueur : 24 mètres. Les mètres carrés mesurent une surface, l'aire. Et les mètres cubes, un volume.",
+  "06-piege": "Attention au piège ! Si je découpe un coin, l'aire diminue toujours. Mais le périmètre, pas forcément ! Avec l'escalier, il reste le même.",
+  "07-question": "Question ! Un enclos en escalier tient pile dans un rectangle de 6 mètres sur 4. Ses marches rentrent vers l'intérieur. Quel est son périmètre ? A : 20 mètres. B : moins de 20 mètres. C : plus de 20 mètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A . Je pousse les marches vers l'extérieur : je retrouve le rectangle. 6 plus 4 plus 6 plus 4 : 20 mètres. L'enclos a moins d'herbe, mais autant de clôture !",
+  "08-defi": "À toi de jouer ! Un enclos rectangle mesure 5 mètres sur 3. Ophélie creuse une encoche carrée de 1 mètre au milieu d'un grand côté, pour l'abreuvoir. Quel est le nouveau périmètre ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Avant : 5 plus 3 plus 5 plus 3, 16 mètres. L'encoche enlève 1 mètre de clôture, mais en ajoute 3 : deux côtés et le fond. 16 moins 1 plus 3 : 18 mètres. Ici, le tour grandit !",
+  "09-finale": "Ce que tu as appris. Le périmètre, c'est la longueur du tour. Il s'écrit en mètres ou en centimètres, jamais en mètres carrés. Et quand je découpe une figure, le périmètre peut rester pareil, ou même grandir.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

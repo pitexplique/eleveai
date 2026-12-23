@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! L'aire par comptage. Je compte les carreaux d'unité. Et deux demi-carreaux font un carreau entier.",
+  "01-situation": "Je te présente Gaëlle. Elle est carreleuse et mosaïste : elle pose des carreaux, et elle dessine des animaux en mosaïque au fond des piscines.",
+  "02-unite": "L'aire, c'est la surface couverte. Pour la mesurer, je choisis une unité : un petit carreau. Puis je compte combien de carreaux couvrent la figure.",
+  "03-rangees": "Pour aller vite, je compte par rangées : 4 rangées de 6 carreaux. 4 fois 6 : 24 carreaux.",
+  "04-demi": "Et les bords en biais ? Un carreau coupé en deux par sa diagonale, c'est un demi-carreau. Deux demis : un carreau entier.",
+  "05-question": "Question ! La nageoire d'un dauphin en mosaïque : 8 carreaux entiers, et 4 demi-carreaux. Quelle est son aire, en carreaux ? A : 12 carreaux. B : 8 carreaux. C : 10 carreaux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . 4 demis, c'est 2 carreaux entiers. 8 plus 2 : 10 carreaux. A compte les demis comme des entiers. B les oublie.",
+  "06-piege": "Attention au piège ! Le nombre dépend de l'unité. Avec des carreaux deux fois plus grands de côté, chaque grand carreau couvre 4 petits. Le nombre de carreaux change, mais pas la surface du mur.",
+  "07-question": "Question ! Un mur est couvert par 24 petits carreaux. Gaëlle veut le couvrir avec de grands carreaux : un grand carreau couvre 4 petits. Combien de grands carreaux ? A : 12 grands carreaux. B : 6 grands carreaux. C : 96 grands carreaux. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B . 24 divisé par 4 : 6 grands carreaux. A divise par 2, mais un grand carreau couvre 4 petits, pas 2. Et C multiplie au lieu de diviser.",
+  "08-defi": "À toi de jouer ! Gaëlle fait une tortue en mosaïque : 14 carreaux entiers, et 6 demi-carreaux. Chaque carreau mesure 1 décimètre carré. Quelle est l'aire de la tortue ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 6 demis, c'est 3 carreaux. 14 plus 3 : 17 carreaux. Chaque carreau fait 1 décimètre carré : la tortue mesure 17 décimètres carrés.",
+  "09-finale": "Ce que tu as appris. L'aire, c'est le nombre d'unités qui couvrent la figure. Je compte par rangées. Deux demis font un entier. Et si je change d'unité, le nombre change.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

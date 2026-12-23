@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! J'ai trouvé une étoile de mer ! Je dessine son contour : 5 branches, et chaque côté mesure 3 centimètres. 5 fois 3 : 15 centimètres de tour !",
+  "01-douter": "Hum… je suis le contour avec mon doigt : chaque branche a deux côtés, un pour monter, un pour descendre !",
+  "02-question": "Question ! Tous les côtés sont codés pareil. Quel est le périmètre de l'étoile ? A : 15 centimètres. B : 18 centimètres. C : 30 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 5 branches, 2 côtés chacune : 10 côtés. 10 fois 3 : 30 centimètres.",
+  "03-ouf": "Je remets mon étoile de mer dans l'eau. Merci pour la leçon !",
+  "04-commentaire": "À toi : un panneau stop a 8 côtés égaux de 25 centimètres. Quel est son périmètre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

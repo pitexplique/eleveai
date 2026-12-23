@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! Je fais un poisson en mosaïque ! 6 carreaux entiers, et 4 triangles, des demi-carreaux. 6 plus 4 : 10 carreaux !",
+  "01-douter": "Hum… je pose mes triangles deux par deux… et chaque paire fait un seul carreau !",
+  "02-question": "Question ! Quelle est l'aire de mon poisson, en carreaux ? A : 8 carreaux. B : 10 carreaux. C : 6 carreaux. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 4 demi-carreaux, c'est 2 carreaux entiers. 6 plus 2 : 8 carreaux.",
+  "03-ouf": "8 carreaux, et mon poisson a l'air ravi. Il ne lui manque que des bulles !",
+  "04-commentaire": "À toi : un papillon en mosaïque a 10 carreaux entiers et 8 demi-carreaux. Quelle est son aire, en carreaux ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

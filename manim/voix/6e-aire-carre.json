@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! L'aire du carré. A égale c fois c. On dit aussi : c au carré.",
+  "01-situation": "Je te présente Mélanie. Elle coud des patchworks : de grandes couvertures faites de carrés de tissu. Et son chat s'endort toujours dessus avant qu'elle ait fini !",
+  "02-formule": "Un carré de 3 décimètres de côté : 3 rangées de 3 petits carrés. 3 fois 3 : 9 décimètres carrés. A égale c fois c. On l'écrit aussi c, avec un petit 2 en haut : c au carré.",
+  "03-decimal": "Avec une virgule, c'est pareil. Un coussin carré de 0,5 mètre de côté : 0,5 fois 0,5, 0,25 mètre carré. C'est un quart de mètre carré.",
+  "04-unite": "Le côté et l'aire vont ensemble. Côté en centimètres : aire en centimètres carrés. Côté en mètres : aire en mètres carrés.",
+  "05-question": "Question ! Une couverture carrée mesure 2,5 mètres de côté. Quelle est son aire ? A : 10 mètres carrés. B : 5 mètres carrés. C : 6,25 mètres carrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . 2,5 fois 2,5 : 6,25 mètres carrés. A fait 4 fois le côté : c'est le périmètre, 10 mètres. B fait 2 fois le côté.",
+  "06-piege": "Attention au piège ! c au carré, c'est c fois c, pas c fois 2. 2,5 au carré, ce n'est pas 5 : c'est 6,25.",
+  "07-question": "Question ! Un carré de tissu mesure 40 centimètres de côté. Quelle est son aire, en mètres carrés ? A : 0,16 mètre carré. B : 1,6 mètre carré. C : 16 mètres carrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A . D'abord, je convertis le côté : 40 centimètres, c'est 0,4 mètre. Puis 0,4 fois 0,4 : 0,16 mètre carré. B fait 4 fois 0,4 : c'est le périmètre, 1,6 mètre. C oublie la virgule.",
+  "08-defi": "À toi de jouer ! La couverture carrée fait 1,2 mètre de côté. Mélanie la coud avec des carrés de 20 centimètres de côté. Combien de petits carrés lui faut-il ? Et quelle est l'aire de la couverture ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 1,2 mètre, c'est 120 centimètres. Sur un côté : 120 divisé par 20, 6 carrés. 6 rangées de 6 : 36 carrés. L'aire : 1,2 fois 1,2, 1,44 mètre carré. Et le chat a déjà pris sa place !",
+  "09-finale": "Ce que tu as appris. L'aire du carré : A égale c fois c, c au carré. Je mets d'abord le côté dans la bonne unité. Et l'aire s'écrit en unités carrées.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

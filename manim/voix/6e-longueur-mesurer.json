@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Mesurer une longueur. Je choisis une unité raisonnable, je place bien la règle, et je lis au millimètre près.",
+  "01-situation": "Je te présente Nora. Elle est biologiste marine, à La Réunion : elle suit les tortues vertes. Elle mesure leur carapace, les bébés tortues, et même la distance qu'elles nagent.",
+  "02-unite": "Chaque longueur a son unité. La carapace d'une adulte : 1 mètre. Un bébé qui sort du sable : 5 centimètres. L'épaisseur d'une écaille : 3 millimètres. Et le voyage jusqu'à l'île où elles pondent : 2 000 kilomètres.",
+  "03-regle": "Pour mesurer, je place le zéro de la règle au bout de l'objet. Ce bébé tortue va de 0 à 5,4 : il mesure 5,4 centimètres. Entre deux centimètres, il y a 10 petits traits : les millimètres. 5,4 centimètres, c'est 54 millimètres.",
+  "04-sans-zero": "Et si la règle est cassée, sans le zéro ? Je lis le début et la fin, et je soustrais. De 3 à 8,6 : 8,6 moins 3, 5,6 centimètres.",
+  "05-question": "Question ! Nora mesure un bébé tortue avec une règle cassée. Il commence à la graduation 2, et finit à la graduation 7,3. Combien mesure-t-il ? A : 7,3 centimètres. B : 5,3 centimètres. C : 9,3 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B . J'enlève le début : 7,3 moins 2, 5,3 centimètres. A lit seulement la fin. C additionne au lieu de soustraire.",
+  "06-piege": "Attention au piège ! L'unité doit aller avec l'objet. Une tortue de 1 kilomètre, ou un voyage de 2 000 centimètres ? Impossible ! Avant de répondre, je me demande : est-ce raisonnable ?",
+  "07-question": "Question ! Quelle phrase est raisonnable ? A : l'œuf de tortue mesure 4 mètres. B : la plage de ponte mesure 600 millimètres. C : l'œuf de tortue mesure 4 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C . Un œuf de tortue est grand comme une balle de ping-pong : 4 centimètres. Un œuf de 4 mètres serait deux fois plus long qu'un lit ! Et 600 millimètres, c'est 60 centimètres : une plage minuscule.",
+  "08-defi": "À toi de jouer ! Sur la règle, la carapace d'une jeune tortue commence à 1,5 centimètre, et finit à 18,2 centimètres. Combien mesure-t-elle, en centimètres, puis en millimètres ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 18,2 moins 1,5 : 16,7 centimètres. 1 centimètre, c'est 10 millimètres : 16,7 centimètres, c'est 167 millimètres.",
+  "09-finale": "Ce que tu as appris. Je choisis une unité raisonnable. Je place le zéro au bout de l'objet ; sinon, j'enlève le début à la fin. Et je lis les millimètres entre les centimètres.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Lire un volume. Un volume se dit en unités cubes : centimètre cube, décimètre cube, mètre cube. Et aussi en litres !",
+  "01-situation": "Je te présente Noé. Il est soigneur dans un aquarium. Il remplit les bassins, dose les médicaments des poissons, et nourrit une pieuvre très curieuse.",
+  "02-cube": "Le petit 3 de « centimètre cube » dit : 3 dimensions, la longueur, la largeur, la hauteur. 1 centimètre cube, c'est un petit cube de 1 centimètre de côté, comme un dé.",
+  "03-litre": "Un décimètre cube, c'est un cube de 10 centimètres de côté. Il contient exactement 1 litre d'eau. Donc 1 décimètre cube égale 1 litre.",
+  "04-millilitre": "Et le petit cube de 1 centimètre cube contient 1 millilitre. La seringue de Noé contient 5 millilitres : 5 centimètres cubes.",
+  "05-question": "Question ! Sur les étiquettes de Noé, laquelle donne un volume ? A : 250 centimètres cubes. B : 250 centimètres carrés. C : 250 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A . Les centimètres cubes, avec le petit 3, mesurent un volume. Les centimètres carrés mesurent une surface. Et les centimètres, une longueur.",
+  "06-piege": "Attention au piège ! Mètre carré et mètre cube se ressemblent, mais pas du tout pareil. Le petit 2, c'est une surface : le sol du bassin. Le petit 3, c'est un volume : l'eau dedans.",
+  "07-question": "Question ! L'aquarium des hippocampes a un volume de 54 décimètres cubes. Combien de litres d'eau contient-il ? A : 540 litres. B : 5,4 litres. C : 54 litres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C . 1 décimètre cube, c'est 1 litre. Donc 54 décimètres cubes, c'est 54 litres. Pas de calcul : on garde le même nombre !",
+  "08-defi": "À toi de jouer ! Le bassin des tortues a un volume de 500 décimètres cubes. Noé y verse 40 seaux de 10 litres. Le bassin est-il plein ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 500 décimètres cubes, c'est 500 litres. 40 seaux de 10 litres : 40 fois 10, 400 litres. Le bassin n'est pas plein : il manque 100 litres, encore 10 seaux.",
+  "09-finale": "Ce que tu as appris. Un volume s'écrit en unités cubes : centimètre cube, décimètre cube, mètre cube. 1 décimètre cube, c'est 1 litre. Et 1 centimètre cube, 1 millilitre.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

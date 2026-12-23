@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Défis de longueurs. Plusieurs unités, plusieurs étapes : je convertis, je calcule, et je vérifie.",
+  "01-situation": "Je te présente Éléonore. Elle organise un trail, une course à pied en montagne. Elle balise le parcours, et prévient les coureurs : attention aux marmottes sur le sentier !",
+  "02-convertir": "Pour additionner des longueurs, je les écris dans la même unité. 1 kilomètre, c'est 1 000 mètres. Donc 12,5 kilomètres, c'est 12 500 mètres. Et 3 kilomètres 400 mètres, c'est 3 400 mètres.",
+  "03-ordre": "Avant de calculer, je pense à l'ordre de grandeur. Un trail fait quelques dizaines de kilomètres, pas des milliers.",
+  "04-aller-retour": "Un sentier monte au lac en 2,3 kilomètres. On redescend par le même chemin. L'aller-retour : 2 fois 2,3, 4,6 kilomètres.",
+  "05-question": "Question ! Le parcours a trois étapes : 12,5 kilomètres, 8 700 mètres, et 3 kilomètres 400 mètres. Quelle est la longueur totale ? A : 24,6 kilomètres. B : 8 715,9 kilomètres. C : 23,6 kilomètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A . En mètres : 12 500, plus 8 700, plus 3 400 : 24 600 mètres. C'est 24,6 kilomètres. B additionne des kilomètres et des mètres sans convertir : 8 715 kilomètres, c'est plus que traverser l'océan Atlantique ! Et C oublie une retenue.",
+  "06-piege": "Attention au piège ! Des balises tous les 200 mètres, sur 1 kilomètre. 1 000 divisé par 200 : 5 intervalles. Mais il faut aussi une balise au départ : 6 balises ! Les balises sont les piquets ; les intervalles, les espaces entre eux.",
+  "07-question": "Question ! Sur la montée finale, 3 kilomètres, Éléonore plante une balise au départ, puis une tous les 200 mètres, jusqu'à l'arrivée. Combien de balises ? A : 15 balises. B : 16 balises. C : 150 balises. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B . 3 000 mètres divisés par 200 : 15 intervalles. Avec la balise du départ : 16 balises. A oublie la première. C divise par 20 au lieu de 200.",
+  "08-defi": "À toi de jouer ! Un coureur a déjà parcouru 18 kilomètres 750 mètres, sur les 24,6 kilomètres du trail. Combien lui reste-t-il, en mètres, puis en kilomètres ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Tout en mètres : 24 600 moins 18 750, 5 850 mètres. C'est 5,85 kilomètres. Courage, la marmotte l'attend à l'arrivée !",
+  "09-finale": "Ce que tu as appris. J'écris toutes les longueurs dans la même unité. J'avance étape par étape. Pour des piquets, je compte les intervalles, puis j'ajoute celui du départ. Et je vérifie que le résultat est raisonnable.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

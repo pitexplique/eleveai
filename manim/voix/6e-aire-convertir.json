@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Convertir des aires. Pour les aires, chaque unité est 100 fois plus grande que la suivante.",
+  "01-situation": "Je te présente Baptiste. Il est agriculteur : il cultive du blé, et ses vaches broutent dans les prés. Il parle de ses champs en hectares, et de sa grange en mètres carrés.",
+  "02-pourquoi-100": "Un mètre carré, c'est un carré de 1 mètre de côté. Je le découpe en décimètres : 10 rangées de 10 petits carrés. 10 fois 10 : 100. Donc 1 mètre carré égale 100 décimètres carrés.",
+  "03-tableau": "Dans le tableau des aires, chaque unité a deux colonnes. À chaque unité, je décale de deux chiffres. 1 mètre carré, c'est 100 décimètres carrés, et 10 000 centimètres carrés.",
+  "04-hectare": "Et l'hectare ? C'est un carré de 100 mètres de côté. 100 fois 100 : 10 000 mètres carrés. À peu près un terrain de foot et demi.",
+  "05-question": "Question ! La porte de la grange a une aire de 3,5 mètres carrés. Combien de décimètres carrés ? A : 35 décimètres carrés. B : 350 décimètres carrés. C : 3 500 décimètres carrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B . Pour les aires, je multiplie par 100 : 3,5 fois 100, 350 décimètres carrés. A multiplie par 10, comme pour les longueurs. C multiplie par 1 000.",
+  "06-piege": "Attention au piège ! Pour les longueurs, on multiplie par 10 à chaque unité. Pour les aires, par 100. Car une aire, c'est une longueur fois une longueur : 10 fois 10.",
+  "07-question": "Question ! Le champ de blé mesure 3 hectares. Combien de mètres carrés ? A : 300 mètres carrés. B : 3 000 mètres carrés. C : 30 000 mètres carrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C . 1 hectare, c'est 10 000 mètres carrés. 3 fois 10 000 : 30 000 mètres carrés.",
+  "08-defi": "À toi de jouer ! Le pré de Baptiste mesure 2,4 hectares. Chaque vache a besoin de 4 000 mètres carrés d'herbe. Combien de vaches peut-il mettre dans ce pré ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 2,4 hectares, c'est 2,4 fois 10 000 : 24 000 mètres carrés. 24 000 divisé par 4 000 : 6 vaches. Meuh !",
+  "09-finale": "Ce que tu as appris. Pour les aires, chaque unité est 100 fois plus grande que la suivante. 1 mètre carré, c'est 100 décimètres carrés. Et 1 hectare, 10 000 mètres carrés.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

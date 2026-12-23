@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Le périmètre d'une figure. Je fais le tour côté par côté, sans en oublier un, et je retrouve ceux qui n'ont pas de nombre.",
+  "01-situation": "Je te présente Rayan. Il est ferronnier : il forge des rambardes en métal. Sa cliente a une terrasse en forme de L… et un chat qui adore marcher sur les rambardes !",
+  "02-tour": "Pour ne rien oublier, je pars d'un coin, je tourne dans un seul sens, et je coche chaque côté. Quand je reviens au départ, j'additionne.",
+  "03-sans-nombre": "Parfois, un côté n'a pas de nombre. Je le retrouve avec les autres : d'un bord à l'autre, la longueur totale est la même en haut et en bas. 8 mètres en bas, 3 mètres en haut : le côté du milieu mesure 8 moins 3, 5 mètres.",
+  "04-codage": "Et les petits traits pareils veulent dire : même longueur. Deux côtés codés pareil : un seul nombre suffit pour les deux.",
+  "05-question": "Question ! Une rambarde pour un balcon à 5 côtés : 3 mètres, 3 mètres, 2,5 mètres, 2,5 mètres, et 4 mètres. Quelle longueur de rambarde ? A : 11 mètres. B : 15 mètres. C : 12,5 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B . 3 plus 3, 6. Plus 2,5 plus 2,5, 11. Plus 4 : 15 mètres. A oublie le côté de 4 mètres. C oublie un côté de 2,5.",
+  "06-piege": "Attention au piège ! Un côté sans nombre n'est pas un côté de longueur zéro. Il faut le retrouver, sinon le tour est trop court.",
+  "07-question": "Question ! La terrasse en L : en bas, 10 mètres. À gauche, 7 mètres. En haut, 4 mètres. À droite, 3 mètres. Deux côtés n'ont pas de nombre. Quel est le périmètre ? A : 34 mètres. B : 24 mètres. C : 70 mètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A . Le côté du milieu, à plat : 10 moins 4, 6 mètres. Le côté du milieu, debout : 7 moins 3, 4 mètres. Le tour : 10, plus 3, plus 6, plus 4, plus 4, plus 7 : 34 mètres. B oublie les deux côtés sans nombre. Et C, 10 fois 7, calcule une aire !",
+  "08-defi": "À toi de jouer ! Un kiosque a la forme d'un hexagone : 6 côtés, tous codés pareil. Sa rambarde mesure 13,2 mètres en tout. Combien mesure un côté ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Les 6 côtés sont égaux : 13,2 divisé par 6, 2,2 mètres. Et 6 fois 2,2, 13,2. C'est juste !",
+  "09-finale": "Ce que tu as appris. Je fais le tour dans un seul sens, et je coche chaque côté. Un côté sans nombre, je le retrouve avec les autres. Et des côtés codés pareil ont la même longueur.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

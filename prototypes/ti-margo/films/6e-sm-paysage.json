@@ -1,0 +1,25 @@
+{
+  "format": "paysage",
+  "voix": "6e-{ep}",
+  "sons": "public/sons/6e-{ep}",
+  "sortie": "manim/sorties/6e/maths/ti-margo/{num}-{ep}",
+  "nom": "eleveai-maths-6e-{ep}",
+  "episodes": {
+    "entier-lire-ecrire": "01",
+    "longueur-mesurer": "02",
+    "longueur-unites": "03",
+    "longueur-comparer": "04",
+    "longueur-probleme": "05",
+    "longueur-defi": "06",
+    "perimetre-comprendre": "07",
+    "perimetre-carre": "08",
+    "perimetre-figure": "09",
+    "perimetre-probleme": "10",
+    "aire-compter": "11",
+    "aire-convertir": "12",
+    "aire-carre": "13",
+    "aire-decomposer": "14",
+    "volume-lire": "15",
+    "cubes-denombrer": "16"
+  }
+}

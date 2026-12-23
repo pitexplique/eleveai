@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Problèmes de longueurs. Je convertis d'abord dans la même unité, puis je calcule, étape par étape.",
+  "01-situation": "Je te présente Lucie. Elle est couturière : elle coud des robes, des sacs, et même des laisses pour chiens. Son rouleau de tissu mesure 5 mètres, et une robe demande 1,35 mètre.",
+  "02-multiplier": "Pour 3 robes : 1,35 plus 1,35 plus 1,35. Ou plus vite, 3 fois 1,35 : 4,05 mètres. Lucie a assez de tissu !",
+  "03-reste": "Combien reste-t-il sur le rouleau ? 5 moins 4,05 : 0,95 mètre. C'est 95 centimètres : assez pour un petit sac.",
+  "04-raisonnable": "À la fin, je vérifie : le reste est plus petit que le rouleau, et plus petit qu'une robe. C'est raisonnable.",
+  "05-question": "Question ! Lucie coud 4 coussins. Chacun demande 0,6 mètre de tissu. Combien de tissu en tout ? A : 2,4 mètres. B : 4,6 mètres. C : 24 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A . 4 fois 0,6 : 2,4 mètres. B ajoute 4 au lieu de multiplier. Et C oublie la virgule : 24 mètres de tissu, c'est la longueur d'une piscine !",
+  "06-piege": "Attention au piège ! Un ruban de 2 mètres, et Lucie coupe 120 centimètres. Je ne calcule pas 2 moins 120 ! Je convertis d'abord : 2 mètres, 200 centimètres. 200 moins 120 : 80 centimètres.",
+  "07-question": "Question ! Lucie a 3 mètres de galon doré. Elle coupe 5 morceaux de 45 centimètres. Combien de galon reste-t-il ? A : 2,55 mètres. B : 225 centimètres. C : 75 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C . En centimètres : 3 mètres, 300. Les 5 morceaux : 5 fois 45, 225. Il reste 300 moins 225 : 75 centimètres. A n'enlève qu'un seul morceau. B donne ce qui est coupé, pas ce qui reste.",
+  "08-defi": "À toi de jouer ! Lucie coud des laisses pour un refuge de chiens. Une laisse demande 1,8 mètre de sangle, et son rouleau mesure 25 mètres. Combien de laisses peut-elle coudre ? Combien de sangle reste-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. J'essaie : 13 laisses, 13 fois 1,8, 23,4 mètres. 14 laisses, 25,2 mètres : c'est trop ! Donc 13 laisses. Il reste 25 moins 23,4 : 1,6 mètre de sangle.",
+  "09-finale": "Ce que tu as appris. Je convertis d'abord dans la même unité. Puis j'enchaîne les étapes : multiplier, additionner, soustraire. Et je vérifie que la réponse est raisonnable.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

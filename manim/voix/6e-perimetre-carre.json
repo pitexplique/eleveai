@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Le périmètre du carré. Ses 4 côtés sont égaux : P égale 4 fois c.",
+  "01-situation": "Je te présente Antoine. Il est menuisier : il fabrique des cadres, des bacs à sable, et des cabanes à hérissons, toutes carrées.",
+  "02-formule": "Un carré a 4 côtés égaux. Si le côté mesure c, le tour mesure c plus c plus c plus c : 4 fois c. P égale 4 fois c.",
+  "03-decimal": "La cabane à hérissons a un côté de 35 centimètres. Antoine pose une baguette tout autour : 4 fois 35, 140 centimètres. C'est 1,4 mètre.",
+  "04-retour": "Et dans l'autre sens ? Si le tour fait 1 mètre, chaque côté est 4 fois plus petit : 100 centimètres divisés par 4, 25 centimètres.",
+  "05-question": "Question ! Un bac à sable carré a un côté de 1,25 mètre. Quelle longueur de bordure faut-il pour en faire le tour ? A : 2,5 mètres. B : 5,25 mètres. C : 5 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C . 4 fois 1,25 : 5 mètres. A ne compte que 2 côtés. B ajoute 4 au lieu de multiplier par 4.",
+  "06-piege": "Attention au piège ! Les unités. Un carré de 80 centimètres de côté : 4 fois 80, 320 centimètres. En mètres, c'est 3,2 mètres, et pas 320 mètres !",
+  "07-question": "Question ! Antoine a une baguette de 90 centimètres, juste assez pour faire le tour d'un cadre carré. Combien mesure un côté ? A : 45 centimètres. B : 22,5 centimètres. C : 30 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B . Le tour, c'est 4 côtés : 90 divisé par 4, 22,5 centimètres. Et 4 fois 22,5, 90. A partage en 2, et C en 3. Mais un carré a 4 côtés !",
+  "08-defi": "À toi de jouer ! Une cabane rectangulaire mesure 7 décimètres sur 3. Antoine veut une cabane carrée, avec le même périmètre. Quel sera son côté ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le rectangle : 7 plus 3, 10, et 2 fois 10, 20 décimètres. Le carré : 20 divisé par 4, 5 décimètres. Et 4 fois 5, 20 : même tour !",
+  "09-finale": "Ce que tu as appris. Le périmètre d'un carré : P égale 4 fois c. Pour retrouver le côté, je divise le périmètre par 4. Et je garde la même unité du début à la fin.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

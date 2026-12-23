@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! Je prépare le box du poney ! Il est carré, 4 mètres de côté. Je commande de la paille pour 4 fois 2 : 8 mètres carrés.",
+  "01-rater": "Hum… la paille ne couvre que la moitié du box. Le poney me regarde, pas content !",
+  "02-question": "Question ! Quelle est l'aire du box ? A : 8 mètres carrés. B : 16 mètres carrés. C : 4 mètres carrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! L'aire du carré, c'est côté fois côté : 4 fois 4, 16 mètres carrés. Pas 4 fois 2 !",
+  "03-ouf": "16 mètres carrés de paille. Le poney se roule dedans : il est ravi !",
+  "04-commentaire": "À toi : une mare à grenouilles carrée a 1,5 mètre de côté. Quelle est son aire ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

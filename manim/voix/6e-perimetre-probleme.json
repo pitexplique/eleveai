@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Problèmes de périmètre. Je calcule le tour, puis je réponds à la vraie question : combien de rouleaux, combien d'euros.",
+  "01-situation": "Je te présente Marius. Il est maraîcher : il cultive des légumes. Mais les lapins grignotent ses salades ! Il veut un grillage tout autour de son potager.",
+  "02-formule": "Pour un rectangle, P égale 2 fois, L plus l. D'abord la parenthèse. Un petit carré d'herbes de 4 mètres sur 2,5 : 4 plus 2,5, 6,5. Fois 2 : 13 mètres.",
+  "03-vraie-question": "Mais Marius ne demande pas le périmètre. Il demande combien de rouleaux acheter, et combien il va payer. Le périmètre n'est qu'une étape.",
+  "04-etapes": "Je note les étapes. Un : le tour. Deux : le nombre de rouleaux. Trois : le prix.",
+  "05-question": "Question ! Le potager mesure 14 mètres sur 9,5 mètres. Quel est son périmètre ? A : 47 mètres. B : 133 mètres carrés. C : 23,5 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A . 14 plus 9,5, 23,5. Fois 2 : 47 mètres. C oublie de doubler. Et B, 14 fois 9,5, c'est l'aire : la surface des salades, pas le grillage.",
+  "06-piege": "Attention au piège ! Le grillage est vendu en rouleaux de 10 mètres. 47 divisé par 10 : 4,7. Mais on n'achète pas 4,7 rouleaux ! Et avec 4 rouleaux, il manque 7 mètres : les lapins passent. Il faut 5 rouleaux : j'arrondis au-dessus.",
+  "07-question": "Question ! Marius protège aussi son verger : 62 mètres de tour. Cette fois, les rouleaux font 25 mètres. Combien de rouleaux faut-il ? A : 2 rouleaux. B : 2,48 rouleaux. C : 3 rouleaux. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C . 62 divisé par 25 : 2,48. 2 rouleaux font 50 mètres : il manque 12 mètres. Il faut un rouleau de plus : 3 rouleaux. A arrondit en dessous. Et B ne s'achète pas .",
+  "08-defi": "À toi de jouer ! Autour du potager de 47 mètres, Marius laisse un portail de 1,5 mètre sans grillage. Cette fois, le grillage se vend au mètre : 2,40 euros le mètre. Combien va-t-il payer ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le grillage : 47 moins 1,5, 45,5 mètres. Le prix : 45,5 fois 2,40, 109,20 euros. Les lapins n'ont plus qu'à brouter ailleurs !",
+  "09-finale": "Ce que tu as appris. Je calcule le périmètre, mais ce n'est qu'une étape. Je réponds à la vraie question. Et pour des rouleaux, je prends toujours assez : j'arrondis au-dessus.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

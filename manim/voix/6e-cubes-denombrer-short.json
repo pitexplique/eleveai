@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! Je range les boîtes de croquettes du chat. Je regarde mon tas : je vois 7 boîtes. Donc il y en a 7 !",
+  "01-douter": "Hum… je fais le tour du tas… et une boîte est cachée tout au fond, en bas !",
+  "02-question": "Question ! Mon tas a 2 étages, de 2 boîtes sur 2. Combien de boîtes en tout ? A : 7 boîtes. B : 8 boîtes. C : 12 boîtes. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Un étage : 2 fois 2, 4 boîtes. Deux étages : 8 boîtes. Une boîte était cachée au fond.",
+  "03-ouf": "8 boîtes de croquettes. Le chat a de quoi manger tout le mois !",
+  "04-commentaire": "À toi : un tas de bottes de foin pour les chevaux, 3 sur 3, sur 2 étages. Combien de bottes ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

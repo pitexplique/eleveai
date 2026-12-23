@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! Je sème de l'herbe pour les moutons ! Le pré mesure 10 mètres sur 6 : 60 mètres carrés. Au milieu, une mare de 2 mètres sur 3 : 6 mètres carrés. J'additionne : 66 mètres carrés de graines !",
+  "01-rater": "Hum… je sème aussi sur la mare ? Les canards me regardent, très étonnés !",
+  "02-question": "Question ! Quelle est l'aire d'herbe à semer ? A : 66 mètres carrés. B : 60 mètres carrés. C : 54 mètres carrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! La mare n'a pas d'herbe : je l'enlève. 60 moins 6 : 54 mètres carrés.",
+  "03-ouf": "54 mètres carrés d'herbe pour les moutons, et la mare pour les canards. Tout le monde est content !",
+  "04-commentaire": "À toi : une cour de 12 mètres sur 5, avec un bac à fleurs de 2 mètres sur 2. Quelle aire reste-t-il pour jouer ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

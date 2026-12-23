@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! Mon cerf-volant a un fil de 3 mètres. J'ajoute un bout de 75 centimètres. 3 plus 75 : 78 centimètres de fil !",
+  "01-rater": "Hum… 78 centimètres, c'est moins que mon fil du début ! Mon cerf-volant va voler à hauteur de mes genoux ?",
+  "02-question": "Question ! Combien mesure le fil en tout ? A : 78 centimètres. B : 3,75 mètres. C : 10,5 mètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! 3 mètres, c'est 300 centimètres. 300 plus 75 : 375 centimètres, soit 3,75 mètres.",
+  "03-ouf": "Et hop ! Mon cerf-volant monte plus haut que les mouettes. Ouf !",
+  "04-commentaire": "À toi : une corde d'escalade mesure 12 mètres. On en coupe 150 centimètres. Combien reste-t-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
