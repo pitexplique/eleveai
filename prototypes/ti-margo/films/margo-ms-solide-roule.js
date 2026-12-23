@@ -139,6 +139,6 @@ FILMS['solide-roule']=function(outils){
       else if(T<r) T<K.fin('01-question')?g.montre():g.ouvre();
       else if(T<fin) T<tDe-.3?g.regarde():g.fier();
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
-      if(window.MINI) g.reflechit(); } });
+      if(window.MINI) g.regarde(); } });
   f.question.rebours=12; return f;
 };
