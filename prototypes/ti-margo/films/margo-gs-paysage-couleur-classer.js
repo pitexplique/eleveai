@@ -216,7 +216,7 @@ FILMS['couleur-classer']=function(outils){
     g=c.createLinearGradient(0,940,0,1080); g.addColorStop(0,'#d9a77a'); g.addColorStop(1,'#c58a55'); c.fillStyle=g; c.fillRect(0,940,1920,140); c.fillStyle='#a0673a'; c.fillRect(0,932,1920,10); },true);
   const BA1={x:340,w:510,h:300,y:710}, BA2={x:970,w:510,h:300,y:710}, yA=caseB(BA1,0,0,1,1)[1];
   const ROUGES5=[['carre',190,yA,124],['triangle',340,yA+20,150],['disque',490,yA,130]], BLEUS5=[[790,100],[925,144],[1100,184]].map(([x,t])=>({type:'triangle',x,y:yA+82-t*Math.sqrt(3)/6,t}));
-  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+185,500]];
+  const TM5={x:1590,sol:930,ech:160,ry:-.08}, MAINS5=[[1590-170,700],[1590+225,550]];   /* le pouce levé plus écarté et plus bas : à plus de 40 px de l'œil */
   function appris(c,T){ D05(c); const L=[lumGF(T,tCouA-.1),lumGF(T,tDeuxA-.1)];
     PAN.forEach(([x,y,w,h],i)=>{ if(L[i]>.02){ c.save(); c.strokeStyle='#ffd43b'; c.shadowColor='#ffb700'; c.shadowBlur=30; c.lineWidth=16*L[i]; c.beginPath(); c.roundRect(x-6,y-6,w+12,h+12,18); c.stroke(); c.restore(); } });
     const lr=lumGF(T,tCouA-.1,tForA-.2), lf=lumGF(T,tForA-.1,tDeuxA-.15), lb=lumGF(T,tDeuxA-.1);
