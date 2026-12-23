@@ -186,7 +186,7 @@ FILMS['solide-pareil']=function(){
       cyl45(fond,X,Y+CH,CW,CH,'boite',{z:zC,haut:partie(tHaut),bas:partie(tBas),cote:partie(tArrondie)}); }
     K.nuit(T); }
 
-  miniMS(q+9.5,'Quel objet a <span style="color:#d6336c">la même forme</span> ?',{x:760,w:1080,y:14,fs:88,bas:16,px:820,pw:960});
+  miniMS(q+9.5,'Quel objet a <span style="color:#d6336c">la même forme</span> ?',{x:760,w:1080,y:14,fs:88,bas:16,px:600,pw:1300});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T);
       /* gestes LOCAUX : la main reste à plus de 40 px de la tête (montrer, pouce, coucou) */
