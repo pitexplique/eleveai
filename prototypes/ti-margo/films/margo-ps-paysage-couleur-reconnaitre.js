@@ -20,7 +20,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   const QX=[860,1500], QW=300, QH=240;                                          /* la question : vert à gauche, rouge à droite */
   const COUL={rouge:['#e03131','#a51d1d','#ff6b6b'],bleu:['#1c7ed6','#0b4f8a','#4dabf7'],jaune:['#ffd43b','#c99700','#ffe066'],vert:['#2f9e44','#1b5e2a','#51cf66']};
   const ORDRE=['rouge','bleu','jaune','vert'];
-  const XH=250, XJ=1180, XV=600;                                                /* Ti Margo : chez lui ; au pot jaune ; au pot vert (le poing loin de sa tête) */
+  const XH=250, XJ=1120, XV=600;                                                /* Ti Margo : chez lui ; au pot jaune ; au pot vert (le poing loin de sa tête) */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,noms,pei,q,r,fin]=K.t;
   const m0=m('00-accroche'), tFais=m0('fais'), tVoici=m0('voici'), tPots=m0('pots'), tCouleur0=m0('couleur'), tNom=m0('nom');
   const m1=m('01-noms'), tC=[m1('rouge'),m1('bleu'),m1('jaune'),m1('vert')], tO=[m1('tomate'),m1('ciel'),m1('soleil'),m1('lherbe')];
@@ -183,7 +183,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   miniPS(noms+10.5,'<span style="color:#e03131">Rouge</span>, <span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span>, <span style="color:#2f9e44">vert</span> !',{x:860,w:900,y:30,fs:92});
   const f=K.film({ titre:'Mes pots de peinture', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true; dessiner(T);
-      const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?(T>=PS2[0]&&T<PS2[1]?.6:1.25):.2;   /* en peignant, il marche de trois quarts : la main reste devant lui */
+      const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?.6:.2;   /* il marche de trois quarts, le pinceau devant lui : la main reste loin du museau et le bras ne s'étire pas à l'arrêt */
       if(va){ marcher(T,P); const gs=geste(T); if(gs) vers(P,gs[0],gs[1]); return; }   /* en peignant l'herbe, il marche le pinceau tendu */
       if(window.MINI){ g.fier(); P.gesteD='poing'; return; }
       if(T<acc+1.6) g.salut(T-acc,1.6);
