@@ -176379,6 +176379,145 @@
       ]
     },
     {
+      "id": "margo-gs-jusqu-a-20",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_jusqu_a_20",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-paysage-miniature.png",
+      "titre": "Les bottes de radis du maraîcher : compter jusqu'à vingt — Ti Margo, épisode 64 · Grande section",
+      "accroche": "Ali est maraîcher : il fait pousser des légumes, et il les vend. Ses radis, il les attache par dix : ça fait une botte. Avec Ti Margo, on compte plus loin que dix !\n\nDans cette vidéo :\n• une botte, c'est toujours dix\n• quand j'ai déjà dix, je ne recompte pas : je dis dix, et je continue\n• onze, douze, treize, et jusqu'à vingt\n\n⏸ 2 questions-pauses : l'enfant dit dix, continue avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_jusqu_a_20&display=simple\n\n🦎 Épisode 64 de Ti Margo d'EleveAI en grande section, série « Les nombres jusqu'à 20 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bottes de radis du maraîcher"
+        ],
+        [
+          "00:18",
+          "Une botte, c'est dix"
+        ],
+        [
+          "00:32",
+          "Dix, et je continue"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compter jusqu'à 20",
+        "dix et encore",
+        "nombres de 11 à 20",
+        "dizaine",
+        "maraîcher",
+        "radis",
+        "marché",
+        "canetons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Voici une botte de dix radis, et quatre radis à côté. Combien y a-t-il de radis en tout ?",
+          "choix": [
+            "4",
+            "13",
+            "14"
+          ],
+          "reponse": 2,
+          "explication": "La botte, c'est dix. Je continue : onze, douze, treize, quatorze. Quatorze radis ! Si tu as dit quatre, tu as oublié les dix radis de la botte."
+        },
+        {
+          "t": "01:31",
+          "question": "Ali prépare deux bottes de radis. Combien y a-t-il de radis ?",
+          "choix": [
+            "20",
+            "2",
+            "19"
+          ],
+          "reponse": 0,
+          "explication": "La première botte, c'est dix. Je continue sur la deuxième : onze, douze, et ainsi de suite jusqu'à vingt. Vingt radis ! Deux, c'est le nombre de bottes, pas le nombre de radis."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-gs-jusqu-a-20-short",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_jusqu_a_20",
+      "type": "short",
+      "renvoie_vers": "margo-gs-jusqu-a-20",
+      "fichier": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-short.mp4",
+      "miniature": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-short-miniature.png",
+      "titre": "Les canetons : dix, et encore trois — grande section #Shorts",
+      "accroche": "Regarde la maman cane ! Dix canetons nagent derrière elle. Et trois autres arrivent en courant !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_jusqu_a_20&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "compter jusqu'à 20",
+        "dix et encore",
+        "nombres de 11 à 20",
+        "dizaine",
+        "maraîcher",
+        "radis",
+        "marché",
+        "canetons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Dix canetons dans l'eau, trois sur la berge. Combien y a-t-il de canetons en tout ?",
+          "choix": [
+            "3",
+            "13",
+            "12"
+          ],
+          "reponse": 1,
+          "explication": "Dans l'eau, il y en a dix. Je continue : onze, douze, treize. Treize canetons ! Plouf, plouf, plouf : tout le monde nage avec maman."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

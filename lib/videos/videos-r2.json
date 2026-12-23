@@ -33603,5 +33603,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_couleur_classer&display=simple"
+ },
+ "margo-gs-jusqu-a-20": {
+  "fichier": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-paysage.mp4",
+  "poster": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-paysage-miniature.vignette.webp",
+  "titre": "Les bottes de radis du maraîcher : compter jusqu'à vingt — Ti Margo, épisode 64 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_jusqu_a_20&display=simple"
+ },
+ "margo-gs-jusqu-a-20-short": {
+  "fichier": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-short.mp4",
+  "poster": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/64-gs-jusqu-a-20/eleveai-maths-margo-gs-jusqu-a-20-short-miniature.vignette.webp",
+  "titre": "Les canetons : dix, et encore trois — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_jusqu_a_20&display=simple"
  }
 }
