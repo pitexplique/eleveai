@@ -170,7 +170,7 @@ FILMS['mois']=function(outils){
 
   /* ---------- 01 : les quatre saisons du même arbre ---------- */
   const AX1=820, AY1=985, AS1=.95, FL1={x:250,y:SOL,s:1.0};
-  const CLES1=[[-1,H],[tPrin1-.15,{neige:0}],[tFleur1-.15,{fleurs:1}],[tFeu1-.15,{jeunes:1}],[tEte1-.15,{fleurs:0,jeunes:0,feuil:1}],[tOr1-.45,{roux:1}],[tTomb1-.15,{tombe:1,feuil:.75}],[tHiv2-.15,H]];
+  const CLES1=[[-1,H],[tPrin1-.15,{neige:0}],[tFleur1-.15,{fleurs:1}],[tFeu1-.15,{jeunes:1}],[tEte1-.15,{fleurs:0,jeunes:0,feuil:1}],[tOr1-.45,{roux:1}],[tTomb1-.15,{tombe:1}],[tHiv2-.15,H]];
   const etats1=(()=>{ let e={...H}; return CLES1.map(([t,p])=>{ e={...e,...p}; return [t,e]; }); })();
   function etatA(T,cles,d=.6){ let cur=cles[0][1]; for(let i=1;i<cles.length;i++){ const [t,p]=cles[i]; if(T<t) break; cur=mixE(cur,p,passe(T,t,t+d)); } return cur; }
   const FOND1=[[-1,'hiver'],[tPrin1-.15,'printemps'],[tEte1-.15,'ete'],[tAut1-.15,'automne'],[tHiv2-.15,'hiver']];
