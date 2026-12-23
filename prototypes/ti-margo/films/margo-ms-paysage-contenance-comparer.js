@@ -167,15 +167,15 @@ FILMS['contenance-comparer']=function(){
   const pente=T=>{ for(const V of VERSE) if(T>=V.pen[0]&&T<V.ret[1]) return TH*douxE(entreE(T,...V.pen))*(1-douxE(entreE(T,...V.ret))); return 0; };
   const coule=(k,T)=>{ const [a,b]=VERSE[k].fil; return T>=a&&T<b+.15?Math.min(entreE(T,a,a+.15),1-entreE(T,b,b+.15)):0; };
   /* le pichet : [poing x, poing y, pente, devant ?] (devant = posé sur la table, peint sur la toile de devant) ; null pendant la question */
-  const REPOS0=[XV[0]+182,774];
+  const REPOS0=[XV[0]+165,774];   /* à 20 px du premier verre */
   const P0=[acc+3.05,acc+3.45,acc+4.25,acc+4.7], D0=[reg-.45,reg+.05,reg+.6];                    /* la main va au pichet ; il le prend ; il le lève ; il le porte ; D0 : revenu à gauche, il le repose à sa place */
   function pichetEtat(T){ if(T>=q) return null;
     if(T<P0[1]) return [...REPOS0,0,true];
-    if(T<P0[2]){ const p=seg(T,[[P0[1],P0[2],REPOS0,[REPOS0[0],540]]]); return [...p,0,p[1]>545]; }
-    if(T<P0[3]){ const p=seg(T,[[P0[2],P0[3],[REPOS0[0],540],[XV[0]+OFF,FY]]]); return [...p,0,false]; }
+    if(T<P0[2]){ const p=seg(T,[[P0[1],P0[2],REPOS0,[REPOS0[0],590]]]); return [...p,0,p[1]>545]; }
+    if(T<P0[3]){ const p=seg(T,[[P0[2],P0[3],[REPOS0[0],590],[XV[0]+OFF,FY]]]); return [...p,0,false]; }
     if(T<D0[0]){ const [x]=ouEst(T); return [x+OFF,FY-40*douxE(entreE(T,ver+15.3,ver+15.9)),pente(T),false]; }   /* il le lève un peu pour revenir : au-dessus des verres */
-    if(T<D0[1]){ const p=seg(T,[[D0[0],D0[1],[XV[0]+OFF,FY-40],[REPOS0[0],540]]]); return [...p,0,false]; }
-    if(T<D0[2]){ const p=seg(T,[[D0[1],D0[2],[REPOS0[0],540],REPOS0]]); return [...p,0,p[1]>545]; }
+    if(T<D0[1]){ const p=seg(T,[[D0[0],D0[1],[XV[0]+OFF,FY-40],[REPOS0[0],590]]]); return [...p,0,false]; }
+    if(T<D0[2]){ const p=seg(T,[[D0[1],D0[2],[REPOS0[0],590],REPOS0]]); return [...p,0,p[1]>545]; }
     return [...REPOS0,0,true]; }
 
   /* la bouteille du milieu : elle saute par-dessus celle de gauche (jamais dessus), jusque dans la main de Ti Margo, sous le robinet */
