@@ -57,7 +57,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     /* les pattes */
     c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=4; for(const d of [-24,22]){ c.beginPath(); c.roundRect(d-8,-30,16,30,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(d+6,-2,20,9,0,0,7); c.fill(); c.stroke(); }
     /* l'aile du fond : levée de l'autre côté quand il vole, derrière le corps et la tête (les deux ailes font un V) */
-    if(haut>0) zoomA(kB,-30,-170,()=>{ c.save(); c.globalAlpha*=Math.min(1,haut*1.5); c.translate(-22,-262); c.rotate(3.72-.15*Math.sin(T*18)); c.fillStyle='#1971c2'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+    if(haut>0) zoomA(kB,-30,-170,()=>{ c.save(); c.globalAlpha*=Math.min(1,haut*1.5); c.translate(-22,-262); c.rotate(3.8-.15*Math.sin(T*18)); c.fillStyle='#1971c2'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
     /* le corps et la tête : rouges */
     zoomA(kR,0,-220,()=>{ if(lR>0) haloPS(c,cc=>{ cc.ellipse(0,-170,100,148,-.12,0,7); cc.moveTo(100,-345); cc.arc(18,-345,82,0,7); },lR,{ep:26}); c.fillStyle='#e03131'; c.strokeStyle='#a51d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(0,-170,100,148,-.12,0,7); c.fill(); c.stroke();
       c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(30,-200,30,70,-.2,0,7); c.fill();
@@ -72,7 +72,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       c.fillStyle='#f1f3f5'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(84,-382); c.quadraticCurveTo(156,-380,150,-314); c.quadraticCurveTo(140,-332,128,-322); c.quadraticCurveTo(110,-312,86,-314); c.closePath(); c.fill(); c.stroke();
       c.restore(); });
     /* l'aile bleue : repliée sur le flanc, ou qui bat */
-    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)), rw2=rw+(2.72+.15*Math.sin(T*18)-rw)*haut;   /* haut : l'aile bat levée EN BIAIS, loin de Ti Margo */ c.save(); c.translate(-22,-262); c.rotate(rw2);
+    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)), rw2=rw+(2.55+.15*Math.sin(T*18)-rw)*haut;   /* haut : l'aile bat levée EN BIAIS, loin de Ti Margo */ c.save(); c.translate(-22,-262); c.rotate(rw2);
       if(lB>0) haloPS(c,cc=>{ cc.moveTo(-40,10); cc.quadraticCurveTo(-60,120,-6,232); cc.quadraticCurveTo(50,130,44,8); cc.quadraticCurveTo(0,-14,-40,10); cc.closePath(); },lB,{ep:24});
       c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=5; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(-28+k*24,60); c.quadraticCurveTo(-24+k*20,140,-10+k*12,200-k*20); c.stroke(); } c.restore(); });
@@ -114,7 +114,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       const pJ=chute(T,[520,560],PJ,0), pB=chute(T,[600,600],PB,1);
       const paleQ=!R?luPS(T,tOu-.2,tMontre+1.1)*.5:0;
       plume(fond,pJ[0],pJ[1],pJ[2],'jaune',{z:zJ,pa:R?luPS(T,tLautre-.2,tSoleil+1.4)*.9:paleQ});
-      if(!(R&&p.tient)) plume(fond,pB[0],pB[1],pB[2],'bleue',{z:zJ,pa:paleQ,l:R?luPS(T,tPlumeR-.25):0}); }
+      if(!(R&&p.tient)) plume(fond,pB[0],pB[1],pB[2],'bleue',{z:zJ,pa:paleQ,l:R?luPS(T,tPlumeR-.25)*(1-entreE(T,V1[0],PE[0])):0}); }
     /* le perroquet : la tête penchée d'un côté puis de l'autre pendant la question */
     const tete=T>=tCherche-.2&&T<r?.22*Math.sin((T-tCherche)*1.6)*douxE(entreE(T,tCherche-.2,tCherche+.4)):(T>=r&&T<r+1?.22*Math.sin((T-tCherche)*1.6)*(1-entreE(T,r,r+1)):0);
     const k=t=>1+.18*Math.sin(Math.PI*entreE(T,t-.15,t+.55)), lu=t=>luPS(T,t-.15,t+1.1);
