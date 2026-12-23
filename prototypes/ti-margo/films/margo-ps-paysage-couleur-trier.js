@@ -21,7 +21,7 @@ FILMS['couleur-trier']=function(outils){
   /* constantes lues par le décor : AVANT kitPS */
   const XH=250;                                                     /* Ti Margo, chez lui (à gauche) */
   const YB=690, YF=760, YBAS=1062, LB=172, LF=195;                  /* la caisse : bord du fond, bord de devant, le bas ; demi-largeurs */
-  const RX=790, BX=1390;                                            /* les deux caisses (rouge puis verte à gauche ; bleue puis jaune à droite) */
+  const RX=790, BX=1390, BX1=BX-75;   /* BX1 : la caisse bleue du début, un peu plus à gauche (la queue reste dans l'image quand il se retourne) */                                            /* les deux caisses (rouge puis verte à gauche ; bleue puis jaune à droite) */
   const CS=96, CT=18, CD=14;                                        /* le cube : la face, le dessus, le décalage du dessus */
   const COUL={rouge:['#e03131','#8f1717','#ff6b6b','#b72323'],bleu:['#1c7ed6','#0b3f75','#4dabf7','#1662ad'],
     vert:['#2f9e44','#14501f','#69db7c','#237a35'],jaune:['#ffd43b','#9c7600','#ffec99','#f0b400']};
@@ -103,13 +103,13 @@ FILMS['couleur-trier']=function(outils){
   const ATT=6, PRE=540, VSOUS=60, VDX=128;                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
 
   /* ---------- les trois cubes à ranger : F = par terre, S = dans la caisse ; tg = il le prend, tr = il le lâche ---------- */
-  const F1=[1090,702], F2=[1558,702], F3=[1660,702];
-  const S1=[RX-2,662], S2=[BX-2,662], S3=[RX+52,654];
+  const F1=[1055,702], F2=[1580,702], F3=[1700,702];
+  const S1=[RX-2,662], S2=[BX1-2,662], S3=[RX+52,654];
   const up=(p,y)=>[p[0],y], h=p=>[p[0],p[1]-ATT], bas=p=>[p[0],p[1]-ATT-10];   /* bas : le cube lâché 10 px au-dessus de sa place */
   const tg1=ran-.33, tr1=ran+1.45, tg2=ran+4.25, tr2=ran+5.78, tg3=ran+7.95, tr3=ran+11.45;
   /* la marche : [début, fin, x départ, x arrivée, orientation] */
-  const MARCHE=[[acc+9.35,ran-.75,XH,910,1.25],[ran+.3,ran+1.0,910,643,-1.25],[ran+1.72,ran+3.9,643,1420,1.25],[ran+4.65,ran+5.3,1420,1242,-1.25],
-    [ran+6.0,ran+7.05,1242,1460,1.25],[ran+8.55,ran+11.0,1460,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
+  const MARCHE=[[acc+9.35,ran-.75,XH,875,1.25],[ran+.3,ran+1.0,875,643,-1.25],[ran+1.72,ran+3.9,643,1420,1.25],[ran+4.65,ran+5.3,1420,1167,-1.25],
+    [ran+6.0,ran+7.05,1167,1480,1.25],[ran+8.55,ran+11.0,1480,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
   /* la main : [début, fin, point de départ, point d'arrivée] (hors de ces moments, le geste de Ti Margo décide) */
   const L1=up(F1,620), L2=up(F2,620), L3=up(F3,610), H0=[400,690], HUP=[410,640], CH=[BX-VDX,600], CS_=[BX-VDX,626];   /* la voiture : le poing tient l'ARRIÈRE de la voiture, à mi-hauteur (VDX, VSOUS) */
   const SEG=[
@@ -158,11 +158,11 @@ FILMS['couleur-trier']=function(outils){
       const descend=o=>DESCEND.some(([a,b])=>T>=a&&T<b+.2&&Math.abs(b-o.tr)<.01);
       /* dans la main, derrière les caisses (Ti Margo est derrière elles) */
       for(const o of objs) if(o.e==='main'&&!descend(o)) cube(dev,o.p[0],o.p[1],o.nom,{l:o.l,pa:o.pa});
-      caisseFond(dev,RX,'rouge',{l:lCaiR}); caisseFond(dev,BX,'bleu',{l:lCaiB});
-      for(const p of pre(RX)) cube(dev,...p,'rouge',{l:lCubR}); for(const p of pre(BX)) cube(dev,...p,'bleu',{l:lCubB});
+      caisseFond(dev,RX,'rouge',{l:lCaiR}); caisseFond(dev,BX1,'bleu',{l:lCaiB});
+      for(const p of pre(RX)) cube(dev,...p,'rouge',{l:lCubR}); for(const p of pre(BX1)) cube(dev,...p,'bleu',{l:lCubB});
       for(const o of objs) if(o.e==='range') cube(dev,o.p[0],o.p[1],o.nom,{l:o.nom==='rouge'?lCubR:lCubB});
       for(const o of objs) if(o.e==='main'&&descend(o)) cube(dev,o.p[0],o.p[1],o.nom,{l:o.l,pa:o.pa});
-      caisseDevant(dev,RX,'rouge'); caisseDevant(dev,BX,'bleu'); }
+      caisseDevant(dev,RX,'rouge'); caisseDevant(dev,BX1,'bleu'); }
     else {
       /* la question : la verte à gauche, la jaune à droite ; la même lumière pâle au mot « caisse », puis rien pendant le silence */
       const pq=R?0:luPS(T,tCaisseQ-.2,tDoigt+1.1)*.55;
