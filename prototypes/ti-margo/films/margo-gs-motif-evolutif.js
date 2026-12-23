@@ -80,9 +80,9 @@ FILMS['motif-evolutif']=function(outils){
   /* la main de Ti Margo, au pixel près, à l'instant T (null = sa pose ordinaire) */
   function mainA(T){ if(T<tTient||T>tRend+.6) return null; if(T<tSwing){ const u=passe(T,tArme,tSwing); return [mel(H1[0],H0[0],u),mel(H1[1],H0[1],u)]; } const u=passe(T,tSwing,tLache); return [mel(H0[0],H2[0],u),mel(H0[1],H2[1],u)]; }
   /* le galet en vol : [x, y, échelle] ou null */
-  function vol(T){ if(T<tLache||T>=V1[3][2]) return null; let k=0; while(T>=V1[k+1][2]) k++; const [xa,ya,ta]=V1[k], [xb,yb,tb]=V1[k+1], u=entreE(T,ta,tb), y=mel(ya,yb,u)-HV[k+1]*Math.sin(PI*u); return [mel(xa,xb,u),y,mel(1,.62,entreE(y,1420,1150))]; }
+  function vol(T){ if(T<tLache||T>=V1[2][2]) return null; /* deux « ploc » : le galet coule au 2e */ let k=0; while(T>=V1[k+1][2]) k++; const [xa,ya,ta]=V1[k], [xb,yb,tb]=V1[k+1], u=entreE(T,ta,tb), y=mel(ya,yb,u)-HV[k+1]*Math.sin(PI*u); return [mel(xa,xb,u),y,mel(1,.62,entreE(y,1420,1150))]; }
   function lac(c,T){ LAC(c); grenouilleRC(c,880,1500,T,.9); libelluleRC(c,mel(1180,-120,((T*.06)%1)),460+40*Math.sin(T*1.3),T,.9);
-    for(const [x,y,t] of V1.slice(1,3)) plocRC(c,x,y,mel(1,.62,entreE(y,1420,1150)),T,t); if(T>=V1[3][2]&&T<V1[3][2]+1.6) plocRC(c,V1[3][0],V1[3][1],.55,T,V1[3][2]);
+    for(const [x,y,t] of V1.slice(1,3)) plocRC(c,x,y,mel(1,.62,entreE(y,1420,1150)),T,t);
     const p=vol(T); if(p) galetRC(c,p[0],p[1],p[2],.2*Math.sin(T*20)); }
 
   /* ---------- la question et la réponse : les lancers l'un sous l'autre ---------- */
