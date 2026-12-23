@@ -233,7 +233,7 @@ FILMS['motif-cache']=function(outils){
   const carteSvg=k=>{ const c=toileSvgTP(); couponTP(c,k,0,0,{s:.98,ombre:false}); return `<svg width="330" height="222" viewBox="-165 -111 330 222" style="display:block;overflow:visible">${c.svg()}</svg>`; };
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:1,finR:q2,choix:CH1.map((k,i)=>[carteSvg(k),cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:tFinQ,choix:CH2.map((k,i)=>[carteSvg(k),cq2[i]])})];
   /* la miniature : jaune, bleue, bleue, la pelote, bleue, bleue, jaune ; rien ne donne une réponse */
-  const cm=toileSvgTP(); tapisTP(cm,['jaune','bleue','bleue','cache','bleue','bleue','jaune'],80,170,120,220,{fr:28}); peloteTP(cm,440,280,132,{ombre:false});
+  const cm=toileSvgTP(); tapisTP(cm,['jaune','bleue','bleue','cache','bleue','bleue','jaune'],80,170,120,220,{fr:28}); peloteTP(cm,500,280,132,{ombre:false});
   miniPaysageGS(outils,s1+.5,`Sous la pelote${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><clipPath id="cadreTP"><rect width="1000" height="560" rx="36"/></clipPath><g clip-path="url(#cadreTP)"><rect width="1000" height="560" fill="#7c4b2a"/>${cm.svg()}</g></svg></div>`);
   const J=jouerGF(K,dessiner,{acc,qs:[[q1,r1,q2],[q2,r2,tFinQ]],f,plein,
     geste:(P,T,g)=>{ if(window.MINI) return false; if(T>=f) return false; if(T>=ap){ g.pouce(); return true; }
