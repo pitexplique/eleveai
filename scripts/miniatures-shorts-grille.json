@@ -14655,5 +14655,83 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-longueur-mesurer-short": {
+    "question": [
+      "Ma règle part de 2,",
+      "le crayon finit à 15."
+    ],
+    "calcul": [
+      [
+        "de 2 à 15",
+        "blanc",
+        170
+      ],
+      [
+        "15 cm ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-longueur-unites-short": {
+    "question": [
+      "La cour mesure",
+      "3 décamètres."
+    ],
+    "accroche": "DÉCA OU DÉCI ?",
+    "calcul": [
+      [
+        "déca = déci ?",
+        "blanc",
+        170
+      ],
+      [
+        "3 dam = 30 cm ?",
+        "rouge",
+        150
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-longueur-comparer-short": {
+    "question": [
+      "Mon fil : 1,2 m.",
+      "Le sien : 95 cm."
+    ],
+    "accroche": "LEQUEL GAGNE ?",
+    "calcul": [
+      [
+        "95 > 1,2",
+        "blanc",
+        170
+      ],
+      [
+        "son fil gagne ?",
+        "rouge",
+        150
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-longueur-probleme-short": {
+    "question": [
+      "Fil de 3 m",
+      "+ un bout de 75 cm"
+    ],
+    "calcul": [
+      [
+        "3 + 75",
+        "blanc",
+        190
+      ],
+      [
+        "= 78 cm ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "jaune"
   }
 }

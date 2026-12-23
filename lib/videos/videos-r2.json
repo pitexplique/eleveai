@@ -33621,5 +33621,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_jusqu_a_20&display=simple"
+ },
+ "6e-entier-lire-ecrire": {
+  "fichier": "6e/maths/ti-margo/01-entier-lire-ecrire/eleveai-maths-6e-entier-lire-ecrire.mp4",
+  "poster": "6e/maths/ti-margo/01-entier-lire-ecrire/eleveai-maths-6e-entier-lire-ecrire-miniature.png",
+  "vignette": "6e/maths/ti-margo/01-entier-lire-ecrire/eleveai-maths-6e-entier-lire-ecrire-miniature.vignette.webp",
+  "titre": "Lire et écrire les grands nombres : 2 000 000 d'abeilles · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=entier_nombre&microId=entier_lire_ecrire&display=simple"
+ },
+ "6e-longueur-mesurer": {
+  "fichier": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer.mp4",
+  "poster": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-miniature.png",
+  "vignette": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-miniature.vignette.webp",
+  "titre": "Mesurer une longueur : la règle cassée, sans le zéro · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_mesurer&display=simple"
+ },
+ "6e-longueur-mesurer-short": {
+  "fichier": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-short.mp4",
+  "poster": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-short-miniature.vignette.webp",
+  "titre": "Mon crayon finit à 15 : il mesure 15 cm ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_mesurer&display=simple"
+ },
+ "6e-longueur-unites": {
+  "fichier": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites.mp4",
+  "poster": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-miniature.png",
+  "vignette": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-miniature.vignette.webp",
+  "titre": "Les 7 unités de longueur : kilo, hecto, déca… milli · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_unite&display=simple"
+ },
+ "6e-longueur-unites-short": {
+  "fichier": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-short.mp4",
+  "poster": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-short-miniature.vignette.webp",
+  "titre": "3 décamètres : une cour de 30 cm ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_unite&display=simple"
+ },
+ "6e-longueur-comparer": {
+  "fichier": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer.mp4",
+  "poster": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-miniature.png",
+  "vignette": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-miniature.vignette.webp",
+  "titre": "Comparer des longueurs : d'abord la même unité · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_comparer&display=simple"
+ },
+ "6e-longueur-comparer-short": {
+  "fichier": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-short.mp4",
+  "poster": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-short-miniature.vignette.webp",
+  "titre": "95, c'est plus que 1,2 : son fil est plus long ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_comparer&display=simple"
+ },
+ "6e-longueur-probleme": {
+  "fichier": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme.mp4",
+  "poster": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-miniature.png",
+  "vignette": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-miniature.vignette.webp",
+  "titre": "Problèmes de longueurs : convertir, puis calculer · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_probleme&display=simple"
+ },
+ "6e-longueur-probleme-short": {
+  "fichier": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-short.mp4",
+  "poster": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-short-miniature.vignette.webp",
+  "titre": "3 m + 75 cm = 78 cm de fil ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_probleme&display=simple"
+ },
+ "6e-longueur-defi": {
+  "fichier": "6e/maths/ti-margo/06-longueur-defi/eleveai-maths-6e-longueur-defi.mp4",
+  "poster": "6e/maths/ti-margo/06-longueur-defi/eleveai-maths-6e-longueur-defi-miniature.png",
+  "vignette": "6e/maths/ti-margo/06-longueur-defi/eleveai-maths-6e-longueur-defi-miniature.vignette.webp",
+  "titre": "Défis de longueurs : un trail, des balises et des kilomètres · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_defi&display=simple"
  }
 }

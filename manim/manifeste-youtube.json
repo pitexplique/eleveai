@@ -209259,6 +209259,766 @@
         "jeux-defis",
         "animaux"
       ]
+    },
+    {
+      "id": "6e-entier-lire-ecrire",
+      "pas_avant": "2029-04-06",
+      "notionId": "entier_nombre",
+      "microId": "entier_lire_ecrire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/01-entier-lire-ecrire/eleveai-maths-6e-entier-lire-ecrire.mp4",
+      "miniature": "6e/maths/ti-margo/01-entier-lire-ecrire/eleveai-maths-6e-entier-lire-ecrire-miniature.png",
+      "titre": "Lire et écrire les grands nombres : 2 000 000 d'abeilles · Maths 6e",
+      "accroche": "Bastien est apiculteur : il élève des abeilles et récolte leur miel. Une ruche abrite environ 50 000 abeilles, et Bastien a 40 ruches. Combien d'abeilles en tout ?\n\nDans cette vidéo :\n• 40 × 50 000 = 2 000 000 : on range les chiffres par groupes de 3, en partant de la droite\n• les classes : les unités, les mille, les millions\n• 12 450 000 se lit 12 millions 450 mille\n• les zéros qu'on n'entend pas : 3 millions 5 s'écrit 3 000 005\n• le piège : on ne découpe pas depuis la gauche (1 008 600, c'est 1 million 8 mille 600)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Dans le monde, il y a environ 100 millions de ruches. Écris ce nombre en chiffres. Combien de zéros y a-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=entier_nombre&microId=entier_lire_ecrire&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les grands nombres.",
+      "chapitres": [
+        [
+          "00:00",
+          "Bastien l'apiculteur"
+        ],
+        [
+          "00:28",
+          "Les groupes de 3 chiffres"
+        ],
+        [
+          "00:49",
+          "Lire un grand nombre"
+        ],
+        [
+          "01:08",
+          "Les zéros qu'on n'entend pas"
+        ],
+        [
+          "01:25",
+          "Question 1"
+        ],
+        [
+          "02:18",
+          "Le piège"
+        ],
+        [
+          "02:37",
+          "Question 2"
+        ],
+        [
+          "03:27",
+          "À toi de jouer"
+        ],
+        [
+          "04:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "grands nombres",
+        "lire les nombres",
+        "écrire les nombres",
+        "classes",
+        "millions",
+        "apiculteur",
+        "abeilles",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:25",
+          "question": "Une colonie géante compte 3 millions 40 mille 5 abeilles. Comment s'écrit ce nombre en chiffres ?",
+          "choix": [
+            "3 400 005",
+            "340 005",
+            "3 040 005"
+          ],
+          "reponse": 2,
+          "explication": "Les millions : 3. Les mille : 40, écrit sur 3 chiffres, 040. Les unités : 005. Donc 3 040 005."
+        },
+        {
+          "t": "02:37",
+          "question": "En une saison, les abeilles de Bastien volent 2 070 300 km en tout. Comment se lit ce nombre ?",
+          "choix": [
+            "2 millions 70 mille 300",
+            "2 millions 700 mille 300",
+            "207 mille 300"
+          ],
+          "reponse": 0,
+          "explication": "Depuis la droite : 300, puis 070, puis 2. Donc 2 millions 70 mille 300."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-longueur-mesurer",
+      "pas_avant": "2029-04-07",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_mesurer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer.mp4",
+      "miniature": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-miniature.png",
+      "titre": "Mesurer une longueur : la règle cassée, sans le zéro · Maths 6e",
+      "accroche": "Nora est biologiste marine à La Réunion : elle suit les tortues vertes. Elle mesure leur carapace, les bébés tortues, et même la distance qu'elles nagent.\n\nDans cette vidéo :\n• chaque longueur a son unité : 1 m, 5 cm, 3 mm, 2 000 km\n• on place le zéro de la règle au bout de l'objet, et on lit les millimètres : 5,4 cm, c'est 54 mm\n• avec une règle cassée, sans le zéro : on enlève le début à la fin (8,6 − 3 = 5,6 cm)\n• le piège : l'unité doit aller avec l'objet, est-ce raisonnable ?\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Sur la règle, la carapace d'une jeune tortue commence à 1,5 cm et finit à 18,2 cm. Combien mesure-t-elle, en centimètres, puis en millimètres ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_mesurer&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les longueurs.",
+      "chapitres": [
+        [
+          "00:00",
+          "Nora et les tortues vertes"
+        ],
+        [
+          "00:26",
+          "Chaque longueur a son unité"
+        ],
+        [
+          "00:45",
+          "Lire la règle"
+        ],
+        [
+          "01:07",
+          "La règle sans zéro"
+        ],
+        [
+          "01:21",
+          "Question 1"
+        ],
+        [
+          "02:10",
+          "Le piège"
+        ],
+        [
+          "02:27",
+          "Question 2"
+        ],
+        [
+          "03:11",
+          "À toi de jouer"
+        ],
+        [
+          "03:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "mesurer une longueur",
+        "règle graduée",
+        "millimètre",
+        "centimètre",
+        "unité de longueur",
+        "tortue",
+        "biologiste marine",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:21",
+          "question": "Nora mesure un bébé tortue avec une règle cassée. Il commence à la graduation 2 et finit à la graduation 7,3. Combien mesure-t-il ?",
+          "choix": [
+            "7,3 cm",
+            "5,3 cm",
+            "9,3 cm"
+          ],
+          "reponse": 1,
+          "explication": "On enlève le début à la fin : 7,3 − 2 = 5,3 cm."
+        },
+        {
+          "t": "02:27",
+          "question": "Quelle phrase est raisonnable ?",
+          "choix": [
+            "l'œuf mesure 4 m",
+            "la plage mesure 600 mm",
+            "l'œuf mesure 4 cm"
+          ],
+          "reponse": 2,
+          "explication": "Un œuf de tortue est grand comme une balle de ping-pong : 4 cm. Et 600 mm, ce n'est que 60 cm."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-longueur-mesurer-short",
+      "pas_avant": "2029-04-07",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_mesurer",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-longueur-mesurer",
+      "fichier": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-short.mp4",
+      "miniature": "6e/maths/ti-margo/02-longueur-mesurer/eleveai-maths-6e-longueur-mesurer-short-miniature.png",
+      "titre": "Mon crayon finit à 15 : il mesure 15 cm ? — 6e #Shorts",
+      "accroche": "Ti Margo mesure son crayon pour son cahier de sciences. Sa règle commence à 2, le crayon finit à 15 : il annonce 15 centimètres ! Hum… le crayon ne part pas du zéro.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une plume de mouette commence à la graduation 4 et finit à la graduation 21. Combien mesure-t-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_mesurer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #mesures #6e",
+      "tags": [
+        "mesurer une longueur",
+        "règle graduée",
+        "crayon",
+        "centimètre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Combien mesure vraiment le crayon ?",
+          "choix": [
+            "13 cm",
+            "15 cm",
+            "17 cm"
+          ],
+          "reponse": 0,
+          "explication": "De 2 à 15 : 15 − 2 = 13 cm. En glissant le crayon jusqu'au zéro, il finit pile à 13."
+        }
+      ],
+      "centres": [
+        "sciences",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-longueur-unites",
+      "pas_avant": "2029-04-08",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_unite",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites.mp4",
+      "miniature": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-miniature.png",
+      "titre": "Les 7 unités de longueur : kilo, hecto, déca… milli · Maths 6e",
+      "accroche": "Yacine trace les lignes blanches des stades d'athlétisme : la ligne droite du 100 mètres, la piste de 400 mètres, les marques du saut en longueur. Tout doit être juste au centimètre près.\n\nDans cette vidéo :\n• le tableau des 7 unités : km, hm, dam, m, dm, cm, mm ; à chaque colonne vers la droite, × 10\n• les préfixes : kilo 1 000, hecto 100, déca 10 ; déci un dixième, centi un centième, milli un millième\n• 1 km = 1 000 m ; 1 m = 10 dm = 100 cm = 1 000 mm\n• le piège : déca et déci se ressemblent, mais 1 dam = 10 m et 1 dm = 10 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Une course de 10 kilomètres se court sur la piste de 400 mètres. Combien de tours de piste faut-il faire ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_unite&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les longueurs.",
+      "chapitres": [
+        [
+          "00:00",
+          "Yacine le traceur de stades"
+        ],
+        [
+          "00:29",
+          "Le tableau des unités"
+        ],
+        [
+          "00:43",
+          "Kilo, hecto, déca"
+        ],
+        [
+          "00:57",
+          "Déci, centi, milli"
+        ],
+        [
+          "01:13",
+          "Question 1"
+        ],
+        [
+          "01:51",
+          "Le piège"
+        ],
+        [
+          "02:10",
+          "Question 2"
+        ],
+        [
+          "02:51",
+          "À toi de jouer"
+        ],
+        [
+          "03:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "unités de longueur",
+        "tableau de conversion",
+        "convertir",
+        "kilomètre",
+        "décamètre",
+        "décimètre",
+        "stade",
+        "athlétisme",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:13",
+          "question": "Yacine trace la ligne droite du 100 mètres. 100 mètres, c'est…",
+          "choix": [
+            "1 kilomètre",
+            "1 hectomètre",
+            "1 décamètre"
+          ],
+          "reponse": 1,
+          "explication": "Hecto, c'est 100 : 1 hm = 100 m. 1 km = 1 000 m, et 1 dam = 10 m seulement."
+        },
+        {
+          "t": "02:10",
+          "question": "Une course sur route fait 1 kilomètre. Combien de centimètres ?",
+          "choix": [
+            "100 000 cm",
+            "1 000 cm",
+            "10 000 cm"
+          ],
+          "reponse": 0,
+          "explication": "1 km = 1 000 m, et chaque mètre fait 100 cm : 1 000 × 100 = 100 000 cm."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-longueur-unites-short",
+      "pas_avant": "2029-04-08",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_unite",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-longueur-unites",
+      "fichier": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-short.mp4",
+      "miniature": "6e/maths/ti-margo/03-longueur-unites/eleveai-maths-6e-longueur-unites-short-miniature.png",
+      "titre": "3 décamètres : une cour de 30 cm ? — 6e #Shorts",
+      "accroche": "Le prof dit : la cour mesure 3 décamètres. Ti Margo croit que déca et déci, c'est pareil : il annonce une cour de 30 centimètres ! Hum… sa règle de classe serait plus longue que la cour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : un séquoia géant mesure 8 décamètres. Combien de mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #mesures #6e",
+      "tags": [
+        "décamètre",
+        "décimètre",
+        "unités de longueur",
+        "convertir",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:22",
+          "question": "1 décamètre, c'est combien ?",
+          "choix": [
+            "10 cm",
+            "1 cm",
+            "10 m"
+          ],
+          "reponse": 2,
+          "explication": "Déca, c'est 10 : 1 dam = 10 m. C'est le décimètre qui fait 10 cm. Donc 3 dam = 30 m."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-longueur-comparer",
+      "pas_avant": "2029-04-09",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_comparer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer.mp4",
+      "miniature": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-miniature.png",
+      "titre": "Comparer des longueurs : d'abord la même unité · Maths 6e",
+      "accroche": "Clara est entraîneuse d'athlétisme. Au concours de saut en longueur, chaque juge a noté dans une unité différente : 4,7 m, 465 cm, 4 080 mm. Qui a gagné ?\n\nDans cette vidéo :\n• on écrit tout dans la même unité : 470 cm, 465 cm, 408 cm\n• puis on compare les nombres et on range\n• en mètres, avec la virgule : 4,70 ; 4,65 ; 4,08 (le même nombre de chiffres après la virgule)\n• le piège : 4,65 n'est pas plus grand que 4,7, même si 65 est plus grand que 7\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Range ces quatre sauts, du plus court au plus long : 2,05 m, 215 cm, 2 100 mm et 0,002 km.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_comparer&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les longueurs.",
+      "chapitres": [
+        [
+          "00:00",
+          "Clara et le saut en longueur"
+        ],
+        [
+          "00:23",
+          "Tout dans la même unité"
+        ],
+        [
+          "00:47",
+          "Ranger les sauts"
+        ],
+        [
+          "01:02",
+          "Avec la virgule"
+        ],
+        [
+          "01:23",
+          "Question 1"
+        ],
+        [
+          "02:10",
+          "Le piège"
+        ],
+        [
+          "02:29",
+          "Question 2"
+        ],
+        [
+          "03:36",
+          "À toi de jouer"
+        ],
+        [
+          "04:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des longueurs",
+        "ranger",
+        "convertir",
+        "nombres décimaux",
+        "unités de longueur",
+        "saut en longueur",
+        "athlétisme",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:23",
+          "question": "Au saut en hauteur : Lou passe 1,35 m, Zoé 1 300 mm et Max 128 cm. Qui saute le plus haut ?",
+          "choix": [
+            "Lou",
+            "Zoé",
+            "Max"
+          ],
+          "reponse": 0,
+          "explication": "En centimètres : Lou 135, Zoé 130, Max 128. Zoé a le plus grand nombre, mais ce sont des millimètres."
+        },
+        {
+          "t": "02:29",
+          "question": "Clara range trois élastiques du plus court au plus long : 0,8 m, 75 cm, 790 mm. Quel est le bon ordre ?",
+          "choix": [
+            "0,8 m ; 75 cm ; 790 mm",
+            "75 cm ; 790 mm ; 0,8 m",
+            "790 mm ; 0,8 m ; 75 cm"
+          ],
+          "reponse": 1,
+          "explication": "En centimètres : 0,8 m = 80, 790 mm = 79, et 75. Du plus court au plus long : 75, 79, 80."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-longueur-comparer-short",
+      "pas_avant": "2029-04-09",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_comparer",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-longueur-comparer",
+      "fichier": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-short.mp4",
+      "miniature": "6e/maths/ti-margo/04-longueur-comparer/eleveai-maths-6e-longueur-comparer-short-miniature.png",
+      "titre": "95, c'est plus que 1,2 : son fil est plus long ? — 6e #Shorts",
+      "accroche": "Concours de pêche ! Le fil de Ti Margo mesure 1,2 mètre, celui de son copain 95 centimètres. 95, c'est bien plus que 1,2 : il croit que le fil du copain est plus long. Hum… côte à côte, c'est le sien qui dépasse !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : un ver de terre géant mesure 0,45 m, et une couleuvre 380 mm. Lequel est le plus long ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #mesures #6e",
+      "tags": [
+        "comparer des longueurs",
+        "convertir",
+        "pêche",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:22",
+          "question": "Quel fil est le plus long ?",
+          "choix": [
+            "le fil de 95 cm",
+            "ils sont pareils",
+            "le fil de 1,2 m"
+          ],
+          "reponse": 2,
+          "explication": "1,2 m, c'est 120 cm. Et 120, c'est plus que 95."
+        }
+      ],
+      "centres": [
+        "sport",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-longueur-probleme",
+      "pas_avant": "2029-04-10",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_probleme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme.mp4",
+      "miniature": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-miniature.png",
+      "titre": "Problèmes de longueurs : convertir, puis calculer · Maths 6e",
+      "accroche": "Lucie est couturière : elle coud des robes, des sacs, et même des laisses pour chiens. Son rouleau de tissu mesure 5 mètres, et une robe demande 1,35 mètre. Peut-elle coudre 3 robes ?\n\nDans cette vidéo :\n• 3 robes : 3 × 1,35 = 4,05 m, Lucie a assez de tissu\n• le reste : 5 − 4,05 = 0,95 m, soit 95 cm, assez pour un petit sac\n• on vérifie que la réponse est raisonnable\n• le piège : on convertit avant de soustraire (2 m − 120 cm = 200 − 120 = 80 cm)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Une laisse demande 1,8 m de sangle, et le rouleau mesure 25 m. Combien de laisses Lucie peut-elle coudre ? Combien de sangle reste-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_probleme&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les longueurs.",
+      "chapitres": [
+        [
+          "00:00",
+          "Lucie la couturière"
+        ],
+        [
+          "00:26",
+          "Multiplier une longueur"
+        ],
+        [
+          "00:42",
+          "Le reste, et on vérifie"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:51",
+          "Le piège"
+        ],
+        [
+          "02:10",
+          "Question 2"
+        ],
+        [
+          "03:05",
+          "À toi de jouer"
+        ],
+        [
+          "03:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de longueurs",
+        "convertir",
+        "nombres décimaux",
+        "multiplication",
+        "soustraction",
+        "couturière",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "Lucie coud 4 coussins. Chacun demande 0,6 m de tissu. Combien de tissu en tout ?",
+          "choix": [
+            "2,4 m",
+            "4,6 m",
+            "24 m"
+          ],
+          "reponse": 0,
+          "explication": "4 × 0,6 = 2,4 m. 4,6 m ajoute 4 au lieu de multiplier, et 24 m oublie la virgule."
+        },
+        {
+          "t": "02:10",
+          "question": "Lucie a 3 m de galon doré. Elle coupe 5 morceaux de 45 cm. Combien de galon reste-t-il ?",
+          "choix": [
+            "2,55 m",
+            "225 cm",
+            "75 cm"
+          ],
+          "reponse": 2,
+          "explication": "En centimètres : 3 m = 300 cm, 5 × 45 = 225 cm coupés, il reste 300 − 225 = 75 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-longueur-probleme-short",
+      "pas_avant": "2029-04-10",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_probleme",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-longueur-probleme",
+      "fichier": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-short.mp4",
+      "miniature": "6e/maths/ti-margo/05-longueur-probleme/eleveai-maths-6e-longueur-probleme-short-miniature.png",
+      "titre": "3 m + 75 cm = 78 cm de fil ? — 6e #Shorts",
+      "accroche": "Ti Margo ajoute un bout de 75 centimètres au fil de 3 mètres de son cerf-volant. Il calcule 3 + 75 : 78 centimètres ! Hum… 78 centimètres, c'est moins que le fil du début.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : une corde d'escalade mesure 12 m. On en coupe 150 cm. Combien reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #mesures #6e",
+      "tags": [
+        "problème de longueurs",
+        "convertir",
+        "cerf-volant",
+        "addition",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:24",
+          "question": "Combien mesure le fil en tout ?",
+          "choix": [
+            "78 cm",
+            "3,75 m",
+            "10,5 m"
+          ],
+          "reponse": 1,
+          "explication": "3 m, c'est 300 cm. 300 + 75 = 375 cm, soit 3,75 m."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-longueur-defi",
+      "pas_avant": "2029-04-11",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/06-longueur-defi/eleveai-maths-6e-longueur-defi.mp4",
+      "miniature": "6e/maths/ti-margo/06-longueur-defi/eleveai-maths-6e-longueur-defi-miniature.png",
+      "titre": "Défis de longueurs : un trail, des balises et des kilomètres · Maths 6e",
+      "accroche": "Éléonore organise un trail, une course à pied en montagne. Elle balise le parcours, et prévient les coureurs : attention aux marmottes sur le sentier !\n\nDans cette vidéo :\n• on écrit les longueurs dans la même unité : 12,5 km = 12 500 m ; 3 km 400 m = 3 400 m\n• l'ordre de grandeur : un trail fait quelques dizaines de kilomètres, pas des milliers\n• un aller-retour : 2 × 2,3 = 4,6 km\n• le piège des piquets : sur 1 km, une balise tous les 200 m, c'est 5 intervalles et 6 balises\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Un coureur a déjà parcouru 18 km 750 m sur les 24,6 km du trail. Combien lui reste-t-il, en mètres, puis en kilomètres ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_defi&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les longueurs.",
+      "chapitres": [
+        [
+          "00:00",
+          "Éléonore et son trail"
+        ],
+        [
+          "00:25",
+          "Tout dans la même unité"
+        ],
+        [
+          "00:44",
+          "L'ordre de grandeur"
+        ],
+        [
+          "00:54",
+          "L'aller-retour"
+        ],
+        [
+          "01:07",
+          "Question 1"
+        ],
+        [
+          "02:07",
+          "Le piège des balises"
+        ],
+        [
+          "02:28",
+          "Question 2"
+        ],
+        [
+          "03:14",
+          "À toi de jouer"
+        ],
+        [
+          "03:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de longueurs",
+        "convertir",
+        "kilomètre",
+        "intervalles",
+        "piquets",
+        "trail",
+        "montagne",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:07",
+          "question": "Le parcours a trois étapes : 12,5 km, 8 700 m et 3 km 400 m. Quelle est la longueur totale ?",
+          "choix": [
+            "24,6 km",
+            "8 715,9 km",
+            "23,6 km"
+          ],
+          "reponse": 0,
+          "explication": "En mètres : 12 500 + 8 700 + 3 400 = 24 600 m, soit 24,6 km."
+        },
+        {
+          "t": "02:28",
+          "question": "Sur la montée finale de 3 km, une balise au départ, puis une tous les 200 m jusqu'à l'arrivée. Combien de balises ?",
+          "choix": [
+            "15 balises",
+            "16 balises",
+            "150 balises"
+          ],
+          "reponse": 1,
+          "explication": "3 000 ÷ 200 = 15 intervalles. Avec la balise du départ : 16 balises."
+        }
+      ],
+      "centres": [
+        "sport",
+        "nature-ecologie"
+      ]
     }
   ]
 }
