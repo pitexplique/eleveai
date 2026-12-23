@@ -276,12 +276,12 @@ FILMS['motif-meme-regle']=function(outils){
       else JOUETS.forEach((k,i)=>k==='ballon'?ballonMR(c,X5[i],y+h-62,62):cubeMR(c,X5[i],y+h-62,108)); } }
 
   /* ---------- Ti Margo ---------- */
-  const TMQ={x:185,sol:1045,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
+  const TMQ={x:185,sol:1022,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
   const HOP0=.15, HOP1=1.55;
   const entree=T=>({...TMS,x:mel(1430,TMS.x,passe(T,HOP0,HOP1)),ry:mel(-1.0,TMS.ry,passe(T,HOP1-.1,HOP1+.4))});
   /* pendant un tour, au mur des questions, Ti Margo fait un petit pas vers la droite : de dos, sa queue ne touche jamais le bord gauche */
   let TOURS_Q=null;
-  const tmq=T=>{ if(!TOURS_Q) TOURS_Q=[...DANSE_R1,...DANSE_Q2,...DANSE_R2].filter(([,k])=>k==='tourne').map(([t])=>t); let e=0; for(const t of TOURS_Q) e=Math.max(e,Math.sin(PI*entreE(T,t-.5,t+.9))); return e?{...TMQ,x:TMQ.x+45*e,ech:TMQ.ech*(1-.18*e)}:TMQ; };
+  const tmq=T=>{ if(!TOURS_Q) TOURS_Q=[...DANSE_R1,...DANSE_Q2,...DANSE_R2].filter(([,k])=>k==='tourne').map(([t])=>t); let e=0; for(const t of TOURS_Q) e=Math.max(e,Math.sin(PI*entreE(T,t-.5,t+.9))); return e?{...TMQ,x:TMQ.x+65*e,ech:TMQ.ech*(1-.18*e)}:TMQ; };
   const plein=T=>T>=f||T>=tFinQ&&T<ap?TMS:T>=ap?APP:T>=q1?tmq(T):T>=s1?CACHE:entree(T);
   function dessiner(T){ const c=K.fond;
     if(T>=f||(T>=tFinQ&&T<ap)) salle(c,T,{fin:T>=f,danse:T<ap}); else if(T>=ap) appris(c,T);
