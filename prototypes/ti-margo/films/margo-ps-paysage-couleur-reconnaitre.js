@@ -183,7 +183,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   miniPS(noms+10.5,'<span style="color:#e03131">Rouge</span>, <span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span>, <span style="color:#2f9e44">vert</span> !',{x:860,w:900,y:30,fs:92});
   const f=K.film({ titre:'Mes pots de peinture', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true; dessiner(T);
-      const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?1.25:.2;
+      const [x,va]=window.MINI?[XH,false]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=va?(T>=PS2[0]&&T<PS2[1]?.6:1.25):.2;   /* en peignant, il marche de trois quarts : la main reste devant lui */
       if(va){ marcher(T,P); const gs=geste(T); if(gs) vers(P,gs[0],gs[1]); return; }   /* en peignant l'herbe, il marche le pinceau tendu */
       if(window.MINI){ g.fier(); P.gesteD='poing'; return; }
       if(T<acc+1.6) g.salut(T-acc,1.6);
