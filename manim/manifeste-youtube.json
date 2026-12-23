@@ -176240,6 +176240,145 @@
       ]
     },
     {
+      "id": "margo-gs-couleur-classer",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_couleur_classer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-paysage-miniature.png",
+      "titre": "Les boîtes du fabricant de jeux : par couleur, par forme — Ti Margo, épisode 60 · Grande section",
+      "accroche": "Malik fabrique des jeux de société, avec des pièces de toutes les formes et de toutes les couleurs. Avec Ti Margo, on range les pièces dans des boîtes.\n\nDans cette vidéo :\n• pour ranger, je regarde ce qui est pareil\n• la couleur, la forme, ou les deux à la fois\n\n⏸ 2 questions-pauses : l'enfant regarde ce qui est pareil, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_couleur_classer&display=simple\n\n🦎 Épisode 60 de Ti Margo d'EleveAI en grande section, série « Couleurs et solides ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boîtes du fabricant de jeux"
+        ],
+        [
+          "00:15",
+          "La boîte du rouge"
+        ],
+        [
+          "00:28",
+          "Triangle, et bleu"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "classer",
+        "trier par couleur",
+        "trier par forme",
+        "couleurs",
+        "formes",
+        "fabricant de jeux",
+        "jeux de société",
+        "plage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Dans la boîte du vert, il y a un carré vert, un disque vert et un rectangle vert. Quelle pièce va dedans ?",
+          "choix": [
+            "le triangle jaune",
+            "le triangle vert",
+            "le carré bleu"
+          ],
+          "reponse": 1,
+          "explication": "Dans cette boîte, tout est vert : on a rangé par couleur. Le triangle vert va dedans, même si c'est une autre forme. Le triangle jaune n'est pas vert, et le carré bleu non plus."
+        },
+        {
+          "t": "01:30",
+          "question": "Voici la boîte des carrés jaunes. Quelle pièce va dedans ? Il faut la bonne forme, et la bonne couleur.",
+          "choix": [
+            "le carré jaune, tout penché",
+            "le carré rouge",
+            "le disque jaune"
+          ],
+          "reponse": 0,
+          "explication": "Il est penché, mais c'est bien un carré : quatre côtés pareils. Et il est jaune ! Le carré rouge a la bonne forme, mais pas la bonne couleur. Le disque jaune a la bonne couleur, mais pas la bonne forme."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-couleur-classer-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_couleur_classer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-couleur-classer",
+      "fichier": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-short.mp4",
+      "miniature": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-short-miniature.png",
+      "titre": "Les trésors de la plage : qu'est-ce qui va ensemble ? — grande section #Shorts",
+      "accroche": "Sur la plage, Ti Margo a trouvé des trésors : une étoile de mer, un coquillage, une fleur. Ils vont ensemble. Pourquoi ?\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_couleur_classer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "classer",
+        "trier par couleur",
+        "trier par forme",
+        "couleurs",
+        "formes",
+        "fabricant de jeux",
+        "jeux de société",
+        "plage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Une étoile de mer rose, un coquillage rose, une fleur rose. Qu'est-ce qui va avec ces trésors ?",
+          "choix": [
+            "le crabe vert",
+            "le coquillage blanc",
+            "le crabe rose"
+          ],
+          "reponse": 2,
+          "explication": "Ce ne sont pas les mêmes choses, mais tout est rose : le crabe rose va avec eux ! Le coquillage blanc ressemble au coquillage, mais il n'est pas rose. Et le crabe vert non plus."
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

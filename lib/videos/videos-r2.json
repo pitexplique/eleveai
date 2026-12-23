@@ -33585,5 +33585,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_contenance_comparer&display=simple"
+ },
+ "margo-gs-couleur-classer": {
+  "fichier": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-paysage-miniature.vignette.webp",
+  "titre": "Les boîtes du fabricant de jeux : par couleur, par forme — Ti Margo, épisode 60 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_couleur_classer&display=simple"
+ },
+ "margo-gs-couleur-classer-short": {
+  "fichier": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-short.mp4",
+  "poster": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/60-gs-couleur-classer/eleveai-maths-margo-gs-couleur-classer-short-miniature.vignette.webp",
+  "titre": "Les trésors de la plage : qu'est-ce qui va ensemble ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_couleur_classer&display=simple"
  }
 }
