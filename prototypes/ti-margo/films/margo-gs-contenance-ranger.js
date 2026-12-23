@@ -50,7 +50,7 @@ FILMS['contenance-ranger']=function(outils){
      (x, y) = ses pattes ; dir = -1 tourné vers la gauche ; vol 0 → 1 : ailes ouvertes qui battent ; boit 0 → 1 : il se penche (corps au plus
      de 29°, jamais tête en bas) et baisse la tête au bout de son cou ; renvoie le bout du bec à l'écran */
   function merlePM(c,x,y,s,{dir=-1,vol=0,T=0,boit=0}={}){ const be=.5*boit, co=Math.cos(be), si=Math.sin(be), R=([u,v])=>[u*co-v*si,u*si+v*co];
-    const dip=[10*boit,65*boit], H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66]));
+    const dip=[10*boit,92*boit]   /* au plus bas, le bec touche l'eau du pot jaune */, H=(([u,v])=>[u+dip[0],v+dip[1]])(R([32,-66]));
     c.save(); c.translate(x,y); c.scale(s*dir,s); c.lineJoin='round'; c.lineCap='round';
     if(vol<.5){ c.strokeStyle='#f59f00'; c.lineWidth=4; for(const u of [-6,6]){ c.beginPath(); c.moveTo(u,-14); c.lineTo(u,0); c.moveTo(u,0); c.lineTo(u+8,0); c.stroke(); } }
     c.save(); c.rotate(be);
@@ -137,7 +137,7 @@ FILMS['contenance-ranger']=function(outils){
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : les trois pots sous la pluie, le merle sur la branche, un « ? » */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.9; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(500-540*s,-250*s); c.scale(s,s);
-    CIEL(c); nuagesPM(c,0); JARDIN(c); XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],NIVP[i])); merlePM(c,...SUR_BR,SM,{dir:-1}); c.restore(); demandeCT(c,880,120,66,1); }
+    CIEL(c); nuagesPM(c,0); JARDIN(c); XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],NIVP[i])); merlePM(c,650,430,SM,{dir:-1,vol:1,T:.3}); c.restore();   /* le merle en vol, tout entier dans l'image */ demandeCT(c,880,120,66,1); }
   miniShortGS(outils,q-.3,`Le plus rempli${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=f||T<q?GRAND:PETIT;
