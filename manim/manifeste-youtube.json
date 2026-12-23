@@ -174713,6 +174713,145 @@
       ]
     },
     {
+      "id": "margo-gs-masse-pareil",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_masse_pareil",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-paysage-miniature.png",
+      "titre": "Les sacs du meunier : la même masse — Ti Margo — épisode 47 · Maths grande section",
+      "accroche": "Étienne est meunier : il écrase le blé pour faire de la farine. Atchoum ! Il y en a partout ! Avec Ti Margo, on cherche des sacs qui ont la même masse.\n\nDans cette vidéo :\n• quand la balance reste droite, les deux côtés ont la même masse\n• même si l'un est plus gros que l'autre\n\n⏸ 2 questions-pauses : l'enfant fait les balances avec ses bras, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_pareil&display=simple\n\n🦎 Épisode 47 de Ti Margo d'EleveAI en grande section, série « Longueurs et masses ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sacs du meunier"
+        ],
+        [
+          "00:17",
+          "La balance reste droite"
+        ],
+        [
+          "00:33",
+          "Un gros sac, un petit sac"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "même masse",
+        "aussi lourd",
+        "balance",
+        "masse",
+        "meunier",
+        "moulin",
+        "farine",
+        "âne",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Trois balances, avec deux sacs chacune : la bleue est bien droite, la rouge penche d'un côté, et la verte de l'autre. Sur quelle balance les deux sacs ont-ils la même masse ?",
+          "choix": [
+            "la balance bleue",
+            "la balance rouge",
+            "la balance verte"
+          ],
+          "reponse": 0,
+          "explication": "La balance bleue est bien droite : les deux sacs ont la même masse. La rouge et la verte penchent : il y a un sac plus lourd que l'autre."
+        },
+        {
+          "t": "01:28",
+          "question": "Mon petit sac de blé est sur trois balances. Le sac jaune, petit, descend. Le violet, de la même taille, monte. Avec l'orange, très gros, la balance reste droite. Quel sac a la même masse que mon petit sac de blé ?",
+          "choix": [
+            "le sac jaune",
+            "le sac violet",
+            "le sac orange"
+          ],
+          "reponse": 2,
+          "explication": "Avec le sac orange, la balance reste droite : c'est la même masse. Il est très gros, car il est plein de plumes ! Le jaune descend : il est plus lourd. Et le violet monte : il est plus léger, même s'il a la même taille."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-gs-masse-pareil-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_masse_pareil",
+      "type": "short",
+      "renvoie_vers": "margo-gs-masse-pareil",
+      "fichier": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-short.mp4",
+      "miniature": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-short-miniature.png",
+      "titre": "Les paniers de l'âne : la même masse — grande section #Shorts",
+      "accroche": "Sur un chemin de montagne, l'âne de Ti Margo porte deux paniers, un de chaque côté. Oh ! Ça penche ! Il faut la même masse des deux côtés.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_pareil&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "même masse",
+        "aussi lourd",
+        "balance",
+        "masse",
+        "meunier",
+        "moulin",
+        "farine",
+        "âne",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "D'un côté, l'âne porte des pommes. Sur trois balances : le sac bleu descend, avec le rouge la balance reste droite, et le vert monte. Quel sac a la même masse que les pommes ?",
+          "choix": [
+            "le sac bleu",
+            "le sac rouge",
+            "le sac vert"
+          ],
+          "reponse": 1,
+          "explication": "Avec le sac rouge, la balance reste droite : c'est la même masse. Le bleu est trop lourd. Et le vert est trop léger. Voilà, l'âne est bien droit !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

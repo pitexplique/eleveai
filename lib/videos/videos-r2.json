@@ -33261,5 +33261,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
+ },
+ "margo-gs-masse-pareil": {
+  "fichier": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-paysage.mp4",
+  "poster": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-paysage-miniature.vignette.webp",
+  "titre": "Les sacs du meunier : la même masse — Ti Margo — épisode 47 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_pareil&display=simple"
+ },
+ "margo-gs-masse-pareil-short": {
+  "fichier": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-short.mp4",
+  "poster": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/47-gs-masse-pareil/eleveai-maths-margo-gs-masse-pareil-short-miniature.vignette.webp",
+  "titre": "Les paniers de l'âne : la même masse — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_pareil&display=simple"
  }
 }
