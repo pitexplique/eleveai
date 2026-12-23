@@ -179,7 +179,7 @@ FILMS['solide-empreinte']=function(outils){
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.07; P.md.y+=.45; P.cd.x+=.06; P.tourneD*=.55; } };
+  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.09; P.md.y+=.45; P.cd.x+=.06; P.tourneD*=.55; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
     geste:(P,T,g)=>{ /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille) */
       g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; if(g.montre) g.ecoute=g.montre; if(T<acc+1.4) return false; const M=main(T); if(T<q){ if(!M||M[2]<=0) return false; g.ouvre(); mainGauche(P,M[0],M[1],M[2],GRAND); return true; }
