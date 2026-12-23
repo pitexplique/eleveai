@@ -33405,5 +33405,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_intrus&display=simple"
+ },
+ "margo-gs-motif-evolutif": {
+  "fichier": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-paysage.mp4",
+  "poster": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-paysage-miniature.vignette.webp",
+  "titre": "Le feu d'artifice : un de plus à chaque fois — Ti Margo — épisode 56 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_evolutif&display=simple"
+ },
+ "margo-gs-motif-evolutif-short": {
+  "fichier": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-short.mp4",
+  "poster": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-short-miniature.vignette.webp",
+  "titre": "Les ricochets : combien de sauts la prochaine fois ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_evolutif&display=simple"
  }
 }

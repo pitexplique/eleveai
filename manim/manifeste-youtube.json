@@ -175690,6 +175690,143 @@
       ]
     },
     {
+      "id": "margo-gs-motif-evolutif",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_evolutif",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-paysage-miniature.png",
+      "titre": "Le feu d'artifice : un de plus à chaque fois — Ti Margo — épisode 56 · Maths grande section",
+      "accroche": "C'est la fête, ce soir ! Bastien est artificier : il prépare les feux d'artifice. C'est un métier très dangereux : il a beaucoup appris. Ce soir, ses fusées suivent une règle. Avec Ti Margo, on regarde bien le ciel !\n\nDans cette vidéo :\n• parfois, la règle, c'est : un de plus à chaque fois\n• alors, je compte chaque paquet\n• et j'en ajoute un\n\n⏸ 2 questions-pauses : l'enfant compte avec ses doigts, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_evolutif&display=simple\n\n🦎 Épisode 56 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le feu d'artifice"
+        ],
+        [
+          "00:22",
+          "Ça grandit !"
+        ],
+        [
+          "00:36",
+          "Trois étoiles, trois boules"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "suite qui grandit",
+        "un de plus",
+        "compter",
+        "artificier",
+        "feu d'artifice",
+        "ricochets",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Une étoile, une boule. Deux étoiles, deux boules. Trois étoiles… Qu'est-ce qui vient après ?",
+          "choix": [
+            "trois boules",
+            "deux boules",
+            "quatre étoiles"
+          ],
+          "reponse": 0,
+          "explication": "Il y a trois étoiles : après, il y a trois boules. Deux boules, c'était avant : ça grandit ! Et les quatre étoiles, elles viendront, mais après les boules."
+        },
+        {
+          "t": "01:36",
+          "question": "Bastien envoie une fusée. Puis deux fusées. Puis trois fusées. Combien de fusées va-t-il envoyer maintenant ?",
+          "choix": [
+            "trois",
+            "quatre",
+            "cinq"
+          ],
+          "reponse": 1,
+          "explication": "À chaque fois, il y en a une de plus. Trois… et encore une, ça fait quatre ! Trois, c'était juste avant. Et cinq, ce sera la fois d'après."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-evolutif-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_evolutif",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-evolutif",
+      "fichier": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-short.mp4",
+      "miniature": "gs/maths/ti-margo/56-gs-motif-evolutif/eleveai-maths-margo-gs-motif-evolutif-short-miniature.png",
+      "titre": "Les ricochets : combien de sauts la prochaine fois ? — grande section #Shorts",
+      "accroche": "Au bord du lac, Ti Margo fait des ricochets : il lance un galet plat, et il saute sur l'eau. Ploc, ploc !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_evolutif&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif",
+        "suite qui grandit",
+        "un de plus",
+        "compter",
+        "artificier",
+        "feu d'artifice",
+        "ricochets",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Mon galet fait deux sauts. Puis trois sauts. Puis quatre sauts. Chaque fois, un saut de plus ! Combien de sauts la prochaine fois ?",
+          "choix": [
+            "quatre",
+            "six",
+            "cinq"
+          ],
+          "reponse": 2,
+          "explication": "Un saut de plus à chaque fois. Quatre… et encore un, ça fait cinq ! Quatre, c'était juste avant. Et six, c'est deux de plus : trop vite !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
