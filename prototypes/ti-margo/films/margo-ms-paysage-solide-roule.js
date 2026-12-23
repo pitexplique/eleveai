@@ -11,7 +11,7 @@ FILMS['solide-roule']=function(){
   const crete=d=>[C0[0]+V[0]*d,C0[1]+V[1]*d], pied=d=>{ const [x,y]=crete(d); return [x+LS*CA,y+LS*SA]; };
   const surPente=(d,s)=>{ const [x,y]=crete(d); return [x+s*CA,y+s*SA]; };
   const DM=.35, YM=C0[1]+V[1]*DM, LEVE=SOL_MS-YM;          /* Ti Margo debout sur le plateau, en haut */
-  const MAIN=[700,450], CAISSE=[965,C0[1]+V[1]*2.55];       /* le poing qui tient l'objet ; la caisse, au fond du plateau */
+  const MAIN=[670,450], CAISSE=[965,C0[1]+V[1]*2.55];       /* le poing qui tient l'objet ; la caisse, au fond du plateau */
   const D0=.5, XL=712;                                      /* les essais : couloir de devant ; l'objet tombe juste avant la crête */
   const K=kitMS({'00-accroche':10.782,'01-essais':14.506,'02-orange':13.077,'03-question':9.279,'03b-reponse':10.887,'04-fin':3.484},
     {pente:c=>decor(c)},{'03-question':12.4});
@@ -25,11 +25,11 @@ FILMS['solide-roule']=function(){
 
   /* ---------- les instants des objets ---------- */
   const T_B={vient:K.fin('00-accroche')+.7, lache:tLache1+.12, roule:[0,4.3]};               /* la balle */
-  const T_D={vient:tRonde1+.9, lache:tToc-.33, part:K.fin('01-essais')+.25};                  /* le dé (retourne dans la caisse après le clip) */
-  const T_O={vient:T_D.part+1.0, lache:tBalle2+.55, roule:[0,3.9]};                            /* l'orange */
-  const T_X={vient:tBoite-.45, lache:tChauss+.75};                                            /* la boîte à chaussures */
+  const T_D={vient:tRonde1+.9, lache:tToc-.33, part:K.fin('01-essais')+.25, p:150};                  /* le dé (retourne dans la caisse après le clip) */
+  const T_O={vient:T_D.part+1.35, lache:tBalle2+.55, roule:[0,3.9]};                            /* l'orange */
+  const T_X={vient:tBoite-.45, lache:tChauss+.75, p:120};                                            /* la boîte à chaussures */
   const T_R={cales:r+1.0, roule:tRondeR+.15, fin:tRondeR+.15+3.4};                         /* la réponse */
-  const VOL=.8, CHUTE=.32;
+  const VOL=1.2, RET=1.2, CHUTE=.32;   /* sortie de la caisse ; retour dans la caisse ; chute */
 
   /* ---------- le décor : le ciel, la haie au loin, la pelouse, la colline ---------- */
   function decor(c){
@@ -127,11 +127,12 @@ FILMS['solide-roule']=function(){
 
   /* la caisse d'objets, ouverte : (x, yBas) = le milieu du bas de devant */
   function caisse44(c,x,y,part='tout'){ c.save(); c.lineJoin='round'; const w=190, h=120, D=[PROF[0]*120,PROF[1]*120];
-    if(part!=='devant'){ c.fillStyle='#5c3a1e'; c.beginPath(); c.moveTo(x-w/2,y-h); c.lineTo(x-w/2+D[0],y-h+D[1]); c.lineTo(x+w/2+D[0],y-h+D[1]); c.lineTo(x+w/2,y-h); c.closePath(); c.fill();
+    if(part!=='devant'){ if(part!=='jouets'){ c.fillStyle='#5c3a1e'; c.beginPath(); c.moveTo(x-w/2,y-h); c.lineTo(x-w/2+D[0],y-h+D[1]); c.lineTo(x+w/2+D[0],y-h+D[1]); c.lineTo(x+w/2,y-h); c.closePath(); c.fill(); }
+    if(part!=='interieur'){
     /* des jouets qui dépassent : une petite voiture rouge, un seau bleu (pas les objets du film) */
     c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4a85'; c.lineWidth=4; c.beginPath(); c.moveTo(x-60,y-h-34); c.lineTo(x-14,y-h-34); c.lineTo(x-20,y-h+8); c.lineTo(x-54,y-h+8); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#e03131'; c.strokeStyle='#8f1111'; c.beginPath(); c.roundRect(x+6,y-h-24,70,30,8); c.fill(); c.stroke(); c.fillStyle='#212529'; for(const u of [22,60]){ c.beginPath(); c.arc(x+u,y-h+8,9,0,7); c.fill(); } }
-    if(part==='fond'){ c.restore(); return; }
+    c.fillStyle='#e03131'; c.strokeStyle='#8f1111'; c.beginPath(); c.roundRect(x+6,y-h-24,70,30,8); c.fill(); c.stroke(); c.fillStyle='#212529'; for(const u of [22,60]){ c.beginPath(); c.arc(x+u,y-h+8,9,0,7); c.fill(); } } }
+    if(part==='fond'||part==='interieur'||part==='jouets'){ c.restore(); return; }
     c.fillStyle='#c98e55'; c.strokeStyle='#5c3a1e'; c.lineWidth=5;
     c.beginPath(); c.moveTo(x+w/2,y-h); c.lineTo(x+w/2+D[0],y-h+D[1]); c.lineTo(x+w/2+D[0],y+D[1]); c.lineTo(x+w/2,y); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#dca86c'; c.beginPath(); c.rect(x-w/2,y-h,w,h); c.fill(); c.stroke();
@@ -157,18 +158,27 @@ FILMS['solide-roule']=function(){
   const prof=u=>{ u=Math.max(0,Math.min(1,u)); return u<.5?2*u*u:1-2*(1-u)*(1-u); };
   /* l'ouverture de la caisse : les objets en sortent et y retournent (derrière la planche de devant) */
   const OUV=[CAISSE[0]+20,CAISSE[1]-92];
-  /* une boule tenue, lâchée, qui tombe puis roule : {x, y, th, z, derr} (derr = encore dans la caisse) */
+  /* le bord haut de la caisse (planche de devant, puis le flanc droit) ; HAUT = le bas d'un objet qui passe au-dessus (30 px au-dessus des jouets) */
+  const BORD=CAISSE[1]-120, BORD_D=[CAISSE[0]+95+PROF[0]*120,BORD+PROF[1]*120], HAUT=CAISSE[1]-120-34-30;
+  /* on ne voit d'un objet dans la caisse que ce qui dépasse du bord */
+  const sousBord=(c,f)=>{ c.save(); c.beginPath(); c.moveTo(0,0); c.lineTo(1920,0); c.lineTo(1920,BORD_D[1]); c.lineTo(...BORD_D); c.lineTo(CAISSE[0]+95,BORD); c.lineTo(0,BORD); c.closePath(); c.clip(); f(); c.restore(); };
+  /* sortir de la caisse : monter tout droit au-dessus de l'ouverture, aller de côté, descendre dans la main (A = au fond, M = la main ; le bas à hauteur Y) */
+  const sortie=(u,A,M,Y)=>{ const a=douxE(entreE(u,0,.42)), b=douxE(entreE(u,.38,.8)), d=douxE(entreE(u,.78,1)); return {p:[lerp(A[0],M[0],b),lerp(lerp(A[1],Y,a),M[1],d)],derr:u<.42}; };
+  /* rentrer : monter, aller au-dessus de l'ouverture, descendre tout droit derrière la planche */
+  const rentree=(u,L,A,Y)=>{ const a=douxE(entreE(u,0,.22)), b=douxE(entreE(u,.18,.62)), d=douxE(entreE(u,.58,1)); return {p:[lerp(L[0]-40*douxE(entreE(u,0,.2)),A[0],b),lerp(lerp(L[1],Y,a),A[1],d)],derr:u>.58}; };   /* en montant, il s'écarte un peu du flanc de la caisse */
+  /* une boule tenue, lâchée, qui tombe puis roule : {x, y, th, z, derr} (derr = dans la caisse : derrière les jouets et la planche) */
   function bouleEn(T,o,CH,R){ const H=[MAIN[0],MAIN[1]+R*.8], L=[XL,crete(D0)[1]-R];
-    if(T<o.vient+VOL){ const u=entreE(T,o.vient,o.vient+VOL), [x,y]=volMA(OUV,H,u,170); return {x,y,th:0,z:.6+.4*douxE(u),derr:u<.3}; }
+    if(T<o.vient+VOL){ const {p:[x,y],derr}=sortie(entreE(T,o.vient,o.vient+VOL),[OUV[0],BORD+R+10],H,HAUT-R); return {x,y,th:0,z:1,derr}; }
     if(T<o.lache) return {x:H[0],y:H[1],th:0,z:1};
     if(T<o.lache+CHUTE){ const u=(T-o.lache)/CHUTE; return {x:lerp(H[0],L[0],u),y:lerp(H[1],L[1],u*u),th:0,z:1}; }
     const t=T-o.lache-CHUTE, s=CH.long*prof(t/o.roule[1]), [x,y]=CH.at(s); return {x,y,th:s/R,z:1,pose:true}; }
   /* un pavé tenu, lâché (« Toc »), qui reste au bord ; puis il retourne dans la caisse : {x, y, z, sq, derr} */
   function paveEn(T,o,hh){ const H=[MAIN[0],MAIN[1]+hh+6], L=[XL,crete(D0)[1]];
-    if(T<o.vient+VOL){ const u=entreE(T,o.vient,o.vient+VOL), [x,y]=volMA([OUV[0],OUV[1]+hh*.5],H,u,170); return {x,y,z:.6+.4*douxE(u),sq:0,derr:u<.3}; }
+    const P=o.p||120, FOND=[OUV[0],BORD+5+hh+PROF[1]*-P];   /* le pavé caché au fond : le haut de sa face arrière sous le bord */
+    if(T<o.vient+VOL){ const {p:[x,y],derr}=sortie(entreE(T,o.vient,o.vient+VOL),FOND,H,HAUT); return {x,y,z:1,sq:0,derr}; }
     if(T<o.lache) return {x:H[0],y:H[1],z:1,sq:0};
     if(T<o.lache+CHUTE){ const u=(T-o.lache)/CHUTE; return {x:lerp(H[0],L[0],u),y:lerp(H[1],L[1],u*u),z:1,sq:0}; }
-    if(o.part&&T>=o.part){ const u=entreE(T,o.part,o.part+VOL), [x,y]=volMA(L,[OUV[0],OUV[1]+hh*.5],u,200); return {x,y,z:1-.4*douxE(u),sq:0,derr:u>.7}; }
+    if(o.part&&T>=o.part){ const {p:[x,y],derr}=rentree(entreE(T,o.part,o.part+RET),L,FOND,HAUT); return {x,y,z:1,sq:0,derr}; }
     const b=T-o.lache-CHUTE; return {x:L[0],y:L[1],z:1,sq:b<.22?.12*Math.sin(PI*b/.22):0}; }
 
   /* les places de la question : juste après la crête, chacune retenue par une cale */
@@ -181,7 +191,7 @@ FILMS['solide-roule']=function(){
       if(T>=T_B.vient){ const o=bouleEn(T,T_B,CH_B,RB), lb=Math.max(luMS(T,tRonde1-.6,tRonde1+1.2),T>=ora?luMS(T,tBalle2-.35,tBalle2+1.1):0)*.85;
         (o.derr?dans:devant).push(()=>{ if(o.pose) ombreB(fond,o.x,CH_B.sol(o.x),RB); boule44(fond,o.x,o.y,RB,o.th,'balle',{l:lb,z:o.z}); }); }
       /* le dé (il retourne dans la caisse après le clip) */
-      if(T>=T_D.vient&&T<T_D.part+VOL){ const o=paveEn(T,T_D,150), fa=luMS(T,tFaces1-.3,tPlates1+1.2);
+      if(T>=T_D.vient&&T<T_D.part+RET){ const o=paveEn(T,T_D,150), fa=luMS(T,tFaces1-.3,tPlates1+1.2);
         (o.derr?dans:devant).push(()=>pave44(fond,o.x,o.y,150,150,150,0,DE,{z:o.z,sq:o.sq,fa})); }
       /* l'orange */
       if(T>=T_O.vient){ const o=bouleEn(T,T_O,CH_O,RO), lo=Math.max(luMS(T,tOrange-.3,tOrange+1.0),luMS(T,tRonde2-.3,tRonde2+1.1))*.85;
@@ -189,7 +199,7 @@ FILMS['solide-roule']=function(){
       /* la boîte à chaussures */
       if(T>=T_X.vient){ const o=paveEn(T,T_X,105), fa=luMS(T,tPlate-.3,tPartout+1.0);
         (o.derr?dans:devant).push(()=>pave44(fond,o.x,o.y,200,105,120,0,BOITE,{z:o.z,sq:o.sq,fa})); }
-      caisse44(fond,...CAISSE,'fond'); dans.forEach(f=>f()); caisse44(fond,...CAISSE,'devant'); devant.forEach(f=>f());
+      caisse44(fond,...CAISSE,'interieur'); sousBord(fond,()=>dans.forEach(f=>f())); caisse44(fond,...CAISSE,'jouets'); caisse44(fond,...CAISSE,'devant'); devant.forEach(f=>f());
       if(T<acc+6) ceintureMS(fond,900,290,.85);
       K.nuit(T); return; }
     /* la question et la réponse : trois couloirs, un objet en haut de chacun */
@@ -217,17 +227,17 @@ FILMS['solide-roule']=function(){
       g.salut=(t,d=1.4)=>{ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.38,2.12+.58*e,.3); P.cd.set(1.04,1.84,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
       g.regarde=()=>{ P.gesteD='ouverte'; P.md.set(1.3,2.0,.4); P.cd.set(.98,1.6,.14); P.tetY=.34; P.regY=.32; };
       g.ouvre=()=>{ P.gesteD='ouverte'; P.md.set(1.22,2.06+Math.sin(T*3)*.05,.45); P.cd.set(.92,1.62,.18); P.tetY=.08+Math.sin(T*1.7)*.07; }; camMS(cam); mainD.g.scale.setScalar(1); scene.taille=.88; scene.x=X_MS(225); scene.y=H_MS(LEVE); scene.ySol=scene.y; scene.ry=.18; dessiner(T);
-      const tient=(o,fin)=>T>=o.vient+.2&&T<fin;
+      const tient=(o,fin)=>T>=o.vient+.2&&T<fin, prise=o=>T<o.vient+VOL-.15?'ouverte':'poing';
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<ess-1.4) T<tPente-.3?g.ouvre():T<tCourse-.3?g.montre():T<tObj+.8?g.fier():g.regarde();
       else if(T<q){
-        if(tient(T_B,T_B.lache)) g.vers(...MAIN,'poing');
+        if(tient(T_B,T_B.lache)) g.vers(...MAIN,prise(T_B));
         else if(T>=T_B.lache&&T<T_B.lache+.5) g.vers(...MAIN,'ouverte');
-        else if(tient(T_D,T_D.lache)) g.vers(...MAIN,'poing');
+        else if(tient(T_D,T_D.lache)) g.vers(...MAIN,prise(T_D));
         else if(T>=T_D.lache&&T<T_D.lache+.5) g.vers(...MAIN,'ouverte');
-        else if(tient(T_O,T_O.lache)) g.vers(...MAIN,'poing');
+        else if(tient(T_O,T_O.lache)) g.vers(...MAIN,prise(T_O));
         else if(T>=T_O.lache&&T<T_O.lache+.5) g.vers(...MAIN,'ouverte');
-        else if(tient(T_X,T_X.lache)) g.vers(...MAIN,'poing');
+        else if(tient(T_X,T_X.lache)) g.vers(...MAIN,prise(T_X));
         else if(T>=T_X.lache&&T<T_X.lache+.5) g.vers(...MAIN,'ouverte');
         else if(T>=tFaces1-.3&&T<tPlates1+1) g.montre();
         else if(T>=tPlate-.3&&T<tBouge+.8) g.montre();
