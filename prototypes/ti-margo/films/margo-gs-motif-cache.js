@@ -84,7 +84,7 @@ FILMS['motif-cache']=function(outils){
   /* ---------- la frise en trois rangées, et le sillon qui les relie ---------- */
   const seg=(a,b)=>{ const n=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/5)); return Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]); };
   const arcP=(cx,cy,rr,a0,a1)=>{ const n=Math.max(8,Math.ceil(Math.abs(a1-a0)*rr/5)); return Array.from({length:n+1},(_,i)=>{ const a=a0+(a1-a0)*i/n; return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)]; }); };
-  const XS=[195,425,655], YS=[320,525,730], MF=100, SI=.9, XL=XS[0]-MF, XR=XS[2]+MF;
+  const XS=[195,425,655], YS=[300,505,710], MF=100, SI=.9, XL=XS[0]-MF, XR=XS[2]+MF;
   const SILLON=(()=>{ const Q=[]; YS.forEach((y,i)=>{ Q.push(...seg([XL,y],[XR,y])); if(i<2){ const y2=YS[i+1], ym=(y+y2)/2; Q.push(...arcP(XR,(y+ym)/2,(ym-y)/2,-PI/2,PI/2),...seg([XR,ym],[XL,ym]),...arcP(XL,(ym+y2)/2,(y2-ym)/2,-PI/2,-3*PI/2)); } }); return Q; })();
   const L1=seg([XL,YS[0]],[XR,YS[0]]);
   function sillonCS(c,P,u=1){ const n=Math.max(2,Math.round(P.length*u)); c.save(); c.lineCap='round'; c.lineJoin='round'; for(const [k,w] of [['#b48a52',16],['#d8b47c',6]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); for(let i=0;i<n;i++) i?c.lineTo(...P[i]):c.moveTo(...P[i]); c.stroke(); } c.restore(); }
@@ -99,12 +99,12 @@ FILMS['motif-cache']=function(outils){
     /* l'écume, puis le sable mouillé qui brille */ c.fillStyle='#f8fdff'; c.beginPath(); c.moveTo(0,MER); for(let x=0;x<=1080;x+=60) c.quadraticCurveTo(x+30,MER+22,x+60,MER); c.lineTo(1080,MER-14); c.lineTo(0,MER-14); c.closePath(); c.fill();
     c.fillStyle='rgba(255,255,255,.18)'; for(const [x,y,w] of [[200,214,160],[620,232,120]]){ c.beginPath(); c.ellipse(x,y,w,12,0,0,7); c.fill(); }
     /* les rides du sable */ c.strokeStyle='rgba(150,110,60,.22)'; c.lineWidth=4; for(let y=880;y<1920;y+=52) { c.beginPath(); c.moveTo(0,y); for(let x=0;x<=1080;x+=90) c.quadraticCurveTo(x+45,y-12,x+90,y); c.stroke(); }
-    /* deux flaques, loin de la frise */ c.fillStyle='#8fd0f2'; c.strokeStyle='#d8b47c'; c.lineWidth=6; for(const [x,y,w,h] of [[180,1240,120,40],[880,1660,110,36]]){ c.beginPath(); c.ellipse(x,y,w,h,0,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x-30,y-10,40,8,0,0,7); c.fill(); c.fillStyle='#8fd0f2'; }
+    /* deux flaques, loin de la frise */ c.fillStyle='#8fd0f2'; c.strokeStyle='#d8b47c'; c.lineWidth=6; for(const [x,y,w,h] of [[900,1240,110,38],[880,1660,110,36]]){ c.beginPath(); c.ellipse(x,y,w,h,0,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x-30,y-10,40,8,0,0,7); c.fill(); c.fillStyle='#8fd0f2'; }
     /* le rocher plat, avec un peu d'algues */ const [rx,ry]=ROC; c.fillStyle='rgba(60,40,20,.3)'; c.beginPath(); c.ellipse(rx+10,ry+14,108,58,0,0,7); c.fill(); c.fillStyle='#7d8a96'; c.strokeStyle='#45505b'; c.lineWidth=6; c.beginPath(); c.ellipse(rx,ry,104,56,0,0,7); c.fill(); c.stroke();
     c.fillStyle='#93a1ad'; c.beginPath(); c.ellipse(rx-10,ry-10,80,34,0,0,7); c.fill(); c.fillStyle='#2f9e44'; for(const [u,v] of [[-86,20],[-70,34],[78,26]]){ c.beginPath(); c.ellipse(rx+u,ry+v,16,7,.5,0,7); c.fill(); } },true);
   /* le seau de Ti Margo : (x, y) = le haut de son anse */
-  function seauCS(c,x,y,l=0){ c.save(); c.lineJoin='round'; c.lineCap='round'; c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x-74,y+96); c.bezierCurveTo(x-74,y-8,x+74,y-8,x+74,y+96); c.stroke();
-    for(const [u,v] of [[-34,92],[18,86],[44,98]]) galetCS(c,x+u,y+v,{s:.42,ombre:false,l});
+  function seauCS(c,x,y,l=0,n=3){ c.save(); c.lineJoin='round'; c.lineCap='round'; c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x-74,y+96); c.bezierCurveTo(x-74,y-8,x+74,y-8,x+74,y+96); c.stroke();
+    for(const [u,v] of [[-34,92],[18,86],[44,98]].slice(0,n)) galetCS(c,x+u,y+v,{s:.42,ombre:false,l});
     c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.moveTo(x-90,y+100); c.lineTo(x+90,y+100); c.lineTo(x+70,y+230); c.lineTo(x-70,y+230); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#ffd43b'; c.beginPath(); c.roundRect(x-92,y+92,184,18,8); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.roundRect(x-60,y+122,20,90,8); c.fill(); c.restore(); }
 
@@ -119,7 +119,7 @@ FILMS['motif-cache']=function(outils){
     return {x:mel(CR_PARK[0],CR_ROC[0],u),y:mel(CR_PARK[1],CR_ROC[1],u),pas:u*16,leve:mel(.15,1,tu)*(1-.85*si),a:-PI/2*tu*(1-passe(T,tVa1,tVa1+.5))}; }
 
   /* ---------- Ti Margo ---------- */
-  const GRAND={x:400,sol:1720,ech:205,ry:.1}, PETIT={x:176,sol:1650,ech:150,ry:.14}, MG=[200,1330];
+  const GRAND={x:400,sol:1720,ech:205,ry:.1}, PETIT={x:160,sol:1650,ech:150,ry:.14}, MG=[200,1330];
   function mainGaucheCS(P,px,py,{sol,ech}){ const D=HAUTEUR/(ech*2*Math.tan(20*PI/180)), Y=(sol-HAUTEUR/2)/ech, tl=.9, mz=.5, co=Math.cos(scene.ry), si=Math.sin(scene.ry); let mx=-1, k=1; for(let i=0;i<3;i++){ k=(D-tl*(mz*co-mx*si))/D; mx=(((px-LARGEUR/2)/ech*k-scene.x)/tl-mz*si)/co; } P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,1.62,.2); }
   const plein=T=>T>=f||T<q?GRAND:PETIT;
 
@@ -129,15 +129,22 @@ FILMS['motif-cache']=function(outils){
   function dessiner(T){ const c=K.fond; PLAGE(c); const cr=crabeEtat(T);
     if(T<q){ /* l'accroche : la première rangée seulement ; Ti Margo trace l'étoile, pose deux galets ; le crabe arrive */
       sillonCS(c,L1,passe(T,tFrise0-.3,tFrise0+.5)); etoileCS(c,XS[0],YS[0],{s:SI,trace:entreE(T,tDess,tEt0+.35),l:lumGF(T,tEt0+.35,tEt0+1.3)});
-      for(let j=1;j<3;j++){ const z=T<tG(j-1)?0:zoom(T,tG(j-1),.3); if(z>0){ c.save(); c.translate(XS[j],YS[0]); c.scale(z,z); galetCS(c,0,0,{s:SI,l:lumGF(T,tGal0,tGal0+1)}); c.restore(); } }
-      seauCS(c,...MG,lumGF(T,tPose-.1,tGal0+.8)); if(T>tOh-.2) crabeCS(c,cr.x,cr.y,{s:CRS,pas:cr.pas,leve:1,T,l:lumGF(T,tCrabe0,tCrabe0+1)}); return; }
+      let vole=0; for(let j=1;j<3;j++){ const t0=tG(j-1); if(T<t0) continue; vole++; const u=entreE(T,t0,t0+.55), x=mel(MG[0]+8,XS[j],u), y=mel(MG[1]+92,YS[0],u)-Math.sin(PI*u)*260;
+        galetCS(c,x,y,{s:mel(.42,SI,u),ombre:u>=1,l:lumGF(T,tGal0,tGal0+1)}); }
+      seauCS(c,...MG,lumGF(T,tPose-.1,tGal0+.8),3-vole);
+      /* le doigt de Ti Margo : il vient de la gauche et suit le tracé de l'étoile */
+      const tr=entreE(T,tDess,tEt0+.35), en=1-passe(T,tDess-.8,tDess-.1), so=passe(T,tEt0+.45,tEt0+1.1);
+      if(T>tDess-.8&&so<1){ const ep=k=>{ const a=-PI/2+(k%10)*PI/5, rr=k%2?ETR*.44:ETR; return [XS[0]+SI*Math.cos(a)*rr,YS[0]+SI*(Math.sin(a)*rr+ETR*.06)]; };
+        const v=Math.min(tr,.9999)*10, k=Math.floor(v), [ax,ay]=ep(k), [bx,by]=ep(k+1); doigtGF(c,mel(ax,bx,v-k)-520*(en+so),mel(ay,by,v-k),1.1,PI,{qui:'margo'}); } if(T>tOh-.2) crabeCS(c,cr.x,cr.y,{s:CRS,pas:cr.pas,leve:1,T,l:lumGF(T,tCrabe0,tCrabe0+1)}); return; }
     const enR=T>=r, rev=T>=tLeve;
     sillonCS(c,SILLON);
     if(enR){ for(let i=0;i<3;i++) cadreCS(c,i,(i===0?lumGF(T,tDeuxG-.1,1e9,.4):i===2?lumGF(T,tRec,1e9,.4):lumGF(T,tLa+.1,1e9,.4))*.9); }
     KS.forEach((row,i)=>row.forEach((k,j)=>{ const n=i*3+j; if(!k){ if(rev) galetCS(c,XS[j],YS[i],{s:SI,l:enR?lumGF(T,tLa,tLa+1.4):0}); return; }
       const l=!enR?(n<5?lumGF(T,W[n],W[n]+.9):0):i===0?lumGF(T,[tUneE,tDeuxG,tDeuxG][j],[tUneE,tDeuxG,tDeuxG][j]+1):n===6?lumGF(T,tApR-.05,tApR+1.2):0; tresor(c,k,XS[j],YS[i],{s:SI,l}); }));
-    if(T<f&&T<finR+.3){ XC.forEach((x,i)=>{ const o=!enR?{l:lumGF(T,noms[i],noms[i]+1.1)}:i===0?{pale:lumGF(T,tEtR-.1,tEtR+1.1)}:i===1?{pale:lumGF(T,tCoqR-.1,tCoqR+1.1)}:{l:lumGF(T,K.Qs[0][3],K.Qs[0][3]+1.3)};
-      const sx=enR?(i===0?secoue(T,tEtR):i===1?secoue(T,tCoqR):0):0, al=enR?1-passe(T,finR-.1,finR+.3):1; c.save(); c.globalAlpha=al; tresor(c,CHX[i],x+sx,YC,o); c.restore(); }); }
+    if(T<f&&T<finR+.3){ const tl=K.Qs[0][2], ap=enR?1-passe(T,finR-.1,finR+.3):passe(T,tl[0]-.3,tl[0]);
+      if(ap>0){ c.save(); c.globalAlpha=ap; c.fillStyle='rgba(120,160,190,.28)'; c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=5; c.setLineDash([16,12]); c.beginPath(); c.roundRect(40,YC-84,1000,168,40); c.fill(); c.stroke(); c.restore(); }
+      XC.forEach((x,i)=>{ const o=!enR?{l:lumGF(T,noms[i],noms[i]+1.1)}:i===0?{pale:lumGF(T,tEtR-.1,tEtR+1.1)}:i===1?{pale:lumGF(T,tCoqR-.1,tCoqR+1.1)}:{l:lumGF(T,K.Qs[0][3],K.Qs[0][3]+1.3)};
+      const sx=enR?(i===0?secoue(T,tEtR):i===1?secoue(T,tCoqR):0):0, al=enR?1-passe(T,finR-.1,finR+.3):passe(T,tl[i]-.3,tl[i]); c.save(); c.globalAlpha=al; tresor(c,CHX[i],x+sx,YC,o); c.restore(); }); }
     crabeCS(c,cr.x,cr.y,{s:CRS,pas:cr.pas,leve:cr.leve,a:cr.a,T,l:T<r?lumGF(T,tCrQ-.1,tAss+1):0,salut:T>=f?passe(T,f+.2,f+.6):0});
     if(!enR) demandeCT(c,CR_Q[0],CR_Q[1]+8,36,zoom(T,tQu,.4));
     if(T<finR) K.pastilles(c,T,0,disques,DIRS); }
