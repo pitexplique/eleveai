@@ -23,7 +23,7 @@ FILMS['motif-meme-regle']=function(outils){
   const BQ=[460,24,800,SOLQ-70];                             /* le tableau de liège des questions : x, y, w, h */
   const YQ1=[120,338,563,788], HQ1=170;                      /* Q1 : le collier, puis les cartes A, B, C */
   const YQ2=[118,335,570,805], HQ2=170, ETQ=[420,655,890];   /* Q2 : la danse, puis les coussins A, B, C ; le dessus des étagères */
-  const K=kitGF(outils,DUR,{'00-accroche':1.2,'01-traduire':1.4,'02-meme':1.4,'03-question':10.4,'03b-reponse':1.6,'04-question':10.4,'04b-reponse':2.4,'05-appris':1.4});
+  const K=kitGF(outils,DUR,{'00-accroche':1.2,'01-traduire':1.4,'02-meme':1.4,'03-question':10.4,'03b-reponse':1.6,'04-question':10.4,'04b-reponse':3.2,'05-appris':1.4});
   const {clips,FIN,m,question}=K, [acc,s1,s2,q1,r1,q2,r2,ap,f]=K.t;
   const m0=m('00-accroche'), tIlo=m0('Ilona'), tIlo2=m0('Ilona',2), tChor=m0('chorégraphe'), tInv=m0('invente'), tDanses=m0('danses'), tRegd0=m0('regarde'), tCol0=m0('collier'), tAuj=m0("Aujourd'hui"), tDanse0=m0('danse',2), tCol0b=m0('collier',2);
   const m1=m('01-traduire'), P1=[m1('rouge'),m1('bleue'),m1('bleue',2),m1('rouge',2),m1('bleue',3),m1('bleue',4)], tPour1=m1('Pour'), tLaR=m1('rouge',3), tSaute1=m1('saute'), tLaB=m1('bleue',5), tTourne1=m1('tourne'), tAlors=m1('Alors'),
@@ -163,13 +163,13 @@ FILMS['motif-meme-regle']=function(outils){
       else { c.strokeStyle='#212529'; c.lineWidth=4.5; c.beginPath(); c.arc(0,hy(-370),14,.3,PI-.3); c.stroke(); } }
     c.restore(); }
   /* la danse d'Ilona : un saut ou un tour au rythme donné */
-  const sautIL=(T,t)=>{ const u=entreE(T,t-.28,t+.5); return u>0&&u<1?-150*Math.sin(PI*u):0; };
+  const sautIL=(T,t)=>{ const u=entreE(T,t-.28,t+.5); return u>0&&u<1?-90*Math.sin(PI*u):0; };
   const tourIL=(T,t)=>2*PI*douxE(entreE(T,t-.2,t+.65));
   const IX=520, IS=1.5;
-  function salle(c,T,{fin=false,danse=false}={}){ SALLE(c); const lc=Math.max(lumGF(T,tCol0-.1,tAuj-.3),lumGF(T,tCol0b-.1,tCol0b+1.2)); pendMR(c,180,720,118,62,KL,.6,lc);
+  function salle(c,T,{fin=false,danse=false}={}){ SALLE(c); const lc=Math.max(lumGF(T,tCol0-.1,tAuj-.3),lumGF(T,tCol0b-.1,tCol0b+1.2)); pendMR(c,180,720,96,40,KL,.6,lc);
     let o={x:IX,y:1010,s:IS,l:fin?0:lumGF(T,tIlo-.1,tChor+.9)};
     if(fin){ o={...o,salut:passe(T,f+.05,f+.4),ad:mel(.22,2.7,passe(T,f+.05,f+.4))}; }
-    else if(danse){ const t0=tFinQ+.5, ts=[t0,t0+.8,t0+2.5,t0+3.3], tt=[t0+1.6,t0+4.1]; let dy=0; for(const t of ts) dy+=sautIL(T,t); let tr=0; for(const t of tt) tr+=tourIL(T,t);
+    else if(danse){ const t0=tFinQ+.3, ts=[t0,t0+.8,t0+2.5,t0+3.3], tt=[t0+1.6,t0+4.1]; let dy=0; for(const t of ts) dy+=sautIL(T,t); let tr=0; for(const t of tt) tr+=tourIL(T,t);
       const v=Math.sin((T-t0)*6.1); o={...o,dy,tour:tr,ag:2.3+.4*v,ad:2.3-.4*v,jambe:dy<-20?.6:0}; }
     else { /* l'accroche : elle parle, invente une danse (un tour, bras en l'air), montre le collier */
       const inv=passe(T,tInv-.1,tInv+.3)*(1-passe(T,tDanses+1.2,tDanses+1.6)), mon=passe(T,tRegd0-.1,tRegd0+.4)*(1-passe(T,tCol0+1.4,tCol0+1.8)), fete=passe(T,tDanse0-.3,tDanse0+.1);
@@ -254,8 +254,8 @@ FILMS['motif-meme-regle']=function(outils){
     K.pastilles(c,T,1,disques2,DIRS); }
 
   /* ---------- 05 : trois tableaux, une idée chacun : des perles, des gestes, des jouets ---------- */
-  const P5=j=>[606,26+j*345,1284,338], X5=[813,968,1123,1373,1528,1683];
-  const FOND5=decorGF(c=>{ murSalle(c,SOL); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(586,8,1324,1064,18); c.fill(); c.stroke();
+  const P5=j=>[606,46+j*330,1264,318], X5=[803,958,1113,1363,1518,1673];
+  const FOND5=decorGF(c=>{ murSalle(c,SOL); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(586,30,1304,1020,18); c.fill(); c.stroke();
     for(let j=0;j<3;j++){ const [x,y,w,h]=P5(j); c.save(); c.shadowColor='rgba(50,25,5,.5)'; c.shadowBlur=18; c.fillStyle='#f4ede2'; c.beginPath(); c.roundRect(x,y,w,h,18); c.fill(); c.restore(); c.strokeStyle='#8a5a33'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); }
     /* la petite étagère des jouets */ const [x,y,w,h]=P5(2); c.fillStyle='#c8915a'; c.strokeStyle='#6b3f1a'; c.lineWidth=5; c.beginPath(); c.roundRect(x+40,y+h-62,w-80,18,4); c.fill(); c.stroke(); },true);
   /* un ballon rouge et blanc ; un cube en bois bleu ; (x, yb) = le point posé */
@@ -272,11 +272,11 @@ FILMS['motif-meme-regle']=function(outils){
     for(let j=0;j<3;j++){ const [x,y,w,h]=P5(j), yc=y+h/2, lv=Math.max(vifs[j],pulse(j)); if(lv>.02){ c.save(); c.strokeStyle='#ffd43b'; c.shadowColor='#ffb700'; c.shadowBlur=20; c.lineWidth=12*lv; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); c.restore(); }
       for(const g of [0,1]){ const a=X5[g*3], b=X5[g*3+2]; if(j===0) cadreMR(c,a-70,yc-74,b+70,yc+74,lr,36); else if(j===1) cadreMR(c,a-76,y+16,b+76,y+h-16,lr,30); else cadreMR(c,a-72,y+50,b+72,y+h-34,lr,30); }
       if(j===0){ filMR(c,X5[0]-110,X5[5]+110,yc,{pin:11}); KL.forEach((k,i)=>perleMR(c,k,X5[i],yc,{s:.92})); }
-      else if(j===1) KL.forEach((k,i)=>caseMR(c,k==='rouge'?'saute':'tourne',X5[i],yc,140,280,{s:.86}));
+      else if(j===1) KL.forEach((k,i)=>caseMR(c,k==='rouge'?'saute':'tourne',X5[i],yc,140,266,{s:.82}));
       else JOUETS.forEach((k,i)=>k==='ballon'?ballonMR(c,X5[i],y+h-62,62):cubeMR(c,X5[i],y+h-62,108)); } }
 
   /* ---------- Ti Margo ---------- */
-  const TMQ={x:240,sol:1045,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
+  const TMQ={x:222,sol:1045,ech:112,ry:.32}, TMS={x:1260,sol:1015,ech:185,ry:-.15}, CACHE={x:-1500,sol:1012,ech:182,ry:0}, APP={x:236,sol:1005,ech:158,ry:.12};
   const HOP0=.15, HOP1=1.55;
   const entree=T=>({...TMS,x:mel(1430,TMS.x,passe(T,HOP0,HOP1)),ry:mel(-1.0,TMS.ry,passe(T,HOP1-.1,HOP1+.4))});
   /* pendant un tour, au mur des questions, Ti Margo fait un petit pas vers la droite : de dos, sa queue ne touche jamais le bord gauche */
@@ -288,13 +288,14 @@ FILMS['motif-meme-regle']=function(outils){
     else if(T>=r2) reponse2(c,T); else if(T>=q2) question2(c,T); else if(T>=r1) reponse1(c,T); else if(T>=q1) question1(c,T); else if(T>=s2) meme(c,T); else if(T>=s1) traduire(c,T); else salle(c,T); }
   /* ses gestes en 3D, au mot dit : [instant, geste] ; chacun dure au plus 1 s, et laisse 0,3 s avant le suivant */
   const DANSE_R1=S3.map((t,i)=>[t,i<2?'saute':'tourne']), DANSE_Q2=G2.map((t,i)=>[t,DANSE2[i]]), DANSE_R2=[[tLeveR,'leve'],[B4[0],'baisse'],[B4[1],'baisse']];
-  const t0D=tFinQ+.5, DANSE_FIN=[[t0D,'saute'],[t0D+.8,'saute'],[t0D+1.6,'tourne'],[t0D+2.5,'saute'],[t0D+3.3,'saute'],[t0D+4.1,'tourne']];
-  function actif(T,L){ for(let i=L.length-1;i>=0;i--){ const [t,k]=L[i], n=L[i+1]?L[i+1][0]:1e9; if(T>=t-.3&&T<Math.min(n-.32,t+1.05)) return [k,t]; } return null; }
+  const t0D=tFinQ+.3, DANSE_FIN=[[t0D,'saute'],[t0D+.8,'saute'],[t0D+1.6,'tourne'],[t0D+2.5,'saute'],[t0D+3.3,'saute'],[t0D+4.1,'tourne']];
+  function actif(T,L){ for(let i=L.length-1;i>=0;i--){ const [t,k]=L[i], n=L[i+1]?L[i+1][0]:1e9; if(T>=t-.3&&T<Math.min(n-.3,t+1.05)) return [k,t]; } return null; }
   function poseTM(P,T,k,t){ if(k==='saute'){ const u=entreE(T,t-.3,t+.55), air=Math.sin(PI*Math.max(0,Math.min(1,(u-.18)/.7))), acc=u<.18?Math.sin(PI*u/.18):u>.88?Math.sin(PI*(1-u)/.12)*.6:0;
         P.sautY=air*.72; P.hanche-=acc*.2; P.ecrase=air>0?-.05*air:acc*.06; P.md.set(.96,2.3+air*.9,.3); P.mg.set(-.96,2.3+air*.9,.3); P.gesteD='ouverte'; P.jaw=.3+air*.4; P.pg.y=air*.14; P.pd.y=air*.14; P.qEnroule=1-air*.4; }
     else if(k==='tourne'){ scene.ry+=2*PI*douxE(entreE(T,t-.22,t+.6)); const b=T<tFinQ?.72:1; P.md.set(1.25*b,2.05+(1-b)*.8,.2); P.mg.set(-1.25*b,2.05+(1-b)*.8,.2); P.cd.set(.9*b,1.95,.1); P.cg.set(-.9*b,1.95,.1); P.gesteD='ouverte'; P.jaw=.55; }
     else if(k==='leve'){ P.md.set(.55,3.62,.12); P.mg.set(-.55,3.62,.12); P.cd.set(.78,2.6,.06); P.cg.set(-.78,2.6,.06); P.gesteD='ouverte'; P.jaw=.62; P.tetX=-.08; }
-    else { P.hanche-=.54; P.tx=.3; P.ecrase=.05; P.md.set(.6,1.12,.55); P.mg.set(-.6,1.12,.55); P.cd.set(.82,1.4,.3); P.cg.set(-.82,1.4,.3); P.gesteD='poing'; P.jaw=.4; P.tetX=-.05; } }
+    else { /* se baisser : il descend au mot, puis se relève (deux « baisse » = deux vraies baisses) */ const e=Math.sin(PI*entreE(T,t-.3,t+.55));
+      P.hanche-=.54*e; P.tx=.3*e; P.ecrase=.05*e; P.md.set(.6,mel(1.5,1.12,e),mel(.3,.55,e)); P.mg.set(-.6,mel(1.5,1.12,e),mel(.3,.55,e)); P.cd.set(.82,mel(1.65,1.4,e),.3); P.cg.set(-.82,mel(1.65,1.4,e),.3); P.gesteD='poing'; P.jaw=.4; P.tetX=-.05*e; } }
 
   /* ---------- la carte : les mêmes dessins, peints une fois (deux rangées : le motif, puis le motif encore) ---------- */
   const CW=400, CHh=222, css=document.createElement('style');
