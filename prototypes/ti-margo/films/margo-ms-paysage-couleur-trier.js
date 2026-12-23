@@ -1,6 +1,6 @@
 /* MOYENNE SECTION 43 « Les trois paniers » (ms_couleur_trier), plein écran, 23/12/2026. Script : manim/SCRIPTS-ti-margo-maternelle-complements.md §43.
    Pour trier par couleur, je regarde la couleur, pas l'objet. Ti Margo seul dans sa chambre en désordre : cinq jouets par terre
-   (camion rouge, balle rouge, bateau bleu, chapeau rouge, canard jaune), trois grands paniers posés devant : à gauche le BLEU, au milieu le JAUNE, à droite le ROUGE.
+   (de gauche à droite : bateau bleu, chapeau rouge, canard jaune, balle rouge, camion rouge ; aucun saut ne passe sur un jouet resté par terre), trois grands paniers posés devant : à gauche le BLEU, au milieu le JAUNE, à droite le ROUGE.
    01 : le camion, le bateau, le canard sautent chacun dans le panier de leur couleur. 02 : la balle et le chapeau rejoignent le camion : tous rouges.
    Question : Ti Margo tient une balle bleue ; piège : la balle rouge du panier rouge → le panier bleu, à gauche. 12 s de silence. Fin « C'est fini. À bientôt ! ». */
 FILMS['couleur-trier']=function(){
@@ -58,11 +58,11 @@ FILMS['couleur-trier']=function(){
     c.fillStyle=bo; c.strokeStyle=tr; c.lineWidth=6; c.beginPath(); c.roundRect(x-203,RIM-14,406,30,15); c.fill(); c.stroke(); }
 
   /* ---------- où est chaque jouet : par terre (désordre), en vol, dans son panier ---------- */
-  const J=[{n:'camion',p:'rouge',sol:[760,585],dx:-102,t:[tRouge1b-1.05,tRouge1b+.05]},
-    {n:'balle',p:'rouge',sol:[1010,550],dx:2,dy:-42,t:[tBal2-.35,tBal2+.6]},
-    {n:'bateau',p:'bleu',sol:[1270,597],dx:-78,t:[tBleu1b-1.05,tBleu1b+.05]},
-    {n:'chapeau',p:'rouge',sol:[1530,550],dx:108,t:[tChap2-.3,tChap2+.65]},
-    {n:'canard',p:'jaune',sol:[1770,590],dx:0,t:[tJaune1b-1.05,tJaune1b+.05]}];
+  const J=[{n:'camion',p:'rouge',sol:[1760,585],dx:-102,t:[tRouge1b-1.05,tRouge1b+.05]},
+    {n:'balle',p:'rouge',sol:[1500,550],dx:2,dy:-42,t:[tBal2-.35,tBal2+.6]},
+    {n:'bateau',p:'bleu',sol:[720,597],dx:-78,t:[tBleu1b-1.05,tBleu1b+.05]},
+    {n:'chapeau',p:'rouge',sol:[990,550],dx:108,t:[tChap2-.3,tChap2+.65]},
+    {n:'canard',p:'jaune',sol:[1245,590],dx:0,t:[tJaune1b-1.05,tJaune1b+.05]}];
   function etat(o,T){ const u=entreE(T,...o.t), [x0,y0]=o.sol, x1=PX[o.p]+o.dx;
     if(u<=0){ const w=luMS(T,tDes-.25,tDes+.9)*Math.sin((T-tDes)*11+o.sol[0])*.07; return {x:x0,y:y0,s:1,a:w,ou:'sol'}; }
     const y1=FOND_P+(o.dy||0);
