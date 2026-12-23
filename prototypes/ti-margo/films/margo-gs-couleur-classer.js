@@ -82,8 +82,8 @@ FILMS['couleur-classer']=function(outils){
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   /* les trésors dans le rond, sur deux rangs ; la place libre en bas à droite, à la hauteur du crabe rose, qui attend dehors, à droite du rond */
   const ST=.85, SC=.75, TRESORS=[[etoileTP,230,557,120,112],[coquillageTP,470,562,120,104],[fleurTP,330,725,108,108]];
-  const CH=[[crabeTP,'vert',125,915,SC],[coquillageTP,'blanc',335,922,ST],[crabeTP,'rose',950,690,SC]], DANS=[595,690];   /* posé dans le rond : ses pattes droites à 100 px de la corde */
-  const ANCRES=[{type:'disque',x:125,y:915,t:130},{type:'disque',x:335,y:922,t:130},{type:'disque',x:950,y:690,t:150}];
+  const CH=[[crabeTP,'vert',125,915,SC],[coquillageTP,'blanc',335,922,ST],[crabeTP,'rose',950,712,SC]], DANS=[620,712];   /* posé dans le rond : 70 px de la corde à droite, 40 px en bas, ses pinces loin du coquillage */
+  const ANCRES=[{type:'disque',x:125,y:915,t:130},{type:'disque',x:335,y:922,t:130},{type:'disque',x:950,y:712,t:150}];
   /* le crabe rose marche DE CÔTÉ (corps horizontal, il ne tourne pas), tout droit vers la gauche ; la porte du rond s'efface devant lui puis se retrace */
   const MARCHE=[tCrabe-.25,tEux+.4];
   function crabeRose(T){ const [t0,t1]=MARCHE, u=passe(T,t0+.25,t1-.25); return {x:mel(CH[2][2],DANS[0],u),y:DANS[1],a:0,pas:T>=t0&&T<t1?(T-t0)*1.4:0}; }
