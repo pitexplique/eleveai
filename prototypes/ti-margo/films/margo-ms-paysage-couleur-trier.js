@@ -51,7 +51,7 @@ FILMS['couleur-trier']=function(){
   /* ---------- les paniers : le fond (derrière les jouets), le devant ---------- */
   const devantP=x=>cc=>{ cc.moveTo(x-195,RIM); cc.lineTo(x+195,RIM); cc.lineTo(x+167,RIM+158); cc.quadraticCurveTo(x,RIM+176,x-167,RIM+158); cc.closePath(); };
   function panierFond(c,coul,pale=0){ const x=PX[coul]; if(pale>0) lueurMS(c,x,RIM-30,290,220,pale); c.fillStyle=COUL[coul][2]; c.beginPath(); c.ellipse(x,RIM,190,30,0,0,7); c.fill(); }
-  function panierDevant(c,coul,l=0){ const x=PX[coul], [co,tr,,bo]=COUL[coul]; haloMS(c,devantP(x),l,{ep:28});
+  function panierDevant(c,coul,l=0){ const x=PX[coul], [co,tr,,bo]=COUL[coul]; if(l>0){ c.save(); c.beginPath(); c.rect(x-300,RIM-16,600,400); c.clip(); haloMS(c,devantP(x),l,{ep:28}); c.restore(); }   /* le halo reste sous le bord : il ne teinte pas les jouets du panier */
     c.fillStyle=co; c.strokeStyle=tr; c.lineWidth=7; c.beginPath(); devantP(x)(c); c.fill(); c.stroke();
     c.save(); c.beginPath(); devantP(x)(c); c.clip(); c.strokeStyle='rgba(0,0,0,.18)'; c.lineWidth=5; for(let y=RIM+40;y<RIM+180;y+=36){ c.beginPath(); c.moveTo(x-230,y); c.lineTo(x+230,y); c.stroke(); }
     for(let k=-6;k<=6;k++){ c.beginPath(); c.moveTo(x+k*32,RIM); c.lineTo(x+k*27,RIM+180); c.stroke(); } c.restore();
