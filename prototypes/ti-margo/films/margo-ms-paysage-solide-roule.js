@@ -210,7 +210,13 @@ FILMS['solide-roule']=function(){
 
   miniMS(q+9.5,'Qu\'est-ce qui <span style="color:#e8590c">roule</span> ?',{x:700,w:1000,y:14,fs:92,bas:16,px:700,pw:1060});
   const f=K.film({ cuts:[q,j],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.taille=.88; scene.x=X_MS(225); scene.y=H_MS(LEVE); scene.ySol=scene.y; scene.ry=.18; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T);
+      /* gestes LOCAUX (aucun geste commun) : la main reste à plus de 40 px de la tête (coucou, montrer, pouce, regarder, main ouverte) */
+      g.montre=()=>{ P.gesteD='index'; P.md.set(1.36,2.6+Math.sin(T*3)*.04,.42); P.cd.set(1.02,1.88,.1); P.tetX=-.1; P.regX=-.2; P.regY=.25; };
+      g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.38,2.28+Math.sin(T*4)*.05,.45); P.cd.set(1.0,1.7,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; };
+      g.salut=(t,d=1.4)=>{ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.38,2.12+.58*e,.3); P.cd.set(1.04,1.84,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
+      g.regarde=()=>{ P.gesteD='ouverte'; P.md.set(1.3,2.0,.4); P.cd.set(.98,1.6,.14); P.tetY=.34; P.regY=.32; };
+      g.ouvre=()=>{ P.gesteD='ouverte'; P.md.set(1.22,2.06+Math.sin(T*3)*.05,.45); P.cd.set(.92,1.62,.18); P.tetY=.08+Math.sin(T*1.7)*.07; }; camMS(cam); mainD.g.scale.setScalar(1); scene.taille=.88; scene.x=X_MS(225); scene.y=H_MS(LEVE); scene.ySol=scene.y; scene.ry=.18; dessiner(T);
       const tient=(o,fin)=>T>=o.vient+.2&&T<fin;
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<ess-1.4) T<tPente-.3?g.ouvre():T<tCourse-.3?g.montre():T<tObj+.8?g.fier():g.regarde();
