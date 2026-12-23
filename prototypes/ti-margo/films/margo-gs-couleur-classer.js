@@ -122,5 +122,5 @@ FILMS['couleur-classer']=function(outils){
   const joue0=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste:(P,T,g)=>{ if(window.MINI||T<q) return false; if(T>=r){ /* pouce LOCAL de la réponse, bras écarté, loin de la joue */ P.gesteD='pouce'; P.md.set(1.25,2.1+Math.sin(T*4)*.04,.3); P.cd.set(.95,1.7,.1); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; return true; } g.reflechit(); P.md.set(.38,1.78,.82); P.cd.set(.82,1.42,.36); return true; }});
   return { clips,FIN,titre:'Les trésors de la plage',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
     /* geste LOCAL pendant la question : « je réfléchis », le poing posé sur la poitrine, loin de la bouche ouverte (le geste commun le posait contre la mâchoire) */
-    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); } };
+    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI){ P.gesteD='pouce'; P.md.set(1.3,2.2,.45); P.cd.set(.95,1.68,.14); return; }   /* miniature : pouce LOCAL, bras écarté */ if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); } };
 };
