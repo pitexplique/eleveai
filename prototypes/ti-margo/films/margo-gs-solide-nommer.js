@@ -180,6 +180,12 @@ FILMS['solide-nommer']=function(outils){
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-170); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
   miniShortGS(outils,q-.3,`Quelle forme${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
+  /* gestes LOCAUX de Ti Margo (les gestes communs approchent la main du visage) : la main toujours à plus de 40 px de la tête
+     salut : bras plus écarté, main moins haute ; je réfléchis : le poing posé sur le ventre, loin du collier et de la bouche ; fier : pouce levé, bras écarté */
+  const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
+  const reflechitL=(P,T)=>{ P.md.set(.38,1.78,.82); P.cd.set(.82,1.42,.36); P.mg.set(-.42,1.52,.36); P.cg.set(-.64,1.78,.06); P.gesteD='poing'; P.tetZ=.12; P.tetX=-.12; P.regX=-.28; P.regY=.35; P.qSway=Math.sin(T*3)*.3; };
+  const fierL=(P,T)=>{ P.gesteD='pouce'; P.md.set(1.3,2.35+Math.sin(T*4)*.05,.45); P.cd.set(.95,1.75,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; };
+  const joue0=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein});
   return { clips,FIN,titre:"La bûche de l'écureuil",ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
-    jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein}) };
+    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); else if(T>=q&&T<r) reflechitL(P,T); else if(T>=r) fierL(P,T); } };
 };
