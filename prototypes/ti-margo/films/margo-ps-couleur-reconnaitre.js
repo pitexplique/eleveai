@@ -12,8 +12,8 @@ FILMS['couleur-reconnaitre']=function(outils){
   const DUR={'00-accroche':9.955,'01-question':10.169,'01b-reponse':11.209,'02-fin':3.484};
   /* constantes lues par le décor : AVANT kitPSv */
   const BR=800, SP=1.2;                                   /* le dessus de la branche ; la taille du perroquet */
-  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[935,1300,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle), à droite dans l'herbe */
-  const XM=250;                                           /* Ti Margo, en bas à gauche */
+  const PERCHE=[565,BR+2], PJ=[290,BR-24,-.04], PB=[915,1300,-.12], LPL=260;   /* le perroquet perché ; plume jaune (à gauche sur la branche) ; plume bleue (x, y, angle), à droite dans l'herbe */
+  const XM=240;                                           /* Ti Margo, en bas à gauche */
   const K=kitPSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tRegarde=m0('regarde'), tPerroquet=m0('perroquet'), tPlumes=m0('plumes'), tCouleurs=m0('couleurs'), tC=[m0('rouge'),m0('bleu'),m0('jaune')];
   const mq=m('01-question'), tToi=mq('toi'), tCherche=mq('cherche'), tBleueQ=mq('bleue',1), tOu=mq('ou'), tMontre=mq('montre');
