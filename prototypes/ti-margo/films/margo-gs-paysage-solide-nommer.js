@@ -127,7 +127,7 @@ FILMS['solide-nommer']=function(outils){
       const E=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort((p,q)=>coudeBas?q[1]-p[1]:g*q[0]-g*p[0])[0]; hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
       c.lineCap='round'; for(const [k,w] of [['#868e96',32],['#ffffff',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.3)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras){ brasSN(-1,mg); const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],92+v,coucou),mel(md[1],-436,coucou)]:md); }
+    if(bras){ brasSN(-1,mg); const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],92+v,coucou)+80*Math.sin(PI*Math.min(1,coucou)),mel(md[1],-436,coucou)]:md); }
     if(corps){ /* la tête : cheveux châtains en carré, la toque blanche plissée */
       c.save(); c.translate(0,h); forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4));
       forme(c,CHEV,'#3d2210',3,d=>{ d.moveTo(-46,-372); d.quadraticCurveTo(-58,-330,-50,-298); d.quadraticCurveTo(-36,-292,-30,-310); d.lineTo(30,-310); d.quadraticCurveTo(36,-292,50,-298); d.quadraticCurveTo(58,-330,46,-372); d.closePath(); });
