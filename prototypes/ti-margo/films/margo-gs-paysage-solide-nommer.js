@@ -203,7 +203,7 @@ FILMS['solide-nommer']=function(outils){
     if(T<tRet){ const i=Math.floor((T-t0)/DP), u=(T-t0)/DP-i, x=mel(place(i-1),place(i),passe(u,0,.3)), nom=C2[i], {w,h}=OBJ[nom];
       if(u<.3) return {x,posés:i};
       if(u>.88) return {x,posés:i+1};
-      const haut=Math.max(YC-22,620+h*ZQ);  /* le haut de l'objet levé reste bien sous son menton */
+      const haut=Math.max(YC-22,645+h*ZQ);  /* le haut de l'objet levé reste bien sous son menton */
       const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,haut,passe(u,.3,.62))]:[XQ[i],mel(haut,YC+8,passe(u,.62,.88))];
       return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+10,P[1]-12],[P[0]+w*ZQ/2-10,P[1]-12]]}}; }
     return {x:mel(place(2),CHQ.x,passe(T,tRet,tRet+.9)),posés:3}; }
@@ -258,7 +258,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE1.join('')+CARTE2.join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,finR:R1F,choix:CARTE1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:R2F,choix:CARTE2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les quatre objets sur le plan de travail, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-351); MUR(c); TABLE(c);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-358); MUR(c); TABLE(c);
     OB1.forEach(([n,x])=>poser(c,n,x,YC+8,Z1)); c.restore(); demandeCT(c,500,74,60,1); }   /* le « ? » loin du couvercle de la boîte de conserve */
   miniPaysageGS(outils,s1+.5,`Quelle forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras plus écarté, main moins haute, paume à plus de 40 px de la tête */
