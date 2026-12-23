@@ -158,7 +158,7 @@ FILMS['bande-20']=function(outils){
   function lire(c,T){ MUR(c); solB(c,R10.yb);
     const tous=Math.max(lumGF(T,tRang1-.1,tRang1+1),lumGF(T,tPla1-.1,tPla1+1.1));
     const K1=[[s1+.15,R10.xs[9]],[s1+1.55,R10.xs[0]],...t1.slice(1).flatMap((t,i)=>[[t-.36,R10.xs[i]],[t-.06,R10.xs[i+1]]])], [xc]=piste(T,K1), cib=[xc,yDos10];
-    const o={...L10,T,lampe:{cote:-1,a:PI,on:lumGF(T,s1,1e9,.4)},hg:[L10.x-112,L10.y-372]}, L0=lentilleL(o); o.lampe.a=angle(L0,cib);
+    const o={...L10,T,lampe:{cote:-1,a:PI,on:lumGF(T,s1,1e9,.4)},hg:[L10.x-97,L10.y-372]}, L0=lentilleL(o); o.lampe.a=angle(L0,cib);
     rangeeB(c,R10,T,{faisceau:d=>faisceauB(d,lentilleL(o),cib,o.lampe.on,100),plaque:i=>({n:T>=t1[i]?11+i:null,dz:zoom(T,t1[i],.3),l:Math.max(tous,lumGF(T,t1[i]-.08,t1[i]+.75))})});
     /* « le suivant vient juste après » : une petite flèche d'or saute de plaque en plaque */
     for(let i=0;i<9;i++){ const t=mel(tSui1,tApr1+.25,i/8); arcB(c,R10.xs[i],R10.xs[i+1],G10[0].py-G10[0].ph/2-8,lumGF(T,t,1e9,.25)); }
@@ -193,21 +193,21 @@ FILMS['bande-20']=function(outils){
   const SOL16=[505,990];
   function plaqueSolB(c,x,y,pw,ph,l=0){ c.save(); c.translate(x,y); forme(c,'rgba(0,0,0,.3)',null,0,ell(4,8,pw*.55,ph*.2)); c.scale(1.12,.46); plaqueB(c,0,0,pw,ph,{dos:true,l}); c.restore(); }
   /* Lola : sa place dans la réponse (marche, s'accroupit, ramasse, se relève, retourne la plaque au mot « seize », la recolle, repart) */
-  const LQ={x:1120,y:1054,s:1}, XR=365;   /* 365 : la tête de Lola reste à 40 px au moins de la plaque recollée */
+  const LQ={x:1120,y:1054,s:.95}, XR=365;   /* 365 : la tête de Lola reste à 40 px au moins de la plaque recollée */
   const tW0=r1+.15, tW1=tQuiR-.4, tK1=tQuiR-.05, tPrise=tQuiR+.05, tDebout=tSeiR-.18, tF0=tSeiR-.14, tF1=tSeiR+.14, tColle=tSeiR+.62, tLache=tColle+.4, tW2=tDsR+.45, tW3=tW2+1.2;
   function lolaQ1(T,enR){ const base={...LQ,T,lampe:{cote:-1,a:0,on:.8}}; let o, plaque=null;
     if(!enR||T<tW0||T>=tW3){ const x=enR&&T>=tW3?LQ.x:LQ.x; o={...base,x}; }
     else if(T<tW1||T>=tW2){ const x=T<tW1?mel(LQ.x,XR,douxE((T-tW0)/(tW1-tW0))):mel(XR,LQ.x,douxE((T-tW2)/(tW3-tW2))); o={...base,x,pas:(T-tW0)*9.5}; }
     else { const k=T<tPrise?passe(T,tW1,tK1):1-passe(T,tPrise+.05,tDebout), Pm=corpsL({...base,x:XR,k}).P;
       /* la main droite (à droite de l'écran) : descend vers la plaque, la tient, la monte, la recolle, revient */
-      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], uc=cl01((T-tPrise)/(tDebout-tPrise)), cote=[mel(sol[0],XR+170,douxE(uc)),mel(sol[1],812,uc)];
+      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], uc=cl01((T-tPrise)/(tDebout-tPrise)), cote=[mel(sol[0],XR+180,douxE(uc)),mel(sol[1],812,uc)];
       const G=GQ[IV], colle=[G.px-10,G.py+G.ph/2+12];
       /* la plaque monte À DROITE de sa tête (bord à 40 px au moins du visage et du calot), puis glisse sur son support, au-dessus du calot */
-      const monte=[[tF1,XR+172,812-G.ph/2-12],[mel(tF1,tColle,.6),535,600],[tColle,G.px,G.py]], pc=piste(T,monte);
+      const monte=[[tF1,XR+182,812-G.ph/2-12],[mel(tF1,tColle,.6),535,600],[tColle,G.px,G.py]], pc=piste(T,monte);
       let hd;
       if(T<tPrise) hd=[mel(repos[0],sol[0],passe(T,tW1+.05,tK1)),mel(repos[1],sol[1],passe(T,tW1+.05,tK1))];
       else if(T<tDebout) hd=cote;
-      else if(T<tF1) hd=[XR+170,812];
+      else if(T<tF1) hd=[XR+180,812];
       else if(T<tColle) hd=[pc[0]-10,pc[1]+G.ph/2+12];
       else if(T<tLache) hd=colle;
       else { const u=passe(T,tLache,tLache+.4); hd=[mel(colle[0],repos[0],u),mel(colle[1],repos[1],u)]; }
