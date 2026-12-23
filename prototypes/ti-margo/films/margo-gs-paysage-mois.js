@@ -247,7 +247,7 @@ FILMS['mois']=function(outils){
     K.pastilles(c,T,0,PP1,OP1); }
 
   /* ---------- Q2 : la cabane du garde ; Ti Margo en pyjama devant la porte ouverte ; la petite roue sur janvier ; trois patères ---------- */
-  const PORTE=[110,330,290,640], ROUE2=[590,180,120,62], PAT=[560,850,1150], RAIL2=470, KO=1.1;
+  const PORTE=[110,330,290,640], ROUE2=[590,198,112,58], PAT=[560,850,1150], RAIL2=470, KO=1.1;
   function chapeauSM(c,x,y,k=1){ c.save(); c.translate(x,y); c.scale(k,k); c.lineJoin='round';
     forme(c,'#f3d36b','#a5791d',5,ell(0,0,116,28)); forme(c,'#f3d36b','#a5791d',5,d=>{ d.moveTo(-62,-4); d.quadraticCurveTo(-64,-86,0,-88); d.quadraticCurveTo(64,-86,62,-4); d.closePath(); });
     c.strokeStyle='rgba(165,121,29,.45)'; c.lineWidth=3; for(const v of [-60,-40]){ c.beginPath(); c.moveTo(-58,v+14); c.quadraticCurveTo(0,v,58,v+14); c.stroke(); }
@@ -278,8 +278,7 @@ FILMS['mois']=function(outils){
     /* la porte ouverte : dehors, la neige ; le battant contre le mur */
     const [x,y,w,h]=PORTE; forme(c,'#5c3317','#2b1708',6,boite(x-24,y-24,w+48,h+28,6));
     c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); g=c.createLinearGradient(0,y,0,y+h); g.addColorStop(0,'#a9bdd1'); g.addColorStop(.62,'#e3ebf3'); g.addColorStop(.62,'#f8f9fa'); g.addColorStop(1,'#dde7f1'); c.fillStyle=g; c.fillRect(x,y,w,h);
-    sapinSM(c,x+60,y+h*.66,190,true); sapinSM(c,x+w-70,y+h*.64,240,true); c.strokeStyle='#5c3a1e'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x+w*.5,y+h*.64); c.lineTo(x+w*.5,y+h*.38); c.moveTo(x+w*.5,y+h*.48); c.lineTo(x+w*.36,y+h*.36); c.moveTo(x+w*.5,y+h*.44); c.lineTo(x+w*.66,y+h*.33); c.stroke();
-    c.fillStyle='#ffffff'; for(const [a,b] of [[.36,.355],[.66,.325],[.5,.375]]){ c.beginPath(); c.ellipse(x+w*a,y+h*b,14,6,0,0,7); c.fill(); }
+    sapinSM(c,x+60,y+h*.66,190,true); sapinSM(c,x+w-70,y+h*.64,240,true);
     c.restore(); forme(c,null,'#2b1708',6,boite(x,y,w,h,2));
     forme(c,'#8a5530','#4d2c12',5,d=>{ d.moveTo(x,y); d.lineTo(x-80,y+40); d.lineTo(x-80,y+h+10); d.lineTo(x,y+h); d.closePath(); }); forme(c,'#ffd43b','#a86f00',3,ell(x-62,y+h*.52,8));
     forme(c,'#f8f9fa','#a5c8e4',3,d=>{ d.moveTo(x,y+h); d.quadraticCurveTo(x+w*.5,y+h-40,x+w,y+h); d.closePath(); });
@@ -294,15 +293,17 @@ FILMS['mois']=function(outils){
     const L=[0,1,2].map(i=>lum(T,cq2[i],1.05)); PAT.forEach((px,i)=>{ if(L[i]>.01) halo(c,L[i],()=>forme(c,'rgba(255,212,59,.7)',null,0,ell(...LUE2[i]))); OBJ[i](c,px,RAIL2+24,KO); });
     K.pastilles(c,T,1,PP2,OP2); }
   /* R2 : Ti Margo marche jusqu'au manteau, le prend (il quitte la patère), l'enfile ; puis il revient à la porte */
-  const XP=255, XM=680, tW0=tFroidS-1.3, tW1=tFroidS-.2, tG=tMets-.25, tC=tMant-.1, tEnf0=tC, tEnf1=tC+.5, tB0=tEnf1+.35, tB1=tChapS-.15;
+  /* une toile au-dessus de Ti Margo (sous la carte) : le manteau qu'il tient passe devant lui */
+  const DEV=(()=>{ const cv=document.createElement('canvas'); cv.width=1920; cv.height=1080; cv.style.cssText='position:fixed;left:0;top:0;z-index:3;pointer-events:none;'; document.body.append(cv); return cv.getContext('2d'); })();
+  const XP=255, XM=540, tW0=tFroidS-1.3, tW1=tFroidS-.2, tG=tMets-.25, tC=tMant-.1, tEnf0=tC, tEnf1=tC+.5, tB0=tEnf1+.35, tB1=tChapS-.15;
   /* la main droite de Ti Margo (pixels) : elle va saisir le manteau sur le côté (G0), puis le ramène contre son corps (G1) ; le manteau suit la main */
-  const PRISE=[-60*KO,190*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM+90,790], REPOS=[XM+70,830];
+  const PRISE=[-120*KO,150*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM+130,720], REPOS=[XM+70,830];
   function mainR2(T){ if(T<tG){ const u=passe(T,tW1,tG); return [mel(REPOS[0],G0[0],u),mel(REPOS[1],G0[1],u)]; } const u=passe(T,tG,tC); return [mel(G0[0],G1[0],u),mel(G0[1],G1[1],u)]; }
   function reponse2(c,T){ CAB(c); flocDehors(c,T); roue2(c,T,true);
     const L=[lumGF(T,tChapS-.1,finR2,.3),0,lumGF(T,tSandS-.1,finR2,.3)], va=1-passe(T,tC-.05,tC+.3);
     PAT.forEach((px,i)=>{ if(L[i]>.01) halo(c,L[i],()=>forme(c,'rgba(255,212,59,.7)',null,0,ell(...LUE2[i]))); if(i!==1) OBJ[i](c,px,RAIL2+24,KO); });
     /* le manteau : à sa patère, puis dans la main de Ti Margo, qui l'enfile */
-    if(va>.01){ const [hx,hy]=T<tG?G0:mainR2(T); c.save(); c.globalAlpha=va; manteauSM(c,hx-PRISE[0],hy-PRISE[1],KO); /* le manteau suit la main qui le tient */ c.restore(); }
+    if(va>.01){ /* le manteau suit la main qui le tient, devant Ti Margo */ const tenu=T>=tG, cc=tenu?DEV:c, [hx,hy]=tenu?mainR2(T):G0; cc.save(); cc.globalAlpha=va; manteauSM(cc,hx-PRISE[0],hy-PRISE[1],KO); cc.restore(); }
     K.pastilles(c,T,1,PP2,OP2); }
   /* après R2 : dehors, dans la neige ; Florian regarde avec ses jumelles */
   const AXD=1000, FLD={x:1560,y:SOL,s:1.0};
@@ -353,14 +354,14 @@ FILMS['mois']=function(outils){
     if(T>=r1){ if(T<tS0) return TM.cache; const u=passe(T,tS0,tLand); return {x:TAS[0]+6,sol:mel(1480,TAS[1]-10,u),ech:100,ry:-.1}; }
     if(T>=q1) return TM.cache; if(T>=s2) return TM.s2; if(T>=s1) return TM.s1;
     return TM.acc; };
-  function dessiner(T){ const c=K.fond;
+  function dessiner(T){ const c=K.fond; DEV.clearRect(0,0,1920,1080);
     if(T>=f) finSM(c,T); else if(T>=ap) appris(c,T); else if(T>=finR2) dehors(c,T); else if(T>=r2) reponse2(c,T); else if(T>=q2) question2(c,T); else if(T>=r1) reponse1(c,T); else if(T>=q1) question1(c,T); else if(T>=s2) mois02(c,T); else if(T>=s1) saisons01(c,T); else accroche(c,T); }
   const pasMarche=(P,T)=>{ const j=P.jaw; marcher(T,P); P.jaw=j; };
   function geste(P,T,g){
         if(T>=s1&&T<s2&&T>=tFroid1-.2&&T<tFroid1+1.1){ g.oups(); P.tetZ=Math.sin(T*30)*.05; return true; }
     if(T>=r1&&T<q2&&T>=tS0){ if(T<tLand){ P.sautY=0; g.oups(); return true; } const v=entreE(T,tLand,tLand+.5); P.sautY=.35*Math.sin(PI*v); g.fier(); return true; }
     if(T>=r2&&T<finR2){ if((T>tW0&&T<tW1)||(T>tB0&&T<tB1)){ pasMarche(P,T); return true; }
-      if(T>=tW1&&T<tEnf1){ const p=plein(T); mainVersGF(P,...mainR2(T),p,'poing'); return true; }
+      if(T>=tW1&&T<tEnf1){ const p=plein(T); mainVersGF(P,...mainR2(T),p,T<tG?'ouverte':'poing'); P.mg.set(-.84,1.82,.2); P.cg.set(-.72,1.58,.02); return true; }
       if(T>=tBrr-.2&&T<finR2) { g.oups(); return true; } return false; }
     if(T>=finR2&&T<ap){ if(T<finR2+1.6){ pasMarche(P,T); return true; } if(T>=tBrr-.2&&T<tPieds+.9){ g.oups(); P.tetZ=Math.sin(T*30)*.06; return true; } g.fier(); return true; }
     if(T>=ap&&T<f){ g.pouce(); return true; } return false; }
