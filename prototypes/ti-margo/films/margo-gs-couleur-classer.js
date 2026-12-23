@@ -78,8 +78,8 @@ FILMS['couleur-classer']=function(outils){
   /* ---------- les places ---------- */
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const TRESORS=[[etoileTP,175,600,120,112],[coquillageTP,398,612,120,104],[fleurTP,615,600,108,108]], YC=860;
-  const CH=[[crabeTP,'vert',180,YC],[coquillageTP,'blanc',540,YC+8],[crabeTP,'rose',905,YC]], DANS=[850,598];
-  const ANCRES=[{type:'disque',x:180,y:YC,t:240},{type:'disque',x:540,y:YC,t:200},{type:'disque',x:905,y:YC,t:240}];
+  const CH=[[crabeTP,'vert',150,YC],[coquillageTP,'blanc',565,YC+8],[crabeTP,'rose',905,YC]], DANS=[850,598];
+  const ANCRES=[{type:'disque',x:150,y:YC,t:210},{type:'disque',x:565,y:YC,t:200},{type:'disque',x:905,y:YC,t:240}];
   /* le crabe rose : il tourne d'un quart de tour, marche de côté jusque dans le rond, puis se retourne vers nous */
   const MARCHE=[tCrabe-.25,tEux+.4];
   function crabeRose(T){ const [t0,t1]=MARCHE, u=passe(T,t0+.25,t1-.25), tr=passe(T,t0,t0+.3)*(1-passe(T,t1-.3,t1)); return {x:mel(CH[2][2],DANS[0],u),y:mel(CH[2][3],DANS[1],u),a:-PI/2*tr,pas:T>=t0&&T<t1?(T-t0)*1.4:0}; }
@@ -96,7 +96,7 @@ FILMS['couleur-classer']=function(outils){
     CH.forEach(([d,k,x,y],i)=>{ let l=enR?0:lumGF(T,noms[i]-.1,noms[i]+1.05);
       if(enR){ if(i===0) l=lumGF(T,tVert-.1,tVert+1.4); if(i===1) l=lumGF(T,tBlanc-.1,tBlanc+1.6); if(i===2) l=Math.max(lumGF(T,tRose-.1,tRose+1.2),lumGF(T,MARCHE[0],MARCHE[1]+.6)); }
       if(i===2&&enR){ const P=crabeRose(T); poser(c,d,P.x,P.y,k,{l,a:P.a,pas:P.pas,rx:125,ry:100}); } else poser(c,d,x,y,k,{l,rx:125,ry:100}); });
-    if(T<f) K.pastilles(c,T,0,ANCRES,{dirs:[-.9,-.9,-1.1]}); }
+    if(T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,2.8,-1.1]}); }   /* A juste sous le crabe vert, B en bas à gauche du coquillage (la carte est dessous) : loin du rond des trésors */
 
   /* ---------- la carte : les mêmes dessins ---------- */
   const css=document.createElement('style');
