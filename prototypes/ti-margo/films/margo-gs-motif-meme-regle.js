@@ -116,16 +116,18 @@ FILMS['motif-meme-regle']=function(outils){
     c.strokeStyle='rgba(60,100,25,.45)'; c.lineWidth=4; c.lineCap='round'; for(let k=0;k<90;k++){ const x=(k*157)%1080, y=HOR+40+(k*263)%(1920-HOR-60); for(const d of [-8,0,8]){ c.beginPath(); c.moveTo(x+d,y); c.lineTo(x+d*1.8,y-16-(k%3)*4); c.stroke(); } } },true);
 
   /* ---------- la scène ---------- */
-  function ligneGouter(c,T,{lo=()=>0,z=()=>1,dx=()=>0,croque=0,sansDerniere=false}={}){ GOUTER.forEach((k,i)=>{ if(i===5&&sansDerniere) return; const zz=z(i); if(zz<=0) return; c.save(); c.globalAlpha*=Math.min(1,zz); c.translate(LX[i]+dx(i),LY); OBJ[k](c,0,0,1,{l:lo(i),croque:i===5?croque:0}); c.restore(); }); }
-  /* l'accroche : le panda POSE son goûter. Chaque objet sort de derrière lui et glisse sur l'herbe, poussé par sa patte gauche tendue, jusqu'à sa place ;
-     du plus à gauche au plus à droite (rien ne se croise) ; la patte avance un peu avec l'objet puis revient, et rentre sur le ventre à la fin */
-  const XSORT=880, PAS=.36, GLISSE=.5, tPose0=tRange-.05, PATTE=[760,LY-38], REPOS=[PX-48*PS,LY-96*PS];
-  const posePA=(T,i)=>{ const a=tPose0+i*PAS; return T<a?0:passe(T,a,a+GLISSE); }, xPose=(T,i)=>mel(XSORT,LX[i],posePA(T,i));
-  function patteRange(T){ const a0=tPose0-.35, a1=tPose0+5*PAS+GLISSE; if(T<a0||T>=a1+.3) return null;
-    if(T<tPose0) return [mel(REPOS[0],PATTE[0],passe(T,a0,tPose0)),mel(REPOS[1],PATTE[1],passe(T,a0,tPose0))];
-    if(T>=a1) return [mel(PATTE[0],REPOS[0],passe(T,a1,a1+.3)),mel(PATTE[1],REPOS[1],passe(T,a1,a1+.3))];
-    const i=Math.min(5,Math.floor((T-tPose0)/PAS)), u=entreE(T,tPose0+i*PAS,tPose0+(i+1)*PAS), loin=Math.max(660,LX[i]+52);
-    return [mel(PATTE[0],loin,Math.sin(PI*u)),PATTE[1]+6*Math.sin(PI*u)]; }
+  function ligneGouter(c,T,{lo=()=>0,z=()=>1,ou=null,croque=0,sansDerniere=false}={}){ GOUTER.forEach((k,i)=>{ if(i===5&&sansDerniere) return; if(z(i)<=0) return; const [x,y]=ou?ou(i):[LX[i],LY]; c.save(); c.translate(x,y); OBJ[k](c,0,0,1,{l:lo(i),croque:i===5?croque:0}); c.restore(); }); }
+  /* l'accroche : le panda POSE son goûter, un objet à la fois, du plus à gauche au plus à droite (rien ne se croise).
+     Sa patte gauche le sort de derrière son ventre (l'objet est derrière lui, la patte devant : il le tient), le pose sur l'herbe à côté de son pied,
+     le pousse : l'objet glisse sur l'herbe jusqu'à sa place ; la patte revient sur le ventre chercher le suivant */
+  const PAS=.6, PORTE=.25, GLISSE=.45, tPose0=tRange-1.35, XLACHE=715, TENIR={bambou:70,pomme:42}, REPOS=[PX-48*PS,LY-96*PS];
+  const lacher=i=>[XLACHE,LY-TENIR[GOUTER[i]]];
+  function patteRange(T){ const a5=tPose0+5*PAS; if(T<tPose0||T>=a5+PORTE+.4) return null; const i=Math.min(5,Math.floor((T-tPose0)/PAS)), a=tPose0+i*PAS, [lx,ly]=lacher(i);
+    if(T<a+PORTE){ const u=passe(T,a,a+PORTE); return [mel(REPOS[0],lx,u),mel(REPOS[1],ly,u)]; }
+    if(T<a+PORTE+.15){ const u=passe(T,a+PORTE,a+PORTE+.15); return [lx-28*u,ly]; }
+    const u=passe(T,a+PORTE+.15,a+PORTE+.35); return [mel(lx-28,REPOS[0],u),mel(ly,REPOS[1],u)]; }
+  function ouPose(T,i){ const a=tPose0+i*PAS; if(T<a+PORTE){ const [hx,hy]=patteRange(T)||REPOS; return [hx,hy+TENIR[GOUTER[i]]]; }
+    return [mel(XLACHE,LX[i],passe(T,a+PORTE,a+PORTE+GLISSE)),LY]; }
   function cadreG(c,g,l,y=LY-66,h=150){ if(l<=.02) return; const a=LX[g*3]-58, b=LX[g*3+2]+58; c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ff9500'; c.shadowBlur=26; for(const [k,w] of [['#e8590c',14],['#ffe34d',7]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.roundRect(a,y-h/2,b-a,h,30); c.stroke(); c.shadowBlur=0; } c.restore(); }
   const disques=YF.map(y=>({type:'disque',x:FX1+4,y,t:4})), DIRS={dirs:[0,0,0],ep:6};
   /* la patte du panda pendant la fin : vers la pomme, à la bouche, puis la repose */
@@ -139,7 +141,7 @@ FILMS['motif-meme-regle']=function(outils){
       if(tient){ const [hx,hy]=pg; pommePA(c,hx,hy+42,1,{croque:T>=tCroc?passe(T,tCroc,tCroc+.12):0,ombre:false}); } return; }
     const u=passe(T,tMarche,tArrive), x=mel(PX,800,u), yb=mel(LY+20,636,u); pandaQuatre(c,T,x,yb,1.02,{ph:T>=tMarche&&T<tArrive?(T-tMarche)*9:0,nez:passe(T,tArrive,tNez),ombre}); }
   function dessiner(T){ const c=K.fond; FORET(c);
-    if(T<q){ ligneGouter(c,T,{z:i=>{ const a=tPose0+i*PAS; return T<a?0:entreE(T,a,a+.08); },dx:i=>xPose(T,i)-LX[i],lo:i=>i<3?lumGF(T,B0[i],B0[i]+1):0}); cadreG(c,0,lumGF(T,B0[2]+.25,1e9,.4)*.85); panda(c,T); return; }
+    if(T<q){ ligneGouter(c,T,{z:i=>T>=tPose0+i*PAS?1:0,ou:i=>ouPose(T,i),lo:i=>i<3?lumGF(T,B0[i],B0[i]+1):0}); cadreG(c,0,lumGF(T,B0[2]+.25,1e9,.4)*.85); panda(c,T); return; }
     const enR=T>=r, croque=T>=tCroc?1:0, tient=T>=tBouche&&T<tPose;
     if(!enR){ for(const g of [0,1]) cadreG(c,g,lumGF(T,W[g*3+2]+.25,tMoi-.2,.4)*.85);
       ligneGouter(c,T,{lo:i=>lumGF(T,W[i],W[i]+.9)});
