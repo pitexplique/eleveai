@@ -120,8 +120,8 @@ FILMS['contenance-ranger']=function(outils){
       c.lineCap='round'; for(const [k,w] of [['#a51111',32],['#e03131',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.25)',null,0,ell(hx-4,hy-3,7,5)); };
     /* la main monte par l'extérieur (loin de la joue), puis salue au-dessus de l'épaule */
-    const salue=(g,k,M)=>{ const v=k>0?14*Math.sin(T*9)*k:0, W=[g*150,-335], k1=Math.min(1,k*2), k2=Math.max(0,k*2-1);
-      return k>0?(k<.5?[mel(M[0],W[0],k1),mel(M[1],W[1],k1)]:[mel(W[0],g*146+v,k2),mel(W[1],-440,k2)]):M; };
+    const salue=(g,k,M)=>{ const v=k>0?6*Math.sin(T*9)*k:0, W=[g*190,-335], k1=Math.min(1,k*2), k2=Math.max(0,k*2-1);
+      return k>0?(k<.5?[mel(M[0],W[0],k1),mel(M[1],W[1],k1)]:[mel(W[0],g*185+v,k2),mel(W[1],-440,k2)]):M; };
     if(bras&&bras!=='d') brasBF(-1,salue(-1,coucouG,mg));
     if(bras&&bras!=='g'){ const M=salue(1,coucou,md); if(jug){ c.save(); c.translate(...M); cruche(c,jug.a); c.restore(); } brasBF(1,M); }
     if(corps){ /* la tête : cheveux châtains en natte derrière, chapeau de paille, grand sourire */
