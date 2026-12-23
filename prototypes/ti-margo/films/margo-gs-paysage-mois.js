@@ -247,7 +247,7 @@ FILMS['mois']=function(outils){
     K.pastilles(c,T,0,PP1,OP1); }
 
   /* ---------- Q2 : la cabane du garde ; Ti Margo en pyjama devant la porte ouverte ; la petite roue sur janvier ; trois patères ---------- */
-  const PORTE=[110,330,290,640], ROUE2=[590,200,120,62], PAT=[560,850,1150], RAIL2=470, KO=1.1;
+  const PORTE=[110,330,290,640], ROUE2=[590,180,120,62], PAT=[560,850,1150], RAIL2=470, KO=1.1;
   function chapeauSM(c,x,y,k=1){ c.save(); c.translate(x,y); c.scale(k,k); c.lineJoin='round';
     forme(c,'#f3d36b','#a5791d',5,ell(0,0,116,28)); forme(c,'#f3d36b','#a5791d',5,d=>{ d.moveTo(-62,-4); d.quadraticCurveTo(-64,-86,0,-88); d.quadraticCurveTo(64,-86,62,-4); d.closePath(); });
     c.strokeStyle='rgba(165,121,29,.45)'; c.lineWidth=3; for(const v of [-60,-40]){ c.beginPath(); c.moveTo(-58,v+14); c.quadraticCurveTo(0,v,58,v+14); c.stroke(); }
@@ -269,8 +269,8 @@ FILMS['mois']=function(outils){
       for(const v of [118,190]){ c.strokeStyle='#1864ab'; c.lineWidth=16; c.beginPath(); c.moveTo(-38,v); c.quadraticCurveTo(0,v-12,38,v); c.stroke(); c.strokeStyle='#4dabf7'; c.lineWidth=10; c.stroke(); } c.restore(); }
     c.restore(); }
   /* les objets aux patères : i = 0 chapeau, 1 manteau, 2 sandales ; le haut de chacun sous sa patère */
-  const OBJ=[(c,x,y,k)=>chapeauSM(c,x,y+118*k,k),(c,x,y,k)=>manteauSM(c,x,y-4,k),(c,x,y,k)=>sandalesSM(c,x,y+6,k)];
-  const LUE2=[[560,640,160,100],[850,680,155,215],[1150,640,135,165]];
+  const OBJ=[(c,x,y,k)=>chapeauSM(c,x,y+4*k,k),(c,x,y,k)=>manteauSM(c,x,y-4,k),(c,x,y,k)=>sandalesSM(c,x,y+6,k)];
+  const LUE2=[[560,460,160,90],[850,680,155,215],[1150,640,135,165]];
   function cabaneSM(c){ /* le mur de rondins */ let g=c.createLinearGradient(0,0,0,960); g.addColorStop(0,'#c98d5c'); g.addColorStop(1,'#a86b3f'); c.fillStyle=g; c.fillRect(0,0,1920,960);
     for(let y=0;y<960;y+=72){ forme(c,'rgba(255,255,255,.08)',null,0,boite(-10,y+6,1940,24,12)); forme(c,null,'rgba(77,44,18,.45)',5,d=>{ d.moveTo(0,y); d.lineTo(1920,y); }); }
     /* le plancher */ g=c.createLinearGradient(0,960,0,1080); g.addColorStop(0,'#8a5530'); g.addColorStop(1,'#6b3f1f'); c.fillStyle=g; c.fillRect(0,960,1920,120); forme(c,null,'#4d2c12',5,d=>{ d.moveTo(0,960); d.lineTo(1920,960); });
@@ -286,7 +286,7 @@ FILMS['mois']=function(outils){
     /* le rail des patères */ forme(c,'#6b3f1f','#3d2410',5,boite(440,RAIL2-18,820,30,6)); for(const px of PAT){ forme(c,'#4d2c12','#2b1708',3,boite(px-8,RAIL2-6,16,30,5)); forme(c,'#8a5530','#2b1708',3,ell(px,RAIL2+24,12,9)); } }
   const CAB=decorGF(cabaneSM,true);
   function flocDehors(c,T,a=1){ const [x,y,w,h]=PORTE; neigeTombe(c,T,a,{x0:x,w,y0:y,h:h-30}); }
-  const PP2=PAT.map(x=>ptPast([x,410])), OP2={dirs:[PI/2,PI/2,PI/2]};
+  const PP2=PAT.map(x=>ptPast([x,368])), OP2={dirs:[PI/2,PI/2,PI/2]};
   function roue2(c,T,enR){ const [x,y,R,r]=ROUE2; forme(c,'#fff9ef','#8a5530',6,ell(x,y,R+16,R+16)); arbreSM(c,x,y+r*.95,.12,H,T,{sol:false});
     const L=Array(12).fill(0); L[0]=enR?0:Math.max(lumGF(T,tJanQ-.05,tJanQ+1.2,.25),lumGF(T,tJanQ2-.05,tHivQ+1.2,.25));
     roueSM(c,x,y,R,r,0,{L}); }
@@ -294,15 +294,15 @@ FILMS['mois']=function(outils){
     const L=[0,1,2].map(i=>lum(T,cq2[i],1.05)); PAT.forEach((px,i)=>{ if(L[i]>.01) halo(c,L[i],()=>forme(c,'rgba(255,212,59,.7)',null,0,ell(...LUE2[i]))); OBJ[i](c,px,RAIL2+24,KO); });
     K.pastilles(c,T,1,PP2,OP2); }
   /* R2 : Ti Margo marche jusqu'au manteau, le prend (il quitte la patère), l'enfile ; puis il revient à la porte */
-  const XP=255, XM=800, tW0=tFroidS-1.3, tW1=tFroidS-.2, tG=tMets-.25, tC=tMant-.1, tEnf0=tC, tEnf1=tC+.5, tB0=tEnf1+.35, tB1=tChapS-.15;
+  const XP=255, XM=680, tW0=tFroidS-1.3, tW1=tFroidS-.2, tG=tMets-.25, tC=tMant-.1, tEnf0=tC, tEnf1=tC+.5, tB0=tEnf1+.35, tB1=tChapS-.15;
   /* la main droite de Ti Margo (pixels) : elle va saisir le manteau sur le côté (G0), puis le ramène contre son corps (G1) ; le manteau suit la main */
-  const PRISE=[70*KO,230*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM-20,760], REPOS=[XM+105,800];
+  const PRISE=[-60*KO,190*KO], G0=[PAT[1]+PRISE[0],RAIL2+20+PRISE[1]], G1=[XM+90,790], REPOS=[XM+70,830];
   function mainR2(T){ if(T<tG){ const u=passe(T,tW1,tG); return [mel(REPOS[0],G0[0],u),mel(REPOS[1],G0[1],u)]; } const u=passe(T,tG,tC); return [mel(G0[0],G1[0],u),mel(G0[1],G1[1],u)]; }
   function reponse2(c,T){ CAB(c); flocDehors(c,T); roue2(c,T,true);
     const L=[lumGF(T,tChapS-.1,finR2,.3),0,lumGF(T,tSandS-.1,finR2,.3)], va=1-passe(T,tC-.05,tC+.3);
     PAT.forEach((px,i)=>{ if(L[i]>.01) halo(c,L[i],()=>forme(c,'rgba(255,212,59,.7)',null,0,ell(...LUE2[i]))); if(i!==1) OBJ[i](c,px,RAIL2+24,KO); });
     /* le manteau : à sa patère, puis dans la main de Ti Margo, qui l'enfile */
-    if(va>.01){ c.save(); c.globalAlpha=va; manteauSM(c,PAT[1],RAIL2+24-4,KO); c.restore(); }
+    if(va>.01){ const [hx,hy]=T<tG?G0:mainR2(T); c.save(); c.globalAlpha=va; manteauSM(c,hx-PRISE[0],hy-PRISE[1],KO); /* le manteau suit la main qui le tient */ c.restore(); }
     K.pastilles(c,T,1,PP2,OP2); }
   /* après R2 : dehors, dans la neige ; Florian regarde avec ses jumelles */
   const AXD=1000, FLD={x:1560,y:SOL,s:1.0};
@@ -344,21 +344,20 @@ FILMS['mois']=function(outils){
   const porteManteau=T=>passe(T,tEnf0,tEnf1);
 
   /* ---------- Ti Margo : sa place ---------- */
-  const TM={acc:{x:1560,sol:SOL,ech:184,ry:-.12},s1:{x:1610,sol:SOL,ech:180,ry:-.12},s2:{x:1580,sol:SOL,ech:180,ry:-.12},porte:{x:XP,sol:990,ech:140,ry:.1},
+  const TM={acc:{x:1560,sol:SOL,ech:184,ry:-.12},s1:{x:1610,sol:SOL,ech:180,ry:-.12},s2:{x:1580,sol:SOL,ech:180,ry:-.12},porte:{x:XP,sol:990,ech:120,ry:.1},
     appris:{x:285,sol:1000,ech:152,ry:.12},fin:{x:1560,sol:SOL,ech:184,ry:-.12},cache:{x:-1500,sol:1000,ech:184,ry:0}};
   const plein=T=>{ if(T>=f) return TM.fin; if(T>=ap) return TM.appris;
     if(T>=finR2){ const u=passe(T,finR2,finR2+1.6); return {x:mel(-140,560,u),sol:SOL,ech:176,ry:u<1?.9:mel(.9,-.12,passe(T,finR2+1.6,finR2+2.0))}; }
-    if(T>=r2){ const a=passe(T,tW0,tW1), b=passe(T,tB0,tB1); const x=mel(mel(XP,XM,a),XP,b), mv=(T>tW0&&T<tW1+.1)?.9:(T>tB0&&T<tB1+.1)?-.9:.1; return {x,sol:990,ech:140,ry:mv}; }
+    if(T>=r2){ const a=passe(T,tW0,tW1), b=passe(T,tB0,tB1); const x=mel(mel(XP,XM,a),XP,b), mv=(T>tW0&&T<tW1+.1)?.9:(T>tB0&&T<tB1+.1)?-.9:.1; return {x,sol:990,ech:120,ry:mv}; }
     if(T>=q2) return TM.porte;
     if(T>=r1){ if(T<tS0) return TM.cache; const u=passe(T,tS0,tLand); return {x:TAS[0]+6,sol:mel(1480,TAS[1]-10,u),ech:100,ry:-.1}; }
     if(T>=q1) return TM.cache; if(T>=s2) return TM.s2; if(T>=s1) return TM.s1;
-    return {...TM.acc,x:mel(1580,1560,passe(T,0,1.15)),ry:mel(-.9,-.12,passe(T,.85,1.2))}; };
+    return TM.acc; };
   function dessiner(T){ const c=K.fond;
     if(T>=f) finSM(c,T); else if(T>=ap) appris(c,T); else if(T>=finR2) dehors(c,T); else if(T>=r2) reponse2(c,T); else if(T>=q2) question2(c,T); else if(T>=r1) reponse1(c,T); else if(T>=q1) question1(c,T); else if(T>=s2) mois02(c,T); else if(T>=s1) saisons01(c,T); else accroche(c,T); }
   const pasMarche=(P,T)=>{ const j=P.jaw; marcher(T,P); P.jaw=j; };
   function geste(P,T,g){
-    if(T<1.05){ pasMarche(P,T); return true; }
-    if(T>=s1&&T<s2&&T>=tFroid1-.2&&T<tFroid1+1.1){ g.oups(); P.tetZ=Math.sin(T*30)*.05; return true; }
+        if(T>=s1&&T<s2&&T>=tFroid1-.2&&T<tFroid1+1.1){ g.oups(); P.tetZ=Math.sin(T*30)*.05; return true; }
     if(T>=r1&&T<q2&&T>=tS0){ if(T<tLand){ P.sautY=0; g.oups(); return true; } const v=entreE(T,tLand,tLand+.5); P.sautY=.35*Math.sin(PI*v); g.fier(); return true; }
     if(T>=r2&&T<finR2){ if((T>tW0&&T<tW1)||(T>tB0&&T<tB1)){ pasMarche(P,T); return true; }
       if(T>=tW1&&T<tEnf1){ const p=plein(T); mainVersGF(P,...mainR2(T),p,'poing'); return true; }
