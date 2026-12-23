@@ -33315,5 +33315,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_jours&display=simple"
+ },
+ "margo-gs-date": {
+  "fichier": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-paysage.mp4",
+  "poster": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-paysage-miniature.vignette.webp",
+  "titre": "Le voyage de la capitaine : la date du jour — Ti Margo — épisode 50 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_date&display=simple"
+ },
+ "margo-gs-date-short": {
+  "fichier": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-short.mp4",
+  "poster": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-short-miniature.vignette.webp",
+  "titre": "Les jours de neige : hier, c'était le combien ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_date&display=simple"
  }
 }

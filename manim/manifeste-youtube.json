@@ -175130,6 +175130,145 @@
       ]
     },
     {
+      "id": "margo-gs-date",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_date",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-paysage-miniature.png",
+      "titre": "Le voyage de la capitaine : la date du jour — Ti Margo — épisode 50 · Maths grande section",
+      "accroche": "Judith est capitaine : elle conduit un grand bateau. En mer, tous les jours se ressemblent ! Alors, chaque matin, elle regarde la date. Avec Ti Margo, on apprend avec elle !\n\nDans cette vidéo :\n• dans la date, il y a le jour, le nombre et le mois\n• chaque jour, le nombre avance de un\n\n⏸ 2 questions-pauses : l'enfant compte dans sa tête, et lève un doigt à chaque page, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_date&display=simple\n\n🦎 Épisode 50 de Ti Margo d'EleveAI en grande section, série « Le temps ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le voyage de la capitaine"
+        ],
+        [
+          "00:19",
+          "Jeudi douze mai"
+        ],
+        [
+          "00:32",
+          "Chaque matin, une page"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "la date",
+        "calendrier",
+        "le jour, le nombre, le mois",
+        "temps",
+        "capitaine",
+        "bateau",
+        "ski",
+        "montagne",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Aujourd'hui, nous sommes le douze mai. Demain, nous serons le combien ?",
+          "choix": [
+            "le treize",
+            "le onze",
+            "le vingt"
+          ],
+          "reponse": 0,
+          "explication": "Dix, onze, douze… treize ! Demain, nous serons le treize mai. Le onze, c'était hier. Et le vingt, c'est beaucoup plus tard."
+        },
+        {
+          "t": "01:31",
+          "question": "Nous sommes le treize. Le bateau arrive au port le quinze. Dans combien de jours arrive-t-on ?",
+          "choix": [
+            "trois",
+            "deux",
+            "un"
+          ],
+          "reponse": 1,
+          "explication": "Aujourd'hui, c'est le treize. Je tourne une page : quatorze. Ça fait un jour. Je tourne encore une page : quinze. Ça fait deux jours ! Trois, c'est si je compte aussi aujourd'hui. Et un, c'est trop tôt."
+        }
+      ],
+      "centres": [
+        "bateaux",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-gs-date-short",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_date",
+      "type": "short",
+      "renvoie_vers": "margo-gs-date",
+      "fichier": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-short.mp4",
+      "miniature": "gs/maths/ti-margo/50-gs-date/eleveai-maths-margo-gs-date-short-miniature.png",
+      "titre": "Les jours de neige : hier, c'était le combien ? — grande section #Shorts",
+      "accroche": "Youhou ! Ti Margo est à la montagne, et il fait du ski. Chaque jour, il regarde la date sur son calendrier.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_date&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "la date",
+        "calendrier",
+        "le jour, le nombre, le mois",
+        "temps",
+        "capitaine",
+        "bateau",
+        "ski",
+        "montagne",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Aujourd'hui, nous sommes le neuf février. Hier, nous étions le combien ?",
+          "choix": [
+            "le dix",
+            "le neuf",
+            "le huit"
+          ],
+          "reponse": 2,
+          "explication": "Juste avant neuf, il y a huit. Hier, nous étions le huit février. Le neuf, c'est aujourd'hui. Et le dix, c'est demain : je ferai encore du ski !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "meteo-climat"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
