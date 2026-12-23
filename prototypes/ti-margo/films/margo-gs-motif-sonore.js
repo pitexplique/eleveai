@@ -148,7 +148,7 @@ FILMS['motif-sonore']=function(outils){
   const plein=T=>T>=q&&T<finR?PETIT:GRAND;
   const POING=GESTES.poing, MAIN_PLATE={d:[.05,.03,.03,.05],pz:-1.0,px:0,ppos:[-.13,-.01,.03]};
   /* la main gauche, ouverte, derrière l'oreille : « écoute » */
-  function oreilleTM(P){ GESTES.poing=MAIN_PLATE; P.mg.set(-.8,2.93,.0); P.cg.set(-1.04,2.36,.05); P.tetZ=-.12; P.regX=.1; }
+  function oreilleTM(P){ GESTES.poing=MAIN_PLATE; P.mg.set(-.95,2.6,.0); P.cg.set(-1.04,2.36,.05); P.tetZ=-.12; P.regX=.1; }
   /* « Merci pour le concert ! » : il applaudit */
   function applaudit(P,T){ const u=Math.abs(Math.sin((T-tMerci)*7)), x=.13+.4*u; GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,2.1,.9); P.mg.set(-x,2.1,.9); P.cd.set(.74,1.66,.36); P.cg.set(-.74,1.66,.36); P.jaw=.6; P.paupiere=-1.15; }
 
@@ -156,14 +156,14 @@ FILMS['motif-sonore']=function(outils){
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR,choix:[0,1,2].map(i=>[svg(i),noms[i]])});
   /* la miniature : le grand arbre et son pic-vert, la branche et son coucou ; rien ne donne la réponse */
   const cm=toileSvgSF(); cm.fillStyle='#6b4226'; cm.strokeStyle='#3b2312'; cm.lineWidth=6; cm.beginPath(); cm.rect(150,-20,120,600); cm.fill(); cm.stroke();
-  cm.beginPath(); cm.moveTo(266,250); cm.quadraticCurveTo(620,236,1020,226); cm.lineTo(1020,256); cm.quadraticCurveTo(620,266,266,300); cm.closePath(); cm.fill(); cm.stroke();
-  picvertSF(cm,270,470,1.5); coucouSF(cm,640,246,1.55);
+  cm.beginPath(); cm.moveTo(266,220); cm.quadraticCurveTo(620,206,1020,196); cm.lineTo(1020,226); cm.quadraticCurveTo(620,236,266,270); cm.closePath(); cm.fill(); cm.stroke();
+  picvertSF(cm,270,450,1.4); coucouSF(cm,640,216,1.55);
   miniShortGS(outils,q-.3,`Chut, écoute${NBSP}!`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><defs><linearGradient id="cielSF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#fff4d6"/></linearGradient><clipPath id="cadreSF"><rect width="1000" height="560" rx="40"/></clipPath></defs><g clip-path="url(#cadreSF)"><rect width="1000" height="560" fill="url(#cielSF)"/>${cm.svg()}</g></svg>`);
   const J=jouerGF(K,dessiner,{acc,qs:[[q,r,finR]],f,plein,
     geste:(P,T,g)=>{ GESTES.poing=POING; if(window.MINI) return false; if(T>=f) return false;
       if(T>=tMerci-.1){ applaudit(P,T); return true; }
       if(T<q){ if(T<tChut-.25) return false;
-        if(T<tEcoute-.2){ P.gesteD='index'; P.md.set(.04,2.88,1.0); P.cd.set(.42,1.98,.55); P.jaw=.06; return true; }
+        if(T<tEcoute-.2){ P.gesteD='index'; P.md.set(.04,2.55,1.0); P.cd.set(.42,1.98,.55); P.jaw=.06; return true; }
         oreilleTM(P); if(T>=tPic0-.2&&T<tToc0+.6){ g.montre(); } else { g.ouvre(); } P.paupiere=-1.15; return true; }
       return false; }});
   return { clips,FIN,titre:'La musique de la forêt',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,finR,f],question:laQuestion,

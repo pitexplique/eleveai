@@ -145,7 +145,7 @@ FILMS['motif-sonore']=function(outils){
      Dessiné en coordonnées « naturelles » (le sol de la scène à y = 1000, Moussa au milieu x = 640), puis posé avec G = {x0, y0, s}. */
   const DRUM=[380,700,280], CYM=[930,560,150], LB=135;
   /* les poses de chaque main : [x, y, angle de la baguette] ; g = la main du tambour (à gauche), d = la main de la cymbale (à droite) */
-  const POSE={g:{lev:[540,560,-133*PI/180],hit:[520,640,-207.6*PI/180],air:[562,408,-108*PI/180]},d:{lev:[752,540,-48*PI/180],hit:[760,618,-33*PI/180],air:[718,408,-72*PI/180]}};
+  const POSE={g:{lev:[540,560,-133*PI/180],hit:[520,640,-207.6*PI/180],air:[500,380,-120*PI/180]},d:{lev:[752,540,-48*PI/180],hit:[760,618,-33*PI/180],air:[780,380,-60*PI/180]}};
   const melP=(a,b,u)=>[mel(a[0],b[0],u),mel(a[1],b[1],u),mel(a[2],b[2],u)];
   function tabouretSO(c){ c.save(); c.lineCap='round'; c.strokeStyle='#212529'; c.lineWidth=12; c.beginPath(); c.moveTo(640,780); c.lineTo(640,950); c.moveTo(640,948); c.lineTo(574,1000); c.moveTo(640,948); c.lineTo(706,1000); c.stroke();
     c.fillStyle='#343a40'; c.strokeStyle='#101214'; c.lineWidth=5; c.beginPath(); c.ellipse(640,772,96,24,0,0,2*PI); c.fill(); c.stroke(); c.restore(); }
@@ -285,7 +285,7 @@ FILMS['motif-sonore']=function(outils){
     GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,1.98,.9); P.mg.set(-x,1.98,.9); P.cd.set(.74,1.6,.36); P.cg.set(-.74,1.6,.36); P.tetY=.18; P.regY=.2; P.jaw=.3; }
   const pres=(T,L)=>L.some(t=>T>t-.75&&T<t+.45);
   /* les mains sur les oreilles (ou ouvertes derrière les oreilles : « j'ouvre grand les oreilles ») */
-  function oreillesTM(P,k){ GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(.74+.1*k,3.0,.15-.2*k); P.mg.set(-.74-.1*k,3.0,.15-.2*k); P.cd.set(1.02,2.35,.05); P.cg.set(-1.02,2.35,.05); }
+  function oreillesTM(P,k){ GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(.92+.1*k,2.65,.15-.2*k); P.mg.set(-.92-.1*k,2.65,.15-.2*k); P.cd.set(1.02,2.35,.05); P.cg.set(-1.02,2.35,.05); }
 
   /* ---------- la carte : les mêmes dessins, écrits en SVG ---------- */
   const svgCase=k=>{ const c=toileSvgSO(); caseSO(c,k,0,0,200); return `<svg width="330" height="222" viewBox="-165 -111 330 222" style="display:block;overflow:visible">${c.svg()}</svg>`; };
