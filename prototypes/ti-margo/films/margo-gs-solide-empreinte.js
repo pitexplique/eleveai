@@ -178,10 +178,13 @@ FILMS['solide-empreinte']=function(outils){
     for(let i=0;i<3;i++){ k=(Dd-tl*(mz*co-mx*si))/Dd; mx=(((px-LARGEUR/2)/ech*k-scene.x)/tl-mz*si)/co; }
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
-/* salut et pouce de la miniature : ceux du socle (cp-commun.js, 2ce5f5335 du 23/12), déjà à plus de 40 px du visage */
+/* pouce de la miniature : celui du socle (cp-commun.js, 2ce5f5335 du 23/12), à plus de 80 px du visage.
+   salut LOCAL : le salut du socle (main à 1,32) sort la main du bord droit de ce short (Ti Margo à x 820) ;
+   on la ramène vers la gauche et plus haut (au-dessus de la joue, là où la tête est étroite), balancement réduit de moitié. */
+  const salutDansLecran=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x-=.2; P.md.y+=.35; P.cd.x-=.1; P.cd.y+=.1; P.tourneD*=.5; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
     geste:(P,T,g)=>{ /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille) */
       g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; if(g.montre) g.ecoute=g.montre; if(T<acc+1.4) return false; const M=main(T); if(T<q){ if(!M||M[2]<=0) return false; g.ouvre(); mainGauche(P,M[0],M[1],M[2],GRAND); return true; }
       if(T>=tCam&&T<f){ g.ouvre(); if(M) mainGauche(P,M[0],M[1],M[2],GRAND); return true; } return false; }});
-  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:joue };
+  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:(P,T,cam)=>{ joue(P,T,cam); salutDansLecran(P,T); } };
 };
