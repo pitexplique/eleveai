@@ -136,9 +136,9 @@ FILMS['jusqu-a-20']=function(outils){
 
   /* ---------- la carte : les mêmes ardoises ---------- */
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:f,choix:[3,13,12].map((n,i)=>[ardoiseSvgCN(n),noms[i]])});
-  /* la miniature : la cane, ses dix canetons dans l'eau, les trois de la berge, et un « ? » (aucune réponse) */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(-40,-420); c.scale(1,1); ETANG(c);
-    caneCN(c,CANE.x,CANE.y,CANE.s); FILE.forEach(([x,y])=>canetonCN(c,x,y,SCN,{eau:true})); BERGE.forEach(x=>canetonCN(c,x,YB,SCN)); c.restore(); demandeCT(c,920,110,62,1); }
+  /* la miniature : la cane entière, ses dix canetons dans l'eau, les trois de la berge, et un « ? » dans l'eau libre, sur aucun caneton (aucune réponse) */
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(10,-378); c.scale(.9,.9); ETANG(c);
+    caneCN(c,CANE.x,CANE.y,CANE.s); FILE.forEach(([x,y])=>canetonCN(c,x,y,SCN,{eau:true})); BERGE.forEach(x=>canetonCN(c,x,YB,SCN)); c.restore(); demandeCT(c,270,335,62,1); }
   miniShortGS(outils,q-.3,`Combien de canetons${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   return { clips,FIN,titre:'Les canetons',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,jouer };
 };
