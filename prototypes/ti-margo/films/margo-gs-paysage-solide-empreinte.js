@@ -347,10 +347,7 @@ FILMS['solide-empreinte']=function(outils){
     MUR(c); liegeSE(c,0,false); const J={x:700,M:null,g:1,w:0,p:0}; julesDerriere(c,J,0); TABLE(c); tissuSE(c,TISSU1); traceSE(c,'cube',...TR.cube); traceSE(c,'conserve',...TR.conserve); bacSE(c);
     ['boite','conserve','cube'].forEach(n=>objet(c,n,...PL[n],0,{bleu:n==='boite'?0:1})); julesDevant(c,J,0); c.restore(); demandeCT(c,905,118,66,1); }
   miniPaysageGS(outils,s1+.5,`Quelle trace${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
-/* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.42; P.cd.x+=.22; } };
-  /* la miniature : le pouce levé, bras écarté, loin de la joue */
-  const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
+/* salut et pouce de la miniature : ceux du socle (cp-commun.js, 2ce5f5335 du 23/12), déjà à plus de 40 px du visage */
   const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
-  return { clips,FIN,titre:'Les tampons du décorateur de tissus',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); pouceMini(P); } };
+  return { clips,FIN,titre:'Les tampons du décorateur de tissus',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:joue };
 };
