@@ -189,7 +189,7 @@ FILMS['duree']=function(outils){
   const D00=decorGF(c=>{ murDU(c); afficheDU(c,1480,110,300,300); meubleDU(c,40,420,640,990); gobeletDU(c,350,640); lampeDU(c,900,150); dossierDU(c,CHX); },true);
   const SB0=[200,640,340];
   /* le miroir de Leïla s'approche de la bouche ouverte au « Aaaah » */
-  const LX=1150, MIR=T=>kf(T,[[tAah-.5,LX-100,743,-1.2],[tAah-.05,952,552,-2.75],[tAah+1.25,952,552,-2.75],[tAah+1.75,LX-100,743,-1.2]]);
+  const LX=1150, MIR=T=>kf(T,[[tAah-.5,LX-100,743,-1.2],[tAah-.05,880,545,-2.75],[tAah+1.25,880,545,-2.75],[tAah+1.75,LX-100,743,-1.2]]);
   function cabinet(c,T,{fin=false}={}){ D00(c); const lt=lumGF(T,tSab0-.1,s1-.2,.3), lg=lumGF(T,tBros0-.1,tLong0+.8);
     sablierDU(c,SB0[0],SB0[1]-SB0[2]/2,SB0[2],{q:0,lueur:lt,T}); halo(c,lg,()=>forme(c,null,'#ffd43b',12,boite(294,484,112,166,18)));
     const [mx,my,ma]=fin?[LX-100,743,-1.2]:MIR(T); leilaDU(c,LX,1010,1.02,T,{mains:[[mx,my],[LX+98*1.02,1010-264*1.02]],miroir:0,ma,rit:fin?1:lumGF(T,tDent0-.2,tDent0+1.4)});
@@ -203,7 +203,7 @@ FILMS['duree']=function(outils){
   function scene01(c,T){ D01(c); const [x,yb,h]=SB1, a=PI*passe(T,tTourne1,tTourne1+.8);
     sablierDU(c,x,yb-h/2-55*Math.sin(a),h,{a,q:q01(T),filet:T>=tFlux1-.05&&T<tVide1?1:0,T,lumB:lumGF(T,tHaut1b-.1,s2-.3,.3),lueur:lumGF(T,tCoule1-.1,tCoule1+1)});
     /* Leïla retourne le sablier : sa main le tient par le milieu pendant qu'il tourne */
-    const LX1=1520, kT=passe(T,tTourne1-.45,tTourne1-.05)*(1-passe(T,tTourne1+.85,tTourne1+1.25)), mc=[x,yb-h/2-55*Math.sin(a)];
+    const LX1=1520, kT=0, mc=[x,yb-h/2-55*Math.sin(a)];
     leilaDU(c,LX1,1010,1.02,T,{mains:[[mel(LX1-100,mc[0],kT),mel(743,mc[1],kT)],[LX1+98*1.02,1010-264*1.02]],miroir:-1,rit:lumGF(T,tFini1-.1,s2)}); }
   /* 01 et 02 : les mouvements de la brosse (main gauche) : [t, part de brossage] ; dx, dy = le petit va-et-vient */
   const BROSSE1=[[tBros1-.35,0],[tBros1+.15,1],[tVide1+.2,1],[tVide1+.7,0]];
@@ -222,7 +222,7 @@ FILMS['duree']=function(outils){
   const qFlux2=T=>passe(T,tFlux2,tVide2)**.98, qGauche=T=>T<tTourne2+.7?0:qFlux2(Math.min(T,tStop));
   const XP=h=>h*(SAB.larg+SAB.post*.9);
   /* le sablier de gauche : il se couche (le haut part vers la gauche) et se pose sur le comptoir */
-  const gauche2=T=>{ const u=passe(T,tCouche,tCouche+.55); return {a:PI*passe(T,tTourne2,tTourne2+.7)-PI/2*u,x:S2X[0]-6*u,y:mel(S2Y-S2H/2,S2Y-demiLarg(S2H)-4,u)}; };
+  const gauche2=T=>{ const u=passe(T,tCouche,tCouche+.55); return {a:PI*passe(T,tTourne2,tTourne2+.7)-PI/2*u,x:S2X[0]-6*u,y:mel(S2Y-S2H/2,S2Y-demiLarg(S2H)-4,u)-70*Math.sin(PI*u)}; };
   function scene02(c,T){ D02(c); const G=gauche2(T), aD=PI*passe(T,tTourne2,tTourne2+.7), H=S2H;
     /* les mains de Leïla : sur les montants, au milieu (elles tournent avec le sablier) */
     const post=(x,y,a,g)=>[x+Math.cos(a)*g*XP(H),y+Math.sin(a)*g*XP(H)];
@@ -343,9 +343,10 @@ FILMS['duree']=function(outils){
     else if(T>=s1){ scene01(c,T); devant=d=>brosseTenue(d,T,cfg,BROSSE1); }
     else { cabinet(c,T); devant=devantChaise; } }
   function geste(P,T,g){ const cfg=plein(T);
-    if(T<s1){ if(T>=tAah-.12&&T<tAah+1.35){ P.jaw=1.05; P.tetX=-.1; P.regX=-.15; P.gesteD='ouverte'; P.md.set(.9,2.2,.32); return true; } if(T>=tSav-.5&&T<tAuj-.3){ g.reflechit(); return true; } return false; }
+    if(T<s1){ if(T>=tAah-.12&&T<tAah+1.35){ P.jaw=1.05; P.tetX=-.1; P.regX=-.15; return true; } if(T>=tSav-.5&&T<tAuj-.3){ g.reflechit(); return true; } return false; }
     if(T<s2){ mainBrosse(P,T,cfg,BROSSE1); const u=kf(T,BROSSE1)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42);
-      if(T>=tFini1-.2){ P.gesteD='pouce'; P.md.set(.9,2.4,.45); P.cd.set(.74,1.75,.14); } else { P.gesteD='poing'; P.md.set(.9,2.1,.36); } return true; }
+      if(T>=tTourne1-.45&&T<tTourne1+1.25){ const [x,yb,h]=SB1, a=PI*passe(T,tTourne1,tTourne1+.8); mainVersGF(P,x-XP(h),yb-h/2-55*Math.sin(a),cfg,'poing'); }
+      else if(T>=tFini1-.2){ P.gesteD='pouce'; P.md.set(.9,2.4,.45); P.cd.set(.74,1.75,.14); } else { P.gesteD='poing'; P.md.set(.9,2.1,.36); } return true; }
     if(T<q1){ mainBrosse(P,T,cfg,BROSSE2); mainMouchoir(P,T,cfg); const u=kf(T,BROSSE2)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42); if(kf(T,MOUCHE)[0]>.5){ P.paupiere=-1.25; } return true; }
     if(T>=finR2&&T<f){ g.pouce(); P.jaw=Math.max(P.jaw,.5); return true; }
     return false; }
