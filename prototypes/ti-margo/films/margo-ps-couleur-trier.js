@@ -125,7 +125,8 @@ FILMS['couleur-trier']=function(outils){
       else if(T<q){ P.tetY=.15; }
       else if(T<r){ if(T>=K.fin('01-question')){ P.tetZ=-.13; P.paupiere=-1.1; } }
       else if(T<fin){ if(T>=tR2) P.tetZ=-.1; }
-      else if(T>=tBye-.2) salut(T-tBye+.2,3.4);
+      else if(T>=tBye-.2){ /* au revoir : la main monte au-dessus du col du vase rose, devant l'épaule, à droite du visage (sans le toucher) */
+        const t=T-tBye+.2, e=lisse(t*4)*lisse((3.4-t)*4); P.tetZ=0; versV(P,640+76*e,1500-420*e,false); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; }
       const d=viseD(T); if(d) versV(P,d[0],d[1],false);
       const gg=viseG(T); if(gg) versV(P,gg[0],gg[1],true); } });
   f.question.rebours=12; return f;
