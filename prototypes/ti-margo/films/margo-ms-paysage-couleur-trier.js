@@ -87,9 +87,12 @@ FILMS['couleur-trier']=function(){
 
   function dessiner(T){ K.debut('chambre');
     const R=T>=r, E=J.map(o=>etat(o,T)), B=balleQ(T);
-    const jouet=(o,e)=>{ fond.save(); fond.translate(e.x,e.y); fond.rotate(e.a); fond.translate(-e.x,-e.y); DESS[o.n](fond,e.x,e.y,e.s,lum(o,T)); fond.restore(); };
+    const jouet=(o,e)=>{ fond.save(); fond.translate(e.x,e.y); fond.rotate(e.a); fond.translate(-e.x,-e.y); DESS[o.n](fond,e.x,e.y,e.s,0); fond.restore(); };
+    /* les lueurs d'abord, derrière tous les jouets du même plan : aucune ne teinte un jouet voisin */
+    const HL={camion:[80,175,125],bateau:[110,170,160],canard:[75,150,120],balle:[75,142,142],chapeau:[70,165,110]};
+    const lueurs=ou=>J.forEach((o,k)=>{ const e=E[k], l=lum(o,T); if(e.ou!==ou||l<=0) return; const [dy,rx,ry]=HL[o.n]; lueurMS(fond,e.x,e.y-dy*e.s,rx*e.s,ry*e.s,l); });
     /* les jouets par terre */
-    J.forEach((o,k)=>{ if(E[k].ou==='sol') jouet(o,E[k]); });
+    lueurs('sol'); J.forEach((o,k)=>{ if(E[k].ou==='sol') jouet(o,E[k]); });
     /* les lueurs des paniers : quand la voix les nomme ; pâles et toutes pareilles pendant la question */
     const pale=T>=q&&!R?luMS(T,tMontre-.3)*.55:R?(1-douxE(entreE(T,r,r+.6)))*.55:0;
     const lp={rouge:0,bleu:0,jaune:0};
@@ -99,12 +102,13 @@ FILMS['couleur-trier']=function(){
     for(const p of ['bleu','jaune','rouge']) panierFond(fond,p,pale);
     /* les jouets rangés (et ceux qui finissent leur saut), entre le fond et le devant du panier */
     /* la balle rouge au fond, un peu plus haut : le camion et le chapeau devant elle */
+    lueurs('panier'); if(B&&B.ou==='panier'&&B.l>0) lueurMS(fond,B.x,B.y-B.rr,B.rr*1.9,B.rr*1.9,B.l);
     for(const k of [1,0,2,3,4]) if(E[k].ou==='panier') jouet(J[k],E[k]);
-    if(B&&B.ou==='panier') balle(fond,B.x,B.y,B.rr,'bleu',B.l);
+    if(B&&B.ou==='panier') balle(fond,B.x,B.y,B.rr,'bleu',0);
     const halo=R?luMS(T,tBleuR-.35)*.95:0;
     for(const p of ['bleu','jaune','rouge']) panierDevant(fond,p,p==='bleu'?Math.max(halo,lp.bleu):lp[p]);
     /* les jouets en vol, devant tout */
-    J.forEach((o,k)=>{ if(E[k].ou==='vol') jouet(o,E[k]); });
+    lueurs('vol'); J.forEach((o,k)=>{ if(E[k].ou==='vol') jouet(o,E[k]); });
     if(B&&B.ou!=='panier'){ fond.save(); fond.globalAlpha=B.z; balle(fond,B.x,B.y,B.rr,'bleu',B.l); fond.restore(); }
     if(T<acc+6) ceintureMS(fond,1060,200,.85);
     K.nuit(T); }
