@@ -209,7 +209,7 @@ FILMS['plein-vide']=function(outils){
       else if(T<r) T<K.fin('03-question')?(T<tToi+.6?g.ouvre():g.regarde()):(g.regarde(),P.tetZ=-.13,P.paupiere=-1.1);
       else if(T<fin) T<tEns+.5?g.ouvre():g.regarde();
       else { scene.ry=.2-.35*douxE(entreE(T,tBye-.9,tBye-.2));   /* pour dire au revoir, il tourne un peu le museau vers la gauche : la main reste loin de sa joue */
-        if(T<tBye-.2) g.fier(); else { g.salut(T-tBye+.2,3.4); P.md.x+=.22; } }
+        if(T<tBye-.2) g.fier(); else { g.salut(T-tBye+.2,3.4); P.md.x+=.45; }   /* au revoir : paume à ≥ 40 px de la tête (contrôle HD 12:29 : 10-20 px) */ }
       const v=vise(T); if(v){ vers(P,v[0],v[1]); P.gesteD='poing'; }
       if(T<q) P.qSway=-1.5;   /* la queue rentrée derrière lui, loin du verre */
       if(w>0){ P.tetY=.3+.15*w; P.regY=.3; P.tetX=-.1*w; if(w>.4){ P.paupiere=-1.1; P.jaw=.08; } } } });
