@@ -71,7 +71,7 @@ FILMS['couleur-classer']=function(outils){
       const E=typeof coude==='function'?coude(Es,g,[sx,sy],[hx,hy]):Es.sort((p,q)=>g*q[0]-g*p[0])[0];
       c.lineCap='round'; for(const [k,w] of [['#0b7285',32],['#15aabf',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.25)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras&&bras!=='d') brasCC(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; const W=[120,-345], k1=Math.min(1,coucou*2), k2=Math.max(0,coucou*2-1);   /* la main monte par l'extérieur (loin de la joue), puis salue au-dessus de l'épaule */
+    if(bras&&bras!=='d') brasCC(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; const W=[105,-335], k1=Math.min(1,coucou*2), k2=Math.max(0,coucou*2-1);   /* la main monte par l'extérieur (loin de la joue), puis salue au-dessus de l'épaule */
       brasCC(1,coucou>0?(coucou<.5?[mel(md[0],W[0],k1),mel(md[1],W[1],k1)]:[mel(W[0],100+v,k2),mel(W[1],-440,k2)]):md); }
     if(corps){ /* la tête : cheveux noirs frisés, petite barbe, grand sourire */
       c.save(); c.translate(0,h); forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4)); for(const g of [-1,1]) forme(c,PEAU,PEAUB,3,ell(g*45,-334,8,11));
