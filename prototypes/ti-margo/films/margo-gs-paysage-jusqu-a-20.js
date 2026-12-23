@@ -186,7 +186,7 @@ FILMS['jusqu-a-20']=function(outils){
     botteJA(c,B2a,{l:Array(10).fill(l1)});
     botteJA(c,B2b,{e,elast:el,l:enR?tS.map(t=>Math.max(l2,lumGF(T,t-.08,t+.75))):Array(10).fill(l2),cpt:enR?tS.map(t=>passe(T,t-.08,t+.12)):[]});
     if(enR){ if(T>=tDixS) bulleNbGS(c,B2a.x,hautJA(B2a,0)-54,10,{r:42,z:zoom(T,tDixS,.3),lueur:l1});
-      let n=0; tS.forEach((t,k)=>{ if(T>=t) n=k+11; }); if(n) bulleNbGS(c,B2b.x,hautJA(B2b,1)-56,n,{r:34,z:zoom(T,tS[n-11],.3),lueur:n===20?lumGF(T,tVingtS-.1,tVingtS+1.2):0}); }
+      let n=0; tS.forEach((t,k)=>{ if(T>=t) n=k+11; }); if(n) bulleNbGS(c,B2b.x,hautJA(B2b,1)-52,n,{r:30,z:Math.min(1,zoom(T,tS[n-11],.3)),lueur:n===20?lumGF(T,tVingtS-.1,tVingtS+1.2):0}); }
     ardoises(c,T,1,[20,2,19],cq2,enR); }
 
   /* ---------- 05 : une botte « 10 » et trois radis « 11, 12, 13 » ; Ti Margo, pouce levé, à droite ---------- */
