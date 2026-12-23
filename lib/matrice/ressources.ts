@@ -1701,6 +1701,9 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * 22/12 soir (GS lot 7, 48) : + 2 vidéos de grande section (d'abord, ensuite, enfin).
      * 23/12 (GS lots 7-8, 43, 44, 45, 53) : + 8 vidéos de grande section (ranger en escalier,
      * la bande témoin, la balance, continuer un collier).
+     * 23/12 (push n° 2 : GS 46, 47, 49, 50 ; MS 42) : + 8 vidéos de grande section (du léger
+     * au lourd, même masse, hier aujourd'hui demain, la date du jour) et 2 de moyenne section
+     * (les couleurs).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
