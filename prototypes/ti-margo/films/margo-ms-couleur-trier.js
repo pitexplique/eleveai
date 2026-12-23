@@ -5,7 +5,7 @@
    Fin « C'est fini. À bientôt ! ». */
 FILMS['couleur-trier']=function(outils){
   const COUL={vert:['#40c057','#1e6b30'],rouge:['#e03131','#9b1c1c']};
-  const SOU=[540,560], PL=[255,445,645], SLOT=840, CX=[190,540,890], CY=1020, NEN=[150,470], RC=115, SB=85/115;
+  const SOU=[540,560], PL=[255,445,645], SLOT=870, CX=[190,540,890], CY=1020, NEN=[150,470], RC=115, SB=85/115;
   const DUR={'00-accroche':13.688,'01-question':9.659,'01b-reponse':12.213,'02-fin':3.484};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,fin]=K.t;
   const m0=m('00-accroche'), tMare=m0('mare'), tGren=m0('grenouille'), tFeu=m0('feuille'), tPom=m0('pomme'), tEns=m0('ensemble'), tPourq=m0('pourquoi'), tVertes=m0('vertes');
@@ -21,7 +21,7 @@ FILMS['couleur-trier']=function(outils){
     const e=c.createLinearGradient(0,380,0,700); e.addColorStop(0,'#74c0fc'); e.addColorStop(1,'#4dabf7'); c.fillStyle=e; c.beginPath(); c.moveTo(0,385); c.lineTo(1080,385); c.lineTo(1080,700); c.lineTo(0,700); c.fill();
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=5; c.lineCap='round'; for(const [x,y,w] of [[70,640,70],[1000,645,70]]){ c.beginPath(); c.moveTo(x-w/2,y); c.quadraticCurveTo(x,y-10,x+w/2,y); c.stroke(); }
     /* les nénuphars, pâles */
-    c.fillStyle='#8cc9a0'; c.strokeStyle='#5c9c70'; c.lineWidth=4; for(const [x,y,rx] of [[NEN[0],NEN[1],95],[995,470,55]]){ c.beginPath(); c.ellipse(x,y,rx,rx*.32,0,.25,Math.PI*2-.05); c.lineTo(x,y); c.closePath(); c.fill(); c.stroke(); }
+    c.fillStyle='#8cc9a0'; c.strokeStyle='#5c9c70'; c.lineWidth=4; for(const [x,y,rx] of [[NEN[0],NEN[1],95],[1012,470,45]]){ c.beginPath(); c.ellipse(x,y,rx,rx*.32,0,.25,Math.PI*2-.05); c.lineTo(x,y); c.closePath(); c.fill(); c.stroke(); }
     /* la berge */
     const b=c.createLinearGradient(0,680,0,1920); b.addColorStop(0,'#e9dfb8'); b.addColorStop(1,'#d8c48e'); c.fillStyle=b; c.beginPath(); c.moveTo(0,700); c.quadraticCurveTo(540,670,1080,700); c.lineTo(1080,1920); c.lineTo(0,1920); c.fill();
     c.fillStyle='rgba(150,120,60,.22)'; for(const [x,y,rr] of [[90,1180,16],[990,1150,12],[150,1500,20],[940,1560,18],[70,1760,14],[1010,1800,16]]){ c.beginPath(); c.ellipse(x,y,rr*1.4,rr,0,0,7); c.fill(); }
