@@ -170,7 +170,7 @@ FILMS['solide-empreinte']=function(outils){
      Avant de prendre un objet, il marche jusqu'à lui (de la fin du geste d'avant jusqu'à tg - 0,4 s), puis tend la main (0,4 s) ; après, la main revient (0,4 s). */
   const ECART=130;
   function julesEtat(T,gestes,x0){ let x=x0, M=null, g=1, w=0, prev=null;
-    for(const G of gestes){ const pr=piste(G.tg,G.piste), xs=prise(G.nom,...pr)[0]-G.g*ECART, d0=prev?prev.tr+.4:-1e9, a0=Math.max(d0,G.tg-2.6);
+    for(const G of gestes){ const pr=piste(G.tg,G.piste), xs=prise(G.nom,...pr)[0]-G.g*ECART, d0=prev?prev.tr+.4:-1e9, a0=Math.max(d0,G.tg-2.6,G.dep??-1e9);
       const pE=piste(G.tr,G.piste), xe=prise(G.nom,...pE)[0]-G.g*ECART;
       if(T<a0) break;
       if(T<G.tg-.4){ x=mel(x,xs,passe(T,a0,G.tg-.4)); prev=G; break; }
@@ -233,12 +233,12 @@ FILMS['solide-empreinte']=function(outils){
 
   /* ---------- SCÈNES 01 → 03b : les places sur la table ----------
      Au fond (près de Jules) : la boîte (330), le bac (650), la boîte de conserve (935), le cube (1160). Devant, sur le tissu : la trace de chacun, juste devant sa place. */
-  const PL={boite:[330,717],conserve:[935,727],cube:[1160,722]}, TR={boite:[330,907],conserve:[935,937],cube:[1160,922]};
+  const PL={boite:[330,717],conserve:[935,752],cube:[1160,722]}, TR={boite:[330,907],conserve:[935,937],cube:[1160,922]};
   const BX=BAC.x, BY=BAC.y;
   /* les trajets [t, gx, gy, z] ; « haut » = assez haut pour passer au-dessus des autres objets (le bas de l'objet au-dessus de leur dessus) */
   const tCub=s1, tCon=s2;
-  const P_CUBE=[[s1+.35,...PL.cube,0],[s1+.8,...PL.cube,230],[s1+1.85,BX,BY,230],[s1+2.35,BX,BY,6],[s1+2.75,BX,BY,6],[s1+3.1,BX,BY,230],[s1+3.6,TR.cube[0],BY,230],[tPos1,...TR.cube,0],
-    [s1+5,...TR.cube,0],[s1+5.45,...TR.cube,230],[s1+11,...TR.cube,230],[s1+11.8,...PL.cube,0]];
+  const P_CUBE=[[s1+.35,...PL.cube,0],[s1+.8,...PL.cube,240],[s1+1.85,BX,BY,240],[s1+2.35,BX,BY,6],[s1+2.75,BX,BY,6],[s1+3.1,BX,BY,240],[s1+3.6,TR.cube[0],BY,240],[tPos1,...TR.cube,0],
+    [s1+5,...TR.cube,0],[s1+5.45,...TR.cube,240],[s1+11,...TR.cube,240],[s1+11.8,...PL.cube,0]];
   const P_CONS=[[s2-.5,...PL.conserve,0],[s2-.15,...PL.conserve,70],[s2+.65,BX,BY,70],[s2+1.05,BX,BY,6],[s2+1.55,BX,BY,6],[s2+1.95,BX,BY,90],[s2+3.25,...TR.conserve,25],[tTch2,...TR.conserve,0],
     [s2+4.2,...TR.conserve,0],[s2+4.6,...TR.conserve,220],[s2+9.2,...TR.conserve,220],[s2+10,...PL.conserve,0]];
   const P_BOITE=[[q1+1.3,...PL.boite,0],[q1+1.65,...PL.boite,45],[q1+2.35,BX,BY,45],[q1+2.75,BX,BY,6],[q1+3.25,BX,BY,6],[q1+3.75,BX,BY,90],[r1+1.5,BX,BY,90],[r1+3,...PL.boite,90],[r1+7.4,...PL.boite,90],
@@ -276,7 +276,7 @@ FILMS['solide-empreinte']=function(outils){
   /* ---------- SCÈNES 04 et 04b : une autre partie du tissu ; la bougie, le dé, la brique ; une trace en disque ---------- */
   const PL2={bougie:[330,690],de:[640,696],brique:[960,692]}, DISQ=[125,966];
   const P_BOUG=[[r2+1.5,...PL2.bougie,0],[r2+1.9,...PL2.bougie,60],[r2+2.7,DISQ[0],PL2.bougie[1],60],[r2+3.35,...DISQ,22],[tRonS+.05,...DISQ,0]];
-  const GESTES2=[{nom:'bougie',g:-1,tg:r2+1.5,tr:r2+4.6,piste:P_BOUG}];
+  const GESTES2=[{nom:'bougie',g:-1,tg:r2+1.5,tr:r2+4.6,dep:r2+.2,piste:P_BOUG}];
   const C2=['bougie','de','brique'], F2=C2.map(n=>encombre(n,...PL2[n]));
   function scene2(c,T){ MUR(c); const enR=T>=r2; const J0=julesEtat(T,GESTES2,640);
     /* après avoir posé la bougie, Jules revient un peu vers le milieu */
@@ -298,7 +298,7 @@ FILMS['solide-empreinte']=function(outils){
     const bord=d=>{ d.moveTo(x0,y0+6); for(let i=0;i<=8;i++){ const x=x0+w*i/8; d.quadraticCurveTo(x-w/16,y0+(i%2?-2:14),x,y0+6); } d.lineTo(x1+6,y1-8); for(let i=8;i>=0;i--){ const x=x0+w*i/8; d.quadraticCurveTo(x+w/16,y1+(i%2?14:2),x,y1); } d.closePath(); };
     forme(c,'#fdfdfb','#adb5bd',3,bord);
     c.save(); forme(c,null,null,0,bord); c.clip(); for(let i=0;i<8;i++){ const x=x0+w*(i+.5)/8, g=c.createLinearGradient(x-w/16,0,x+w/16,0); g.addColorStop(0,'rgba(134,142,150,0)'); g.addColorStop(.5,'rgba(134,142,150,.16)'); g.addColorStop(1,'rgba(134,142,150,0)'); c.fillStyle=g; c.fillRect(x-w/16,y0,w/8,y1-y0+20); }
-      /* les tampons : le motif du tissu */ const k=.52, P=[['cube',1380,150],['conserve',1525,152],['boite',1452,268],['bougie',1378,382],['de',1530,382],['brique',1452,500]];
+      /* les tampons : le motif du tissu */ const k=.52, P=[['cube',1385,190],['conserve',1522,192],['boite',1452,345],['bougie',1452,492]];
       for(const [n,x,y] of P){ const D=OB[n]; c.fillStyle=BLEU; c.beginPath(); cheminTrace(n,x,y,n==='bougie'?k*1.2:n==='de'?k:k)(c); c.fill(); c.strokeStyle=BLEUF; c.lineWidth=2; c.stroke(); }
       c.restore();
     for(let i=0;i<=8;i++){ const x=x0+w*i/8; forme(c,'#ced4da','#495057',3,ell(x,y0-4,9,11)); } }
