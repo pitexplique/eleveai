@@ -20,6 +20,7 @@ On monte d'un cran par rapport au CM2. On ne redit pas les vidéos qui couvrent 
 - les pyramides de cubes.
 
 ## Règles suivies
+- ⭐ 23/12, Frédéric : « mets en 6e la voix de Ti Margo pour les vidéos de dessin animé ». C'est Ti Margo qui raconte, comme du CP au CM2 : « Salut, c'est Ti Margo ! » au début de chaque paysage, « Je te présente … » pour la personne du métier, et « je » partout. Les shorts commencent par « Salut ! ». La voix reste Julie au débit −6.
 - **Paysage**, 14 clés comme le lot 6 : `00-garde, 01-situation, 02, 03, 04` (méthode), puis `05-question, 05b-reponse, 06-piege, 07-question, 07b-reponse, 08-defi, 08b-correction, 09-finale, 10-abonne`.
   Chaque paysage suit une personne qui travaille, avec des animaux autour. Les questions et le défi viennent de son travail, avec l'unité.
 - **Short**, 7 clés : `00-accroche` (Ti Margo dit « je » et se trompe), `01-rater` ou `01-douter`, `02-question, 02b-reponse, 03-ouf, 04-commentaire` (une question chiffrée, dans un contexte, à laquelle on répond en commentaire), puis `05-abonne`.
@@ -60,8 +61,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 01 · 6e-entier-lire-ecrire (`entier_lire_ecrire`) : Bastien, apiculteur · verte · Q1 C, Q2 A
-- **00-garde** : Lire et écrire les grands nombres. On range les chiffres par groupes de 3 : les unités, les mille, les millions.
-- **01-situation** : Voici Bastien. Il est apiculteur : il élève des abeilles et récolte leur miel. En été, une ruche abrite environ 50 000 abeilles. Bastien a 40 ruches. Combien d'abeilles en tout ?
+- **00-garde** : Salut, c'est Ti Margo ! Lire et écrire les grands nombres. On range les chiffres par groupes de 3 : les unités, les mille, les millions.
+- **01-situation** : Je te présente Bastien. Il est apiculteur : il élève des abeilles et récolte leur miel. En été, une ruche abrite environ 50 000 abeilles. Bastien a 40 ruches. Combien d'abeilles en tout ?
 - **02-classes** : 40 fois 50 000 : 2 000 000. Pour le lire, je fais des groupes de 3 chiffres, en partant de la droite. Le premier groupe, ce sont les unités. Le deuxième, les mille. Le troisième, les millions. Bastien a 2 millions d'abeilles !
 - **03-lire** : En une saison, ses abeilles visitent 12 450 000 fleurs. Je découpe : 12, puis 450, puis 000. Je lis chaque groupe, puis le nom de sa classe : 12 millions 450 mille.
 - **04-zeros** : Attention aux zéros qu'on n'entend pas. 3 millions 5 : à l'oral, rien entre les deux. Mais à l'écrit, chaque groupe a 3 chiffres, sauf le premier à gauche. Je remplis avec des zéros : 3 000 005.
@@ -78,8 +79,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 02 · 6e-longueur-mesurer (`aire_longueur_mesurer`) : Nora, biologiste marine · verte · Q1 B, Q2 C · short A
-- **00-garde** : Mesurer une longueur. Je choisis une unité raisonnable, je place bien la règle, et je lis au millimètre près.
-- **01-situation** : Voici Nora. Elle est biologiste marine, à La Réunion : elle suit les tortues vertes. Elle mesure leur carapace, les bébés tortues, et même la distance qu'elles nagent.
+- **00-garde** : Salut, c'est Ti Margo ! Mesurer une longueur. Je choisis une unité raisonnable, je place bien la règle, et je lis au millimètre près.
+- **01-situation** : Je te présente Nora. Elle est biologiste marine, à La Réunion : elle suit les tortues vertes. Elle mesure leur carapace, les bébés tortues, et même la distance qu'elles nagent.
 - **02-unite** : Chaque longueur a son unité. La carapace d'une adulte : 1 mètre. Un bébé qui sort du sable : 5 centimètres. L'épaisseur d'une écaille : 3 millimètres. Et le voyage jusqu'à l'île où elles pondent : 2 000 kilomètres.
 - **03-regle** : Pour mesurer, je place le zéro de la règle au bout de l'objet. Ce bébé tortue va de 0 à 5,4 : il mesure 5,4 centimètres. Entre deux centimètres, il y a 10 petits traits : les millimètres. 5,4 centimètres, c'est 54 millimètres.
 - **04-sans-zero** : Et si la règle est cassée, sans le zéro ? Je lis le début et la fin, et je soustrais. De 3 à 8,6 : 8,6 moins 3, 5,6 centimètres.
@@ -94,7 +95,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-longueur-mesurer-short : « Le crayon qui ne part pas de 0 » · blanche · A
-- **00-accroche** : Je mesure mon crayon pour mon cahier de sciences ! Ma règle commence à 2. Mon crayon finit à 15. Il mesure 15 centimètres !
+- **00-accroche** : Salut ! Je mesure mon crayon pour mon cahier de sciences ! Ma règle commence à 2. Mon crayon finit à 15. Il mesure 15 centimètres !
 - **01-douter** : Hum… mon crayon ne commence pas à zéro. Il commence à 2 !
 - **02-question** : Question ! Combien mesure vraiment mon crayon ? A : 13 centimètres. B : 15 centimètres. C : 17 centimètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse A ! De 2 à 15 : 15 moins 2, 13 centimètres.
@@ -105,8 +106,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 03 · 6e-longueur-unites (`aire_longueur_unite`) : Yacine, traceur de stades · verte · Q1 B, Q2 A · short C
-- **00-garde** : Les unités de longueur. Du kilomètre au millimètre, il y a 7 unités. Chacune est 10 fois plus grande que la suivante.
-- **01-situation** : Voici Yacine. Il trace les lignes blanches des stades d'athlétisme : la ligne droite du 100 mètres, la piste de 400 mètres, les marques du saut en longueur. Tout doit être juste au centimètre près.
+- **00-garde** : Salut, c'est Ti Margo ! Les unités de longueur. Du kilomètre au millimètre, il y a 7 unités. Chacune est 10 fois plus grande que la suivante.
+- **01-situation** : Je te présente Yacine. Il trace les lignes blanches des stades d'athlétisme : la ligne droite du 100 mètres, la piste de 400 mètres, les marques du saut en longueur. Tout doit être juste au centimètre près.
 - **02-tableau** : Voici le tableau : kilomètre, hectomètre, décamètre, mètre, décimètre, centimètre, millimètre. À chaque colonne vers la droite, on multiplie par 10.
 - **03-grands** : Les noms aident. Kilo : 1 000. Hecto : 100. Déca : 10. 1 kilomètre, c'est 1 000 mètres. 1 décamètre, c'est 10 mètres.
 - **04-petits** : De l'autre côté du mètre : déci, un dixième. Centi, un centième. Milli, un millième. 1 mètre, c'est 10 décimètres, 100 centimètres, ou 1 000 millimètres.
@@ -121,7 +122,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-longueur-unites-short : « La cour de 30 centimètres » · jaune · C
-- **00-accroche** : Mon prof dit : la cour mesure 3 décamètres. Déca, déci, c'est pareil ! 1 décamètre, c'est 10 centimètres. La cour mesure 30 centimètres !
+- **00-accroche** : Salut ! Mon prof dit : la cour mesure 3 décamètres. Déca, déci, c'est pareil ! 1 décamètre, c'est 10 centimètres. La cour mesure 30 centimètres !
 - **01-rater** : Hum… ma règle de classe serait plus longue que la cour ? Et on y joue au foot !
 - **02-question** : Question ! 1 décamètre, c'est combien ? A : 10 centimètres. B : 1 centimètre. C : 10 mètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse C ! Déca, c'est 10 : 1 décamètre égale 10 mètres. C'est le décimètre qui fait 10 centimètres.
@@ -132,8 +133,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 04 · 6e-longueur-comparer (`aire_longueur_comparer`) : Clara, entraîneuse d'athlétisme · verte · Q1 A, Q2 B · short C
-- **00-garde** : Comparer des longueurs. Avant de comparer, j'écris tout dans la même unité.
-- **01-situation** : Voici Clara. Elle est entraîneuse d'athlétisme. Aujourd'hui, c'est le concours de saut en longueur ! Mais chaque juge a noté dans une unité différente.
+- **00-garde** : Salut, c'est Ti Margo ! Comparer des longueurs. Avant de comparer, j'écris tout dans la même unité.
+- **01-situation** : Je te présente Clara. Elle est entraîneuse d'athlétisme. Aujourd'hui, c'est le concours de saut en longueur ! Mais chaque juge a noté dans une unité différente.
 - **02-convertir** : Léo : 4,7 mètres. Inès : 465 centimètres. Sam : 4 080 millimètres. Clara met tout en centimètres : 4,7 mètres, c'est 470 centimètres. Et 4 080 millimètres, c'est 408 centimètres.
 - **03-ranger** : Maintenant, je compare 470, 465 et 408. Le plus grand, c'est 470 : Léo gagne ! Puis Inès, puis Sam.
 - **04-virgule** : Je peux aussi tout mettre en mètres : 4,7 ; 4,65 ; 4,08. J'écris 4,70 pour avoir le même nombre de chiffres après la virgule. Et 4,70 est plus grand que 4,65.
@@ -148,7 +149,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-longueur-comparer-short : « Le fil de pêche » · jaune · C
-- **00-accroche** : Concours de pêche avec mon copain ! Mon fil mesure 1,2 mètre. Le sien, 95 centimètres. 95, c'est bien plus que 1,2 : son fil est plus long !
+- **00-accroche** : Salut ! Concours de pêche avec mon copain ! Mon fil mesure 1,2 mètre. Le sien, 95 centimètres. 95, c'est bien plus que 1,2 : son fil est plus long !
 - **01-douter** : Hum… on pose les deux fils côte à côte… et c'est le mien qui dépasse !
 - **02-question** : Question ! Quel fil est le plus long ? A : le fil de 95 centimètres. B : ils sont pareils. C : le fil de 1,2 mètre. Mets pause, et choisis !
 - **02b-reponse** : Réponse C ! 1,2 mètre, c'est 120 centimètres. Et 120, c'est plus que 95.
@@ -159,8 +160,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 05 · 6e-longueur-probleme (`aire_longueur_probleme`) : Lucie, couturière · verte · Q1 A, Q2 C · short B
-- **00-garde** : Problèmes de longueurs. Je convertis d'abord dans la même unité, puis je calcule, étape par étape.
-- **01-situation** : Voici Lucie. Elle est couturière : elle coud des robes, des sacs, et même des laisses pour chiens. Son rouleau de tissu mesure 5 mètres, et une robe demande 1,35 mètre.
+- **00-garde** : Salut, c'est Ti Margo ! Problèmes de longueurs. Je convertis d'abord dans la même unité, puis je calcule, étape par étape.
+- **01-situation** : Je te présente Lucie. Elle est couturière : elle coud des robes, des sacs, et même des laisses pour chiens. Son rouleau de tissu mesure 5 mètres, et une robe demande 1,35 mètre.
 - **02-multiplier** : Pour 3 robes : 1,35 plus 1,35 plus 1,35. Ou plus vite, 3 fois 1,35 : 4,05 mètres. Lucie a assez de tissu !
 - **03-reste** : Combien reste-t-il sur le rouleau ? 5 moins 4,05 : 0,95 mètre. C'est 95 centimètres : assez pour un petit sac.
 - **04-raisonnable** : À la fin, je vérifie : le reste est plus petit que le rouleau, et plus petit qu'une robe. C'est raisonnable.
@@ -175,7 +176,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-longueur-probleme-short : « Le fil du cerf-volant » · jaune · B
-- **00-accroche** : Mon cerf-volant a un fil de 3 mètres. J'ajoute un bout de 75 centimètres. 3 plus 75 : 78 centimètres de fil !
+- **00-accroche** : Salut ! Mon cerf-volant a un fil de 3 mètres. J'ajoute un bout de 75 centimètres. 3 plus 75 : 78 centimètres de fil !
 - **01-rater** : Hum… 78 centimètres, c'est moins que mon fil du début ! Mon cerf-volant va voler à hauteur de mes genoux ?
 - **02-question** : Question ! Combien mesure le fil en tout ? A : 78 centimètres. B : 3,75 mètres. C : 10,5 mètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! 3 mètres, c'est 300 centimètres. 300 plus 75 : 375 centimètres, soit 3,75 mètres.
@@ -186,8 +187,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 06 · 6e-longueur-defi (`aire_longueur_defi`) : Éléonore, organisatrice de trail · **bleue** · Q1 A, Q2 B
-- **00-garde** : Défis de longueurs. Plusieurs unités, plusieurs étapes : je convertis, je calcule, et je vérifie.
-- **01-situation** : Voici Éléonore. Elle organise un trail, une course à pied en montagne. Elle balise le parcours, et prévient les coureurs : attention aux marmottes sur le sentier !
+- **00-garde** : Salut, c'est Ti Margo ! Défis de longueurs. Plusieurs unités, plusieurs étapes : je convertis, je calcule, et je vérifie.
+- **01-situation** : Je te présente Éléonore. Elle organise un trail, une course à pied en montagne. Elle balise le parcours, et prévient les coureurs : attention aux marmottes sur le sentier !
 - **02-convertir** : Pour additionner des longueurs, je les écris dans la même unité. 1 kilomètre, c'est 1 000 mètres. Donc 12,5 kilomètres, c'est 12 500 mètres. Et 3 kilomètres 400 mètres, c'est 3 400 mètres.
 - **03-ordre** : Avant de calculer, je pense à l'ordre de grandeur. Un trail fait quelques dizaines de kilomètres, pas des milliers.
 - **04-aller-retour** : Un sentier monte au lac en 2,3 kilomètres. On redescend par le même chemin. L'aller-retour : 2 fois 2,3, 4,6 kilomètres.
@@ -204,8 +205,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 07 · 6e-perimetre-comprendre (`aire_perimetre_comprendre`) : Ophélie, éleveuse de chèvres · verte · Q1 C, Q2 A · short B
-- **00-garde** : Le périmètre, c'est la longueur du tour d'une figure. Il se mesure avec une unité de longueur.
-- **01-situation** : Voici Ophélie. Elle élève des chèvres, et ses chèvres adorent s'échapper ! Pour les garder, il faut une clôture tout autour du pré.
+- **00-garde** : Salut, c'est Ti Margo ! Le périmètre, c'est la longueur du tour d'une figure. Il se mesure avec une unité de longueur.
+- **01-situation** : Je te présente Ophélie. Elle élève des chèvres, et ses chèvres adorent s'échapper ! Pour les garder, il faut une clôture tout autour du pré.
 - **02-tour** : La longueur de clôture, c'est le périmètre du pré. Je fais le tour, et j'additionne tous les côtés. Un pré de 30 mètres sur 20 : 30 plus 20 plus 30 plus 20, 100 mètres.
 - **03-unite** : Le périmètre est une longueur : il se dit en mètres, en centimètres, en kilomètres. Les mètres carrés, c'est pour l'aire : la surface d'herbe que les chèvres broutent.
 - **04-escalier** : Un coin du pré est en escalier. Astuce : je pousse chaque petit morceau de clôture vers l'extérieur… et je retrouve le tour d'un rectangle ! L'escalier a le même périmètre que le grand rectangle.
@@ -220,7 +221,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-perimetre-comprendre-short : « Le cœur en ficelle » · blanche · B
-- **00-accroche** : Je fais un cœur avec une ficelle de 30 centimètres. Maintenant, je la tends en carré. Un carré, c'est plus grand : il me faut plus de ficelle !
+- **00-accroche** : Salut ! Je fais un cœur avec une ficelle de 30 centimètres. Maintenant, je la tends en carré. Un carré, c'est plus grand : il me faut plus de ficelle !
 - **01-douter** : Hum… je n'ai rien coupé, rien ajouté. C'est la même ficelle !
 - **02-question** : Question ! Quel est le périmètre du carré ? A : plus de 30 centimètres. B : 30 centimètres. C : moins de 30 centimètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! Le tour, c'est la ficelle. Même ficelle, même longueur : 30 centimètres, pour le cœur comme pour le carré.
@@ -231,8 +232,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 08 · 6e-perimetre-carre (`aire_perimetre_carre`) : Antoine, menuisier · verte · Q1 C, Q2 B · short A
-- **00-garde** : Le périmètre du carré. Ses 4 côtés sont égaux : P égale 4 fois c.
-- **01-situation** : Voici Antoine. Il est menuisier : il fabrique des cadres, des bacs à sable, et des cabanes à hérissons, toutes carrées.
+- **00-garde** : Salut, c'est Ti Margo ! Le périmètre du carré. Ses 4 côtés sont égaux : P égale 4 fois c.
+- **01-situation** : Je te présente Antoine. Il est menuisier : il fabrique des cadres, des bacs à sable, et des cabanes à hérissons, toutes carrées.
 - **02-formule** : Un carré a 4 côtés égaux. Si le côté mesure c, le tour mesure c plus c plus c plus c : 4 fois c. P égale 4 fois c.
 - **03-decimal** : La cabane à hérissons a un côté de 35 centimètres. Antoine pose une baguette tout autour : 4 fois 35, 140 centimètres. C'est 1,4 mètre.
 - **04-retour** : Et dans l'autre sens ? Si le tour fait 1 mètre, chaque côté est 4 fois plus petit : 100 centimètres divisés par 4, 25 centimètres.
@@ -247,7 +248,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-perimetre-carre-short : « Le cadre à deux bords » · jaune · A
-- **00-accroche** : Je fabrique un cadre carré pour la photo de mon poisson rouge. Le côté : 15 centimètres. J'achète 30 centimètres de baguette : 2 fois 15 !
+- **00-accroche** : Salut ! Je fabrique un cadre carré pour la photo de mon poisson rouge. Le côté : 15 centimètres. J'achète 30 centimètres de baguette : 2 fois 15 !
 - **01-rater** : Hum… j'ai fait le haut et le bas… mais les côtés ? Mon cadre n'a que deux bords !
 - **02-question** : Question ! Quelle longueur de baguette fallait-il ? A : 60 centimètres. B : 30 centimètres. C : 225 centimètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse A ! Un carré a 4 côtés : 4 fois 15, 60 centimètres. Et 225, c'est 15 fois 15 : une aire, pas un tour.
@@ -258,8 +259,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 09 · 6e-perimetre-figure (`aire_perimetre_figure`) : Rayan, ferronnier · verte · Q1 B, Q2 A · short C
-- **00-garde** : Le périmètre d'une figure. Je fais le tour côté par côté, sans en oublier un, et je retrouve ceux qui n'ont pas de nombre.
-- **01-situation** : Voici Rayan. Il est ferronnier : il forge des rambardes en métal. Sa cliente a une terrasse en forme de L… et un chat qui adore marcher sur les rambardes !
+- **00-garde** : Salut, c'est Ti Margo ! Le périmètre d'une figure. Je fais le tour côté par côté, sans en oublier un, et je retrouve ceux qui n'ont pas de nombre.
+- **01-situation** : Je te présente Rayan. Il est ferronnier : il forge des rambardes en métal. Sa cliente a une terrasse en forme de L… et un chat qui adore marcher sur les rambardes !
 - **02-tour** : Pour ne rien oublier, je pars d'un coin, je tourne dans un seul sens, et je coche chaque côté. Quand je reviens au départ, j'additionne.
 - **03-sans-nombre** : Parfois, un côté n'a pas de nombre. Je le retrouve avec les autres : d'un bord à l'autre, la longueur totale est la même en haut et en bas. 8 mètres en bas, 3 mètres en haut : le côté du milieu mesure 8 moins 3, 5 mètres.
 - **04-codage** : Et les petits traits pareils veulent dire : même longueur. Deux côtés codés pareil : un seul nombre suffit pour les deux.
@@ -274,7 +275,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-perimetre-figure-short : « L'étoile de mer » · jaune · C
-- **00-accroche** : J'ai trouvé une étoile de mer ! Je dessine son contour : 5 branches, et chaque côté mesure 3 centimètres. 5 fois 3 : 15 centimètres de tour !
+- **00-accroche** : Salut ! J'ai trouvé une étoile de mer ! Je dessine son contour : 5 branches, et chaque côté mesure 3 centimètres. 5 fois 3 : 15 centimètres de tour !
 - **01-douter** : Hum… je suis le contour avec mon doigt : chaque branche a deux côtés, un pour monter, un pour descendre !
 - **02-question** : Question ! Tous les côtés sont codés pareil. Quel est le périmètre de l'étoile ? A : 15 centimètres. B : 18 centimètres. C : 30 centimètres. Mets pause, et choisis !
 - **02b-reponse** : Réponse C ! 5 branches, 2 côtés chacune : 10 côtés. 10 fois 3 : 30 centimètres.
@@ -285,8 +286,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 10 · 6e-perimetre-probleme (`aire_perimetre_probleme`) : Marius, maraîcher · verte · Q1 A, Q2 C · short B
-- **00-garde** : Problèmes de périmètre. Je calcule le tour, puis je réponds à la vraie question : combien de rouleaux, combien d'euros.
-- **01-situation** : Voici Marius. Il est maraîcher : il cultive des légumes. Mais les lapins grignotent ses salades ! Il veut un grillage tout autour de son potager.
+- **00-garde** : Salut, c'est Ti Margo ! Problèmes de périmètre. Je calcule le tour, puis je réponds à la vraie question : combien de rouleaux, combien d'euros.
+- **01-situation** : Je te présente Marius. Il est maraîcher : il cultive des légumes. Mais les lapins grignotent ses salades ! Il veut un grillage tout autour de son potager.
 - **02-formule** : Pour un rectangle, P égale 2 fois, L plus l. D'abord la parenthèse. Un petit carré d'herbes de 4 mètres sur 2,5 : 4 plus 2,5, 6,5. Fois 2 : 13 mètres.
 - **03-vraie-question** : Mais Marius ne demande pas le périmètre. Il demande combien de rouleaux acheter, et combien il va payer. Le périmètre n'est qu'une étape.
 - **04-etapes** : Je note les étapes. Un : le tour. Deux : le nombre de rouleaux. Trois : le prix.
@@ -301,7 +302,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-perimetre-probleme-short : « Le filet des fraises » · jaune · B
-- **00-accroche** : Les merles mangent mes fraises ! Je pose un filet autour de mon carré de fraises, de 3 mètres de côté : 4 fois 3, 12 mètres. Le filet se vend en rouleaux de 5 mètres. 12 divisé par 5 : 2, et un petit bout. J'en prends 2 !
+- **00-accroche** : Salut ! Les merles mangent mes fraises ! Je pose un filet autour de mon carré de fraises, de 3 mètres de côté : 4 fois 3, 12 mètres. Le filet se vend en rouleaux de 5 mètres. 12 divisé par 5 : 2, et un petit bout. J'en prends 2 !
 - **01-rater** : Hum… 2 rouleaux, 10 mètres. Il manque 2 mètres… et les merles entrent par le trou !
 - **02-question** : Question ! Combien de rouleaux fallait-il ? A : 2 rouleaux. B : 3 rouleaux. C : 12 rouleaux. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! Il faut 12 mètres. 2 rouleaux, 10 mètres : c'est trop peu. Je prends un rouleau de plus : 3 rouleaux.
@@ -312,8 +313,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 11 · 6e-aire-compter (`aire_compter`) : Gaëlle, carreleuse et mosaïste · verte · Q1 C, Q2 B · short A
-- **00-garde** : L'aire par comptage. Je compte les carreaux d'unité. Et deux demi-carreaux font un carreau entier.
-- **01-situation** : Voici Gaëlle. Elle est carreleuse et mosaïste : elle pose des carreaux, et elle dessine des animaux en mosaïque au fond des piscines.
+- **00-garde** : Salut, c'est Ti Margo ! L'aire par comptage. Je compte les carreaux d'unité. Et deux demi-carreaux font un carreau entier.
+- **01-situation** : Je te présente Gaëlle. Elle est carreleuse et mosaïste : elle pose des carreaux, et elle dessine des animaux en mosaïque au fond des piscines.
 - **02-unite** : L'aire, c'est la surface couverte. Pour la mesurer, je choisis une unité : un petit carreau. Puis je compte combien de carreaux couvrent la figure.
 - **03-rangees** : Pour aller vite, je compte par rangées : 4 rangées de 6 carreaux. 4 fois 6 : 24 carreaux.
 - **04-demi** : Et les bords en biais ? Un carreau coupé en deux par sa diagonale, c'est un demi-carreau. Deux demis : un carreau entier.
@@ -328,7 +329,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-aire-compter-short : « Le poisson en mosaïque » · blanche · A
-- **00-accroche** : Je fais un poisson en mosaïque ! 6 carreaux entiers, et 4 triangles, des demi-carreaux. 6 plus 4 : 10 carreaux !
+- **00-accroche** : Salut ! Je fais un poisson en mosaïque ! 6 carreaux entiers, et 4 triangles, des demi-carreaux. 6 plus 4 : 10 carreaux !
 - **01-douter** : Hum… je pose mes triangles deux par deux… et chaque paire fait un seul carreau !
 - **02-question** : Question ! Quelle est l'aire de mon poisson, en carreaux ? A : 8 carreaux. B : 10 carreaux. C : 6 carreaux. Mets pause, et choisis !
 - **02b-reponse** : Réponse A ! 4 demi-carreaux, c'est 2 carreaux entiers. 6 plus 2 : 8 carreaux.
@@ -339,8 +340,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 12 · 6e-aire-convertir (`aire_convertir`) : Baptiste, agriculteur · verte · Q1 B, Q2 C · short A
-- **00-garde** : Convertir des aires. Pour les aires, chaque unité est 100 fois plus grande que la suivante.
-- **01-situation** : Voici Baptiste. Il est agriculteur : il cultive du blé, et ses vaches broutent dans les prés. Il parle de ses champs en hectares, et de sa grange en mètres carrés.
+- **00-garde** : Salut, c'est Ti Margo ! Convertir des aires. Pour les aires, chaque unité est 100 fois plus grande que la suivante.
+- **01-situation** : Je te présente Baptiste. Il est agriculteur : il cultive du blé, et ses vaches broutent dans les prés. Il parle de ses champs en hectares, et de sa grange en mètres carrés.
 - **02-pourquoi-100** : Un mètre carré, c'est un carré de 1 mètre de côté. Je le découpe en décimètres : 10 rangées de 10 petits carrés. 10 fois 10 : 100. Donc 1 mètre carré égale 100 décimètres carrés.
 - **03-tableau** : Dans le tableau des aires, chaque unité a deux colonnes. À chaque unité, je décale de deux chiffres. 1 mètre carré, c'est 100 décimètres carrés, et 10 000 centimètres carrés.
 - **04-hectare** : Et l'hectare ? C'est un carré de 100 mètres de côté. 100 fois 100 : 10 000 mètres carrés. À peu près un terrain de foot et demi.
@@ -355,7 +356,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-aire-convertir-short : « Les autocollants du poster » · jaune · A
-- **00-accroche** : Je couvre mon poster de baleine, 1 mètre carré, avec des autocollants de 1 centimètre carré. 1 mètre, c'est 100 centimètres. Donc il me faut 100 autocollants !
+- **00-accroche** : Salut ! Je couvre mon poster de baleine, 1 mètre carré, avec des autocollants de 1 centimètre carré. 1 mètre, c'est 100 centimètres. Donc il me faut 100 autocollants !
 - **01-rater** : Hum… après 100 autocollants, il n'y a qu'une petite bande en haut du poster !
 - **02-question** : Question ! Combien d'autocollants faut-il pour couvrir 1 mètre carré ? A : 10 000 autocollants. B : 100 autocollants. C : 1 000 autocollants. Mets pause, et choisis !
 - **02b-reponse** : Réponse A ! Une rangée de 100 autocollants, et 100 rangées. 100 fois 100 : 10 000 autocollants.
@@ -366,8 +367,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 13 · 6e-aire-carre (`aire_carre`) : Mélanie, couturière de patchworks · verte · Q1 C, Q2 A · short B
-- **00-garde** : L'aire du carré. A égale c fois c. On dit aussi : c au carré.
-- **01-situation** : Voici Mélanie. Elle coud des patchworks : de grandes couvertures faites de carrés de tissu. Et son chat s'endort toujours dessus avant qu'elle ait fini !
+- **00-garde** : Salut, c'est Ti Margo ! L'aire du carré. A égale c fois c. On dit aussi : c au carré.
+- **01-situation** : Je te présente Mélanie. Elle coud des patchworks : de grandes couvertures faites de carrés de tissu. Et son chat s'endort toujours dessus avant qu'elle ait fini !
 - **02-formule** : Un carré de 3 décimètres de côté : 3 rangées de 3 petits carrés. 3 fois 3 : 9 décimètres carrés. A égale c fois c. On l'écrit aussi c, avec un petit 2 en haut : c au carré.
 - **03-decimal** : Avec une virgule, c'est pareil. Un coussin carré de 0,5 mètre de côté : 0,5 fois 0,5, 0,25 mètre carré. C'est un quart de mètre carré.
 - **04-unite** : Le côté et l'aire vont ensemble. Côté en centimètres : aire en centimètres carrés. Côté en mètres : aire en mètres carrés.
@@ -382,7 +383,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-aire-carre-short : « La paille du poney » · jaune · B
-- **00-accroche** : Je prépare le box du poney ! Il est carré, 4 mètres de côté. Je commande de la paille pour 4 fois 2 : 8 mètres carrés.
+- **00-accroche** : Salut ! Je prépare le box du poney ! Il est carré, 4 mètres de côté. Je commande de la paille pour 4 fois 2 : 8 mètres carrés.
 - **01-rater** : Hum… la paille ne couvre que la moitié du box. Le poney me regarde, pas content !
 - **02-question** : Question ! Quelle est l'aire du box ? A : 8 mètres carrés. B : 16 mètres carrés. C : 4 mètres carrés. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! L'aire du carré, c'est côté fois côté : 4 fois 4, 16 mètres carrés. Pas 4 fois 2 !
@@ -393,8 +394,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 14 · 6e-aire-decomposer (`aire_decomposer`) : Fatou, peintre en bâtiment · verte · Q1 A, Q2 B · short C
-- **00-garde** : Décomposer une figure. Je la découpe en rectangles et en triangles, ou j'enlève ce qui manque.
-- **01-situation** : Voici Fatou. Elle est peintre en bâtiment. Avant d'acheter la peinture, elle calcule l'aire à peindre. Mais les murs ont des portes, des fenêtres, et des toits pointus ! Et un pigeon la regarde travailler.
+- **00-garde** : Salut, c'est Ti Margo ! Décomposer une figure. Je la découpe en rectangles et en triangles, ou j'enlève ce qui manque.
+- **01-situation** : Je te présente Fatou. Elle est peintre en bâtiment. Avant d'acheter la peinture, elle calcule l'aire à peindre. Mais les murs ont des portes, des fenêtres, et des toits pointus ! Et un pigeon la regarde travailler.
 - **02-ajouter** : Une figure en L : je la coupe en deux rectangles. Je calcule l'aire de chacun, et j'additionne.
 - **03-enlever** : Un mur avec une fenêtre : je calcule le grand rectangle, puis j'enlève la fenêtre. On ne peint pas les vitres !
 - **04-triangle** : Un triangle rectangle, c'est la moitié d'un rectangle. Un triangle de 4 mètres sur 3 : 4 fois 3, 12. Divisé par 2 : 6 mètres carrés.
@@ -409,7 +410,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-aire-decomposer-short : « Le pré et la mare » · jaune · C
-- **00-accroche** : Je sème de l'herbe pour les moutons ! Le pré mesure 10 mètres sur 6 : 60 mètres carrés. Au milieu, une mare de 2 mètres sur 3 : 6 mètres carrés. J'additionne : 66 mètres carrés de graines !
+- **00-accroche** : Salut ! Je sème de l'herbe pour les moutons ! Le pré mesure 10 mètres sur 6 : 60 mètres carrés. Au milieu, une mare de 2 mètres sur 3 : 6 mètres carrés. J'additionne : 66 mètres carrés de graines !
 - **01-rater** : Hum… je sème aussi sur la mare ? Les canards me regardent, très étonnés !
 - **02-question** : Question ! Quelle est l'aire d'herbe à semer ? A : 66 mètres carrés. B : 60 mètres carrés. C : 54 mètres carrés. Mets pause, et choisis !
 - **02b-reponse** : Réponse C ! La mare n'a pas d'herbe : je l'enlève. 60 moins 6 : 54 mètres carrés.
@@ -420,8 +421,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 15 · 6e-volume-lire (`volume_lire`) : Noé, soigneur d'aquarium · verte · Q1 A, Q2 C · short B
-- **00-garde** : Lire un volume. Un volume se dit en unités cubes : centimètre cube, décimètre cube, mètre cube. Et aussi en litres !
-- **01-situation** : Voici Noé. Il est soigneur dans un aquarium. Il remplit les bassins, dose les médicaments des poissons, et nourrit une pieuvre très curieuse.
+- **00-garde** : Salut, c'est Ti Margo ! Lire un volume. Un volume se dit en unités cubes : centimètre cube, décimètre cube, mètre cube. Et aussi en litres !
+- **01-situation** : Je te présente Noé. Il est soigneur dans un aquarium. Il remplit les bassins, dose les médicaments des poissons, et nourrit une pieuvre très curieuse.
 - **02-cube** : Le petit 3 de « centimètre cube » dit : 3 dimensions, la longueur, la largeur, la hauteur. 1 centimètre cube, c'est un petit cube de 1 centimètre de côté, comme un dé.
 - **03-litre** : Un décimètre cube, c'est un cube de 10 centimètres de côté. Il contient exactement 1 litre d'eau. Donc 1 décimètre cube égale 1 litre.
 - **04-millilitre** : Et le petit cube de 1 centimètre cube contient 1 millilitre. La seringue de Noé contient 5 millilitres : 5 centimètres cubes.
@@ -436,7 +437,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-volume-lire-short : « La gourde de 1,5 litre » · jaune · B
-- **00-accroche** : Ma gourde de randonnée contient 1,5 litre. Le prof demande : en unités cubes ? Facile : 1,5 centimètre cube !
+- **00-accroche** : Salut ! Ma gourde de randonnée contient 1,5 litre. Le prof demande : en unités cubes ? Facile : 1,5 centimètre cube !
 - **01-rater** : Hum… 1 centimètre cube, c'est un petit dé. Ma gourde ne contiendrait qu'une goutte !
 - **02-question** : Question ! 1,5 litre, c'est combien ? A : 1,5 centimètre cube. B : 1,5 décimètre cube. C : 1,5 mètre cube. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! 1 litre, c'est 1 décimètre cube. Donc 1,5 litre, c'est 1,5 décimètre cube. Et 1,5 mètre cube, ce serait plus que 7 baignoires !
@@ -447,8 +448,8 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ---
 
 ## 16 · 6e-cubes-denombrer (`vision_denombrer`) : Olivier, cariste · verte · Q1 C, Q2 A · short B
-- **00-garde** : Compter les cubes d'un empilement. Je compte étage par étage, et je n'oublie pas ceux qui sont cachés.
-- **01-situation** : Voici Olivier. Il est cariste : avec son chariot élévateur, il empile des caisses dans un grand entrepôt. Et le chat de l'entrepôt adore dormir tout en haut !
+- **00-garde** : Salut, c'est Ti Margo ! Compter les cubes d'un empilement. Je compte étage par étage, et je n'oublie pas ceux qui sont cachés.
+- **01-situation** : Je te présente Olivier. Il est cariste : avec son chariot élévateur, il empile des caisses dans un grand entrepôt. Et le chat de l'entrepôt adore dormir tout en haut !
 - **02-faces** : Sur le dessin, je vois des faces. Mais une caisse peut montrer trois faces, ou aucune ! Compter les faces, ça ne marche pas.
 - **03-etages** : Alors je compte par étages. Un étage de 4 caisses sur 3 : 4 fois 3, 12 caisses. Deux étages pareils : 2 fois 12, 24 caisses.
 - **04-caches** : Les caisses du dessous portent celles du dessus. Si je vois une caisse en haut, il y a forcément des caisses sous elle, même si on ne les voit pas.
@@ -463,7 +464,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 - **10-abonne** : Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !
 
 ### Short 6e-cubes-denombrer-short : « Les boîtes de croquettes » · blanche · B
-- **00-accroche** : Je range les boîtes de croquettes du chat. Je regarde mon tas : je vois 7 boîtes. Donc il y en a 7 !
+- **00-accroche** : Salut ! Je range les boîtes de croquettes du chat. Je regarde mon tas : je vois 7 boîtes. Donc il y en a 7 !
 - **01-douter** : Hum… je fais le tour du tas… et une boîte est cachée tout au fond, en bas !
 - **02-question** : Question ! Mon tas a 2 étages, de 2 boîtes sur 2. Combien de boîtes en tout ? A : 7 boîtes. B : 8 boîtes. C : 12 boîtes. Mets pause, et choisis !
 - **02b-reponse** : Réponse B ! Un étage : 2 fois 2, 4 boîtes. Deux étages : 8 boîtes. Une boîte était cachée au fond.
