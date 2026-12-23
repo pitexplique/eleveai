@@ -175408,6 +175408,149 @@
       ]
     },
     {
+      "id": "margo-gs-mois",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_mois",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/51-gs-mois/eleveai-maths-margo-gs-mois-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/51-gs-mois/eleveai-maths-margo-gs-mois-paysage-miniature.png",
+      "titre": "Les quatre saisons du garde forestier : l'arbre change — Ti Margo, épisode 51 · Grande section",
+      "accroche": "Florian est garde forestier : il protège les arbres et les animaux. Il connaît un grand arbre par cœur ! Toute l'année, il le regarde changer. Avec Ti Margo, on apprend les saisons et les mois.\n\nDans cette vidéo :\n• il y a quatre saisons : l'hiver, le printemps, l'été, et l'automne\n• et l'arbre change à chaque saison\n\n⏸ 2 questions-pauses : l'enfant montre avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_mois&display=simple\n\n🦎 Épisode 51 de Ti Margo d'EleveAI en grande section, série « Le temps ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les quatre saisons du garde forestier"
+        ],
+        [
+          "00:17",
+          "Les quatre saisons"
+        ],
+        [
+          "00:37",
+          "Les douze mois"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "les mois",
+        "les saisons",
+        "hiver",
+        "printemps",
+        "été",
+        "automne",
+        "temps",
+        "garde forestier",
+        "forêt",
+        "loir",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "C'est l'automne. Quel est l'arbre de Florian : l'arbre en fleurs, l'arbre sous la neige, ou l'arbre aux feuilles orange ?",
+          "choix": [
+            "l'arbre en fleurs",
+            "l'arbre sous la neige",
+            "l'arbre aux feuilles orange"
+          ],
+          "reponse": 2,
+          "explication": "En automne, les feuilles deviennent orange, et elles tombent. Je saute dedans ! L'arbre en fleurs, c'est le printemps. Et l'arbre sous la neige, c'est l'hiver."
+        },
+        {
+          "t": "01:37",
+          "question": "Nous sommes en janvier. Dans cette forêt, en janvier, c'est l'hiver. Qu'est-ce que je mets pour sortir ?",
+          "choix": [
+            "le chapeau de soleil",
+            "le gros manteau",
+            "les sandales"
+          ],
+          "reponse": 1,
+          "explication": "En hiver, il fait froid : je mets mon gros manteau. Le chapeau de soleil et les sandales, c'est pour l'été, quand il fait chaud."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "meteo-climat"
+      ]
+    },
+    {
+      "id": "margo-gs-mois-short",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_mois",
+      "type": "short",
+      "renvoie_vers": "margo-gs-mois",
+      "fichier": "gs/maths/ti-margo/51-gs-mois/eleveai-maths-margo-gs-mois-short.mp4",
+      "miniature": "gs/maths/ti-margo/51-gs-mois/eleveai-maths-margo-gs-mois-short-miniature.png",
+      "titre": "Le long sommeil du loir : quelle saison au réveil ? — grande section #Shorts",
+      "accroche": "Chut… Dans cet arbre, un petit loir dort. Il dort pendant tout l'hiver ! Il se réveillera quand la saison changera.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_mois&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "les mois",
+        "les saisons",
+        "hiver",
+        "printemps",
+        "été",
+        "automne",
+        "temps",
+        "garde forestier",
+        "forêt",
+        "loir",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Le loir se réveille juste après l'hiver. C'est quelle saison ?",
+          "choix": [
+            "le printemps",
+            "l'automne",
+            "l'été"
+          ],
+          "reponse": 0,
+          "explication": "Après l'hiver, c'est le printemps. La neige fond, et les fleurs arrivent ! L'été, c'est après le printemps. Et l'automne, c'est juste avant l'hiver : c'est là que le loir se prépare à dormir."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
