@@ -182,7 +182,10 @@ FILMS['couleur-trier']=function(outils){
   const f=K.film({ titre:'Les caisses de couleur', cuts:[q],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.sansCrayon=true; dessiner(T);
       const [x,va,o]=window.MINI?[XH,false,.2]:ouEst(T); scene.x=X_PS(x); scene.y=0; scene.taille=1; scene.ry=o;
-      if(va){ marcher(T,P); if([[tg1,tr1],[tg2,tr2],[tg3,tr3]].some(([a,b])=>T>=a&&T<b)) P.md.y+=.65; else if(T>=q&&T<trV) P.md.y+=.35; return; }   /* il porte : la main plus haut, au-dessus des caisses */
+      if(va){ marcher(T,P);
+        /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
+        if([[tg1,tr1],[tg2,tr2],[tg3,tr3],[q,trV]].some(([a,b])=>T>=a&&T<b)){ P.md.set(.4,2.3,.15); P.cd.set(.62,1.85,.05); P.gesteD='poing'; }
+        return; }
       if(window.MINI){ g.fier(); return; }
       if(T<acc+1.6) g.salut(T-acc,1.6);
       else if(T<ran) (T>=tCubes0-.3&&T<tCaisse0+.9)||(T>=tCubes0b-.3&&T<tBleue0+.7)?g.montre():g.ouvre();
@@ -190,7 +193,8 @@ FILMS['couleur-trier']=function(outils){
       else if(T<q) T>=tRange2-.3?g.fier():(T>=tCaisse2-.3?g.montre():g.ouvre());
       else if(T<r) T<K.fin('03-question')?(T<tToi+.6?g.ouvre():g.regarde()):(g.regarde(),P.tetZ=-.13,P.paupiere=-1.1);
       else if(T<fin) T<r+6.3?g.regarde():(T>=tMeme-.3?g.fier():g.montre());
-      else T<tBye-.2?g.fier():g.salut(T-tBye+.2,3.4);
+      else { scene.ry=o-.35*douxE(entreE(T,tBye-.9,tBye-.2));   /* pour dire au revoir, il tourne un peu le museau vers la gauche : la main qui salue reste loin de sa joue */
+        if(T<tBye-.2) g.fier(); else { g.salut(T-tBye+.2,3.4); P.md.x+=.22; } }
       const v=vise(T); if(v){ vers(P,v[0],v[1]); P.gesteD='poing'; } } });
   f.question.rebours=12; return f;
 };
