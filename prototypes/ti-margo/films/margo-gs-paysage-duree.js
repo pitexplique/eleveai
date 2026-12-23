@@ -362,7 +362,7 @@ FILMS['duree']=function(outils){
     forme(c,'#e9d8b8','#8a6a3c',6,boite(40,486,920,26,8)); sablierDU(c,500,486-215,430,{q:.55,filet:1,coul:'rouge',T:.4});
     brosseDU(c,150,420,-PI/2-.35,{L:190,B:70,k:1.35}); forme(c,'#20c997','#087f5b',4,d=>{ d.moveTo(110,486); d.lineTo(118,390); d.lineTo(228,390); d.lineTo(220,486); d.closePath(); });
     mouchoirDU(c,820,420,1.9); }
-  miniPaysageGS(outils,s1+.5,`Longtemps ou${NBSP}pas${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
+  miniPaysageGS(outils,s1+.5,`Long ou court${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Le sablier de la dentiste',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,finR2,ap,f],question:questions[0],questions,
     jouer:jouerGF(K,dessiner,{acc,qs:[[q1,r1,q2],[q2,r2,finR2]],f,plein,geste}) };
 };
