@@ -126,9 +126,7 @@ FILMS['contenance-ranger']=function(outils){
     XP.forEach((x,i)=>potPM(c,x,YM,COULP[i],niveauP(i,T),{l:Math.max(lt,lpots*.6,lq[i],lr[i]),haut:lh[i],ride:ride(i,T)}));
     gouttesPM(c,T); grosseGoutte(c,T);
     if(M){ const hoche=M.hoche?Math.sin(T*3)*2:0; merlePM(c,M.p[0],M.p[1]+hoche,SM,{dir:M.dir||-1,vol:M.vol,T,boit:M.boit});
-      /* le merle boit DANS le pot : le col du pot jaune repasse devant sa tête */
-      if(surPot){ const [k,b]=COUL_GF.jaune; c.save(); c.translate(XP[0],YM); c.beginPath(); c.rect(-WP/2,-HP,WP,COL); c.fillStyle=k; c.fill(); c.strokeStyle=b; c.lineWidth=4; c.beginPath(); c.moveTo(-WP/2,-HP+COL); c.lineTo(WP/2,-HP+COL); c.stroke();
-        c.lineWidth=8; c.beginPath(); c.moveTo(-WP/2,-HP+COL+2); c.lineTo(-WP/2,-HP); c.moveTo(WP/2,-HP+COL+2); c.lineTo(WP/2,-HP); c.stroke(); c.restore(); } }
+      /* il boit : toute sa tête reste visible (rien ne la cache), le bec descend jusqu'à l'eau */ }
     if(enQ&&T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,PI/2,PI/2]}); }
 
   /* ---------- la carte : les mêmes pots ---------- */
