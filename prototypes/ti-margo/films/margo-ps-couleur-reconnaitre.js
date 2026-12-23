@@ -56,6 +56,8 @@ FILMS['couleur-reconnaitre']=function(outils){
       c.beginPath(); c.moveTo(-14,0); c.quadraticCurveTo(-22,L*.6,0,L); c.quadraticCurveTo(22,L*.6,14,0); c.closePath(); c.fill(); c.stroke(); c.strokeStyle='#fff3bf'; c.lineWidth=4; c.beginPath(); c.moveTo(0,6); c.lineTo(0,L-14); c.stroke(); c.restore(); } c.restore(); });
     /* les pattes */
     c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=4; for(const d of [-24,22]){ c.beginPath(); c.roundRect(d-8,-30,16,30,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(d+6,-2,20,9,0,0,7); c.fill(); c.stroke(); }
+    /* l'aile du fond : levée de l'autre côté quand il vole, derrière le corps et la tête (les deux ailes font un V) */
+    if(haut>0) zoomA(kB,-30,-170,()=>{ c.save(); c.globalAlpha*=Math.min(1,haut*1.5); c.translate(-22,-262); c.rotate(3.72-.15*Math.sin(T*18)); c.fillStyle='#1971c2'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
     /* le corps et la tête : rouges */
     zoomA(kR,0,-220,()=>{ if(lR>0) haloPS(c,cc=>{ cc.ellipse(0,-170,100,148,-.12,0,7); cc.moveTo(100,-345); cc.arc(18,-345,82,0,7); },lR,{ep:26}); c.fillStyle='#e03131'; c.strokeStyle='#a51d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(0,-170,100,148,-.12,0,7); c.fill(); c.stroke();
       c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(30,-200,30,70,-.2,0,7); c.fill();
@@ -63,13 +65,14 @@ FILMS['couleur-reconnaitre']=function(outils){
       c.fillStyle='#e03131'; c.strokeStyle='#a51d1d'; c.lineWidth=6; c.beginPath(); c.arc(18,-345,82,0,7); c.fill(); c.stroke();
       c.fillStyle='#fff'; c.strokeStyle='#dee2e6'; c.lineWidth=3; c.beginPath(); c.ellipse(52,-352,36,30,0,0,7); c.fill(); c.stroke();
       c.fillStyle='#212529'; c.beginPath(); c.arc(54,-356,13,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(58,-360,4,0,7); c.fill();
+      /* la plume tenue : SOUS le bec, sans halo (le halo teintait le perroquet) */
+      if(bec!==null) plume(c,150+LPL/SP*.42*Math.cos(bec),-318+LPL/SP*.42*Math.sin(bec),bec,'bleue',{L:LPL/SP,l:0});
       /* le bec crochu : le haut ivoire, le bas noir */
       c.fillStyle='#343a40'; c.beginPath(); c.moveTo(86,-318); c.quadraticCurveTo(118,-306,126,-318); c.quadraticCurveTo(108,-292,90,-298); c.closePath(); c.fill();
       c.fillStyle='#f1f3f5'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(84,-382); c.quadraticCurveTo(156,-380,150,-314); c.quadraticCurveTo(140,-332,128,-322); c.quadraticCurveTo(110,-312,86,-314); c.closePath(); c.fill(); c.stroke();
-      if(bec!==null) plume(c,150+LPL/SP*.42*Math.cos(bec),-318+LPL/SP*.42*Math.sin(bec),bec,'bleue',{L:LPL/SP,l:lBec});
       c.restore(); });
     /* l'aile bleue : repliée sur le flanc, ou qui bat */
-    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)), rw2=rw+(2.95+.22*Math.sin(T*18)-rw)*haut;   /* haut : l'aile bat levée, loin de Ti Margo */ c.save(); c.translate(-22,-262); c.rotate(rw2);
+    zoomA(kB,-30,-170,()=>{ const rw=.22+aile*(1.6+.8*Math.sin(T*16)), rw2=rw+(2.72+.15*Math.sin(T*18)-rw)*haut;   /* haut : l'aile bat levée EN BIAIS, loin de Ti Margo */ c.save(); c.translate(-22,-262); c.rotate(rw2);
       if(lB>0) haloPS(c,cc=>{ cc.moveTo(-40,10); cc.quadraticCurveTo(-60,120,-6,232); cc.quadraticCurveTo(50,130,44,8); cc.quadraticCurveTo(0,-14,-40,10); cc.closePath(); },lB,{ep:24});
       c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=5; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(-28+k*24,60); c.quadraticCurveTo(-24+k*20,140,-10+k*12,200-k*20); c.stroke(); } c.restore(); });
@@ -118,7 +121,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     const aileA=T<r?.5*Math.max(0,Math.sin(Math.PI*entreE(T,tPlumes-.2,tCouleurs+.6))):0;
     perroquet(dev,p.x,p.y,{phi:p.phi,tete:tete+p.tete,aile:Math.max(p.aile,aileA),haut:p.haut||0,queue:p.queue,T,
       kR:k(tC[0]),kB:k(tC[1]),kJ:k(tC[2]),lR:luPS(T,tC[0]-.15,tC[1]-.35,.25),lB:luPS(T,tC[1]-.15,tC[2]-.35,.25),lJ:luPS(T,tC[2]-.15,tC[2]+.9,.3),
-      bec:p.tient?p.w-p.phi-tete-p.tete:null,lBec:R?luPS(T,tPlumeR-.25)*.8:0});
+      bec:p.tient?p.w-p.phi-tete-p.tete:null});
     K.nuit(T); }
 
   miniPSv(acc+9.9,'<span style="color:#e03131">Rouge</span>,<br><span style="color:#1c7ed6">bleu</span>,<br><span style="color:#e8a400">jaune</span> !',{y:1110,fs:76,x:665,w:385});
