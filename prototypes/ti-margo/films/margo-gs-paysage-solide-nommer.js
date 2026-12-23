@@ -201,7 +201,8 @@ FILMS['solide-nommer']=function(outils){
     if(T<tRet){ const i=Math.floor((T-t0)/DP), u=(T-t0)/DP-i, x=mel(place(i-1),place(i),passe(u,0,.3)), nom=C2[i], {w,h}=OBJ[nom];
       if(u<.3) return {x,posés:i};
       if(u>.88) return {x,posés:i+1};
-      const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,YC-22,passe(u,.3,.62))]:[XQ[i],mel(YC-22,YC+8,passe(u,.62,.88))];
+      const haut=Math.max(YC-22,578+h*ZQ);  /* le haut de l'objet levé reste sous son menton */
+      const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,haut,passe(u,.3,.62))]:[XQ[i],mel(haut,YC+8,passe(u,.62,.88))];
       return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+10,P[1]-12],[P[0]+w*ZQ/2-10,P[1]-12]]}}; }
     return {x:mel(place(2),CHQ.x,passe(T,tRet,tRet+.9)),posés:3}; }
   const mainLoc=(x,y,[hx,hy])=>[(hx-x)/CHQ.s,(hy-y)/CHQ.s];
