@@ -322,6 +322,7 @@ FILMS['bande-20']=function(outils){
     devantT=T>=CUT2&&T<ap?T:null; dessiner(T);
     /* la salle s'éteint : Ti Margo (assis dans le siège vert) s'assombrit comme le décor, la lumière du film l'éclaire un peu */
     { const nu=!window.MINI&&T>=CUT2&&T<ap?passe(T,tChut-.05,tChut+.7):0, pr=nu>0?passe(T,tFilm-.1,tCom+.1):0; renderer.domElement.style.filter=nu>.005?`brightness(${(1-.62*nu+.12*pr).toFixed(3)})`:''; }
+    scene.cacherOmbre=T>=CUT2&&T<ap;   /* assis dans le siège : pas d'ombre au sol (elle débordait, pâle, de part et d'autre du pied) */
     if(T>=f) g.salut(T-f,K.FIN-f+1); else if(geste(P,T)){ } else if(T<acc+1.4) g.salut(T-acc,1.4);
     else if(Q) T<Q[1]?g.reflechit():g.fier(); else g.ouvre();
     if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=0; scene.taille=.9; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; } }
