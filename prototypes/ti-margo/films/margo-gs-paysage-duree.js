@@ -19,8 +19,8 @@ FILMS['duree']=function(outils){
   const NBSP=' ', PI=Math.PI;
   const DUR={'00-accroche':17.315,'01-sablier':15.625,'02-comparer':15.675,'03-question':16.2,'03b-reponse':13.055,'04-question':17.84,'04b-reponse':13.29,'05-appris':8.635,'06-fin':3.14};
   /* constantes lues par les décors : AVANT le kit */
-  const SOL0=780, CHX=700, SOLM=833;               /* 00 : le bas du mur, le fauteuil, les pieds de Ti Margo sur le siège */
-  const SB1=[1000,770,330];                          /* 01 : le sablier [x, dessus du meuble, hauteur] */
+  const SOL0=780, CHX=700, SOLM=893;               /* 00 : le bas du mur, le fauteuil, les pieds de Ti Margo sur le siège */
+  const SB1=[1200,770,330];                          /* 01 : le sablier [x, dessus du meuble, hauteur] */
   const S2X=[900,1320], S2Y=770, S2H=300;            /* 02 : les deux sabliers pareils */
   const QX=[260,660,1060], QB=890, QH=480;           /* Q1 : les trois sabliers, posés sur la planche (QB) */
   const PW=520, PH=350, PYS=[15,365,715], PXQ=380, PXR=40;   /* Q2 : les trois images */
@@ -65,7 +65,7 @@ FILMS['duree']=function(outils){
     c.save(); c.lineJoin='round'; c.lineCap='round';
     for(const P of [PH,PB]) forme(c,'rgba(222,243,255,.7)',null,0,chemin(P));
     /* les ampoules allumées */
-    for(const [P,l] of [[PH,lumH],[PB,lumB]]) if(l>.01){ c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=36; forme(c,'rgba(255,224,102,.85)','#ffd43b',10,chemin(P)); c.restore(); }
+    for(const [P,l] of [[PH,lumH],[PB,lumB]]) if(l>.01){ c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=36; forme(c,null,'#ffd43b',10,chemin(P)); c.restore(); }
     /* le sable, dans chaque ampoule */
     const haut=co>=0, niv={};
     for(const [k,P,v] of [['H',PH,q*S],['B',PB,(1-q)*S]]){ if(v<S*.004){ niv[k]=null; continue; } const L=niveauP(P,v); niv[k]=L;
@@ -143,14 +143,14 @@ FILMS['duree']=function(outils){
   function lampeDU(c,x,y){ c.save(); c.lineCap='round'; c.strokeStyle='#868e96'; c.lineWidth=18; c.beginPath(); c.moveTo(x+160,-10); c.lineTo(x+120,y-60); c.lineTo(x+30,y-10); c.stroke(); c.strokeStyle='#ced4da'; c.lineWidth=9; c.stroke();
     forme(c,'#e9ecef','#495057',5,ell(x,y,64,40,.3)); forme(c,'#fff3bf','#f59f00',4,ell(x-6,y+10,44,22,.3)); c.restore(); }
   /* le fauteuil : le dossier (derrière Ti Margo) et le pied */
-  function dossierDU(c,cx){ forme(c,'rgba(60,80,90,.22)',null,0,ell(cx,1004,210,20)); forme(c,'#adb5bd','#495057',5,boite(cx-150,982,300,26,10)); forme(c,'#ced4da','#495057',5,boite(cx-46,800,92,190,10));
-    forme(c,'#20c997','#087f5b',6,boite(cx-122,300,244,420,60)); c.strokeStyle='rgba(8,127,91,.35)'; c.lineWidth=5; c.beginPath(); c.moveTo(cx-80,340); c.lineTo(cx-80,690); c.moveTo(cx+80,340); c.lineTo(cx+80,690); c.stroke();
-    forme(c,'#ced4da','#495057',5,boite(cx-20,226,40,90,8)); forme(c,'#20c997','#087f5b',6,boite(cx-104,196,208,76,36)); }
+  function dossierDU(c,cx){ forme(c,'rgba(60,80,90,.22)',null,0,ell(cx,1004,210,20)); forme(c,'#adb5bd','#495057',5,boite(cx-150,982,300,26,10)); forme(c,'#ced4da','#495057',5,boite(cx-46,860,92,130,10));
+    forme(c,'#20c997','#087f5b',6,boite(cx-122,360,244,420,60)); c.strokeStyle='rgba(8,127,91,.35)'; c.lineWidth=5; c.beginPath(); c.moveTo(cx-80,400); c.lineTo(cx-80,750); c.moveTo(cx+80,400); c.lineTo(cx+80,750); c.stroke();
+    forme(c,'#ced4da','#495057',5,boite(cx-20,286,40,90,8)); forme(c,'#20c997','#087f5b',6,boite(cx-104,256,208,76,36)); }
   /* le siège et les accoudoirs : PAR-DESSUS Ti Margo (il est assis dedans) */
   function siegeDU(c,cx){ c.save(); c.lineJoin='round';
-    forme(c,'#ced4da','#495057',5,boite(cx-46,840,92,150,10));
-    forme(c,'#12b886','#087f5b',6,boite(cx-206,632,412,218,52)); c.fillStyle='rgba(255,255,255,.22)'; c.beginPath(); c.roundRect(cx-180,646,360,26,13); c.fill();
-    for(const g of [-1,1]){ forme(c,'#adb5bd','#495057',5,boite(cx+g*205-14,600,28,60,8)); forme(c,'#20c997','#087f5b',6,boite(cx+g*205-(g>0?40:100),570,140,52,26)); }
+    forme(c,'#ced4da','#495057',5,boite(cx-46,900,92,90,10));
+    forme(c,'#12b886','#087f5b',6,boite(cx-206,692,412,218,52)); c.fillStyle='rgba(255,255,255,.22)'; c.beginPath(); c.roundRect(cx-180,706,360,26,13); c.fill();
+    for(const g of [-1,1]){ forme(c,'#adb5bd','#495057',5,boite(cx+g*205-14,660,28,60,8)); forme(c,'#20c997','#087f5b',6,boite(cx+g*205-(g>0?40:100),630,140,52,26)); }
     c.restore(); }
   /* le lavabo et son miroir (01) */
   function lavaboDU(c,x,y){ forme(c,'#e7f5ff','#5c7c8a',7,boite(x-120,y-380,240,230,20)); c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=10; c.beginPath(); c.moveTo(x-70,y-340); c.lineTo(x-30,y-300); c.stroke();
@@ -189,7 +189,7 @@ FILMS['duree']=function(outils){
   const D00=decorGF(c=>{ murDU(c); afficheDU(c,1480,110,300,300); meubleDU(c,40,420,640,990); gobeletDU(c,350,640); lampeDU(c,900,150); dossierDU(c,CHX); },true);
   const SB0=[200,640,340];
   /* le miroir de Leïla s'approche de la bouche ouverte au « Aaaah » */
-  const LX=1150, MIR=T=>kf(T,[[tAah-.5,LX-100,743,-1.2],[tAah-.05,952,492,-2.75],[tAah+1.25,952,492,-2.75],[tAah+1.75,LX-100,743,-1.2]]);
+  const LX=1150, MIR=T=>kf(T,[[tAah-.5,LX-100,743,-1.2],[tAah-.05,952,552,-2.75],[tAah+1.25,952,552,-2.75],[tAah+1.75,LX-100,743,-1.2]]);
   function cabinet(c,T,{fin=false}={}){ D00(c); const lt=lumGF(T,tSab0-.1,s1-.2,.3), lg=lumGF(T,tBros0-.1,tLong0+.8);
     sablierDU(c,SB0[0],SB0[1]-SB0[2]/2,SB0[2],{q:0,lueur:lt,T}); halo(c,lg,()=>forme(c,null,'#ffd43b',12,boite(294,484,112,166,18)));
     const [mx,my,ma]=fin?[LX-100,743,-1.2]:MIR(T); leilaDU(c,LX,1010,1.02,T,{mains:[[mx,my],[LX+98*1.02,1010-264*1.02]],miroir:0,ma,rit:fin?1:lumGF(T,tDent0-.2,tDent0+1.4)});
@@ -197,12 +197,14 @@ FILMS['duree']=function(outils){
   const devantChaise=d=>siegeDU(d,CHX);
 
   /* ---------- 01 : je retourne le sablier, je me brosse les dents ---------- */
-  const D01=decorGF(c=>{ murDU(c,SOL0); afficheDU(c,1640,90,240,240); lavaboDU(c,330,620); meubleDU(c,880,1240,SB1[1],1000); },true);
+  const D01=decorGF(c=>{ murDU(c,SOL0); afficheDU(c,1640,90,240,240); lavaboDU(c,330,620); meubleDU(c,1080,1440,SB1[1],1000); },true);
   const tTourne1=tRet+.05, tFlux1=tTourne1+.85, tVide1=tPlus1+.15;
   const q01=T=>T<tTourne1+.8?0:passe(T,tFlux1,tVide1)**.98;
   function scene01(c,T){ D01(c); const [x,yb,h]=SB1, a=PI*passe(T,tTourne1,tTourne1+.8);
-    sablierDU(c,x,yb-h/2,h,{a,q:q01(T),filet:T>=tFlux1-.05&&T<tVide1?1:0,T,lumB:lumGF(T,tHaut1b-.1,s2-.3,.3),lueur:lumGF(T,tCoule1-.1,tCoule1+1)});
-    leilaDU(c,1530,1010,1.02,T,{miroir:0,ma:-1.25,rit:lumGF(T,tFini1-.1,s2)}); }
+    sablierDU(c,x,yb-h/2-55*Math.sin(a),h,{a,q:q01(T),filet:T>=tFlux1-.05&&T<tVide1?1:0,T,lumB:lumGF(T,tHaut1b-.1,s2-.3,.3),lueur:lumGF(T,tCoule1-.1,tCoule1+1)});
+    /* Leïla retourne le sablier : sa main le tient par le milieu pendant qu'il tourne */
+    const LX1=1520, kT=passe(T,tTourne1-.45,tTourne1-.05)*(1-passe(T,tTourne1+.85,tTourne1+1.25)), mc=[x,yb-h/2-55*Math.sin(a)];
+    leilaDU(c,LX1,1010,1.02,T,{mains:[[mel(LX1-100,mc[0],kT),mel(743,mc[1],kT)],[LX1+98*1.02,1010-264*1.02]],miroir:-1,rit:lumGF(T,tFini1-.1,s2)}); }
   /* 01 et 02 : les mouvements de la brosse (main gauche) : [t, part de brossage] ; dx, dy = le petit va-et-vient */
   const BROSSE1=[[tBros1-.35,0],[tBros1+.15,1],[tVide1+.2,1],[tVide1+.7,0]];
   const BROSSE2=[[tCest2+.75,0],[tCest2+1.25,1],[tTombe2+.15,1],[tTombe2+.65,0]];
@@ -230,8 +232,8 @@ FILMS['duree']=function(outils){
     const mains=[[mel(RG[0],hG[0],kG),mel(RG[1],hG[1],kG)],[mel(RD[0],hD[0],1-lach),mel(RD[1],hD[1],1-lach)]];
     const lPeu=lumGF(T,tPeu-.15,tBros2-.4,.3), lTout=lumGF(T,tTout2-.1,s2+DUR['02-comparer']+.6,.3), lLong=lumGF(T,tLong2-.2);
     leilaDU(c,1110,1010,1.02,T,{mains,rit:lumGF(T,tFini2,tPeu+.6),derriere:()=>{ meubleDU(c,700,1490,S2Y,1000);
-      sablierDU(c,G.x,G.y,H,{a:G.a,q:qGauche(T),filet:T>=tFlux2-.05&&T<tStop?1:0,T,lumH:lPeu});
-      sablierDU(c,S2X[1],S2Y-H/2,H,{a:aD,q:qFlux2(T),filet:T>=tFlux2-.05&&T<tVide2?1:0,T,lumH:lTout,lueur:lLong}); }}); }
+      sablierDU(c,G.x,G.y-55*Math.sin(PI*passe(T,tTourne2,tTourne2+.7)),H,{a:G.a,q:qGauche(T),filet:T>=tFlux2-.05&&T<tStop?1:0,T,lumH:lPeu});
+      sablierDU(c,S2X[1],S2Y-H/2-55*Math.sin(aD),H,{a:aD,q:qFlux2(T),filet:T>=tFlux2-.05&&T<tVide2?1:0,T,lumH:lTout,lueur:lLong}); }}); }
   /* le mouchoir (main droite) : au repos, puis au bout du nez */
   const MOUCHE=[[tMouche-.3,0],[tMouche+.15,1],[tCest2-.1,1],[tCest2+.4,0]];
   function mainMouchoir(P,T,cfg){ const u=kf(T,MOUCHE)[0], [nx,ny]=ecran(tete,NEZ), rx=cfg.x+.9*.9*cfg.ech*Math.cos(cfg.ry), ry=cfg.sol-2.05*.9*cfg.ech;
@@ -287,8 +289,8 @@ FILMS['duree']=function(outils){
       forme(c,'#a9744f','#5c3317',6,boite(30,150,40,170,10)); forme(c,'#a9744f','#5c3317',6,boite(30,262,440,30,8)); for(const x of [44,446]) forme(c,'#a9744f','#5c3317',5,boite(x,288,16,40,4));
       forme(c,'#ffffff','#9aa5b1',4,boite(48,196,124,66,28));
       const {cv,pts,w,h}=PA, cx=128, cy=206, P=([px,py])=>[cx+(py-h/2),cy-(px-w/2)];
-      c.save(); c.translate(cx,cy); c.rotate(-PI/2); c.drawImage(cv,-w/2,-h/2); c.restore();
       const xn=P(pts.menton)[0]-6;
+      c.save(); c.beginPath(); c.rect(0,0,xn+2,PH); c.clip(); c.translate(cx,cy); c.rotate(-PI/2); c.drawImage(cv,-w/2,-h/2); c.restore();
       forme(c,'#ffa8a8','#c92a2a',6,d=>{ d.moveTo(xn,150); d.quadraticCurveTo(xn+30,128,xn+90,140); d.quadraticCurveTo(xn+200,150,452,182); d.lineTo(464,268); d.lineTo(xn-4,268); d.quadraticCurveTo(xn-14,210,xn,150); d.closePath(); });
       c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=6; c.beginPath(); c.moveTo(xn+6,166); c.quadraticCurveTo(xn+30,150,xn+70,156); c.stroke();
       c.fillStyle='rgba(201,42,42,.35)'; for(const [u,v] of [[60,200],[150,180],[230,220],[110,240],[200,250]]){ c.beginPath(); c.arc(xn+u,v,9,0,7); c.fill(); }
@@ -343,8 +345,7 @@ FILMS['duree']=function(outils){
   function geste(P,T,g){ const cfg=plein(T);
     if(T<s1){ if(T>=tAah-.12&&T<tAah+1.35){ P.jaw=1.05; P.tetX=-.1; P.regX=-.15; P.gesteD='ouverte'; P.md.set(.9,2.2,.32); return true; } if(T>=tSav-.5&&T<tAuj-.3){ g.reflechit(); return true; } return false; }
     if(T<s2){ mainBrosse(P,T,cfg,BROSSE1); const u=kf(T,BROSSE1)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42);
-      if(T>=tTourne1-.55&&T<tTourne1+1.1){ const [x,yb,h]=SB1; mainVersGF(P,x+18,yb-h/2+4,cfg,'poing'); }
-      else if(T>=tFini1-.2){ P.gesteD='pouce'; P.md.set(.9,2.4,.45); P.cd.set(.74,1.75,.14); } else { P.gesteD='poing'; P.md.set(.9,2.1,.36); } return true; }
+      if(T>=tFini1-.2){ P.gesteD='pouce'; P.md.set(.9,2.4,.45); P.cd.set(.74,1.75,.14); } else { P.gesteD='poing'; P.md.set(.9,2.1,.36); } return true; }
     if(T<q1){ mainBrosse(P,T,cfg,BROSSE2); mainMouchoir(P,T,cfg); const u=kf(T,BROSSE2)[0]; if(u>.5) P.jaw=Math.max(P.jaw,.42); if(kf(T,MOUCHE)[0]>.5){ P.paupiere=-1.25; } return true; }
     if(T>=finR2&&T<f){ g.pouce(); P.jaw=Math.max(P.jaw,.5); return true; }
     return false; }
@@ -360,7 +361,7 @@ FILMS['duree']=function(outils){
   /* la miniature : le grand sablier qui coule, la brosse à dents, le mouchoir */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.6,.6); murDU(c,860); c.restore();
     forme(c,'#e9d8b8','#8a6a3c',6,boite(40,486,920,26,8)); sablierDU(c,500,486-215,430,{q:.55,filet:1,coul:'rouge',T:.4});
-    brosseDU(c,150,420,-PI/2-.35,{L:190,B:70,k:1.35}); forme(c,'#20c997','#087f5b',4,d=>{ d.moveTo(110,486); d.lineTo(118,390); d.lineTo(228,390); d.lineTo(220,486); d.closePath(); });
+    brosseDU(c,150,420,-PI/2-.35,{L:190,B:30,k:1.35}); forme(c,'#20c997','#087f5b',4,d=>{ d.moveTo(110,486); d.lineTo(118,390); d.lineTo(228,390); d.lineTo(220,486); d.closePath(); });
     mouchoirDU(c,820,420,1.9); }
   miniPaysageGS(outils,s1+.5,`Long ou court${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Le sablier de la dentiste',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,finR2,ap,f],question:questions[0],questions,
