@@ -100,8 +100,8 @@ FILMS['solide-roule']=function(outils){
     return { long:L[L.length-1], at(s){ s=Math.max(0,Math.min(L[L.length-1],s)); let i=1; while(i<L.length-1&&L[i]<s) i++; const u=(s-L[i-1])/Math.max(1e-6,L[i]-L[i-1]); return [lerp(P[i-1][0],P[i][0],u),lerp(P[i-1][1],P[i][1],u)]; } }; }
   const prof=u=>{ u=Math.max(0,Math.min(1,u)); return u<.45?u*u/.45:.45+(1-.45)*(1-Math.pow(1-(u-.45)/.55,2)); };
   const CH_H=chemin([[620,Y_HAUT],[560,Y_CRETE+2],[345,Y_BAS],[165,Y_BAS]]);           /* le hérisson : vers la gauche (il s'arrête loin du bord de l'image) */
-  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+35,Y_CRETE+2],[435,Y_BAS],[445,Y_BAS]]);   /* la balle : en biais, vers la droite (à 40 px du hérisson et de l'orange) */
-  const CH_O=chemin([[XQ[1],Y_HAUT],[XQ[1]+15,Y_CRETE+2],[690,Y_BAS],[712,Y_BAS]]);   /* l'orange */
+  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+90,Y_CRETE+2],[470,Y_BAS],[480,Y_BAS]]);   /* la balle : en biais, vers la droite (à 40 px au moins des piquants du hérisson et de l'orange, sur tout le trajet) */
+  const CH_O=chemin([[XQ[1],Y_HAUT],[XQ[1]+15,Y_CRETE+2],[735,Y_BAS],[760,Y_BAS]]);   /* l'orange : elle part la première, la balle la suit */
   /* la taille grandit un peu en descendant (la boule vient vers nous) */
   const grand=y=>1+.05*entreE(y,Y_HAUT,Y_BAS);
 
@@ -127,8 +127,8 @@ FILMS['solide-roule']=function(outils){
     const roule=(CH,Rr,t0,t1)=>{ const u=R?entreE(T,t0,t1):0, s=CH.long*prof(u), [x,y]=CH.at(s), g=grand(y); return [x,y,g,s/Rr]; };
     const lD=R?luMS(T,tDe-.35)*.9:0, faD=R?luMS(T,tFaces-.3,tPasR+.8):0;
     de44(fond,XQ[2],Y_HAUT,TD,{z:ap(2),l:Math.max(pa*.5,lD),fa:faD});
-    { const [x,y,g,th]=roule(CH_O,RO,tRondes+.35,tRondes+3.3), l=R?luMS(T,tOrangeR-.3,tRoulentR+1.0)*.6:0; if(ap(1)>.99) ombre(fond,x,y,RO*g*.85); boule44(fond,x,y-RO*g,RO*g,th,'orange',{z:ap(1),l:Math.max(pa*.5,l)}); }
-    { const [x,y,g,th]=roule(CH_B,RB,tRondes-.25,tRondes+2.7), l=R?luMS(T,tBalleR-.3,tRoulentR+1.0)*.6:0; if(ap(0)>.99) ombre(fond,x,y,RB*g*.85); boule44(fond,x,y-RB*g,RB*g,th,'balle',{z:ap(0),l:Math.max(pa*.5,l)}); }
+    { const [x,y,g,th]=roule(CH_O,RO,tRondes-.25,tRondes+2.7), l=R?luMS(T,tOrangeR-.3,tRoulentR+1.0)*.6:0; if(ap(1)>.99) ombre(fond,x,y,RO*g*.85); boule44(fond,x,y-RO*g,RO*g,th,'orange',{z:ap(1),l:Math.max(pa*.5,l)}); }
+    { const [x,y,g,th]=roule(CH_B,RB,tRondes+.05,tRondes+3.0), l=R?luMS(T,tBalleR-.3,tRoulentR+1.0)*.6:0; if(ap(0)>.99) ombre(fond,x,y,RB*g*.85); boule44(fond,x,y-RB*g,RB*g,th,'balle',{z:ap(0),l:Math.max(pa*.5,l)}); }
     K.nuit(T); }
 
   miniMSv(q+9.2,'Lequel <span style="color:#e8590c">ne roule pas</span> ?',{y:215,fs:64,x:130,w:820});
