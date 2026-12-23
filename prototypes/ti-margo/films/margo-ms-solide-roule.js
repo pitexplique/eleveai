@@ -99,8 +99,8 @@ FILMS['solide-roule']=function(outils){
   function chemin(P){ const L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
     return { long:L[L.length-1], at(s){ s=Math.max(0,Math.min(L[L.length-1],s)); let i=1; while(i<L.length-1&&L[i]<s) i++; const u=(s-L[i-1])/Math.max(1e-6,L[i]-L[i-1]); return [lerp(P[i-1][0],P[i][0],u),lerp(P[i-1][1],P[i][1],u)]; } }; }
   const prof=u=>{ u=Math.max(0,Math.min(1,u)); return u<.45?u*u/.45:.45+(1-.45)*(1-Math.pow(1-(u-.45)/.55,2)); };
-  const CH_H=chemin([[620,Y_HAUT],[560,Y_CRETE+2],[345,Y_BAS],[125,Y_BAS]]);           /* le hérisson : vers la gauche */
-  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+35,Y_CRETE+2],[415,Y_BAS],[425,Y_BAS]]);   /* la balle : en biais, vers la droite */
+  const CH_H=chemin([[620,Y_HAUT],[560,Y_CRETE+2],[345,Y_BAS],[165,Y_BAS]]);           /* le hérisson : vers la gauche (il s'arrête loin du bord de l'image) */
+  const CH_B=chemin([[XQ[0],Y_HAUT],[XQ[0]+35,Y_CRETE+2],[435,Y_BAS],[445,Y_BAS]]);   /* la balle : en biais, vers la droite (à 40 px du hérisson et de l'orange) */
   const CH_O=chemin([[XQ[1],Y_HAUT],[XQ[1]+15,Y_CRETE+2],[690,Y_BAS],[712,Y_BAS]]);   /* l'orange */
   /* la taille grandit un peu en descendant (la boule vient vers nous) */
   const grand=y=>1+.05*entreE(y,Y_HAUT,Y_BAS);
@@ -133,7 +133,13 @@ FILMS['solide-roule']=function(outils){
 
   miniMSv(q+9.2,'Lequel <span style="color:#e8590c">ne roule pas</span> ?',{y:215,fs:64,x:130,w:820});
   const f=K.film({ titre:'Le hérisson en boule', cuts:[q],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T);
+      /* gestes LOCAUX (aucun geste commun) : la main reste à plus de 40 px de la tête (coucou, montrer, pouce, regarder, main ouverte) */
+      g.montre=()=>{ P.gesteD='index'; P.md.set(1.36,2.6+Math.sin(T*3)*.04,.42); P.cd.set(1.02,1.88,.1); P.tetX=-.1; P.regX=-.2; P.regY=.25; };
+      g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.38,2.28+Math.sin(T*4)*.05,.45); P.cd.set(1.0,1.7,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; };
+      g.salut=(t,d=1.4)=>{ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.38,2.12+.58*e,.3); P.cd.set(1.04,1.84,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
+      g.regarde=()=>{ P.gesteD='ouverte'; P.md.set(1.3,2.0,.4); P.cd.set(.98,1.6,.14); P.tetY=.34; P.regY=.32; };
+      g.ouvre=()=>{ P.gesteD='ouverte'; P.md.set(1.22,2.06+Math.sin(T*3)*.05,.45); P.cd.set(.92,1.62,.18); P.tetY=.08+Math.sin(T*1.7)*.07; }; camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T<tPeur-.4?g.montre():T<tHop-.3?g.regarde():g.fier();
       else if(T<r) T<K.fin('01-question')?g.montre():g.ouvre();
