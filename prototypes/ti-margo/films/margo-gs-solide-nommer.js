@@ -154,8 +154,8 @@ FILMS['solide-nommer']=function(outils){
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1};
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
-      if(u<.3){ const v=u/.3; return {x:surB[0],y:surB[1]-150*Math.sin(v*PI/2),pose:'assis',sens:-1}; }
-      const v=(u-.3)/.7, haut=[surB[0],surB[1]-150], [x,y]=saut(haut,TRONC,v,90); return {x,y,pose:'court',sens:1,a:mel(-.2,-.8,passe(T,h1-.3,h1))}; }
+      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v,y:surB[1]-150*v,pose:'assis',sens:-1}; }  /* en biais vers la droite : loin du bout de la bûche */
+      const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe'}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
     if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],120,u),pose:'grimpe'}; }
     return null; }
 
@@ -177,7 +177,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : la bûche, l'écureuil assis dessus, le grand arbre, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(-40,-170); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-170); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
   miniShortGS(outils,q-.3,`Quelle forme${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   return { clips,FIN,titre:"La bûche de l'écureuil",ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
