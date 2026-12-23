@@ -79,7 +79,7 @@ FILMS['couleur-trier']=function(outils){
 
   function dessiner(T){ K.debut(); const R=T>=r, Q=T>=q;
     /* la libellule s'envole vers la droite quand le ballon arrive : la place est pour la grenouille */
-    { const v=R?douxE(entreE(T,tVa-.6,tElles+.6)):0; libellule(fond,860+Math.sin(T*.7)*70+420*v,300+Math.sin(T*1.3)*18-160*v,T); }
+    if(!window.MINI){ const v=R?douxE(entreE(T,tVa-.6,tElles+.6)):0; libellule(fond,860+Math.sin(T*.7)*70+420*v,300+Math.sin(T*1.3)*18-160*v,T); }
     /* les lueurs du groupe vert : chacun à son mot, tous à « vertes » et à « tout est vert » */
     const tous=Math.max(luMS(T,tVertes-.35,K.fin('00-accroche')+.8),R?luMS(T,tIci-.3,tBallon-.5):0)*.8;
     const lG=Math.max(tous,luMS(T,tGren+.1,tFeu-.3)*.8), lF=Math.max(tous,luMS(T,tFeu-.3,tPom-.3)*.8), lP=Math.max(tous,luMS(T,tPom-.3,tEns+.2)*.8);
