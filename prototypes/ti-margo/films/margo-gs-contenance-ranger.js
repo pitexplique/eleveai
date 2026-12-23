@@ -145,7 +145,7 @@ FILMS['contenance-ranger']=function(outils){
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   /* gestes LOCAUX : aucune main près du visage */
   function geste(P,T,g){ g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; };
-    g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.12,2.22+Math.sin(T*4)*.04,.45); P.cd.set(.88,1.68,.14); P.tetZ=-.08; }; g.montre=()=>{ P.gesteD='index'; P.md.set(1.15,2.5+Math.sin(T*3)*.04,.4); P.cd.set(.92,1.86,.1); };
+    g.fier=()=>{ P.gesteD='pouce'; P.md.set(1.3,2.2+Math.sin(T*4)*.04,.45); P.cd.set(.95,1.68,.14); P.tetZ=-.08; };   /* fier LOCAL validé (pouce à 72 px au moins de la tête) */ g.montre=()=>{ P.gesteD='index'; P.md.set(1.15,2.5+Math.sin(T*3)*.04,.4); P.cd.set(.92,1.86,.1); };
     return false; }
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste});
   const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
