@@ -117,7 +117,10 @@ FILMS['couleur-classer']=function(outils){
     TRESORS.forEach(([d,x,y,rx,ry])=>poser(c,d,x,y,'rose',{rx,ry,s:ST})); c.restore(); demandeCT(c,(DANS[0]*.98-30),(DANS[1]*.98-330),70,1); }
   miniShortGS(outils,q-.3,`Lequel va avec${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
+  /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras plus écarté, main moins haute, paume à plus de 40 px de la tête */
+  const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
+  const joue0=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste:(P,T,g)=>{ if(window.MINI||T<q||T>=r) return false; g.reflechit(); P.md.set(.38,1.78,.82); P.cd.set(.82,1.42,.36); return true; }});
   return { clips,FIN,titre:'Les trésors de la plage',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
     /* geste LOCAL pendant la question : « je réfléchis », le poing posé sur la poitrine, loin de la bouche ouverte (le geste commun le posait contre la mâchoire) */
-    jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste:(P,T,g)=>{ if(window.MINI||T<q||T>=r) return false; g.reflechit(); P.md.set(.38,1.78,.82); P.cd.set(.82,1.42,.36); return true; }}) };
+    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); } };
 };
