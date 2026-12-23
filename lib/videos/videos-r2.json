@@ -33513,5 +33513,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_reconnaitre&display=simple"
+ },
+ "margo-ms-solide-roule": {
+  "fichier": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-paysage.mp4",
+  "poster": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-paysage-miniature.vignette.webp",
+  "titre": "La course sur la pente : ça roule, ça ne roule pas — Ti Margo — épisode 44 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_solide_roule&display=simple"
+ },
+ "margo-ms-solide-roule-short": {
+  "fichier": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-short.mp4",
+  "poster": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/44-ms-solide-roule/eleveai-maths-margo-ms-solide-roule-short-miniature.vignette.webp",
+  "titre": "Le hérisson en boule : ça roule, ça ne roule pas — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_solide_roule&display=simple"
  }
 }
