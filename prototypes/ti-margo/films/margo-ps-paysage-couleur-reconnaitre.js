@@ -114,16 +114,16 @@ FILMS['couleur-reconnaitre']=function(outils){
   const h0=[HERBE.x0-LP*Math.sin(A_HERBE),(HERBE.y0+HERBE.y1)/2+LP*Math.cos(A_HERBE)];   /* le poing quand les poils touchent le début de l'herbe */
   const XG0=XV, XG1=XV+HERBE.x1-HERBE.x0-100;                                 /* Ti Margo marche avec son pinceau, le poing loin devant sa tête */
   function geste(T){ /* → [x, y, angle] */
-    if(T>=pei&&T<q){ const potJ=[PX[2],YT-4-PH+38-LP];
-      if(T<TR[0]) return null;
-      if(T<TR[1]){ const u=douxE(entreE(T,TR[0],TR[1])); return [potJ[0],potJ[1]-60*(1-u),mix(A_MAIN,Math.PI,u)]; }
+    if(T>=W1[0]&&T<q){ const potJ=[PX[2],YT-4-PH+38-LP], repos=[ouEst(T)[0]+270,540,A_MAIN];   /* en marchant : pinceau tenu devant lui, loin du museau */
+      if(T<TR[0]) return repos;
+      if(T<TR[1]){ const u=douxE(entreE(T,TR[0],TR[1])), v=Math.min(1,u*1.6); return [mix(repos[0],potJ[0],v),mix(repos[1],potJ[1]-60,v)+60*u,mix(A_MAIN,Math.PI,u)]; }
       if(T<TR[2]) return [potJ[0]+Math.sin((T-TR[1])*9)*10,potJ[1],Math.PI];
       const s0=[centreSol[0],centreSol[1]-40];
       if(T<TR[3]){ const u=douxE(entreE(T,TR[2],TR[3])); return [mix(potJ[0],s0[0],u),mix(potJ[1],s0[1],u)-60*Math.sin(Math.PI*u),mix(Math.PI,A_SOL,u)]; }
       if(T<PS1[0]) return [...s0,A_SOL];
       if(T<PS1[1]){ const u=entreE(T,PS1[0],PS1[1]), th=-Math.PI/2+u*2*Math.PI; return [centreSol[0]+40*Math.cos(th),centreSol[1]+40*Math.sin(th),A_SOL]; }
       if(T<FINS) return [...s0,A_SOL];
-      return null; }
+      { const u=douxE(entreE(T,FINS,FINS+.5)); return [mix(s0[0],repos[0],u),mix(s0[1],repos[1],u),mix(A_SOL,A_MAIN,u)]; } }
     if(T>=r&&T<fin){ const potV=[QX[0],YT-4-QH+38-LP], repos=[ouEst(T)[0]+270,540,A_MAIN];   /* pinceau tenu devant lui, au-dessus des pots */
       if(T<W2[0]) return null;
       if(T<TV[0]) return repos;
