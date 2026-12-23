@@ -178,14 +178,10 @@ FILMS['solide-empreinte']=function(outils){
     for(let i=0;i<3;i++){ k=(Dd-tl*(mz*co-mx*si))/Dd; mx=(((px-LARGEUR/2)/ech*k-scene.x)/tl-mz*si)/co; }
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
-/* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, mo=Math.max(0,1-3*t,1-3*(d-t)); /* coucou haut, au niveau du haut de la tête (là où elle est étroite) ; la main qui monte ou descend passe plus loin */
-    P.md.x+=.13+.06*mo; P.md.y+=.6; P.cd.x+=.065; P.tourneD*=.28; } };
-  /* la miniature : le pouce levé, bras écarté, loin de la joue */
-  const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
+/* salut et pouce de la miniature : ceux du socle (cp-commun.js, 2ce5f5335 du 23/12), déjà à plus de 40 px du visage */
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
     geste:(P,T,g)=>{ /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille) */
       g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; if(g.montre) g.ecoute=g.montre; if(T<acc+1.4) return false; const M=main(T); if(T<q){ if(!M||M[2]<=0) return false; g.ouvre(); mainGauche(P,M[0],M[1],M[2],GRAND); return true; }
       if(T>=tCam&&T<f){ g.ouvre(); if(M) mainGauche(P,M[0],M[1],M[2],GRAND); return true; } return false; }});
-  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); pouceMini(P); } };
+  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:joue };
 };
