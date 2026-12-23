@@ -189,8 +189,8 @@ FILMS['mois']=function(outils){
   document.head.append(css); const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CH.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR,choix:CH.map((s,i)=>[s,noms[i]])});
   /* la miniature : le loir qui dort dans son creux, sous la neige, et « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(-180,-660); foretLO(c,'hiver');
-      grandArbre(c,GA,1,0); loirLO(c,GA.cx+8,GA.cy+GA.ry*.6,1.18,0,{}); levreLO(c,GA,1); c.restore(); neigeTombe(c,3,1,{w:1000,h:560}); demandeCT(c,860,170,70,1); }
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(-40,-660); foretLO(c,'hiver');
+      grandArbre(c,GA,1,0); loirLO(c,GA.cx+8,GA.cy+GA.ry*.6,1.18,0,{}); levreLO(c,GA,1); c.restore(); neigeTombe(c,3,1,{w:1000,h:560}); demandeCT(c,150,170,70,1); }
   miniShortGS(outils,q-.3,`Quelle saison${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,finR]],f,plein,geste});
   return { clips,FIN,titre:'Le long sommeil du loir',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,finR,f],question:laQuestion,
