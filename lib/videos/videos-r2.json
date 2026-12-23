@@ -33459,5 +33459,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_couleur_trier&display=simple"
+ },
+ "margo-ms-solide-pareil": {
+  "fichier": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-paysage.mp4",
+  "poster": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-paysage-miniature.vignette.webp",
+  "titre": "Le jeu « même forme » : comme une boule, comme un cube — Ti Margo, épisode 45 · Moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_solide_pareil&display=simple"
+ },
+ "margo-ms-solide-pareil-short": {
+  "fichier": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-short.mp4",
+  "poster": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/45-ms-solide-pareil/eleveai-maths-margo-ms-solide-pareil-short-miniature.vignette.webp",
+  "titre": "La balle du chien : la même forme — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_solide_pareil&display=simple"
  }
 }
