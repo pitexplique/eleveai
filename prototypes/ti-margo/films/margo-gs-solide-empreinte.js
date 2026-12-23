@@ -105,7 +105,7 @@ FILMS['solide-empreinte']=function(outils){
     g=c.createLinearGradient(0,550,0,1920); g.addColorStop(0,'#c9a46a'); g.addColorStop(.25,'#d9b77e'); g.addColorStop(1,'#e8cc98'); c.fillStyle=g; c.fillRect(0,550,1080,1370);
     forme(c,'rgba(255,255,255,.9)',null,0,d=>{ d.moveTo(0,548); for(let x=0;x<=1080;x+=60) d.quadraticCurveTo(x+30,574+(x%120?8:-4),x+60,556); d.lineTo(1080,540); d.lineTo(0,540); d.closePath(); });
     c.fillStyle='rgba(120,90,40,.18)'; for(let i=0;i<260;i++){ const x=(i*397)%1080, y=600+(i*263)%1320; c.beginPath(); c.arc(x,y,2.2,0,7); c.fill(); }
-    /* des coquillages */ for(const [x,y,a] of [[90,980,.3],[1000,1180,-.4],[960,620,.2],[120,1860,0]]){ c.save(); c.translate(x,y); c.rotate(a); forme(c,'#ffe3e3','#c2255c',3,d=>{ d.moveTo(-18,8); d.quadraticCurveTo(-20,-16,0,-20); d.quadraticCurveTo(20,-16,18,8); d.closePath(); }); c.strokeStyle='#c2255c'; c.lineWidth=2; for(const u of [-9,0,9]){ c.beginPath(); c.moveTo(0,8); c.lineTo(u,-16); c.stroke(); } c.restore(); } },true);
+    /* des coquillages */ for(const [x,y,a] of [[90,980,.3],[1010,1010,-.4],[960,620,.2],[120,1860,0]]){ c.save(); c.translate(x,y); c.rotate(a); forme(c,'#ffe3e3','#c2255c',3,d=>{ d.moveTo(-18,8); d.quadraticCurveTo(-20,-16,0,-20); d.quadraticCurveTo(20,-16,18,8); d.closePath(); }); c.strokeStyle='#c2255c'; c.lineWidth=2; for(const u of [-9,0,9]){ c.beginPath(); c.moveTo(0,8); c.lineTo(u,-16); c.stroke(); } c.restore(); } },true);
 
   /* ---------- les places : la même plage avant et après la question ---------- */
   const GRAND={x:820,sol:1780,ech:205,ry:-.08}, PETIT={x:176,sol:1650,ech:150,ry:.14};
@@ -179,10 +179,12 @@ FILMS['solide-empreinte']=function(outils){
     const m0=P.mg.clone(), c0=P.cg.clone(); P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,(P.mg.y+1.62)/2,.2); P.mg.lerpVectors(m0,P.mg.clone(),w); P.cg.lerpVectors(c0,P.cg.clone(),w); }
   const plein=T=>T>=f||T<q||T>=tCam?GRAND:PETIT;
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
-  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.12; P.md.y+=.45; P.cd.x+=.06; P.tourneD*=.55; } };
+  const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.16; P.md.y+=.45; P.cd.x+=.08; P.tourneD*=.28; } };
+  /* la miniature : le pouce levé, bras écarté, loin de la joue */
+  const pouceMini=P=>{ if(window.MINI){ P.md.x+=.2; P.md.y-=.04; P.cd.x+=.12; } };
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
     geste:(P,T,g)=>{ /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille) */
       g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; if(g.montre) g.ecoute=g.montre; if(T<acc+1.4) return false; const M=main(T); if(T<q){ if(!M||M[2]<=0) return false; g.ouvre(); mainGauche(P,M[0],M[1],M[2],GRAND); return true; }
       if(T>=tCam&&T<f){ g.ouvre(); if(M) mainGauche(P,M[0],M[1],M[2],GRAND); return true; } return false; }});
-  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); } };
+  return { clips,FIN,titre:'Le carré dans le sable',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,jouer:(P,T,cam)=>{ joue(P,T,cam); salutLoin(P,T); pouceMini(P); } };
 };
