@@ -278,9 +278,10 @@ FILMS['contenance-ranger']=function(outils){
     if(fl>0){ forme(c,LAIT,LAIT_B,4,ell(XA-28,YT-2,40+70*fl,10+12*fl)); }
     verreBF(c,{x:XA,y:YT,a:0},WA,HV,vA(T),{plein:de});
     /* le lait déborde : deux coulées le long du verre, du bord jusqu'à la table */
-    if(de>0){ c.save(); c.lineCap='round'; for(const g of [-1,1]){ const x=XA+g*(WA/2+5), y0=YT-HV-2, y1=mel(y0,YT-6,passe(T,tPlein,tPlein+.6));
-        c.strokeStyle=LAIT_B; c.lineWidth=22; c.beginPath(); c.moveTo(XA+g*(WA/2-8),y0-6); c.quadraticCurveTo(x+g*8,y0-4,x+g*4,y0+16); c.lineTo(x+g*4,y1); c.stroke(); c.strokeStyle=LAIT; c.lineWidth=15; c.stroke();
-        /* une grosse goutte au bout de la coulée */ forme(c,LAIT,LAIT_B,3,ell(x+g*4,y1,11,13)); } c.restore(); }
+    if(de>0){ c.save(); c.lineCap='round'; c.lineJoin='round'; for(const g of [-1,1]){ const x=XA+g*(WA/2+4), y0=YT-HV-2, y1=mel(y0,YT-6,passe(T,tPlein,tPlein+.6));
+        /* collée à la paroi (aucun jour entre le lait et le verre : ce n'est pas une anse), un peu ondulée */
+        c.strokeStyle=LAIT_B; c.lineWidth=20; c.beginPath(); c.moveTo(XA+g*(WA/2-10),y0-8); c.quadraticCurveTo(x,y0-8,x,y0+10); for(let y=y0+10;y<y1;y+=6) c.lineTo(x+g*2.5*Math.sin(y*.09),Math.min(y+6,y1)); c.stroke(); c.strokeStyle=LAIT; c.lineWidth=13; c.stroke();
+        /* une grosse goutte au bout de la coulée */ forme(c,LAIT,LAIT_B,3,ell(x,y1,10,12)); } c.restore(); }
     const E=etatB(T), P=poseB(E.G,E.a); verreBF(c,P,WB,HV,vB(T));
     /* le filet de lait, de la lèvre jusqu'au verre étroit */
     if(coule(T)){ const [lx,ly]=levreB(E.G,E.a), ys=YT-12-(Math.min(vA(T),capA)/(WA-12)), al=Math.min(entreE(T,tCoule+.05,tCoule+.2),1-entreE(T,tFinC-.05,tFinC+.1)), yb=Math.max(ly+10,ys);
