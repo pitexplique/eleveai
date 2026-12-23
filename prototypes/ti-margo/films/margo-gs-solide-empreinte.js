@@ -181,7 +181,8 @@ FILMS['solide-empreinte']=function(outils){
 /* pouce de la miniature : celui du socle (cp-commun.js, 2ce5f5335 du 23/12), à plus de 80 px du visage.
    salut LOCAL : le salut du socle (main à 1,32) sort la main du bord droit de ce short (Ti Margo à x 820) ;
    on la ramène vers la gauche et plus haut que le haut de la tête (là où elle s arrondit), balancement réduit de moitié. */
-  const salutDansLecran=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x-=.3; P.md.y+=.85; P.cd.x-=.12; P.cd.y+=.3; P.tourneD*=.5; } };
+  const salutDansLecran=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ const l=v=>{ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); }, t=T>=f?T-f:T-acc, d=T>=f?FIN-f+1:1.4, e=l(t*4)*l((d-t)*4);
+    P.md.x-=.33; P.md.y+=1+.45*(1-e); P.cd.x-=.13; P.cd.y+=.35; P.tourneD*=.3; } };  /* main basse (avant et après le coucou) : montée d autant, elle ne passe jamais contre la joue */
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
     geste:(P,T,g)=>{ /* gestes LOCAUX : aucune main près du visage (ni « je réfléchis » au menton, ni main à l'oreille) */
       g.reflechit=()=>{ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; }; if(g.montre) g.ecoute=g.montre; if(T<acc+1.4) return false; const M=main(T); if(T<q){ if(!M||M[2]<=0) return false; g.ouvre(); mainGauche(P,M[0],M[1],M[2],GRAND); return true; }
