@@ -175551,6 +175551,145 @@
       ]
     },
     {
+      "id": "margo-gs-motif-intrus",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_intrus",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-paysage-miniature.png",
+      "titre": "Les buissons du paysagiste : trouve l'intrus — Ti Margo — épisode 55 · Maths grande section",
+      "accroche": "Colin est paysagiste : il plante des fleurs, des arbres et des buissons, pour que ce soit beau. Mais aujourd'hui, il y a des erreurs dans ses plantations. Avec Ti Margo, on cherche les intrus !\n\nDans cette vidéo :\n• je dis la règle tout haut, et je montre chaque objet\n• quand ça ne va plus : stop !\n• j'ai trouvé l'intrus\n\n⏸ 2 questions-pauses : l'enfant montre chaque objet, et dit stop, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_intrus&display=simple\n\n🦎 Épisode 55 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les buissons du paysagiste"
+        ],
+        [
+          "00:19",
+          "Une rose, une jaune"
+        ],
+        [
+          "00:34",
+          "Stop, ça ne va plus !"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "algorithme",
+        "trouver l'intrus",
+        "tulipes",
+        "buissons",
+        "paysagiste",
+        "jardin",
+        "piscine",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "La règle, c'est une tulipe rouge, deux blanches, et on recommence. Les tulipes font : rouge, blanche, blanche, rouge, blanche, violette, rouge, blanche, blanche. Quelle tulipe est l'intrus ?",
+          "choix": [
+            "la rouge",
+            "la blanche",
+            "la violette"
+          ],
+          "reponse": 2,
+          "explication": "Rouge, blanche, blanche. Rouge, blanche… violette ? Stop ! Ici, il faut une blanche. La violette, c'est l'intrus. Les rouges et les blanches sont toutes à leur place."
+        },
+        {
+          "t": "01:40",
+          "question": "La règle, c'est un grand buisson, deux petits, et on recommence. Les buissons font : grand, petit, petit, grand avec un chapeau, petit, grand avec un arrosoir, grand, petit avec des gants, petit. Un buisson n'est pas à sa place : qu'est-ce qui est posé dessus ?",
+          "choix": [
+            "le chapeau",
+            "l'arrosoir",
+            "les gants"
+          ],
+          "reponse": 1,
+          "explication": "Grand, petit, petit. Grand, petit… grand ? Stop ! Ici, il faut un petit. Le buisson avec l'arrosoir, c'est l'intrus. Sous le chapeau, le grand est bien à sa place. Et sous les gants, le petit aussi."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-intrus-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_intrus",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-intrus",
+      "fichier": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-short.mp4",
+      "miniature": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-short-miniature.png",
+      "titre": "La ligne de la piscine : trouve l'intrus — grande section #Shorts",
+      "accroche": "Ti Margo est à la piscine. Regarde les gros flotteurs sur l'eau : ils sont rangés avec une règle !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_intrus&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif",
+        "algorithme",
+        "trouver l'intrus",
+        "tulipes",
+        "buissons",
+        "paysagiste",
+        "jardin",
+        "piscine",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "La règle, c'est un flotteur bleu, deux jaunes, et on recommence. Les flotteurs font : bleu, jaune, jaune, bleu, vert, jaune, bleu, jaune, jaune. Quel flotteur est l'intrus ?",
+          "choix": [
+            "le vert",
+            "le bleu",
+            "le jaune"
+          ],
+          "reponse": 0,
+          "explication": "Bleu, jaune, jaune. Bleu… vert ? Stop ! Ici, il faut un jaune. Le vert, c'est l'intrus. Oh, c'était un ballon ! Les bleus et les jaunes sont bien à leur place."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

@@ -33387,5 +33387,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_mois&display=simple"
+ },
+ "margo-gs-motif-intrus": {
+  "fichier": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-paysage.mp4",
+  "poster": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-paysage-miniature.vignette.webp",
+  "titre": "Les buissons du paysagiste : trouve l'intrus — Ti Margo — épisode 55 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_intrus&display=simple"
+ },
+ "margo-gs-motif-intrus-short": {
+  "fichier": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-short.mp4",
+  "poster": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/55-gs-motif-intrus/eleveai-maths-margo-gs-motif-intrus-short-miniature.vignette.webp",
+  "titre": "La ligne de la piscine : trouve l'intrus — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_intrus&display=simple"
  }
 }
