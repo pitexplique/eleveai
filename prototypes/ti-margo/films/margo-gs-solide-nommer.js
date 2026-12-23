@@ -187,5 +187,5 @@ FILMS['solide-nommer']=function(outils){
   const fierL=(P,T)=>{ P.gesteD='pouce'; P.md.set(1.3,2.35+Math.sin(T*4)*.05,.45); P.cd.set(.95,1.75,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; };
   const joue0=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein});
   return { clips,FIN,titre:"La bûche de l'écureuil",ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
-    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); else if(T>=q&&T<r) reflechitL(P,T); else if(T>=r) fierL(P,T); } };
+    jouer:(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI){ P.gesteD='pouce'; P.md.set(1.3,2.2,.45); P.cd.set(.95,1.68,.14); return; }   /* miniature : pouce LOCAL, bras écarté */ if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); else if(T>=q&&T<r) reflechitL(P,T); else if(T>=r) fierL(P,T); } };
 };
