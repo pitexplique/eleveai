@@ -45,7 +45,7 @@ FILMS['bande-20']=function(outils){
     g=c.createLinearGradient(0,EAU[1],0,1920); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g;
     c.beginPath(); c.moveTo(0,EAU[1]+6); for(let x=0;x<=1080;x+=120) c.quadraticCurveTo(x+60,EAU[1]-10,x+120,EAU[1]+6); c.lineTo(1080,1920); c.lineTo(0,1920); c.closePath(); c.fill();
     forme(c,'#c2a378',null,0,d=>{ d.moveTo(380,1920); d.quadraticCurveTo(520,1500,640,1300); d.lineTo(760,1300); d.quadraticCurveTo(700,1560,760,1920); d.closePath(); });
-    /* les roseaux à gauche */ for(let i=0;i<9;i++){ const x=30+i*26, h=220+(i%3)*50; c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.beginPath(); c.moveTo(x,1080+h*.2); c.quadraticCurveTo(x+8,1080-h*.3,x+4,1080-h*.6); c.stroke(); if(i%2) forme(c,'#8b5a2b','#5c3317',2,ell(x+4,1080-h*.6,7,22)); }
+    /* les roseaux à gauche */ for(let i=0;i<9;i++){ const x=30+i*26, h=220+(i%3)*50; c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.beginPath(); c.moveTo(x,1210+h*.2); c.quadraticCurveTo(x+8,1210-h*.3,x+4,1210-h*.6); c.stroke(); if(i%2) forme(c,'#8b5a2b','#5c3317',2,ell(x+4,1210-h*.6,7,22)); }   /* (23/12) 130 px plus bas : les sommets restent sous la rive, loin du kayak 20, de sa pagaie et du drapeau */
     for(const [x,y,k] of [[70,1330,'#fff'],[900,1820,'#ffd43b'],[120,1760,'#ff8fc0'],[960,1240,'#fff']]){ for(let a=0;a<5;a++) forme(c,k,null,0,ell(x+Math.cos(a*1.26)*12,y+Math.sin(a*1.26)*12,9)); forme(c,'#fab005',null,0,ell(x,y,7)); }
     for(const [x,y,w] of [[300,1880,90],[860,1600,70]]) forme(c,'#adb5bd','#495057',4,ell(x,y,w,w*.45)); },true);
 
@@ -124,7 +124,7 @@ FILMS['bande-20']=function(outils){
       [18,8,20].forEach((n,k)=>{ const ok=enR&&k===0?lumGF(T,tOk-.05,1e9,.3):0, pale=enR&&k!==0?passe(T,tOk,tOk+.3):0;
         const l=enR?Math.max(ok,k===0?lumGF(T,tDhR-.1,tDhR+1):0,k===1?lumGF(T,tHuitR-.1,tHuitR+1.2):0,k===2?lumGF(T,tVinR-.1,tVinR+1.2):0):lumGF(T,cq[k]-.08,cq[k]+1.05);
         panneauK(c,YP[k],T>=cq[k]?n:null,{z:T<L[k]?0:zoom(T,L[k],.3),l,pale,manque:enR&&k===1?passe(T,tManR-.25,tManR+.15):0,fantome:enR&&k===1?passe(T,tUnR-.1,tUnR+.2):0}); });
-      K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,PI/2,PI/2]}); }
+      K.pastilles(c,T,0,ANCRES,{dirs:[PI,PI,PI]}); }   /* (23/12) à gauche de leur panneau : loin du panneau suivant */
     if(T>=tCam){ /* le drapeau : levé, il s'abaisse d'un coup au mot « Partez ! », puis s'agite */
       const a=T<tPar-.1?-.15:T<tPar+.25?mel(-.15,.95,passe(T,tPar-.1,tPar+.2)):.95-.3*passe(T,tPar+.25,tPar+.7)+(T>=tAll-.1&&T<tAll+1.4?.22*Math.sin((T-tAll)*11):0);
       drapeauK(c,...MAIN_D,-a,T); } }
