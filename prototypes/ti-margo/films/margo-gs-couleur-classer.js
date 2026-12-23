@@ -50,7 +50,7 @@ FILMS['couleur-classer']=function(outils){
   function poser(c,dessin,x,y,coul,{s=1,l=0,a=0,pas=0,rx=120,ry=110}={}){ lueurTP(c,x,y,rx*s*1.15,ry*s*1.15,l); c.save(); c.translate(x,y); c.rotate(a); const z=s*(1+.08*l); c.scale(z,z); dessin(c,COUL[coul],pas); c.restore(); }
 
   /* ---------- la plage ---------- */
-  const LOOP={x:540,y:600,rx:490,ry:168};
+  const LOOP={x:420,y:640,rx:400,ry:195}, PORTE=[-.2,.95];   /* la « porte » du rond : l'arc qui s'efface quand le crabe rose entre, puis se retrace */
   const PLAGE=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,260); g.addColorStop(0,'#3fa9f5'); g.addColorStop(1,'#bfe6ff'); c.fillStyle=g; c.fillRect(0,0,1080,262);
     c.fillStyle='#fff'; for(const [x,y,s] of [[820,90,.7],[180,150,.55]]){ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); } c.beginPath(); c.roundRect(x-112*s,y+6*s,234*s,44*s,22*s); c.fill(); }
     g=c.createLinearGradient(0,250,0,410); g.addColorStop(0,'#1c7ed6'); g.addColorStop(1,'#4dabf7'); c.fillStyle=g; c.fillRect(0,250,1080,170);
@@ -63,9 +63,12 @@ FILMS['couleur-classer']=function(outils){
   function vaguesTP(c,T){ c.save(); for(let k=0;k<3;k++){ const y=262+k*52+4*Math.sin(T*1.3+k); c.strokeStyle='rgba(255,255,255,.65)'; c.lineWidth=6; c.beginPath(); for(let x=-40;x<=1120;x+=20) c.lineTo(x,y+7*Math.sin(x/60+T*1.6+k*2)); c.stroke(); }
     const u=(Math.sin(T*.9)+1)/2, y=404+26*u; forme(c,'rgba(255,255,255,.82)',null,0,d=>{ d.moveTo(0,400); for(let x=0;x<=1080;x+=30) d.lineTo(x,y+8*Math.sin(x/45+T*2)); d.lineTo(1080,400); d.closePath(); }); c.restore(); }
   /* le rond tracé dans le sable ; u = 0 → 1 (il se dessine) */
-  function rondTP(c,u,l=0){ if(u<=0) return; const a0=-PI/2, a1=a0+2*PI*u; c.save(); c.lineCap='round';
-    if(l>.01){ c.globalAlpha=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=30; c.strokeStyle='#ffd43b'; c.lineWidth=26; c.beginPath(); c.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); c.globalAlpha=1; c.shadowBlur=0; }
-    c.strokeStyle='#c59a5c'; c.lineWidth=16; c.beginPath(); c.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=4; c.beginPath(); c.ellipse(LOOP.x,LOOP.y-7,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); c.restore(); }
+  function rondTP(c,u,l=0,ouvert=0){ if(u<=0) return; c.save(); c.lineCap='round';
+    const arcs=u<1?[[-PI/2,-PI/2+2*PI*u,1]]:[[PORTE[1],PORTE[0]+2*PI,1],[PORTE[0],PORTE[1],1-ouvert]];
+    for(const [a0,a1,al] of arcs){ if(al<=.01) continue; c.globalAlpha=al;
+      if(l>.01){ c.save(); c.globalAlpha=al*Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=30; c.strokeStyle='#ffd43b'; c.lineWidth=26; c.beginPath(); c.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); c.restore(); }
+      c.strokeStyle='#c59a5c'; c.lineWidth=16; c.beginPath(); c.ellipse(LOOP.x,LOOP.y,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=4; c.beginPath(); c.ellipse(LOOP.x,LOOP.y-7,LOOP.rx,LOOP.ry,0,a0,a1); c.stroke(); }
+    c.restore(); }
   /* une mouette : en vol (ailes qui battent) ou posée */
   function mouetteTP(c,x,y,s,{vol=true,T=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
     if(vol){ const b=Math.sin(T*5)*.5; for(const g of [-1,1]){ forme(c,'#fff','#495057',4,d=>{ d.moveTo(g*10,0); d.quadraticCurveTo(g*40,-36-30*b,g*86,-18-46*b); d.quadraticCurveTo(g*48,-8-10*b,g*10,10); d.closePath(); }); forme(c,'#495057',null,0,d=>{ d.moveTo(g*72,-16-42*b); d.lineTo(g*86,-18-46*b); d.lineTo(g*74,-6-34*b); d.closePath(); }); }
@@ -77,26 +80,28 @@ FILMS['couleur-classer']=function(outils){
 
   /* ---------- les places ---------- */
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
-  const TRESORS=[[etoileTP,175,600,120,112],[coquillageTP,398,612,120,104],[fleurTP,615,600,108,108]], YC=860;
-  const CH=[[crabeTP,'vert',150,YC],[coquillageTP,'blanc',565,YC+8],[crabeTP,'rose',905,YC]], DANS=[850,598];
-  const ANCRES=[{type:'disque',x:150,y:YC,t:210},{type:'disque',x:565,y:YC,t:200},{type:'disque',x:905,y:YC,t:240}];
-  /* le crabe rose : il tourne d'un quart de tour, marche de côté jusque dans le rond, puis se retourne vers nous */
+  /* les trésors dans le rond, sur deux rangs ; la place libre en bas à droite, à la hauteur du crabe rose, qui attend dehors, à droite du rond */
+  const ST=.85, SC=.75, TRESORS=[[etoileTP,230,557,120,112],[coquillageTP,470,562,120,104],[fleurTP,330,725,108,108]];
+  const CH=[[crabeTP,'vert',125,915,SC],[coquillageTP,'blanc',335,922,ST],[crabeTP,'rose',950,725,SC]], DANS=[640,725];
+  const ANCRES=[{type:'disque',x:125,y:915,t:130},{type:'disque',x:335,y:922,t:130},{type:'disque',x:950,y:725,t:150}];
+  /* le crabe rose marche DE CÔTÉ (corps horizontal, il ne tourne pas), tout droit vers la gauche ; la porte du rond s'efface devant lui puis se retrace */
   const MARCHE=[tCrabe-.25,tEux+.4];
-  function crabeRose(T){ const [t0,t1]=MARCHE, u=passe(T,t0+.25,t1-.25), tr=passe(T,t0,t0+.3)*(1-passe(T,t1-.3,t1)); return {x:mel(CH[2][2],DANS[0],u),y:mel(CH[2][3],DANS[1],u),a:-PI/2*tr,pas:T>=t0&&T<t1?(T-t0)*1.4:0}; }
+  function crabeRose(T){ const [t0,t1]=MARCHE, u=passe(T,t0+.25,t1-.25); return {x:mel(CH[2][2],DANS[0],u),y:DANS[1],a:0,pas:T>=t0&&T<t1?(T-t0)*1.4:0}; }
+  const porteOuverte=T=>passe(T,MARCHE[0]-.45,MARCHE[0]+.1)*(1-passe(T,MARCHE[1]-.1,MARCHE[1]+.45));
 
   function dessiner(T){ const c=K.fond; PLAGE(c); vaguesTP(c,T); mouetteTP(c,((T*70)%1500)-220,150+18*Math.sin(T*.8),.9,{T}); mouetteTP(c,890,1752,1.05,{vol:false});
     const enQ=T>=q, enR=T>=r;
     /* le rond : il se dessine à « ensemble » ; il brille quand le crabe rose y entre */
-    rondTP(c,T<q?passe(T,tEns0-.3,tEns0+.9):1,enR?lumGF(T,tRose-.1,tRose+1.2):lumGF(T,tEns0-.3,tEns0+1.6));
+    rondTP(c,T<q?passe(T,tEns0-.3,tEns0+.9):1,enR?lumGF(T,tRose-.1,tRose+1.2):lumGF(T,tEns0-.3,tEns0+1.6),enR?porteOuverte(T):0);
     /* mes trésors */
     const tous=T<q?lumGF(T,tTres0-.1,tEt0-.2):enR?lumGF(T,tRose-.1,tRose+1.2):lumGF(T,tTresQ-.1,tTresQ+1.1);
-    TRESORS.forEach(([d,x,y,rx,ry],i)=>{ const n=T<q?[tEt0,tCoq0,tFl0][i]:enR?tMemes-.2+i*.38:-9, l=Math.max(tous,lumGF(T,n-.05,n+(T<q?1:.55)),i===1&&enR?lumGF(T,tMon-.1,tMon+1.2):0); poser(c,d,x,y,'rose',{l,rx,ry}); });
+    TRESORS.forEach(([d,x,y,rx,ry],i)=>{ const n=T<q?[tEt0,tCoq0,tFl0][i]:enR?tMemes-.2+i*.38:-9, l=Math.max(tous,lumGF(T,n-.05,n+(T<q?1:.55)),i===1&&enR?lumGF(T,tMon-.1,tMon+1.2):0); poser(c,d,x,y,'rose',{l,rx,ry,s:ST}); });
     if(!enQ) return;
     /* les trois au choix ; le crabe rose marche jusqu'aux trésors */
-    CH.forEach(([d,k,x,y],i)=>{ let l=enR?0:lumGF(T,noms[i]-.1,noms[i]+1.05);
+    CH.forEach(([d,k,x,y,sc],i)=>{ let l=enR?0:lumGF(T,noms[i]-.1,noms[i]+1.05);
       if(enR){ if(i===0) l=lumGF(T,tVert-.1,tVert+1.4); if(i===1) l=lumGF(T,tBlanc-.1,tBlanc+1.6); if(i===2) l=Math.max(lumGF(T,tRose-.1,tRose+1.2),lumGF(T,MARCHE[0],MARCHE[1]+.6)); }
-      if(i===2&&enR){ const P=crabeRose(T); poser(c,d,P.x,P.y,k,{l,a:P.a,pas:P.pas,rx:125,ry:100}); } else poser(c,d,x,y,k,{l,rx:125,ry:100}); });
-    if(T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,2.8,-1.1]}); }   /* A juste sous le crabe vert, B en bas à gauche du coquillage (la carte est dessous) : loin du rond des trésors */
+      if(i===2&&enR){ const P=crabeRose(T); poser(c,d,P.x,P.y,k,{l,a:P.a,pas:P.pas,rx:125,ry:100,s:sc}); } else poser(c,d,x,y,k,{l,rx:125,ry:100,s:sc}); });
+    if(T<f) K.pastilles(c,T,0,ANCRES,{dirs:[PI/2,PI/2,PI/2]}); }   /* chaque pastille juste sous son choix, loin du rond */
 
   /* ---------- la carte : les mêmes dessins ---------- */
   const css=document.createElement('style');
@@ -106,7 +111,7 @@ FILMS['couleur-classer']=function(outils){
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : mes trois trésors roses dans le rond, et un « ? » à la place libre */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(-30,-330); c.scale(.98,.98); PLAGE(c); vaguesTP(c,0); rondTP(c,1);
-    TRESORS.forEach(([d,x,y,rx,ry])=>poser(c,d,x,y,'rose',{rx,ry})); c.restore(); demandeCT(c,(DANS[0]*.98-30),(DANS[1]*.98-330),70,1); }
+    TRESORS.forEach(([d,x,y,rx,ry])=>poser(c,d,x,y,'rose',{rx,ry,s:ST})); c.restore(); demandeCT(c,(DANS[0]*.98-30),(DANS[1]*.98-330),70,1); }
   miniShortGS(outils,q-.3,`Lequel va avec${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   return { clips,FIN,titre:'Les trésors de la plage',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
