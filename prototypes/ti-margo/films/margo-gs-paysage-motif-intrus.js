@@ -305,7 +305,7 @@ FILMS['motif-intrus']=function(outils){
       if(j===2){ const t0=tJaiA+.15, t1=t0+.45, t2=t1+.05, t3=t2+.55; c.save(); c.beginPath(); c.rect(x,y,w,yb-y-4); c.clip(); if(T<t1) tulipeIN(c,'bleue',X5[3],yb+170*passe(T,t0,t1),{s:S5}); c.restore();
         if(T>=t2) tulipeIN(c,'jaune',X5[3],yb,{s:S5,h:passe(T,t2,t3),l:lumGF(T,t3-.1,1e9,.3)}); cadreIN(c,X5[0]-60,y+20,X5[1]+60,yb+20,lumGF(T,t3+.1,1e9,.4)*.85); cadreIN(c,X5[2]-60,y+20,X5[3]+60,yb+20,lumGF(T,t3+.3,1e9,.4)*.85); }
       c.fillStyle='#7a4b2a'; c.fillRect(X5[0]-70,yb-6,X5[3]-X5[0]+140,20);
-      if(j===0){ const ts=[0,1,2,3].map(i=>tMontreA+i*.3); doigtSuit(c,T,X5,ts,yb+16,tObjA+.6,{s:.68,cadre,d:330}); } } }
+      if(j===0){ const ts=[0,1,2,3].map(i=>tMontreA+i*.3); doigtSuit(c,T,X5,ts,yb-26,tObjA+.6,{s:.68,cadre,d:330}); } } }
 
   /* ---------- Ti Margo ---------- */
   const TMP={x:1560,sol:1010,ech:182,ry:-.05}, CACHE={x:-1500,sol:1010,ech:182,ry:0}, APP={x:246,sol:1005,ech:164,ry:.12};
