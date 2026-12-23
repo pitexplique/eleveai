@@ -25,13 +25,12 @@ FILMS['couleur-reconnaitre']=function(outils){
     c.strokeStyle='rgba(60,35,15,.35)'; c.lineWidth=4; for(const x of [80,240,520,610]){ c.beginPath(); c.moveTo(x,BR[1]+14); c.lineTo(x+30,BR[1]+18); c.stroke(); } c.restore(); }
 
   /* ---------- les dessins ---------- */
-  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mel=(a,b,u)=>{ const A=hex(a), B=hex(b); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*u).toString(16).padStart(2,'0')).join(''); };
-  const melE=(a,b,u)=>a.map((h,i)=>mel(h,b[i],u));
   /* le caméléon, de profil (tête à droite) : (x, yBas) = les pattes ; ≈ 400 × 175 px à s = 1 ; [co, tr, cl] = sa couleur, son trait, ses taches ;
      alpha = son corps (0 : on ne le voit plus) ; les yeux restent toujours visibles ; deux = le second œil qui apparaît quand il se cache */
-  function cameleon(c,x,yBas,s,[co,tr,cl],{alpha=1,cligne=0,regard=0,deux=0,l=0}={}){ if(l>0) lueurMS(c,x,yBas-85*s,240*s,150*s,l);
+  function cameleon(c,x,yBas,s,[co,tr,cl],{alpha=1,cligne=0,regard=0,deux=0,l=0,coupe=null}={}){ if(l>0) lueurMS(c,x,yBas-85*s,240*s,150*s,l);
     c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
-    if(alpha>0){ c.save(); c.globalAlpha=alpha;
+    if(coupe!==null){ c.beginPath(); c.rect(-260,-320,coupe+260,420); c.clip(); }   /* la nouvelle couleur gagne de la queue vers la tête */
+    if(alpha>0){ c.save(); c.globalAlpha*=alpha;
       /* la queue enroulée */
       const queue=()=>{ c.beginPath(); c.moveTo(-100,-82); c.bezierCurveTo(-170,-92,-218,-44,-190,-4); c.arc(-160,-4,30,Math.PI,Math.PI*2.55); };
       c.strokeStyle=tr; c.lineWidth=34; queue(); c.stroke(); c.strokeStyle=co; c.lineWidth=24; queue(); c.stroke();
@@ -51,7 +50,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       c.fillStyle=co; c.strokeStyle=tr; c.lineWidth=5; c.beginPath(); c.arc(150,-108,31,0,7); c.fill(); c.stroke();
       c.restore(); }
     /* les yeux : toujours là */
-    const oeil=(ox,oy,rr,a)=>{ if(a<=0) return; c.save(); c.globalAlpha=a; c.fillStyle='#fff'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.arc(ox,oy,rr,0,7); c.fill(); c.stroke();
+    const oeil=(ox,oy,rr,a)=>{ if(a<=0) return; c.save(); c.globalAlpha*=a; c.fillStyle='#fff'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.arc(ox,oy,rr,0,7); c.fill(); c.stroke();
       if(cligne<.5){ c.fillStyle='#212529'; c.beginPath(); c.arc(ox+regard*rr*.4,oy,rr*.52,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(ox+regard*rr*.4+rr*.18,oy-rr*.2,rr*.16,0,7); c.fill(); }
       else { c.strokeStyle='#212529'; c.lineWidth=5; c.beginPath(); c.arc(ox,oy-rr*.2,rr*.8,.35,Math.PI-.35); c.stroke(); }
       c.restore(); };
@@ -89,15 +88,17 @@ FILMS['couleur-reconnaitre']=function(outils){
     if(T<q){ if(T<tFleur-.3) return saut(SUR_BR,SUR_FEUILLE,tFeuille-.35,tFeuille+.5,130); return saut(SUR_FEUILLE,SUR_FLEUR,tFleur-.35,tFleur+.5,170); }
     if(T<r) return SUR_BR;
     return saut(SUR_BR,SUR_CIT,tPose-.2,tPose+.75,150); }
-  function couleur(T){ const E=ETATS, v=(a,b,t)=>melE(a,b,douxE(entreE(T,t-.15,t+.3)));
+  /* [ancienne couleur, nouvelle, u] : la nouvelle couleur gagne le corps, de la queue à la tête (pas de mélange gris entre le vert et le rose) */
+  function couleur(T){ const E=ETATS, v=(a,b,t)=>[a,b,douxE(entreE(T,t-.2,t+.35))];
     if(T<q) return T<tRose-.2?v(E.neutre,E.vert,tVert):v(E.vert,E.rose,tRose);
     return v(E.rose,E.orange,T<r?tOrangeQ:-1); }
+  function cam(c,x,y,s,T,o){ const [A,B,u]=couleur(T); if(u<1) cameleon(c,x,y,s,A,o); if(u>0) cameleon(c,x,y,s,B,u<1?{...o,l:0,coupe:-230+460*u}:o); }
 
   function dessiner(T){ K.debut(); const R=T>=r;
     if(T<q){ /* l'accroche : la feuille à gauche, la fleur rose à droite */
       feuille(fond,...FEUILLE,1.25,luMS(T,tFeuille-.3,tFeuille+1.6)*.8);
       fleur(fond,...FLEUR,1.8,'rose',160,luMS(T,tFleur-.3,tFleur+1.6)*.8);
-      const [x,y,s]=trajet(T); cameleon(fond,x,y,s,couleur(T),{l:Math.max(luMS(T,tCam-.3,tCam+1.3)*.8,luMS(T,tVert-.2,tVert+1)*.6,luMS(T,tRose-.2,tRose+1)*.6),regard:Math.sin(T*1.3)*.6});
+      const [x,y,s]=trajet(T); cam(fond,x,y,s,T,{l:Math.max(luMS(T,tCam-.3,tCam+1.3)*.8,luMS(T,tVert-.2,tVert+1)*.6,luMS(T,tRose-.2,tRose+1)*.6),regard:Math.sin(T*1.3)*.6});
       if(T<acc+3.2) ceintureMS(fond,820,270,.7);
       K.nuit(T); return; }
     /* la question et la réponse : trois cachettes, bien séparées */
@@ -113,7 +114,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     /* le caméléon : sur la branche, puis sur la citrouille ; au « hop », il prend la couleur de la citrouille et on ne voit plus que ses yeux */
     const [x,y,s]=trajet(T), h=R?entreE(T,tHop-.12,tHop+.38):0, saute=R?Math.sin(Math.PI*entreE(T,tHop-.25,tHop+.2))*34:0;
     const cl=T>=tPlus+.4&&((T-tPlus)%2.2)<.16||(T>=tCache-.05&&T<tCache+.13);
-    cameleon(fond,x,y-saute,s,couleur(T),{alpha:1-douxE(h),deux:douxE(h),cligne:cl?1:0,regard:R&&T>tHop?Math.sin(T*1.6)*.7:Math.sin(T*1.3)*.6,
+    cam(fond,x,y-saute,s,T,{alpha:1-douxE(h),deux:douxE(h),cligne:cl?1:0,regard:R&&T>tHop?Math.sin(T*1.6)*.7:Math.sin(T*1.3)*.6,
       l:R?luMS(T,tEst-.3,tPose-.1)*.8:0});
     K.nuit(T); }
 
