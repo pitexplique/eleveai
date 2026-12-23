@@ -111,9 +111,11 @@ function gestes(P,T){ return {
   pouce(){ P.md.set(.95,2.32,.45); P.cd.set(.74,1.7,.14); P.gesteD='pouce'; P.tetZ=-.14; P.paupiere=-1.1; },
   /* 23/12 (Frédéric, « oui, en 6e aussi ») : même geste que cp-commun.js (079f02aa6) : poing sur la poitrine, sous le menton, à plus de 40 px du visage même bouche ouverte ; la main gauche n'est pas touchée (avant : main ouverte au coin de la bouche) */
   reflechit(){ P.md.set(.4,1.9,.8); P.cd.set(.84,1.56,.4); P.gesteD='poing'; P.tetZ=.15; P.tetX=-.1; P.regX=-.28; P.regY=.35; P.qSway=Math.sin(T*3)*.3; },
-  salut(t,d=1.4){ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.88,2.2+.68*e,.28); P.cd.set(.82,1.92,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; },
+  /* 23/12 (Frédéric) : la main qui salue s'écarte de la tête, à hauteur de l'épaule, à plus de 40 px du visage même bouche ouverte (avant : la paume venait contre la tête, à hauteur de l'œil) */
+  salut(t,d=1.4){ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; },
   oups(){ P.gesteD='ouverte'; P.md.set(.98,2.42,.5); P.mg.set(-.98,2.42,.5); P.cd.set(.82,1.7,.2); P.cg.set(-.82,1.7,.2); P.tetZ=.16+Math.sin(T*2)*.03; P.tetX=-.06; P.paupiere=-1.25; },
-  fier(){ P.gesteD='pouce'; P.md.set(.9,2.5+Math.sin(T*4)*.05,.45); P.cd.set(.74,1.8,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; }
+  /* 23/12 (Frédéric) : le pouce levé, bras écarté et plus bas, à plus de 40 px de l'œil et de la mâchoire, miniatures comprises (avant : 10-20 px) */
+  fier(){ P.gesteD='pouce'; P.md.set(1.3,2.2+Math.sin(T*4)*.04,.45); P.cd.set(.95,1.68,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; }
 }; }
 /* Le plan commun : gros plan au début, ardoise pendant l'histoire, plan large pour la question et la fin */
 function cadrer(cam,{gros,large}){ scene.x=-.72; cam.e=0; cam.d=11; cam.y=3.42; cam.x=0;
