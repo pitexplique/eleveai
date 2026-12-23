@@ -31,7 +31,8 @@ function camMS(cam){ cam.x=0; cam.y=2.265; cam.d=D_MS; cam.e=.04; }
 
 /* Les gestes : main à l'oreille (elle attend la réponse), paume levée, main tendue, et la main qui va à un point de l'écran */
 function gestesMS(P,T){ return Object.assign(gestes(P,T),{
-  ecoute(){ P.gesteD='ouverte'; P.md.set(.84,2.95,.3); P.cd.set(1.12,2.12,.12); P.tetZ=-.13; P.tetY=.1; P.paupiere=-1.1; P.jaw=.09; },
+  /* 23/12 (Frédéric) : la main À CÔTÉ de la tête, au niveau de l'oreille, à plus de 40 px de la tête et de l'œil, l'autre main baissée (avant : paume collée à l'œil) */
+  ecoute(){ P.gesteD='ouverte'; P.md.set(1.3,2.84,-.12); P.cd.set(1.2,2.02,-.05); P.tourneD=.3; P.mg.set(-.42,1.52,.36); P.cg.set(-.64,1.78,.06); P.tetZ=-.2; P.tetY=.1; P.paupiere=-1.1; P.jaw=.09; },
   donne(){ P.gesteD='ouverte'; P.md.set(1.2,2.0,.5); P.cd.set(.86,1.62,.2); P.tetY=.3; P.regY=.3; },
   regarde(){ P.gesteD='ouverte'; P.md.set(.98,1.95,.45); P.cd.set(.8,1.58,.16); P.tetY=.34; P.regY=.32; },
   /* la main 3D au pixel (px, py) */
