@@ -249,7 +249,7 @@ FILMS['bande-20']=function(outils){
     const dl=i=>enR?(i===2?[Math.max(lumGF(T,tUnS-.08,tNeufS-.2)),lumGF(T,tNeufS-.08,tNeufS+1.2)]:i===0?[lumGF(T,tNeufS2-.08,tNeufS2+1.2)]:[lumGF(T,tVinS-.08,tVinS+1.2),lumGF(T,tVinS-.08,tVinS+1.2)]):[];
     const lP=i=>enR?(i===2?lumGF(T,tDnS-.1,tDnS+.9):0):lC;
     const on=enR?1-passe(T,tChut-.6,tChut-.1):.85, cib=enR?piste(T,[[tVerS-.5,L2.x-40,1040],[tVerS-.05,R2.xs[2],G2[2].yc+28],[CUT2,R2.xs[2],G2[2].yc+28]]):[L2.x-40,1040];
-    const o={...L2,T,lampe:{cote:-1,a:0,on}}, L=lentilleL({...o,lampe:{cote:-1,a:PI*.7}}); o.lampe.a=angle(L,cib);
+    const o={...L2,T,lampe:{cote:-1,a:0,on},hd:[L2.x+50*L2.s,L2.y-192*L2.s],hg:[L2.x-50*L2.s,L2.y-192*L2.s]}, L=lentilleL({...o,lampe:{cote:-1,a:PI*.7}}); o.lampe.a=angle(L,cib);   /* les bras le long du corps : loin de l'accoudoir et de la carte */
     rangeeB(c,R2,T,{lumS:lS,faisceau:d=>faisceauB(d,lentilleL(o),cib,on,110),plaque:i=>({n:nums?N2[i]:null,dz,l:lP(i),dl:dl(i)})});
     lolaB(c,o);
     /* le billet, dans la main gauche de Ti Margo */
