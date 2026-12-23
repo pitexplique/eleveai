@@ -126,7 +126,10 @@ FILMS['couleur-trier']=function(outils){
   miniPSv(q-.5,'Un bouquet <span style="color:#d6336c">rose</span>,<br>un bouquet <span style="color:#e8a400">jaune</span> !',{y:230,fs:76,x:90,w:900});
   const f=K.film({ titre:'Les deux bouquets', cuts:[],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); scene.sansCrayon=true; scene.taille=1; scene.y=0; dessiner(T);
-      const gl=window.MINI?0:douxE(entreE(T,tBye-.9,tBye-.2)); placerV(540-60*gl,.15);   /* au revoir : 60 px vers la gauche (la main qui salue reste loin de sa tête) */
+      const gl=window.MINI?0:douxE(entreE(T,tBye-.9,tBye-.2));
+      /* (23/12) pendant les deux mises en vase, il glisse de 45 px à l'opposé du vase : le poing qui tient la tige reste à plus de 40 px de sa tête */
+      const gI=k=>window.MINI?0:douxE(entreE(T,k[0]-.35,k[0]))*(1-douxE(entreE(T,k[1],k[1]+.4)));
+      placerV(540-60*gl-45*gI([tIns1,tR1])+45*gI([tIns2,tR2]),.15);   /* au revoir : 60 px vers la gauche (la main qui salue reste loin de sa tête) */
       /* au repos, les deux mains derrière le muret (la droite ne va jamais vers un vase pendant la question) */
       const repos=()=>{ P.md.set(.42,1.2,.32); P.cd.set(.56,1.72,.1); P.gesteD='ouverte'; P.mg.set(-.42,1.2,.32); P.cg.set(-.56,1.72,.1); };
       const salut=(t,d)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(.46,1.62+.22*e,.62); P.cd.set(.62,1.5,.2); P.tetZ=0; P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; };
