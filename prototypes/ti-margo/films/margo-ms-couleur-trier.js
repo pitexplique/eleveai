@@ -21,7 +21,7 @@ FILMS['couleur-trier']=function(outils){
     const e=c.createLinearGradient(0,380,0,700); e.addColorStop(0,'#74c0fc'); e.addColorStop(1,'#4dabf7'); c.fillStyle=e; c.beginPath(); c.moveTo(0,385); c.lineTo(1080,385); c.lineTo(1080,700); c.lineTo(0,700); c.fill();
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=5; c.lineCap='round'; for(const [x,y,w] of [[70,640,70],[1000,645,70]]){ c.beginPath(); c.moveTo(x-w/2,y); c.quadraticCurveTo(x,y-10,x+w/2,y); c.stroke(); }
     /* les nénuphars, pâles */
-    c.fillStyle='#8cc9a0'; c.strokeStyle='#5c9c70'; c.lineWidth=4; for(const [x,y,rx] of [[NEN[0],NEN[1],95],[1012,470,45]]){ c.beginPath(); c.ellipse(x,y,rx,rx*.32,0,.25,Math.PI*2-.05); c.lineTo(x,y); c.closePath(); c.fill(); c.stroke(); }
+    c.fillStyle='#8cc9a0'; c.strokeStyle='#5c9c70'; c.lineWidth=4; for(const [x,y,rx] of [[NEN[0],NEN[1],95]]){ c.beginPath(); c.ellipse(x,y,rx,rx*.32,0,.25,Math.PI*2-.05); c.lineTo(x,y); c.closePath(); c.fill(); c.stroke(); }
     /* la berge */
     const b=c.createLinearGradient(0,680,0,1920); b.addColorStop(0,'#e9dfb8'); b.addColorStop(1,'#d8c48e'); c.fillStyle=b; c.beginPath(); c.moveTo(0,700); c.quadraticCurveTo(540,670,1080,700); c.lineTo(1080,1920); c.lineTo(0,1920); c.fill();
     c.fillStyle='rgba(150,120,60,.22)'; for(const [x,y,rr] of [[90,1180,16],[990,1150,12],[150,1500,20],[940,1560,18],[70,1760,14],[1010,1800,16]]){ c.beginPath(); c.ellipse(x,y,rr*1.4,rr,0,0,7); c.fill(); }
@@ -84,17 +84,20 @@ FILMS['couleur-trier']=function(outils){
     const tous=Math.max(luMS(T,tVertes-.35,K.fin('00-accroche')+.8),R?luMS(T,tIci-.3,tBallon-.5):0)*.8;
     const lG=Math.max(tous,luMS(T,tGren+.1,tFeu-.3)*.8), lF=Math.max(tous,luMS(T,tFeu-.3,tPom-.3)*.8), lP=Math.max(tous,luMS(T,tPom-.3,tEns+.2)*.8);
     souche(fond,0);
-    feuille(fond,PL[1],YS,1.2,lF);
-    pomme(fond,PL[2],YS,90,'vert',lP);
+    /* les lueurs de la souche d'abord, derrière les objets : aucune ne teinte un voisin */
+    const [gx,gy,gs,saut]=posGren(T), [bx,by,bs]=posBallon(T), lB=R?luMS(T,tBallon-.35,tVerte+1)*.95:0, monte=R&&T>=tVa-.4;
+    lueurMS(fond,gx,gy-70*gs,140*gs,120*gs,lG); lueurMS(fond,PL[1],YS-108,132,168,lF); lueurMS(fond,PL[2],YS-86,162,162,lP);
+    if(monte) lueurMS(fond,bx,by-RC*bs,RC*bs*1.85,RC*bs*1.85,lB);
+    feuille(fond,PL[1],YS,1.2,0);
+    pomme(fond,PL[2],YS,90,'vert',0);
     /* les trois choix, bien séparés, sur la berge */
     const ap=i=>Q?douxE(entreE(T,tQuoi-.3+i*.2,tQuoi+.2+i*.2)):0, pa=R?(1-douxE(entreE(T,r,r+.5)))*luMS(T,tMontre-.3):luMS(T,tMontre-.3);
     const pose=(i,fn)=>{ const z=ap(i); if(z<=0) return; fond.save(); fond.globalAlpha=Math.min(1,z); const ox=CX[i], k=.7+.3*z; fond.translate(ox,CY); fond.scale(k,k); fond.translate(-ox,-CY); fn(); fond.restore(); };
     pose(0,()=>pomme(fond,CX[0],CY,110,'rouge',Math.max(pa*.5,R?luMS(T,tPomR-.3,tVerte+.3)*.75:0)));
     pose(1,()=>ballon(fond,CX[1],CY,RC,'rouge',pa*.5));
-    const [bx,by,bs]=posBallon(T), lB=R?Math.max(luMS(T,tBallon-.35,tVerte+1)*.95,luMS(T,tPomR-.3)*0):0;
-    if(Q) pose(2,()=>ballon(fond,bx,by,RC*bs,'vert',Math.max(R?0:pa*.5,lB)));
+    if(Q) pose(2,()=>ballon(fond,bx,by,RC*bs,'vert',monte?0:Math.max(R?0:pa*.5,lB)));
     /* la grenouille, sur son nénuphar puis sur la souche, puis sur le ballon */
-    const [gx,gy,gs,saut]=posGren(T); grenouille(fond,gx,gy,gs,lG,saut);
+    grenouille(fond,gx,gy,gs,0,saut);
     if(T<acc+3.2) ceintureMS(fond,330,270,.7);
     K.nuit(T); }
 
