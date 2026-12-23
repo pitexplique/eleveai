@@ -56,8 +56,9 @@ FILMS['couleur-reconnaitre']=function(outils){
       c.beginPath(); c.moveTo(-14,0); c.quadraticCurveTo(-22,L*.6,0,L); c.quadraticCurveTo(22,L*.6,14,0); c.closePath(); c.fill(); c.stroke(); c.strokeStyle='#fff3bf'; c.lineWidth=4; c.beginPath(); c.moveTo(0,6); c.lineTo(0,L-14); c.stroke(); c.restore(); } c.restore(); });
     /* les pattes */
     c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=4; for(const d of [-24,22]){ c.beginPath(); c.roundRect(d-8,-30,16,30,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(d+6,-2,20,9,0,0,7); c.fill(); c.stroke(); }
-    /* l'aile du fond : levée de l'autre côté quand il vole, derrière le corps et la tête (les deux ailes font un V) */
-    if(haut>0) zoomA(kB,-30,-170,()=>{ c.save(); c.globalAlpha*=Math.min(1,haut*1.5); c.translate(-22,-262); c.rotate(3.8-.15*Math.sin(T*18)); c.fillStyle='#1971c2'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+    /* l'aile du fond : levée de l'autre côté quand il vole, derrière le corps et la tête (les deux ailes font un V) ;
+       seulement tête bien baissée : tête droite, sa pointe dépassait du crâne comme une corne */
+    if(haut>0) zoomA(kB,-30,-170,()=>{ c.save(); c.globalAlpha*=Math.min(1,haut*1.5)*Math.max(0,Math.min(1,(tete-1.05)/.25)); c.translate(-22,-262); c.rotate(3.8-.15*Math.sin(T*18)); c.fillStyle='#1971c2'; c.strokeStyle='#0b4f8a'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,10); c.quadraticCurveTo(-60,120,-6,232); c.quadraticCurveTo(50,130,44,8); c.quadraticCurveTo(0,-14,-40,10); c.closePath(); c.fill(); c.stroke(); c.restore(); });
     /* le corps et la tête : rouges */
     zoomA(kR,0,-220,()=>{ if(lR>0) haloPS(c,cc=>{ cc.ellipse(0,-170,100,148,-.12,0,7); cc.moveTo(100,-345); cc.arc(18,-345,82,0,7); },lR,{ep:26}); c.fillStyle='#e03131'; c.strokeStyle='#a51d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(0,-170,100,148,-.12,0,7); c.fill(); c.stroke();
       c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(30,-200,30,70,-.2,0,7); c.fill();
@@ -111,7 +112,7 @@ FILMS['couleur-reconnaitre']=function(outils){
     const R=T>=r, p=ouPerroquet(T);
     /* les plumes tombées */
     if(T>=CHUTE[0]){ const zJ=entreE(T,CHUTE[0],CHUTE[0]+.3);
-      const pJ=chute(T,[520,560],PJ,0), pB=chute(T,[600,600],PB,1);
+      const pJ=chute(T,[520,560],PJ,0), pB=chute(T,[800,935],PB,1);   /* la bleue part SOUS la branche, à droite du perroquet : elle ne traverse ni la branche ni ses pattes */
       const paleQ=!R?luPS(T,tOu-.2,tMontre+1.1)*.5:0;
       plume(fond,pJ[0],pJ[1],pJ[2],'jaune',{z:zJ,pa:R?luPS(T,tLautre-.2,tSoleil+1.4)*.9:paleQ});
       if(!(R&&p.tient)) plume(fond,pB[0],pB[1],pB[2],'bleue',{z:zJ,pa:paleQ,l:R?luPS(T,tPlumeR-.25)*(1-entreE(T,V1[0],PE[0])):0}); }
