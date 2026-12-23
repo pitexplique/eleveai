@@ -181,13 +181,13 @@ FILMS['contenance-comparer']=function(){
   /* la bouteille du milieu : elle saute par-dessus celle de gauche (jamais dessus), jusque dans la main de Ti Margo, sous le robinet */
   const PRISE=[620,480], DPR=[62,150];                              /* le poing ; le pied de la bouteille par rapport au poing */
   const SAUT=[[BX[1],YB],[1350,530],[1120,470],[900,500],[790,625],[PRISE[0]+DPR[0],PRISE[1]+DPR[1]]];
-  const tSaut=[r+7.2,r+8.25], tEau=[r+8.45,r+10.25], tBouchon=[r+10.4,r+10.7], tDescend=[r+10.85,r+11.65], LACHE=r+11.8;
+  const tSaut=[r+7.2,r+8.25], tEau=[r+8.45,r+10.25], tBaisse=[r+10.3,r+10.55], tBouchon=[r+10.6,r+10.85], tDescend=[r+10.9,r+11.65], LACHE=r+11.8;
   function crPt(Pt,u){ const n=Pt.length-1, s=Math.min(n-1e-6,Math.max(0,u*n)), i=Math.floor(s), t=s-i, p0=Pt[Math.max(0,i-1)], p1=Pt[i], p2=Pt[i+1], p3=Pt[Math.min(n,i+2)];
     return [0,1].map(k=>.5*(2*p1[k]+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t*t+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t*t*t)); }
   /* [x, pied, niveau, tenue ?, bouchon] */
   function milieuEtat(T){ if(T<tSaut[0]) return [BX[1],YB,LB[1],false,0];
     if(T<tSaut[1]){ const [x,y]=crPt(SAUT,douxE(entreE(T,...tSaut))); return [x,y,LB[1],false,0]; }
-    const L=LB[1]+(.92-LB[1])*entreE(T,tEau[0]+.1,tEau[1]-.05), bo=douxE(entreE(T,...tBouchon)), dy=160*douxE(entreE(T,...tDescend));
+    const L=LB[1]+(.92-LB[1])*entreE(T,tEau[0]+.1,tEau[1]-.05), bo=douxE(entreE(T,...tBouchon)), dy=45*douxE(entreE(T,...tBaisse))+115*douxE(entreE(T,...tDescend)); /* d'abord 45 px plus bas : le bouchon pousse sous l'embout du robinet, sans le toucher */
     return [PRISE[0]+DPR[0],PRISE[1]+DPR[1]+dy,L,true,bo]; }
 
   /* ---------- dessiner ---------- */
