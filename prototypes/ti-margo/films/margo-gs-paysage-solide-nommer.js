@@ -127,7 +127,7 @@ FILMS['solide-nommer']=function(outils){
       const E=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort((p,q)=>coudeBas?q[1]-p[1]:g*q[0]-g*p[0])[0]; hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
       c.lineCap='round'; for(const [k,w] of [['#868e96',32],['#ffffff',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.3)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras===true||bras==='g') brasSN(-1,mg); if(bras===true||bras==='d'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],92+v,coucou)+80*Math.sin(PI*Math.min(1,coucou)),mel(md[1],-436,coucou)]:md); }
+    if(bras===true||bras==='g') brasSN(-1,mg); if(bras===true||bras==='d'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],120+v,coucou)+80*Math.sin(PI*Math.min(1,coucou)),mel(md[1],-436,coucou)]:md); }
     if(corps){ /* la tête : cheveux châtains en carré, la toque blanche plissée */
       c.save(); c.translate(0,h); forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4));
       forme(c,CHEV,'#3d2210',3,d=>{ d.moveTo(-46,-372); d.quadraticCurveTo(-58,-330,-50,-298); d.quadraticCurveTo(-36,-292,-30,-310); d.lineTo(30,-310); d.quadraticCurveTo(36,-292,50,-298); d.quadraticCurveTo(58,-330,46,-372); d.closePath(); });
@@ -149,16 +149,18 @@ FILMS['solide-nommer']=function(outils){
     c.restore(); }
 
   /* ---------- le décor : la cuisine (carrelage, barre des ustensiles, étagère des bocaux) et le plan de travail ---------- */
-  const MUR=decorGF(c=>{ c.fillStyle='#e3fafc'; c.fillRect(0,0,1920,YC+40); c.strokeStyle='#99e9f2'; c.lineWidth=4; for(let x=0;x<=1920;x+=96){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,YC); c.stroke(); } for(let y=0;y<=YC;y+=96){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
+  /* ust=false (les questions) : pas de barre d'ustensiles, la toque de Chloé (à gauche) ne touche plus la casserole suspendue */
+  const murSN=(c,ust)=>{ c.fillStyle='#e3fafc'; c.fillRect(0,0,1920,YC+40); c.strokeStyle='#99e9f2'; c.lineWidth=4; for(let x=0;x<=1920;x+=96){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,YC); c.stroke(); } for(let y=0;y<=YC;y+=96){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
     c.fillStyle='rgba(255,255,255,.5)'; for(let x=0;x<1920;x+=96) for(let y=0;y<YC;y+=96) c.fillRect(x+10,y+10,22,8);
-    /* la barre des ustensiles, en haut à gauche */ forme(c,'#adb5bd','#495057',4,boite(110,120,420,16,8));
+    if(ust){ /* la barre des ustensiles, en haut à gauche */ forme(c,'#adb5bd','#495057',4,boite(110,120,420,16,8));
     const croc=x=>{ c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(x,136); c.lineTo(x,160); c.arc(x+6,160,6,PI,0,true); c.stroke(); };
     croc(170); forme(c,'#e8590c','#7a2e0e',4,ell(176,250,50,50)); forme(c,'#212529',null,0,ell(176,250,38,38)); forme(c,'#e8590c','#7a2e0e',4,boite(170,168,14,40,4));
     croc(290); forme(c,'#ced4da','#495057',4,boite(284,168,12,150,6)); forme(c,'#ced4da','#495057',4,d=>{ d.ellipse(290,330,30,22,0,0,PI); d.closePath(); });
     croc(390); c.strokeStyle='#868e96'; c.lineWidth=4; for(const a of [-.7,-.35,0,.35,.7]){ c.beginPath(); c.moveTo(396,190); c.quadraticCurveTo(396+Math.sin(a)*60,280,396,320); c.stroke(); } forme(c,'#8b5a2b','#4d2c10',3,boite(388,166,16,30,4));
-    croc(480); forme(c,'#b98250','#5c3317',4,d=>{ d.ellipse(486,290,26,40,0,0,2*PI); }); forme(c,'#b98250','#5c3317',4,boite(480,168,12,90,6));
+    croc(480); forme(c,'#b98250','#5c3317',4,d=>{ d.ellipse(486,290,26,40,0,0,2*PI); }); forme(c,'#b98250','#5c3317',4,boite(480,168,12,90,6)); }
     /* l'étagère des bocaux */ forme(c,'#a0673a','#5c3317',5,boite(640,300,620,22,4));
-    for(const [x,k,w,hh] of [[700,'#ffd43b',70,90],[800,'#f03e3e',60,70],[900,'#40c057',76,100],[1010,'#ff922b',64,80],[1110,'#9775fa',70,92],[1200,'#e9ecef',60,74]]){ forme(c,'rgba(231,245,255,.9)','#495057',4,boite(x-w/2,300-hh,w,hh,12)); forme(c,k,null,0,boite(x-w/2+8,300-hh*.7,w-16,hh*.7-6,8)); forme(c,'#8b5a2b','#4d2c10',3,boite(x-w/2+4,300-hh-14,w-8,16,4)); } },true);
+    for(const [x,k,w,hh] of [[700,'#ffd43b',70,90],[800,'#f03e3e',60,70],[900,'#40c057',76,100],[1010,'#ff922b',64,80],[1110,'#9775fa',70,92],[1200,'#e9ecef',60,74]]){ forme(c,'rgba(231,245,255,.9)','#495057',4,boite(x-w/2,300-hh,w,hh,12)); forme(c,k,null,0,boite(x-w/2+8,300-hh*.7,w-16,hh*.7-6,8)); forme(c,'#8b5a2b','#4d2c10',3,boite(x-w/2+4,300-hh-14,w-8,16,4)); } };
+  const MUR=decorGF(c=>murSN(c,true),true), MURQ=decorGF(c=>murSN(c,false),true);
   const TABLE=decorGF(c=>{ forme(c,'#dee2e6','#495057',5,boite(-10,YC,1940,34,6)); c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(0,YC+6,1920,6);
     const g=c.createLinearGradient(0,YC+34,0,1080); g.addColorStop(0,'#adb5bd'); g.addColorStop(1,'#868e96'); c.fillStyle=g; c.fillRect(0,YC+34,1920,1080-YC-34); c.fillStyle='#495057'; c.fillRect(0,YC+34,1920,6);
     for(let x=0;x<1920;x+=240){ c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(x+14,YC+54,212,240); forme(c,'#e9ecef','#495057',3,boite(x+100,YC+70,40,12,6)); } },true);
@@ -201,19 +203,20 @@ FILMS['solide-nommer']=function(outils){
     if(T<tRet){ const i=Math.floor((T-t0)/DP), u=(T-t0)/DP-i, x=mel(place(i-1),place(i),passe(u,0,.3)), nom=C2[i], {w,h}=OBJ[nom];
       if(u<.3) return {x,posés:i};
       if(u>.88) return {x,posés:i+1};
-      const haut=Math.max(YC-22,578+h*ZQ);  /* le haut de l'objet levé reste sous son menton */
+      const haut=Math.max(YC-22,620+h*ZQ);  /* le haut de l'objet levé reste bien sous son menton */
       const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,haut,passe(u,.3,.62))]:[XQ[i],mel(haut,YC+8,passe(u,.62,.88))];
       return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+10,P[1]-12],[P[0]+w*ZQ/2-10,P[1]-12]]}}; }
     return {x:mel(place(2),CHQ.x,passe(T,tRet,tRet+.9)),posés:3}; }
   const mainLoc=(x,y,[hx,hy])=>[(hx-x)/CHQ.s,(hy-y)/CHQ.s];
-  const ancre=(nom,x)=>{ const {w,h}=OBJ[nom]; return {type:'disque',x,y:YC+8-h*ZQ/2,t:Math.max(w,h)*ZQ*.92}; };
+  /* dy : Q1, l'ancre 20 px plus haut, la pastille reste loin du contour de l'objet allumé (grossi de 1,08) */
+  const ancre=(nom,x,dy=0)=>{ const {w,h}=OBJ[nom]; return {type:'disque',x,y:YC+8-h*ZQ/2-dy,t:Math.max(w,h)*ZQ*.92}; };
   const DIRS={dirs:[-PI/2,-PI/2,-PI/2]};
-  function question1(c,T,enR){ MUR(c); chloeQ1(c,T); TABLE(c);
+  function question1(c,T,enR){ MURQ(c); chloeQ1(c,T); TABLE(c);
     const l=enR?[lumGF(T,tGlaR-.1,tCubR+1.3),lumGF(T,tOrR-.1,tBouR+1.6),lumGF(T,tRouR-.1,tCylR+1.3)]:cq1.map(t=>lumGF(T,t-.1,t+1.05));
     poser(c,'glacon',XQ[0],YC+8,ZQ,{l:l[0]}); poser(c,'orange',XQ[1],YC+8,ZQ,{l:l[1]});
     poser(c,'rouleau',XQ[2],YC+8,ZQ,{l:l[2],bouts:enR?lumGF(T,tBtsR-.08,tCylR+1.3):0,cote:enR?lumGF(T,tCotR-.08,tCylR+1.3):0});
-    K.pastilles(c,T,0,C1.map((n,i)=>ancre(n,XQ[i])),DIRS); }
-  function question2(c,T,enR){ MUR(c); const E=enR?{x:CHQ.x,posés:3}:q2etat(T), y=CHQ.y-5*Math.abs(Math.sin((E.x-CHQ.x)/45)), Pt=E.porte, sous=Pt&&Pt.P[1]>YC+8;
+    K.pastilles(c,T,0,C1.map((n,i)=>ancre(n,XQ[i],20)),DIRS); }
+  function question2(c,T,enR){ MURQ(c); const E=enR?{x:CHQ.x,posés:3}:q2etat(T), y=CHQ.y-5*Math.abs(Math.sin((E.x-CHQ.x)/45)), Pt=E.porte, sous=Pt&&Pt.P[1]>YC+8;
     const [mg,md]=Pt?Pt.mains.map(q=>mainLoc(E.x,y,q)):REPOS;
     chloeSN(c,E.x,y,CHQ.s,T,{mg,md,bras:!Pt}); if(sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md}); }
     TABLE(c);
@@ -255,9 +258,12 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE1.join('')+CARTE2.join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,finR:R1F,choix:CARTE1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:R2F,choix:CARTE2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les quatre objets sur le plan de travail, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-380); MUR(c); TABLE(c);
-    OB1.forEach(([n,x])=>poser(c,n,x,YC+8,Z1)); c.restore(); demandeCT(c,500,90,66,1); }
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-351); MUR(c); TABLE(c);
+    OB1.forEach(([n,x])=>poser(c,n,x,YC+8,Z1)); c.restore(); demandeCT(c,500,74,60,1); }   /* le « ? » loin du couvercle de la boîte de conserve */
   miniPaysageGS(outils,s1+.5,`Quelle forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
-  const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
+  /* salut LOCAL de Ti Margo (le salut commun monte la paume à hauteur de l'œil, contre la tête) : bras plus écarté, main moins haute, paume à plus de 40 px de la tête */
+  const salutL=(P,T,t,d=1.4)=>{ const e=lisse(t*4)*lisse((d-t)*4); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; };
+  const joue0=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
+  const joue=(P,T,cam)=>{ joue0(P,T,cam); if(window.MINI) return; if(T>=f) salutL(P,T,T-f,K.FIN-f+1); else if(T<acc+1.4) salutL(P,T,T-acc,1.4); };
   return { clips,FIN,titre:'La cuisine de la cheffe',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,q1,r1,q2,r2,CUT,ap,f],question:questions[0],questions,jouer:joue };
 };
