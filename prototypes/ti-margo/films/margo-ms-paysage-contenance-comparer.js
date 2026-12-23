@@ -235,8 +235,8 @@ FILMS['contenance-comparer']=function(){
       else if(T<r){ if(T<tVoici-.2) g.ouvre(); else if(T<K.fin('03-question')) g.regarde(); else { g.ouvre(); P.tetY=.12; P.regY=.1; } }
       else if(T<j){ if(T<r+2.4) g.ouvre(); else g.regarde(); }
       else { g.ouvre(); if(T>=tBye-.2) salut(T-tBye+.2,3.4); }
-      /* pendant les versées, le poing gauche contre le ventre : loin du verre précédent */
-      if(!va&&T>=P0[3]&&T<q){ P.mg.set(-.25,1.5,.55); P.cg.set(-.6,1.72,.25); }
+      /* dans la cuisine, debout : le poing gauche contre le ventre (loin du verre précédent, et dans l'écran au salut) */
+      if(!va&&T<q){ P.mg.set(-.25,1.5,.55); P.cg.set(-.6,1.72,.25); }
       /* la main droite : le pichet (reposé à gauche, revenu là où il l'a pris : il ne passe sur aucun verre), puis la bouteille */
       let v=null, geste='poing';
       if(T<q){
