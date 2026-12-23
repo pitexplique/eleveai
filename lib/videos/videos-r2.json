@@ -33567,5 +33567,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_contenance_plein_vide&display=simple"
+ },
+ "margo-ms-contenance-comparer": {
+  "fichier": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-paysage-miniature.vignette.webp",
+  "titre": "Le goûter : le plus rempli — Ti Margo — épisode 46 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_contenance_comparer&display=simple"
+ },
+ "margo-ms-contenance-comparer-short": {
+  "fichier": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-short.mp4",
+  "poster": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/46-ms-contenance-comparer/eleveai-maths-margo-ms-contenance-comparer-short-miniature.vignette.webp",
+  "titre": "Les seaux des chèvres : le plus rempli — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_contenance_comparer&display=simple"
  }
 }
