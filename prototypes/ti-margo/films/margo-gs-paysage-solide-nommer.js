@@ -118,7 +118,7 @@ FILMS['solide-nommer']=function(outils){
   const PEAU='#f2c6a0', PEAUB='#a0613c', CHEV='#6b3e1f';
   function chloeSN(c,x,y,s,T,{mg=[-54,-150],md=[54,-150],coucou=0,corps=true,bras=true,coudeBas=false}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; const h=1.6*Math.sin(T*2.2);
     if(corps){ /* la veste blanche croisée, deux rangées de boutons, le foulard rouge */
-      forme(c,'#ffffff','#868e96',5,d=>{ d.moveTo(-52,-292); d.lineTo(52,-292); d.lineTo(70,-100); d.lineTo(-70,-100); d.closePath(); });
+      forme(c,'#ffffff','#868e96',5,d=>{ d.moveTo(-52,-292); d.lineTo(52,-292); d.lineTo(76,-30); d.lineTo(-76,-30); d.closePath(); });
       c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(30,-288); c.quadraticCurveTo(34,-200,30,-100); c.stroke();
       for(const u of [-12,48]) for(const v of [-252,-214,-176]) forme(c,'#ced4da','#868e96',2.5,ell(u*.62+(u>0?0:4),v,6.5));
       forme(c,'#e03131','#a61e1e',3,d=>{ d.moveTo(-26,-292); d.lineTo(26,-292); d.lineTo(0,-258); d.closePath(); }); forme(c,'#e03131','#a61e1e',3,ell(0,-290,13,9)); }
@@ -127,7 +127,7 @@ FILMS['solide-nommer']=function(outils){
       const E=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort((p,q)=>coudeBas?q[1]-p[1]:g*q[0]-g*p[0])[0]; hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
       c.lineCap='round'; for(const [k,w] of [['#868e96',32],['#ffffff',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.3)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras){ brasSN(-1,mg); const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],92+v,coucou)+80*Math.sin(PI*Math.min(1,coucou)),mel(md[1],-436,coucou)]:md); }
+    if(bras===true||bras==='g') brasSN(-1,mg); if(bras===true||bras==='d'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0; brasSN(1,coucou>0?[mel(md[0],92+v,coucou)+80*Math.sin(PI*Math.min(1,coucou)),mel(md[1],-436,coucou)]:md); }
     if(corps){ /* la tête : cheveux châtains en carré, la toque blanche plissée */
       c.save(); c.translate(0,h); forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4));
       forme(c,CHEV,'#3d2210',3,d=>{ d.moveTo(-46,-372); d.quadraticCurveTo(-58,-330,-50,-298); d.quadraticCurveTo(-36,-292,-30,-310); d.lineTo(30,-310); d.quadraticCurveTo(36,-292,50,-298); d.quadraticCurveTo(58,-330,46,-372); d.closePath(); });
@@ -176,7 +176,7 @@ FILMS['solide-nommer']=function(outils){
     loc.forEach(([lx,ly])=>assietteSN(c,CHF.x+lx*CHF.s,CHF.y+(ly-15)*CHF.s,T,{fume:u})); }
 
   /* ---------- 01 et 02 : Chloé à droite, les quatre objets en grand ---------- */
-  const CH1={x:1700,y:1140,s:1.85}, OB1=[['orange',270],['glacon',615],['conserve',955],['boiteSucre',1320]], Z1=1.25;
+  const CH1={x:1620,y:1140,s:1.85}, OB1=[['orange',270],['glacon',615],['conserve',955],['boiteSucre',1320]], Z1=1.25;
   function noms(c,T){ MUR(c); chloeSN(c,CH1.x,CH1.y,CH1.s,T); TABLE(c);
     const lO=lumGF(T,tOr1-.1,tBou1+1), lG=lumGF(T,tGla1-.1,tCub1+1), fG=lumGF(T,tFac1-.08,tCub1+1), lC=lumGF(T,tBoi1-.1,tCyl1+1.3), bC=lumGF(T,tBts1-.08,tCot1-.15), cC=lumGF(T,tCot1-.08,tCyl1+1.3);
     const lB=lumGF(T,tBoi2-.1,1e9), fB=[lumGF(T,tFac2-.08),lumGF(T,tRec2-.08),lumGF(T,tRec2+.2)];
@@ -186,20 +186,42 @@ FILMS['solide-nommer']=function(outils){
     poser(c,'boiteSucre',OB1[3][1],YC+8,Z1,{l:lB,fa:fB}); }
 
   /* ---------- les questions : les trois objets sur le plan de travail (la carte est à droite, x > 1280) ---------- */
-  const XQ=[250,645,1040], ZQ=1.4, C1=['glacon','orange','rouleau'], C2=['cereales','glacon','sucre'];
+  /* Chloé est à gauche, derrière le plan de travail, visage entier ; les trois objets à sa droite (la carte est à droite, x > 1280) */
+  const XQ=[470,780,1110], ZQ=1.1, C1=['glacon','orange','rouleau'], C2=['cereales','glacon','sucre'];
+  /* Chloé à gauche, derrière le plan de travail, les mains posées dessus ; son menton est plus haut que la boîte de céréales */
+  const CHQ={x:175,y:995,s:1.45}, MAINY=(YC-2-995)/1.45, REPOS=[[-62,MAINY],[62,MAINY]];
+  /* Q1 : « Chloé dit : donne-moi… » : elle lève la main droite sur le côté, au-dessus du glaçon, loin de son visage */
+  const tDit=mq('dit');
+  function chloeQ1(c,T){ const u=lumGF(T,tDit,tDit+2.2,.35,.45); chloeSN(c,CHQ.x,CHQ.y,CHQ.s,T,{mg:REPOS[0],md:[mel(62,140,u),mel(MAINY,-420,u)]}); }
+  /* Q2 : « Chloé pose trois objets sur la table » : elle va derrière chaque place, sort l'objet de sous le plan de travail
+     en le tenant des deux mains, par les côtés, et le pose devant elle */
+  const tPose=mq2('pose'), DP=1.15, tRet=tPose-.2+3*DP;
+  const place=i=>i<0?CHQ.x:XQ[i];
+  function q2etat(T){ const t0=tPose-.2; if(T<t0) return {x:CHQ.x,posés:0};
+    if(T<tRet){ const i=Math.floor((T-t0)/DP), u=(T-t0)/DP-i, x=mel(place(i-1),place(i),passe(u,0,.3)), nom=C2[i], {w,h}=OBJ[nom];
+      if(u<.3) return {x,posés:i};
+      if(u>.88) return {x,posés:i+1};
+      const P=u<.62?[XQ[i],mel(YC+8+h*ZQ+30,YC-40,passe(u,.3,.62))]:[XQ[i],mel(YC-40,YC+8,passe(u,.62,.88))];
+      return {x,posés:i,porte:{nom,P,mains:[[P[0]-w*ZQ/2+12,P[1]-h*ZQ*.5],[P[0]+w*ZQ/2-12,P[1]-h*ZQ*.5]]}}; }
+    return {x:mel(place(2),CHQ.x,passe(T,tRet,tRet+.9)),posés:3}; }
+  const mainLoc=(x,y,[hx,hy])=>[(hx-x)/CHQ.s,(hy-y)/CHQ.s];
   const ancre=(nom,x)=>{ const {w,h}=OBJ[nom]; return {type:'disque',x,y:YC+8-h*ZQ/2,t:Math.max(w,h)*ZQ*.92}; };
-  const DIRS={dirs:[-2.2,-2.2,-2.2]};
-  function question1(c,T,enR){ MUR(c); TABLE(c);
+  const DIRS={dirs:[-PI/2,-PI/2,-PI/2]};
+  function question1(c,T,enR){ MUR(c); chloeQ1(c,T); TABLE(c);
     const l=enR?[lumGF(T,tGlaR-.1,tCubR+1.3),lumGF(T,tOrR-.1,tBouR+1.6),lumGF(T,tRouR-.1,tCylR+1.3)]:cq1.map(t=>lumGF(T,t-.1,t+1.05));
     poser(c,'glacon',XQ[0],YC+8,ZQ,{l:l[0]}); poser(c,'orange',XQ[1],YC+8,ZQ,{l:l[1]});
     poser(c,'rouleau',XQ[2],YC+8,ZQ,{l:l[2],bouts:enR?lumGF(T,tBtsR-.08,tCylR+1.3):0,cote:enR?lumGF(T,tCotR-.08,tCylR+1.3):0});
     K.pastilles(c,T,0,C1.map((n,i)=>ancre(n,XQ[i])),DIRS); }
-  function question2(c,T,enR){ MUR(c); TABLE(c);
+  function question2(c,T,enR){ MUR(c); const E=enR?{x:CHQ.x,posés:3}:q2etat(T), y=CHQ.y-5*Math.abs(Math.sin((E.x-CHQ.x)/45)), Pt=E.porte, sous=Pt&&Pt.P[1]>YC+8;
+    const [mg,md]=Pt?Pt.mains.map(q=>mainLoc(E.x,y,q)):REPOS;
+    chloeSN(c,E.x,y,CHQ.s,T,{mg,md,bras:!Pt}); if(sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md,coudeBas:true}); }
+    TABLE(c);
     const lf=enR?0:lumGF(T,tFacQ2-.1,tFacQ2+1.3);
     const l=enR?[lumGF(T,tCerS-.1,tCubS+1.2),lumGF(T,tGlaS-.1,tCubsS+1.3),lumGF(T,tSucS-.1,tCubsS+1.3)]:cq2.map(t=>lumGF(T,t-.1,t+1.05));
     const fA=enR?lumGF(T,tFacS-.08,tCubS+1.2):lf, fC=enR?lumGF(T,tFac2S-.08,tCubsS+1.3):lf;
-    const v=enR?1:0; poser(c,'cereales',XQ[0],YC+8,ZQ,{l:l[0],voile:v,fa:enR?[fA,lumGF(T,tFacS+.25,tCubS+1.2),lumGF(T,tFacS+.5,tCubS+1.2)]:faces(lf)});
-    poser(c,'glacon',XQ[1],YC+8,ZQ,{l:l[1],voile:v,fa:faces(fC)}); poser(c,'sucre',XQ[2],YC+8,ZQ,{l:l[2],voile:v,fa:faces(fC)});
+    const v=enR?1:0; if(E.posés>0) poser(c,'cereales',XQ[0],YC+8,ZQ,{l:l[0],voile:v,fa:enR?[fA,lumGF(T,tFacS+.25,tCubS+1.2),lumGF(T,tFacS+.5,tCubS+1.2)]:faces(lf)});
+    if(E.posés>1) poser(c,'glacon',XQ[1],YC+8,ZQ,{l:l[1],voile:v,fa:faces(fC)}); if(E.posés>2) poser(c,'sucre',XQ[2],YC+8,ZQ,{l:l[2],voile:v,fa:faces(fC)});
+    if(Pt&&!sous){ poser(c,Pt.nom,...Pt.P,ZQ); chloeSN(c,E.x,y,CHQ.s,T,{corps:false,mg,md,coudeBas:true}); }
     K.pastilles(c,T,1,C2.map((n,i)=>ancre(n,XQ[i])),DIRS); }
 
   /* ---------- 05 : le tableau des quatre solides, posés sur une planche ; Ti Margo, pouce levé ---------- */
@@ -232,7 +254,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE1.join('')+CARTE2.join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,finR:R1F,choix:CARTE1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:R2F,choix:CARTE2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les quatre objets sur le plan de travail, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-352); MUR(c); TABLE(c);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-380); MUR(c); TABLE(c);
     OB1.forEach(([n,x])=>poser(c,n,x,YC+8,Z1)); c.restore(); demandeCT(c,500,90,66,1); }
   miniPaysageGS(outils,s1+.5,`Quelle forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
