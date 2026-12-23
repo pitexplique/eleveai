@@ -109,7 +109,7 @@ FILMS['duree']=function(outils){
     let g=d.createLinearGradient(0,1700,0,1920); g.addColorStop(0,'#69b34c'); g.addColorStop(1,'#4c8f33'); d.fillStyle=g; d.fillRect(0,1700,1080,220); for(const [bx,k] of [[90,1],[990,1.1]]) nuageOE(d,bx,1690,.7*k,'#40c057','#2b8a3e');
     /* la pluie dehors : jamais sur la vitre */
     if(clair<.99){ d.save(); d.globalAlpha=1-clair; d.beginPath(); d.rect(0,0,1080,1920); d.rect(x+w+16,y-16,-w-32,h+32); d.clip('evenodd'); d.strokeStyle='rgba(165,216,255,.85)'; d.lineWidth=5; d.lineCap='round';
-      for(let k=0;k<90;k++){ const xx=(k*137.3)%1100-10, yy=((k*251.7+T*1100)%2040)-80; d.beginPath(); d.moveTo(xx,yy); d.lineTo(xx-10,yy+44); d.stroke(); } d.restore(); } }
+      for(let k=0;k<90;k++){ const hh=Math.sin(k*12.9898)*43758.5453, xx=(hh-Math.floor(hh))*1100-10, yy=((k*251.7+T*1100)%2040)-80; d.beginPath(); d.moveTo(xx,yy); d.lineTo(xx-10,yy+44); d.stroke(); } d.restore(); } }
   /* les gouttes sur la vitre : [u, v, taille], jamais devant son visage (le milieu de la fenêtre) */
   const GOUTTES=[[.07,.1,1],[.13,.55,.8],[.06,.8,1.1],[.22,.3,.7],[.9,.15,1],[.85,.45,.8],[.93,.7,1.1],[.78,.85,.9],[.18,.92,.8],[.82,.05,.7],[.3,.05,.8],[.7,.95,.9]];
 
