@@ -7,7 +7,7 @@
 FILMS['solide-pareil']=function(outils){
   const PI=Math.PI, Y_FOND=500, Y_CRETE=690, Y_BAS=780;   /* la haie ; le bord du plateau ; le bas de la pente */
   const Y_P=650, Y_L=850, S=.9;                            /* le chien et sa balle sur le plateau ; le chemin du chien en bas ; sa taille */
-  const RB=80, BX0=580, BX1=300;                           /* la balle : son rayon, d'où elle part, où elle s'arrête */
+  const RB=80, BX0=570, BX1=300;                           /* la balle : son rayon, d'où elle part, où elle s'arrête */
   const XO=540, YO=905, RO=100, XD=185, YD=1040, TD=170, XX=885, YX=1040;   /* l'orange (plus loin), le dé et la boîte (devant) */
   const DUR={'00-accroche':10.617,'01-question':7.468,'01b-reponse':11.953,'02-fin':3.484};
   const K=kitMSv(outils,DUR,{decor}), {fond,m}=K, [acc,q,r,fin]=K.t;
@@ -128,9 +128,8 @@ FILMS['solide-pareil']=function(outils){
       return {X,Y:Y_P,dir:-1,a:a+cherche,pas:T>T_PUSH[0]+.05&&T<T_PUSH[1]-.1?1:0,bx,thB,xo:XO,thO:0,bite:null,surpris:0,bouche:0,langue:0}; }
     const base={bx:BX1,thB:(BX1-BX0)/RB,xo:XO,thO:0,bite:null,surpris:0,bouche:0,langue:0,queue:1.4};
     if(T<HOP[0]) return {...base,X:lerp(XP1,X_HAUT,passe(T,...W1)),Y:Y_P,dir:1,a:0,pas:1};
-    if(T<VIRE){ const u=entreE(T,...HOP), [x,y]=volMA([X_HAUT,Y_P],[XC0,Y_L],u,60); return {...base,X:x,Y:y,dir:1,a:-.1*Math.sin(PI*u),pas:0}; }
-    if(T<VIRE+.1){ const u=entreE(T,HOP[1],VIRE+.1), d=Math.cos(PI*u); /* il se retourne en 0,2 s */
-      return {...base,X:XC0,Y:Y_L,dir:(d>=0?1:-1)*Math.max(.2,Math.abs(d)),a:0,pas:0}; }
+    if(T<VIRE){ const u=entreE(T,...HOP), [x,y]=volMA([X_HAUT,Y_P],[XC0,Y_L],u,60); const d=Math.cos(PI*passe(u,.5,1));   /* il se retourne pendant la 2e moitié du saut : il atterrit tourné à gauche */
+      return {...base,X:x,Y:y,dir:(d>=0?1:-1)*Math.max(.2,Math.abs(d)),a:-.1*Math.sin(PI*u),pas:0}; }
     if(T<PUSH[0]) return {...base,X:XC0,Y:Y_L,dir:-1,a:lerp(0,A_C,passe(T,...BAS_T)),pas:0};
     const u=passe(T,...PUSH), xo=lerp(XO,XO2,u), thO=-(XO-xo)/RO, Xc=XC0+(xo-XO);
     if(T<BITE-.25) return {...base,X:Xc,Y:Y_L,dir:-1,a:A_C,pas:T<PUSH[1]-.1?1:0,xo,thO};
