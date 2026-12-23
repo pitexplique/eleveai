@@ -232,7 +232,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE1.join('')+CARTE2.join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,finR:R1F,choix:CARTE1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:R2F,choix:CARTE2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les quatre objets sur le plan de travail, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-330); MUR(c); TABLE(c);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.7,.7); c.translate(-110,-352); MUR(c); TABLE(c);
     OB1.forEach(([n,x])=>poser(c,n,x,YC+8,Z1)); c.restore(); demandeCT(c,500,90,66,1); }
   miniPaysageGS(outils,s1+.5,`Quelle forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   const joue=jouerGF(K,dessiner,{acc,qs:[[q1,r1,R1F],[q2,r2,R2F]],f,plein,geste});
