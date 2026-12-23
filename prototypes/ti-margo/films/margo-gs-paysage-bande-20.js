@@ -193,25 +193,28 @@ FILMS['bande-20']=function(outils){
   const SOL16=[505,990];
   function plaqueSolB(c,x,y,pw,ph,l=0){ c.save(); c.translate(x,y); forme(c,'rgba(0,0,0,.3)',null,0,ell(4,8,pw*.55,ph*.2)); c.scale(1.12,.46); plaqueB(c,0,0,pw,ph,{dos:true,l}); c.restore(); }
   /* Lola : sa place dans la réponse (marche, s'accroupit, ramasse, se relève, retourne la plaque au mot « seize », la recolle, repart) */
-  const LQ={x:1120,y:1054,s:1}, XR=400;
+  const LQ={x:1120,y:1054,s:1}, XR=365;   /* 365 : la tête de Lola reste à 40 px au moins de la plaque recollée */
   const tW0=r1+.15, tW1=tQuiR-.4, tK1=tQuiR-.05, tPrise=tQuiR+.05, tDebout=tSeiR-.18, tF0=tSeiR-.14, tF1=tSeiR+.14, tColle=tSeiR+.62, tLache=tColle+.4, tW2=tDsR+.45, tW3=tW2+1.2;
   function lolaQ1(T,enR){ const base={...LQ,T,lampe:{cote:-1,a:0,on:.8}}; let o, plaque=null;
     if(!enR||T<tW0||T>=tW3){ const x=enR&&T>=tW3?LQ.x:LQ.x; o={...base,x}; }
     else if(T<tW1||T>=tW2){ const x=T<tW1?mel(LQ.x,XR,douxE((T-tW0)/(tW1-tW0))):mel(XR,LQ.x,douxE((T-tW2)/(tW3-tW2))); o={...base,x,pas:(T-tW0)*9.5}; }
     else { const k=T<tPrise?passe(T,tW1,tK1):1-passe(T,tPrise+.05,tDebout), Pm=corpsL({...base,x:XR,k}).P;
       /* la main droite (à droite de l'écran) : descend vers la plaque, la tient, la monte, la recolle, revient */
-      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], cote=[XR+108,mel(SOL16[1]-10,812,cl01((T-tPrise)/(tDebout-tPrise)))];
-      const G=GQ[IV], colle=[G.px-2,G.py+G.ph/2+12];
+      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], uc=cl01((T-tPrise)/(tDebout-tPrise)), cote=[mel(sol[0],XR+170,douxE(uc)),mel(sol[1],812,uc)];
+      const G=GQ[IV], colle=[G.px-10,G.py+G.ph/2+12];
+      /* la plaque monte À DROITE de sa tête (bord à 40 px au moins du visage et du calot), puis glisse sur son support, au-dessus du calot */
+      const monte=[[tF1,XR+172,812-G.ph/2-12],[mel(tF1,tColle,.6),535,600],[tColle,G.px,G.py]], pc=piste(T,monte);
       let hd;
       if(T<tPrise) hd=[mel(repos[0],sol[0],passe(T,tW1+.05,tK1)),mel(repos[1],sol[1],passe(T,tW1+.05,tK1))];
       else if(T<tDebout) hd=cote;
-      else if(T<tColle) hd=[mel(XR+108,colle[0],passe(T,tF1,tColle)),mel(812,colle[1],passe(T,tF1,tColle))];
+      else if(T<tF1) hd=[XR+170,812];
+      else if(T<tColle) hd=[pc[0]-10,pc[1]+G.ph/2+12];
       else if(T<tLache) hd=colle;
       else { const u=passe(T,tLache,tLache+.4); hd=[mel(colle[0],repos[0],u),mel(colle[1],repos[1],u)]; }
       o={...base,x:XR,k,hd};
       if(T>=tPrise&&T<tColle){ /* la plaque suit la main : à plat (dos) → debout (dos) → retournée (face, « 16 ») → montée sur le support */
         const dr=passe(T,tPrise,tDebout), fl=entreE(T,tF0,tF1), sx=Math.cos(PI*fl), face=fl>=.5;
-        const cx=hd[0]+mel(60,2,dr), cy=hd[1]+mel(2,-G.ph/2-12,dr);
+        const cx=T>=tF1?pc[0]:hd[0]+mel(60,2,dr), cy=T>=tF1?pc[1]:hd[1]+mel(2,-G.ph/2-12,dr);
         plaque={x:cx,y:cy,sx,face,plat:1-dr}; } }
     return {o,plaque}; }
   function question1(c,T,enR){ MUR(c); solB(c,RQ.yb);
@@ -229,7 +232,7 @@ FILMS['bande-20']=function(outils){
     lolaB(c,{...o,tenu}); cartes(c,T,enR); }
 
   /* ---------- Q2 : trois grands sièges A rouge 9, B bleu 20, C vert 19 ; Ti Margo à gauche avec son billet ; Lola à droite ---------- */
-  const R2={xs:[565,790,1015],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1182,y:1056,s:1.02};
+  const R2={xs:[565,790,1015],yb:880,w:190,coul:[QC.rouge,QC.bleu,QC.vert]}, G2=R2.xs.map(x=>geoS(x,R2.yb,R2.w)), N2=[9,20,19], L2={x:1240,y:1056,s:1.02};   /* 1240 : son bras ne passe pas sur l'accoudoir du siège vert */
   const ANC2=R2.xs.map((x,i)=>{ const yt=G2[i].yt, h=R2.yb-yt; return {type:'rectangle',x,y:yt+h/2,t:R2.w,r:R2.w/h}; });
   const TMq={x:250,sol:1060,ech:125,ry:.22}, BIL=[95,880];
   /* le billet de Ti Margo (rose, bords crantés) ; « 19 » à son mot */
@@ -255,7 +258,7 @@ FILMS['bande-20']=function(outils){
     K.pastilles(c,T,1,ANC2,OP); }
   /* la fin de la réponse 2 : plus près ; Ti Margo assis sur le siège vert ; « Chut » : la salle s'éteint, la cabine s'allume, le film commence */
   const RF={xs:[560,900,1240],yb:900,w:300,coul:[QC.rouge,QC.bleu,QC.vert]}, GF=RF.xs.map(x=>geoS(x,RF.yb,RF.w)), LF={x:1610,y:1058,s:1.12};
-  const TMs={x:RF.xs[2],sol:888,ech:125,ry:0};
+  const TMs={x:RF.xs[2],sol:868,ech:125,ry:0};   /* 868 : ses orteils restent cachés derrière le pied du siège */
   /* l'avant du siège vert (pied, accoudoirs, coussin) sur une toile PAR-DESSUS Ti Margo : il est assis DANS le siège (comme le fauteuil du film « durée ») */
   const AVc=document.createElement('canvas'); AVc.width=LARGEUR; AVc.height=HAUTEUR; AVc.style.cssText='position:fixed;left:0;top:0;z-index:2;pointer-events:none;'; document.body.append(AVc); const av=AVc.getContext('2d');
   let devantT=null; const rendu0=renderer.render.bind(renderer);
@@ -280,7 +283,7 @@ FILMS['bande-20']=function(outils){
 
   /* ---------- 05 : la rangée de 11 à 20 ; Ti Margo, pouce levé, à droite ---------- */
   const R5={xs:NOMS.map((_,i)=>92+133*i),yb:860,w:126}, G5=R5.xs.map(x=>geoS(x,R5.yb,R5.w));
-  const TM5={x:1630,sol:1050,ech:165,ry:-.08}, MAINS5=[[1630-175,740],[1630+190,540]];
+  const TM5={x:1630,sol:1050,ech:165,ry:-.08}, MAINS5=[[1630-175,740],[1630+235,575]];   /* le pouce levé écarté et plus bas : à plus de 40 px de l'œil */
   function appris(c,T){ MUR(c); solB(c,R5.yb);
     const tA=i=>mel(tOnzeA,tVinA,i/9), tous=lumGF(T,tPlaA-.6,tPlaA+.9), rip=i=>lumGF(T,mel(tOnzeA2,tDnA,i/8)-.08,tDnA+.9);
     rangeeB(c,R5,T,{plaque:i=>({n:T>=tA(i)?11+i:null,dz:zoom(T,tA(i),.3),l:Math.max(lumGF(T,tA(i)-.05,tA(i)+.6),tous,i<9?rip(i):0),dl:i<9?[lumGF(T,tUnA-.08,tApresA-.15),lumGF(T,tApresA-.08,1e9)]:[]})}); }
@@ -297,8 +300,8 @@ FILMS['bande-20']=function(outils){
   const gestesB=(P,T)=>({
     ouvre(){ P.gesteD='ouverte'; P.md.set(1.05,1.92+Math.sin(T*3)*.05,.5); P.cd.set(.82,1.5,.2); P.tetY=.08+Math.sin(T*1.7)*.07; },
     montre(){ P.gesteD='index'; P.md.set(1.32,2.62+Math.sin(T*3)*.04,.42); P.cd.set(1.0,1.9,.1); P.tetX=-.1; P.regX=-.2; P.regY=.25; },
-    fier(){ P.gesteD='pouce'; P.md.set(1.3,2.35+Math.sin(T*4)*.05,.45); P.cd.set(.95,1.75,.14); P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; },
-    salut(t,d=1.4){ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.3,2.15+.6*e,.3); P.cd.set(1.0,1.85,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.42*e; },
+    fier(){ P.gesteD='pouce'; P.md.set(1.3,2.2+Math.sin(T*4)*.04,.45); P.cd.set(.95,1.68,.14);   /* fier LOCAL validé (pouce à 72 px au moins de la tête) */ P.tetZ=-.1; P.tetY=Math.sin(T*2)*.1; },
+    salut(t,d=1.4){ const e=douxE(Math.min(1,Math.max(0,t*4)))*douxE(Math.min(1,Math.max(0,(d-t)*4))); P.md.set(1.32,2.1+.5*e,.3); P.cd.set(1.0,1.82,.06); P.gesteD='ouverte'; P.tourneD=Math.sin(T*11)*.36*e; },   /* salut LOCAL validé */
     reflechit(){ P.gesteD='ouverte'; P.md.set(1.1,2.28+Math.sin(T*3)*.04,.45); P.cd.set(.86,1.7,.16); P.tetZ=.12; P.tetX=-.06; P.regX=-.25; P.regY=.32; } });
   function geste(P,T){
     if(T>=ap&&T<f){ mainVers(P,-1,MAINS5[0],TM5); mainVers(P,1,MAINS5[1],TM5); P.gesteD='pouce'; P.tetZ=-.06; return true; }
@@ -313,6 +316,8 @@ FILMS['bande-20']=function(outils){
     for(const [a,b,L] of K.Qs) if(T>=a&&T<b+1) L.forEach((t,j)=>{ document.getElementById('c'+'ABC'[j]).style.display=T>=t?'':'none'; });
     if(pl) camPleinGF(cam,pl); else camPaysageE(cam,{gros:false,fin:false});
     devantT=T>=CUT2&&T<ap?T:null; dessiner(T);
+    /* la salle s'éteint : Ti Margo (assis dans le siège vert) s'assombrit comme le décor, la lumière du film l'éclaire un peu */
+    { const nu=!window.MINI&&T>=CUT2&&T<ap?passe(T,tChut-.05,tChut+.7):0, pr=nu>0?passe(T,tFilm-.1,tCom+.1):0; renderer.domElement.style.filter=nu>.005?`brightness(${(1-.62*nu+.12*pr).toFixed(3)})`:''; }
     if(T>=f) g.salut(T-f,K.FIN-f+1); else if(geste(P,T)){ } else if(T<acc+1.4) g.salut(T-acc,1.4);
     else if(Q) T<Q[1]?g.reflechit():g.fier(); else g.ouvre();
     if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=0; scene.taille=.9; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; } }
