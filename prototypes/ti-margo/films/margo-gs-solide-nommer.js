@@ -150,9 +150,12 @@ FILMS['solide-nommer']=function(outils){
     /* 01b : sur la boîte au mot « cylindre », puis « Hop » vers l'arbre, et il grimpe */
     const j0=tCylR-.35, j1=tCylR+.35, h0=tHop-.1, h1=tHop+.55, g0=tGri-.5, g1=tArb+1.2;
     if(T<j0) return {x:surBu[0],y:surBu[1],pose:'assis',sens:1};
-    if(T<j1){ const u=passe(T,j0,j1), [x,y]=saut(surBu,surB,u,160); return {x,y,pose:'court',sens:1,a:.3*Math.sin(PI*u)}; }
+    if(T<j1){ const u=passe(T,j0,j1), [x,y]=saut(surBu,surB,u,160); return {x,y,pose:'court',sens:1,a:.3*Math.sin(PI*u)+.5*u*u}; }
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1};
-    if(T<h1){ const u=passe(T,h0,h1), [x,y]=saut(surB,TRONC,u,180); return {x,y,pose:'court',sens:1,a:mel(-.2,-.8,passe(T,h1-.3,h1))}; }
+    if(T<h1){ const u=passe(T,h0,h1);
+      /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
+      if(u<.3){ const v=u/.3; return {x:surB[0],y:surB[1]-150*Math.sin(v*PI/2),pose:'assis',sens:-1}; }
+      const v=(u-.3)/.7, haut=[surB[0],surB[1]-150], [x,y]=saut(haut,TRONC,v,90); return {x,y,pose:'court',sens:1,a:mel(-.2,-.8,passe(T,h1-.3,h1))}; }
     if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],120,u),pose:'grimpe'}; }
     return null; }
 
