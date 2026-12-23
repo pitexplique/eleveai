@@ -345,7 +345,7 @@ FILMS['solide-empreinte']=function(outils){
   /* la miniature : l'atelier après le cube et la boîte de conserve (leurs traces), la boîte à chaussures qui attend, et un « ? » */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(1000/1920,1000/1920); c.translate(0,-15);
     MUR(c); liegeSE(c,0,false); const J={x:700,M:null,g:1,w:0,p:0}; julesDerriere(c,J,0); TABLE(c); tissuSE(c,TISSU1); traceSE(c,'cube',...TR.cube); traceSE(c,'conserve',...TR.conserve); bacSE(c);
-    ['boite','conserve','cube'].forEach(n=>objet(c,n,...PL[n],0,{bleu:n==='boite'?0:1})); julesDevant(c,J,0); c.restore(); demandeCT(c,500,300,70,1); }
+    ['boite','conserve','cube'].forEach(n=>objet(c,n,...PL[n],0,{bleu:n==='boite'?0:1})); julesDevant(c,J,0); c.restore(); demandeCT(c,905,118,66,1); }
   miniPaysageGS(outils,s1+.5,`Quelle trace${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
 /* salut LOCAL : la main qui fait coucou reste loin de la tête (le salut commun la monte contre la joue) */
   const salutLoin=(P,T)=>{ if(!window.MINI&&(T>=f||T<acc+1.4)){ P.md.x+=.42; P.cd.x+=.22; } };
