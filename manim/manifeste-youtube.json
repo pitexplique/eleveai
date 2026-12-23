@@ -175269,6 +175269,145 @@
       ]
     },
     {
+      "id": "margo-gs-motif-cache",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_cache",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/54-gs-motif-cache/eleveai-maths-margo-gs-motif-cache-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/54-gs-motif-cache/eleveai-maths-margo-gs-motif-cache-paysage-miniature.png",
+      "titre": "Le tapis de la tisserande : la bande cachée — Ti Margo — épisode 54 · Maths grande section",
+      "accroche": "Fanny est tisserande : elle fabrique des tapis, bande après bande, avec de la laine. Avec Ti Margo, on devine les bandes cachées.\n\nDans cette vidéo :\n• pour deviner ce qui est caché, je dis la règle tout haut\n• et je regarde avant, et après\n\n⏸ 2 questions-pauses : l'enfant dit le motif tout haut, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_cache&display=simple\n\n🦎 Épisode 54 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le tapis de la tisserande"
+        ],
+        [
+          "00:17",
+          "La règle du tapis"
+        ],
+        [
+          "00:30",
+          "Une pelote cache une bande"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "algorithme",
+        "ce qui est caché",
+        "tapis",
+        "tisserande",
+        "laine",
+        "crabe",
+        "plage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Le tapis fait : verte, blanche, verte, blanche… et là, une pelote cache une bande. Après, il y a : blanche, verte, blanche. De quelle couleur est la bande cachée ?",
+          "choix": [
+            "blanche",
+            "verte",
+            "rouge"
+          ],
+          "reponse": 1,
+          "explication": "Une verte, une blanche, et on recommence. Après la blanche, c'est la verte ! Si elle était blanche, il y aurait des blanches de suite. Et le rouge n'est pas dans ce tapis."
+        },
+        {
+          "t": "01:30",
+          "question": "La règle, c'est une bande orange, deux bandes roses, et on recommence. Le tapis fait : orange, rose, rose, orange, la pelote, rose, orange, rose, rose. De quelle couleur est la bande sous la pelote ?",
+          "choix": [
+            "rose",
+            "orange",
+            "violette"
+          ],
+          "reponse": 0,
+          "explication": "Avant, il y a l'orange. Après, il y a une seule rose. Il en faut deux ! Alors, la bande cachée est rose. Si elle était orange, il y aurait deux orange de suite. Et le violet n'est pas dans la règle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-cache-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_cache",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-cache",
+      "fichier": "gs/maths/ti-margo/54-gs-motif-cache/eleveai-maths-margo-gs-motif-cache-short.mp4",
+      "miniature": "gs/maths/ti-margo/54-gs-motif-cache/eleveai-maths-margo-gs-motif-cache-short-miniature.png",
+      "titre": "Le crabe sur la frise : qu'est-ce qu'il cache ? — grande section #Shorts",
+      "accroche": "À la plage, Ti Margo fait une longue frise : il dessine des étoiles dans le sable, et il pose des galets. Oh, voilà un crabe !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_cache&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif",
+        "algorithme",
+        "ce qui est caché",
+        "tapis",
+        "tisserande",
+        "laine",
+        "crabe",
+        "plage",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Le crabe s'est assis sur la frise ! Étoile, galet, galet. Étoile, galet, le crabe, puis étoile, galet, galet. Qu'est-ce qu'il cache ?",
+          "choix": [
+            "une étoile",
+            "un coquillage",
+            "un galet"
+          ],
+          "reponse": 2,
+          "explication": "Une étoile, deux galets, et on recommence. Il manque le deuxième galet ! Une étoile, il y en a déjà une juste après. Et il n'y a pas de coquillage dans ma règle."
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
