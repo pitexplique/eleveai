@@ -108,7 +108,7 @@ FILMS['couleur-reconnaitre']=function(outils){
   /* la couleur au bout des poils */
   const peinture=T=>T<TR[1]+.25?null:(T<q?'#ffd43b':(T<r||T<TV[1]+.25?'#ffd43b':'#2f9e44'));
   /* l'angle du pinceau et le point où va le poing (null : le geste de Ti Margo décide) */
-  const A_MAIN=.35, A_SOL=.75, A_HERBE=.7;
+  const A_MAIN=.35, A_SOL=.75, A_HERBE=1.05;
   const centreSol=[SOLEIL[0]-LP*Math.sin(A_SOL),SOLEIL[1]+LP*Math.cos(A_SOL)];
   const mix=(a,b,u)=>a+(b-a)*u;
   const h0=[HERBE.x0-LP*Math.sin(A_HERBE),(HERBE.y0+HERBE.y1)/2+LP*Math.cos(A_HERBE)];   /* le poing quand les poils touchent le début de l'herbe */
@@ -124,7 +124,7 @@ FILMS['couleur-reconnaitre']=function(outils){
       if(T<PS1[1]){ const u=entreE(T,PS1[0],PS1[1]), th=-Math.PI/2+u*2*Math.PI; return [centreSol[0]+40*Math.cos(th),centreSol[1]+40*Math.sin(th),A_SOL]; }
       if(T<FINS) return [...s0,A_SOL];
       return null; }
-    if(T>=r&&T<fin){ const potV=[QX[0],YT-4-QH+38-LP], repos=[ouEst(T)[0]+270,640,A_MAIN];   /* pinceau tenu bas, devant lui */
+    if(T>=r&&T<fin){ const potV=[QX[0],YT-4-QH+38-LP], repos=[ouEst(T)[0]+270,540,A_MAIN];   /* pinceau tenu devant lui, au-dessus des pots */
       if(T<W2[0]) return null;
       if(T<TV[0]) return repos;
       if(T<TV[1]){ const u=douxE(entreE(T,TV[0],TV[1])), v=Math.min(1,u*1.6); return [mix(repos[0],potV[0],v),mix(repos[1],potV[1]-60,v)+60*u,mix(A_MAIN,Math.PI,u)]; }
@@ -160,8 +160,8 @@ FILMS['couleur-reconnaitre']=function(outils){
         pot(dev,PX[i],PW,PH,n,{l,s}); }); }
     else { const R=T>=r;
       soleil(fond,1,0);
-      const xh=R&&T>=PS2[0]?HERBE.x0+(HERBE.x1-HERBE.x0)*entreE(T,PS2[0],PS2[1]):0;
-      if(!(R&&T>=PS2[1])) placeHerbe(fond,1-(R?entreE(T,PS2[1]-.3,PS2[1]):0),R?0:luPS(T,tHerbeQ-.2,tHerbeQ+1.3));
+      const xh=R&&T>=PS2[0]?HERBE.x0+(HERBE.x1-HERBE.x0)*entreE(T,PS2[0]+.12,PS2[1]+.12):0;   /* + 0,12 s : la main suit avec un léger retard */
+      if(!(R&&T>=PS2[1]+.1)) placeHerbe(fond,1-(R?entreE(T,PS2[1]-.2,PS2[1]+.1):0),R?0:luPS(T,tHerbeQ-.2,tHerbeQ+1.3));
       herbePeinte(fond,xh);
       if(R&&T>=tTomate-.3) image(fond,0,1745,700,62,douxE(entreE(T,tTomate-.3,tTomate+.1)),luPS(T,tTomate-.1,tTomate+1));
       table(dev,650,1890);
