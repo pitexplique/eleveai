@@ -30,7 +30,8 @@ FILMS['contenance-comparer']=function(outils){
     /* les ombres des seaux */
     for(const x of SC) ombreMS(c,x,YS+4,140,20,.3); }
   /* le soleil (il brille à « chaud ») */
-  function soleil(c,T){ const l=luMS(T,tChaud-.3,tChaud+1.4), x=880, y=330; if(l>0) lueurMS(c,x,y,150,150,l*.8);
+  function soleil(c,T){ if(window.MINI) return;   /* miniature : ses rayons dépasseraient sous le titre */
+    const l=luMS(T,tChaud-.3,tChaud+1.4), x=880, y=330; if(l>0) lueurMS(c,x,y,150,150,l*.8);
     c.save(); c.strokeStyle='#fcc419'; c.lineWidth=9; c.lineCap='round'; for(let k=0;k<10;k++){ const a=k*Math.PI/5+T*.15; c.beginPath(); c.moveTo(x+Math.cos(a)*72,y+Math.sin(a)*72); c.lineTo(x+Math.cos(a)*(96+10*l),y+Math.sin(a)*(96+10*l)); c.stroke(); }
     c.fillStyle='#ffd43b'; c.strokeStyle='#f59f00'; c.lineWidth=5; c.beginPath(); c.arc(x,y,58,0,7); c.fill(); c.stroke(); c.restore(); }
 
