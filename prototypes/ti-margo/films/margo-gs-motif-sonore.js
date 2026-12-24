@@ -149,6 +149,8 @@ FILMS['motif-sonore']=function(outils){
   const POING=GESTES.poing, MAIN_PLATE={d:[.05,.03,.03,.05],pz:-1.0,px:0,ppos:[-.13,-.01,.03]};
   /* la main gauche, ouverte, derrière l'oreille : « écoute » */
   function oreilleTM(P){ GESTES.poing=MAIN_PLATE; P.mg.set(-.95,2.6,.0); P.cg.set(-1.04,2.36,.05); P.tetZ=-.12; P.regX=.1; }
+  /* pendant la question : il attend, les deux poings joints devant le ventre, loin du visage (bouche ouverte comprise) — plus de poing au menton */
+  function attendTM(P,T){ P.gesteD='poing'; P.md.set(.17,1.62,.8); P.mg.set(-.17,1.62,.8); P.cd.set(.62,1.86,.34); P.cg.set(-.62,1.86,.34); P.tetZ=.06; P.tetY=Math.sin(T*1.3)*.06; P.qSway=Math.sin(T*2.4)*.25; }
   /* « Merci pour le concert ! » : il applaudit */
   function applaudit(P,T){ const u=Math.abs(Math.sin((T-tMerci)*7)), x=.13+.4*u; GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,2.1,.9); P.mg.set(-x,2.1,.9); P.cd.set(.74,1.66,.36); P.cg.set(-.74,1.66,.36); P.jaw=.6; P.paupiere=-1.15; }
 
@@ -165,6 +167,7 @@ FILMS['motif-sonore']=function(outils){
       if(T<q){ if(T<tChut-.25) return false;
         if(T<tEcoute-.2){ P.gesteD='index'; P.md.set(.04,2.55,1.0); P.cd.set(.42,1.98,.55); P.jaw=.06; return true; }
         oreilleTM(P); if(T>=tPic0-.2&&T<tToc0+.6){ g.montre(); } else { g.ouvre(); } P.paupiere=-1.15; return true; }
+      if(T<r){ attendTM(P,T); return true; }
       return false; }});
   return { clips,FIN,titre:'La musique de la forêt',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,finR,f],question:laQuestion,
     jouer:(P,T,cam)=>{ GESTES.poing=POING; J(P,T,cam); } };
