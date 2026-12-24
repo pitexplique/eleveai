@@ -181,7 +181,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : la bûche, l'écureuil assis dessus, le grand arbre, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-110); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-150); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
   miniShortGS(outils,q-.3,`Quelle forme${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   /* gestes LOCAUX de Ti Margo (les gestes communs approchent la main du visage) : la main toujours à plus de 40 px de la tête
