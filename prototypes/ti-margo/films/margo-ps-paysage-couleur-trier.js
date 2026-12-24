@@ -188,7 +188,8 @@ FILMS['couleur-trier']=function(outils){
       const queueL=()=>{ /* quand il se retourne près des cubes de droite, la queue s'enroule encore plus (elle ne passe ni sur le cube du fond ni derrière le cube tenu) */
         const bosse=(a,b)=>douxE(entreE(T,a,a+.3))*(1-douxE(entreE(T,b-.35,b)));
         P.qEnroule=1.25+.4*Math.max(bosse(ran+4.0,ran+5.5),bosse(ran+6.5,ran+9.7)); if(T>=q) P.qSway=-1.8;
-        else { const w=douxE(entreE(T,ran+7.4,ran+8.2))*(1-douxE(entreE(T,ran+9.4,ran+9.9))); if(w>0) P.qSway+=(-1.8-P.qSway)*w; } };   /* (23/12) la boucle de la queue rentre vers lui avant le demi-tour au 2e cube rouge : elle reste dans l'image */   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
+        else { const w=douxE(entreE(T,ran+7.4,ran+8.2))*(1-douxE(entreE(T,ran+9.4,ran+9.9))); if(w>0) P.qSway+=(-1.8-P.qSway)*w;
+          const w2=douxE(entreE(T,ran+8.1,ran+8.3))*(1-douxE(entreE(T,ran+8.6,ran+8.8))); if(w2>0){ P.qSway+=(0-P.qSway)*w2; P.qEnroule+=(1.9-P.qEnroule)*w2; } } };   /* (24/12) au demi-tour (ran+8,2-8,7) : queue droite et plus enroulée, la boucle ne sort plus par le bord droit */   /* (23/12) la boucle de la queue rentre vers lui avant le demi-tour au 2e cube rouge : elle reste dans l'image */   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
       queueL();
       if(va){ marcher(T,P); queueL();
         /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
