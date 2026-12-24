@@ -33729,5 +33729,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_contenance_ranger&display=simple"
+ },
+ "margo-gs-solide-empreinte": {
+  "fichier": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-paysage.mp4",
+  "poster": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-paysage-miniature.vignette.webp",
+  "titre": "Les tampons du décorateur de tissus : la trace de l'objet — Ti Margo, épisode 62 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_empreinte&display=simple"
+ },
+ "margo-gs-solide-empreinte-short": {
+  "fichier": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-short.mp4",
+  "poster": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-short-miniature.vignette.webp",
+  "titre": "Le carré dans le sable : la trace de l'objet — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_empreinte&display=simple"
  }
 }

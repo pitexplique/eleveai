@@ -176657,6 +176657,145 @@
       ]
     },
     {
+      "id": "margo-gs-solide-empreinte",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_solide_empreinte",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-paysage-miniature.png",
+      "titre": "Les tampons du décorateur de tissus : la trace de l'objet — Ti Margo, épisode 62 · Grande section",
+      "accroche": "Jules décore des tissus : il trempe des objets dans la peinture, et il les pose sur le tissu. Avec Ti Margo, on devine quelle trace laisse chaque objet.\n\nDans cette vidéo :\n• une face plate laisse une trace\n• le cube laisse un carré, le cylindre un disque\n• et le pavé laisse un rectangle\n\n⏸ 2 questions-pauses : l'enfant pose chaque objet dans sa tête, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_empreinte&display=simple\n\n🦎 Épisode 62 de Ti Margo d'EleveAI en grande section, série « Couleurs et solides ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tampons du décorateur de tissus"
+        ],
+        [
+          "00:16",
+          "La trace du cube"
+        ],
+        [
+          "00:29",
+          "Tchac : un disque"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "solides",
+        "empreinte",
+        "trace",
+        "carré",
+        "disque",
+        "rectangle",
+        "décorateur de tissus",
+        "tampons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Jules trempe le dessous d'une boîte à chaussures dans la peinture. Quelle trace va-t-elle laisser ?",
+          "choix": [
+            "un carré",
+            "un rectangle",
+            "un disque"
+          ],
+          "reponse": 1,
+          "explication": "Le dessous de la boîte est plat, avec deux côtés longs et deux côtés courts : c'est un rectangle. Le carré, c'est la trace du cube. Et le disque, celle de la boîte de conserve."
+        },
+        {
+          "t": "01:29",
+          "question": "Sur le tissu, voici une trace : un disque. Quel objet l'a laissée ?",
+          "choix": [
+            "la bougie",
+            "le dé",
+            "la brique"
+          ],
+          "reponse": 0,
+          "explication": "Le bout de la bougie est plat, et tout rond : il laisse un disque. Le dé laisse un carré. Et la brique laisse un rectangle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-solide-empreinte-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_solide_empreinte",
+      "type": "short",
+      "renvoie_vers": "margo-gs-solide-empreinte",
+      "fichier": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-short.mp4",
+      "miniature": "gs/maths/ti-margo/62-gs-solide-empreinte/eleveai-maths-margo-gs-solide-empreinte-short-miniature.png",
+      "titre": "Le carré dans le sable : la trace de l'objet — grande section #Shorts",
+      "accroche": "À la plage, Ti Margo appuie des objets dans le sable mouillé. Le bout de sa boîte de conserve fait un disque !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_empreinte&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "solides",
+        "empreinte",
+        "trace",
+        "carré",
+        "disque",
+        "rectangle",
+        "décorateur de tissus",
+        "tampons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ti Margo veut faire un carré dans le sable. Quel objet appuie-t-il ?",
+          "choix": [
+            "la balle",
+            "la boîte de conserve",
+            "le cube"
+          ],
+          "reponse": 2,
+          "explication": "Le cube a des faces carrées : il laisse un carré. La boîte de conserve laisse un disque. Et la balle est toute ronde : elle fait juste un petit creux."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
