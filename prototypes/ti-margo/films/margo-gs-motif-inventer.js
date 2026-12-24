@@ -41,8 +41,8 @@ FILMS['motif-inventer']=function(outils){
   const halo=(c,l,chemin,w=16)=>{ if(l<=.02) return; c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=36; c.strokeStyle='#ffd43b'; c.lineWidth=w; c.lineJoin='round'; chemin(); c.stroke(); c.stroke(); c.restore(); };
   const bleu=(c,l,chemin,w=14)=>{ if(l<=.02) return; c.save(); c.globalAlpha*=Math.min(1,l)*.9; c.shadowColor='#4c6ef5'; c.shadowBlur=28; c.strokeStyle='rgba(116,143,252,.95)'; c.lineWidth=w; c.lineJoin='round'; chemin(); c.stroke(); c.restore(); };
   /* le cerceau : (x, yb) = son point le plus BAS (celui qui touche le sol) ; h = sa hauteur à l'écran : 2 RC debout, 2 RY couché */
-  const RC=104, RX=114, RY=40;
-  function cerceauPS(c,x,yb,{h=2*RY,l=0,pale=0,ombre=true}={}){ const ry=h/2, rx=mel(RC,RX,entreE(RC-ry,0,RC-RY)), y=yb-ry; c.save();
+  const RC=104, RX=114, RY=40, LARGE=62;   /* LARGE : un cerceau debout pendu ou porté, vu de biais (moins large) */
+  function cerceauPS(c,x,yb,{h=2*RY,l=0,pale=0,ombre=true,large=RC}={}){ const ry=h/2, rx=mel(large,RX,entreE(RC-ry,0,RC-RY)), y=yb-ry; c.save();
     if(ombre&&h<2*RY+4){ c.fillStyle='rgba(40,70,20,.25)'; c.beginPath(); c.ellipse(x+5,y+7,rx+6,ry+5,0,0,2*PI); c.fill(); }
     halo(c,l,()=>{ c.beginPath(); c.ellipse(x,y,rx+4,ry+4,0,0,2*PI); },22); bleu(c,pale,()=>{ c.beginPath(); c.ellipse(x,y,rx+4,ry+4,0,0,2*PI); },20);
     for(const [k,w] of [['#8f1111',22],['#f03e3e',14]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,2*PI); c.stroke(); }
@@ -74,11 +74,12 @@ FILMS['motif-inventer']=function(outils){
     c.fillStyle='#fff'; for(const [x,y,s] of [[170,90,1],[760,60,.8]]) for(const [u,v,rr] of [[0,0,34],[36,-12,42],[76,0,32]]){ c.beginPath(); c.arc(x+u*s,y+v*s,rr*s,0,7); c.fill(); }
     /* les arbres du fond */ for(const [x,rr,k] of [[60,70,'#5c9e46'],[220,58,'#6fae52'],[420,74,'#5c9e46'],[640,62,'#6fae52'],[860,76,'#5c9e46'],[1040,60,'#6fae52']]){ c.fillStyle='#7a5230'; c.fillRect(x-9,HZ-70,18,70); c.fillStyle=k; c.beginPath(); c.arc(x,HZ-92,rr,0,7); c.fill(); c.beginPath(); c.arc(x-rr*.55,HZ-62,rr*.7,0,7); c.fill(); c.beginPath(); c.arc(x+rr*.55,HZ-62,rr*.7,0,7); c.fill(); }
     /* l'herbe tondue en bandes */ for(let k=0;HZ+k*110<1920;k++){ c.fillStyle=k%2?'#7cc35a':'#86cc63'; c.fillRect(0,HZ+k*110,1080,110); }
+    /* le coin du matériel : un tapis de gym bleu, à part du parcours */ c.save(); c.fillStyle='rgba(40,70,20,.22)'; c.beginPath(); c.roundRect(16,478,276,214,22); c.fill(); c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.roundRect(10,470,276,214,22); c.fill(); c.stroke(); c.strokeStyle='rgba(24,100,171,.35)'; c.lineWidth=3; for(const y of [541,612]){ c.beginPath(); c.moveTo(18,y); c.lineTo(278,y); c.stroke(); } c.restore();
     c.fillStyle='rgba(255,255,255,.9)'; c.fillRect(0,HZ,1080,7);
     /* la mare, en bas */ c.fillStyle='#6fae52'; c.beginPath(); c.ellipse(540,1310,360,128,0,0,7); c.fill(); c.fillStyle='#4dabf7'; c.beginPath(); c.ellipse(540,1300,330,108,0,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(450,1270,120,20,0,0,7); c.fill();
     for(const [x,y] of [[250,1230],[830,1240],[790,1370]]){ c.fillStyle='#2b8a3e'; for(const a of [-.3,0,.3]){ c.beginPath(); c.ellipse(x+a*40,y-30,7,34,a,0,7); c.fill(); } c.fillStyle='#7a5230'; c.beginPath(); c.ellipse(x,y-66,6,16,0,0,7); c.fill(); }
     /* des fleurs, une gourde et un ballon, loin du parcours */ for(const [x,y] of [[80,1120],[160,1480],[990,1150],[960,1470],[120,1700],[1000,1760],[420,1840]]){ c.fillStyle='#fff'; for(let a=0;a<5;a++){ c.beginPath(); c.arc(x+Math.cos(a*1.257)*9,y+Math.sin(a*1.257)*9,7,0,7); c.fill(); } c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); }
-    c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.roundRect(920,1580,46,96,12); c.fill(); c.stroke(); c.fillStyle='#1864ab'; c.beginPath(); c.roundRect(930,1564,26,20,5); c.fill();
+    c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.roundRect(300,1700,46,96,12); c.fill(); c.stroke(); c.fillStyle='#1864ab'; c.beginPath(); c.roundRect(310,1684,26,20,5); c.fill();
     c.fillStyle='#fff'; c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.arc(190,1600,54,0,7); c.fill(); c.stroke(); c.fillStyle='#343a40'; c.beginPath(); for(let k=0;k<5;k++){ const a=-PI/2+k*2*PI/5; k?c.lineTo(190+Math.cos(a)*20,1600+Math.sin(a)*20):c.moveTo(190+Math.cos(a)*20,1600+Math.sin(a)*20); } c.closePath(); c.fill(); },true);
 
   /* un canard sur la mare : il glisse, il hoche la tête ; g = son sens */
@@ -89,11 +90,11 @@ FILMS['motif-inventer']=function(outils){
     c.beginPath(); c.arc(32,-38+b,17,0,7); c.fill(); c.stroke(); c.fillStyle='#ff922b'; c.strokeStyle='#d9480f'; c.beginPath(); c.moveTo(46,-40+b); c.quadraticCurveTo(64,-36+b,47,-30+b); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#212529'; c.beginPath(); c.arc(37,-42+b,3.2,0,7); c.fill(); c.restore(); }
   /* le porte-cerceaux : un poteau, un crochet ; les cerceaux pendus (leur haut au crochet) ; un rouge-gorge en haut */
-  const CRO=[150,300], PIL=[210,590];   /* le crochet ; la pile de plots (base) */
+  const CRO=[120,300], PIL=[225,640];   /* sur le tapis, loin des rangées : le cerceau pendu (vu de biais) et la pile ne se touchent pas */   /* le crochet ; la pile de plots (base) */
   function porteCerceaux(c,T,n){ c.save(); c.fillStyle='rgba(40,70,20,.25)'; c.beginPath(); c.ellipse(60,532,46,12,0,0,7); c.fill();
     c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.roundRect(32,518,56,14,5); c.fill(); c.stroke(); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.beginPath(); c.roundRect(52,268,16,254,6); c.fill(); c.stroke();
-    c.beginPath(); c.roundRect(52,284,110,12,5); c.fill(); c.stroke(); c.restore();
-    for(let k=n-1;k>=0;k--) cerceauPS(c,CRO[0]-4*k,CRO[1]+2*RC+6,{h:2*RC,ombre:false});
+    c.beginPath(); c.roundRect(52,284,80,12,5); c.fill(); c.stroke(); c.restore();
+    for(let k=n-1;k>=0;k--) cerceauPS(c,CRO[0]-4*k,CRO[1]+2*RC+6,{h:2*RC,ombre:false,large:LARGE});
     /* le rouge-gorge, posé sur le poteau ; il penche la tête */ const x=60, y=268, b=Math.sin(T*1.7)>.85?.3:0; c.save(); c.translate(x,y); c.lineJoin='round';
     c.fillStyle='#6b4f3a'; c.strokeStyle='#3d2b1f'; c.lineWidth=3; c.beginPath(); c.ellipse(0,-22,22,18,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-18,-20); c.lineTo(-40,-30); c.lineTo(-36,-14); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#ff6b2c'; c.beginPath(); c.ellipse(8,-18,13,13,0,0,7); c.fill(); c.save(); c.translate(12,-40); c.rotate(b); c.fillStyle='#6b4f3a'; c.beginPath(); c.arc(0,0,13,0,7); c.fill(); c.stroke(); c.fillStyle='#ff6b2c'; c.beginPath(); c.arc(4,6,8,0,7); c.fill();
@@ -101,35 +102,37 @@ FILMS['motif-inventer']=function(outils){
     c.strokeStyle='#3d2b1f'; c.lineWidth=3; for(const u of [-4,6]){ c.beginPath(); c.moveTo(u,-6); c.lineTo(u,0); c.stroke(); } c.restore(); }
 
   /* ---------- le parcours : trois rangées de trois places ---------- */
-  const XS=[370,630,880], YS=[470,650,830];
+  const XS=[460,720,970], YS=[470,650,830];   /* le parcours commence après le tapis du matériel */
   /* les cerceaux : [pris, posé, rangée] ; ils sont posés à la colonne 1 */
-  const tH=[A+1.95,A+3.6,A+7.95,A+9.6,R+3.4,tCer3];
+  const tH=[A+2.6,A+4.25,A+8.55,A+10.3,R+3.4,tCer3];
   const CER=[[tH[0],tH[1],0],[tH[2],tH[3],1],[tH[4],tH[5],2]];
   /* les plots : [pris, passé à la main gauche (ou null), posé, rangée, colonne] */
-  const PLO=[[A+1.95,null,A+4.15,0,1],[A+1.95,null,A+5.35,0,2],[A+1.95,Q+3.85,WQ[4],1,1],[A+1.95,null,WQ[5],1,2],[R+3.4,R+8.5,R+13.4,2,1],[R+3.4,null,R+13.7,2,2]];
+  const PLO=[[A+2.6,null,A+4.8,0,1],[A+2.6,null,A+6.05,0,2],[A+2.6,Q+3.85,WQ[4],1,1],[A+2.6,null,WQ[5],1,2],[R+3.4,R+8.5,R+13.4,2,1],[R+3.4,null,R+13.7,2,2]];
 
   /* ---------- où est Ti Margo : des marches (ligne brisée, vitesse constante) et des sauts ---------- */
-  const P0=[300,612];
+  /* pendant le titre, il est plus bas (sa tête sous le bandeau) ; il monte à P0 juste après */
+  const P0=[290,612], STA=[380,790];
   const MARCHES=[
-    [A+2.35,A+3.15,[P0,[490,565],[490,475]]],
-    [A+4.45,A+4.95,[[490,475],[750,475]]],
-    [A+5.75,A+7.55,[[750,475],[750,565],P0]],
-    [A+8.3,A+9.15,[P0,[490,565],[490,655]]],
-    [Q+.7,Q+1.3,[[490,655],[750,655]]],
+    [A+1.6,A+2.2,[STA,P0]],
+    [A+2.95,A+3.9,[P0,[580,565],[580,475]]],
+    [A+5.15,A+5.65,[[580,475],[840,475]]],
+    [A+6.4,A+8.2,[[840,475],[840,565],P0]],
+    [A+8.9,A+9.95,[P0,[580,565],[580,655]]],
+    [Q+.7,Q+1.3,[[580,655],[840,655]]],
     /* la rangée 2 finie, il sort du parcours : il va au fond du terrain, derrière la rangée 1 (plus petit), sa queue au-dessus des plots */
-    [WQ[5]+.35,WQ[5]+1.6,[[750,655],[760,345]]],
-    [R+.8,R+2.9,[[760,345],[750,565],P0]],
-    [R+3.8,R+5.4,[P0,[200,745],[490,745],[490,835]]],
-    [R+12.5,R+13.0,[[490,835],[750,835]]],
-    [R+15.4,R+16.55,[[750,835],[750,745],[210,745],[210,835]]]];
-  const SAUTS=[[tHop-.4,tHop,[210,835],[370,833],80],[tZig-.42,tZig,[370,833],[630,768],70],[tZag-.42,tZag,[630,768],[880,912],70]];
+    [WQ[5]+.35,WQ[5]+1.6,[[840,655],[850,345]]],
+    [R+.8,R+2.9,[[850,345],[840,565],P0]],
+    [R+3.8,R+5.4,[P0,[300,745],[580,745],[580,835]]],
+    [R+12.5,R+13.0,[[580,835],[840,835]]],
+    [R+15.4,R+16.55,[[840,835],[840,745],[295,745],[295,835]]]];
+  const SAUTS=[[tHop-.4,tHop,[295,835],[460,833],80],[tZig-.42,tZig,[460,833],[720,768],70],[tZag-.42,tZag,[720,768],[880,912],70]];
   /* au fond du terrain (y < 470), il est plus petit */
   const echY=y=>y>=470?128:mel(88,128,(y-345)/125);
   const VERS=[R+19.0,R+20.6], LOIN={x:880,sol:912,ech:128}, PRES={x:600,sol:1640,ech:230};
   function surLigne(pts,u){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); const s=u*L[L.length-1]; let i=1; while(i<pts.length-1&&L[i]<s) i++;
     const v=(s-L[i-1])/((L[i]-L[i-1])||1); return [mel(pts[i-1][0],pts[i][0],v),mel(pts[i-1][1],pts[i][1],v),pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]]; }
   /* {x, y (ses pieds), marche, dx, saut (hauteur en pixels)} */
-  function ouTM(T){ let p=P0;
+  function ouTM(T){ let p=STA;
     for(const [a,b,pts] of MARCHES){ if(T<a) break; if(T<b){ const [x,y,dx,dy]=surLigne(pts,(T-a)/(b-a)); return {x,y,marche:T-a,dx,dy,saut:0}; } p=pts[pts.length-1]; }
     for(const [a,b,p0,p1,h] of SAUTS){ if(T>=a&&T<b){ const u=(T-a)/(b-a); return {x:mel(p0[0],p1[0],u),y:mel(p0[1],p1[1],u),marche:null,dx:p1[0]-p0[0],dy:0,saut:h*Math.sin(PI*u)}; } if(T>=b) p=p1; }
     return {x:p[0],y:p[1],marche:null,dx:0,dy:0,saut:0}; }
@@ -138,14 +141,14 @@ FILMS['motif-inventer']=function(outils){
     const o=ouTM(T); return {x:o.x,sol:o.y,ech:echY(o.y),ry:o.marche!==null||o.saut>0?Math.max(-.6,Math.min(.6,o.dx*.01)):T>=tZag?.5:-.05}; };
 
   /* ---------- ses mains : des gestes [instant, cible] ; cible = [x, y] au pixel, ou 'R' (la main qui porte, à côté de lui) ---------- */
-  const PORTE={g:[-144,-292],d:[144,-292]};
+  const PORTE={g:[-100,-292],d:[144,-292]};   /* le cerceau porté, vu de biais : loin du bord gauche et du poteau */
   const yPose=(Y,n)=>Y-GAP-HP-EP*(n-1), yCer=Y=>Y+RY-2*RC-6;
   const tr=(t0,t1,t2,cible)=>[[t0,'R'],[t1,cible],[t2,'R']];
   const MAINS={
-    g:[tr(A+1.5,tH[0],A+2.35,[CRO[0],CRO[1]-6]),tr(A+3.15,tH[1],A+4.0,[XS[0],yCer(YS[0])]),tr(A+7.55,tH[2],A+8.3,[CRO[0]-4,CRO[1]-6]),tr(A+9.2,tH[3],A+10.0,[XS[0],yCer(YS[1])]),
+    g:[tr(A+2.2,tH[0],A+2.95,[CRO[0],CRO[1]-6]),tr(A+3.9,tH[1],A+4.6,[XS[0],yCer(YS[0])]),tr(A+8.2,tH[2],A+8.9,[CRO[0]-4,CRO[1]-6]),tr(A+9.95,tH[3],A+10.65,[XS[0],yCer(YS[1])]),
        tr(Q+3.45,Q+3.85,Q+4.25,'G'),tr(WQ[4]-.38,WQ[4],WQ[4]+.35,[XS[1],yPose(YS[1],1)]),
        tr(R+3.0,tH[4],R+3.8,[CRO[0]-8,CRO[1]-6]),tr(tH[5]-.45,tH[5],tH[5]+.4,[XS[0],yCer(YS[2])]),tr(R+8.1,R+8.5,R+8.9,'G'),tr(R+13.05,R+13.4,R+13.75,[XS[1],yPose(YS[2],1)])],
-    d:[tr(A+1.5,tH[0],A+2.35,[PIL[0],PIL[1]-HP-EP*5-GAP]),tr(A+3.8,A+4.15,A+4.5,[XS[1],yPose(YS[0],4)]),tr(A+5.0,A+5.35,A+5.7,[XS[2],yPose(YS[0],3)]),
+    d:[tr(A+2.2,tH[0],A+2.95,[PIL[0],PIL[1]-HP-EP*5-GAP]),tr(A+4.45,A+4.8,A+5.15,[XS[1],yPose(YS[0],4)]),tr(A+5.7,A+6.05,A+6.4,[XS[2],yPose(YS[0],3)]),
        tr(Q+3.45,Q+3.85,Q+4.25,'D'),tr(WQ[5]-.38,WQ[5],WQ[5]+.35,[XS[2],yPose(YS[1],1)]),
        tr(R+3.0,R+3.4,R+3.8,[PIL[0],PIL[1]-HP-EP-GAP]),tr(R+8.1,R+8.5,R+8.9,'D'),tr(R+13.35,R+13.7,R+14.05,[XS[2],yPose(YS[2],1)])]};
   /* ce que tient chaque main */
@@ -162,8 +165,8 @@ FILMS['motif-inventer']=function(outils){
     return l; };
   function objets(T){ const L=[], mg=cibleMain(T,'g'), md=cibleMain(T,'d');
     CER.forEach(([a,b,rg],i)=>{ if(T<a) return; const Y=YS[rg], yb=Y+RY;
-      if(T<b){ if(!mg) return; L.push([1e4,c=>cerceauPS(c,mg[0],mg[1]+6+2*RC,{h:2*RC,ombre:false})]); return; }
-      const u=passe(T,b+.05,b+.4); L.push([yb,c=>cerceauPS(c,XS[0],yb,{h:mel(2*RC,2*RY,u),l:lumC(T,i),ombre:u>.9})]); });
+      if(T<b){ if(!mg) return; L.push([1e4,c=>cerceauPS(c,mg[0],mg[1]+6+2*RC,{h:2*RC,ombre:false,large:LARGE})]); return; }
+      const u=passe(T,b+.05,b+.4); L.push([yb,c=>cerceauPS(c,XS[0],yb,{h:mel(2*RC,2*RY,u),l:lumC(T,i),ombre:u>.9,large:LARGE})]); });
     /* les plots posés */ PLO.forEach(([a,g,b,rg,col],i)=>{ if(T>=b) L.push([YS[rg],c=>plotPS(c,XS[col],YS[rg],{l:lumP(T,i)})]); });
     /* la pile, par terre */ const nPile=PLO.filter(([a])=>T<a).length; if(nPile) L.push([PIL[1],c=>plotPS(c,PIL[0],PIL[1],{n:nPile})]);
     /* dans la main droite : la pile, la pointe dans la main ; dans la gauche : un seul plot */
