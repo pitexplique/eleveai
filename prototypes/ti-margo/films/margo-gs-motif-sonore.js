@@ -152,7 +152,7 @@ FILMS['motif-sonore']=function(outils){
   /* pendant la question : il attend, les deux poings joints devant le ventre, loin du visage (bouche ouverte comprise) — plus de poing au menton */
   function attendTM(P,T){ P.gesteD='poing'; P.md.set(.17,1.62,.8); P.mg.set(-.17,1.62,.8); P.cd.set(.62,1.86,.34); P.cg.set(-.62,1.86,.34); P.tetZ=.06; P.tetY=Math.sin(T*1.3)*.06; P.qSway=Math.sin(T*2.4)*.25; }
   /* « Merci pour le concert ! » : il applaudit */
-  function applaudit(P,T){ const u=Math.abs(Math.sin((T-tMerci)*7)), x=.13+.4*u; GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,2.1,.9); P.mg.set(-x,2.1,.9); P.cd.set(.74,1.66,.36); P.cg.set(-.74,1.66,.36); P.jaw=.6; P.paupiere=-1.15; }
+  function applaudit(P,T){ const u=Math.abs(Math.sin((T-tMerci)*7)), x=.13+.4*u; GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,1.72,.9); P.mg.set(-x,1.72,.9); P.cd.set(.74,1.66,.36); P.cg.set(-.74,1.66,.36); P.jaw=.6; P.paupiere=-1.15; }
 
   const svg=i=>{ const c=toileSvgSF(); carteSF(c,i,0,0,436,178); return `<svg width="450" height="186" viewBox="-225 -93 450 186" style="display:block;overflow:visible">${c.svg()}</svg>`; };
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR,choix:[0,1,2].map(i=>[svg(i),noms[i]])});
