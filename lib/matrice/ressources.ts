@@ -1663,6 +1663,9 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * répertoire vidéo ». La galerie /video (R2, façon Netflix) n'avait pas de
      * mots-clés, donc pas de place dans la recherche d'en-tête.
      * « vidéo pythagore » est traité à part dans suggestions.ts (→ /video?q=).
+     * 24/12 (push n° 1 et n° 2) : les 20 premiers dessins animés Ti Margo de 6e
+     * (« 16 micros », épisodes 01-11 : longueurs, entiers, périmètre, aire en carreaux),
+     * paysage + short, remplacent au coach 6e les vidéos de CE2-CM2 sur ces micros.
      */
     id: "videos",
     titre: "Toutes les vidéos EleveAI",
