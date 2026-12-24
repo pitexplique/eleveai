@@ -67,7 +67,7 @@ FILMS['motif-inventer']=function(outils){
   function cadreIV(c,x0,y0,x1,y1,l,r=30){ if(l<=.02) return; c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ff9500'; c.shadowBlur=26; for(const [k,w] of [['#e8590c',14],['#ffe34d',7]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.roundRect(x0,y0,x1-x0,y1-y0,r); c.stroke(); c.shadowBlur=0; } c.restore(); }
 
   /* ---------- le tampon : (x, y) = le bas du caoutchouc ; tenu = la main serre le haut du manche (on ne dessine pas la boule, la main est dessus) ---------- */
-  const HT=90;   /* du bas du tampon à la main */
+  const HT=64;   /* du bas du tampon à la main ; manche court : au coup de tampon devant lui, le poing reste à plus de 40 px du menton */
   function tamponIV(c,k,x,y,{l=0,tenu=false,ecrase=0}={}){ const [f,b]=DES[k]; c.save(); c.translate(x,y); c.lineJoin='round';
     if(l>.02){ c.save(); c.globalAlpha*=Math.min(1,l); c.shadowColor='#ffb700'; c.shadowBlur=36; c.strokeStyle='#ffd43b'; c.lineWidth=10; c.beginPath(); c.roundRect(-46,-48,92,52,10); c.stroke(); c.beginPath(); c.roundRect(-18,-HT+(tenu?12:-8),36,HT-(tenu?58:38),10); c.stroke(); c.restore(); }
     /* le manche, puis la boule (si personne ne le tient) */
@@ -99,7 +99,7 @@ FILMS['motif-inventer']=function(outils){
     for(const [y,x0,x1] of ETAG){ c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=5; c.beginPath(); c.roundRect(x0,y+44,x1-x0,22,5); c.fill(); c.stroke(); for(const x of [x0+40,x1-40]){ c.beginPath(); c.moveTo(x,y+66); c.lineTo(x,y+100); c.lineTo(x-30,y+66); c.closePath(); c.fill(); c.stroke(); } }
     for(const [e,x,i] of ROULX) rouleauIV(c,x,ETAG[e][0],170,40,ROUL[i]); }
   /* le mannequin de couture : une robe bleue à fleurs, sur son pied */
-  const MX=1795;
+  const MX=1795, NXA=170;   /* NXA : Nour dans l'atelier, assez à gauche pour que le tampon tenu ne touche pas sa main */
   function mannequinIV(c,x,yb,l=0){ c.save(); c.lineJoin='round';
     if(l>.02){ c.save(); c.globalAlpha=Math.min(1,l)*.8; const g=c.createRadialGradient(x,yb-330,30,x,yb-330,260); g.addColorStop(0,'rgba(255,212,59,.9)'); g.addColorStop(1,'rgba(255,212,59,0)'); c.fillStyle=g; c.fillRect(x-280,yb-600,560,560); c.restore(); }
     c.fillStyle='#6b3f1a'; c.fillRect(x-6,yb-170,12,170); c.beginPath(); c.ellipse(x,yb,70,14,0,0,7); c.fill();
@@ -165,7 +165,7 @@ FILMS['motif-inventer']=function(outils){
   function xTM(T){ let x=MARCHES[0][2]; for(const [a,b,x0,x1] of MARCHES){ if(T<a) return x; if(T<b) return mel(x0,x1,(T-a)/(b-a)); x=x1; } return x; }
   const marcheTM=T=>MARCHES.find(([a,b])=>T>=a&&T<b);
   /* la main 'g' ou 'd' au pixel près (null = sa pose ordinaire) */
-  const REPOS={g:-130,d:130}, YREP=620;   /* les poings, tampons tenus, loin des joues ; le bas du tampon au-dessus des dessins et des cadres */
+  const REPOS={g:-170,d:170}, YREP=620;   /* les poings, tampons tenus, à plus de 40 px du menton (bouche ouverte comprise) ; le bas du tampon au-dessus des dessins et des cadres */
   const RV={g:[XPLAT-50,700],d:[XPLAT+50,700]}, MONTRE=[XPLAT-260,530];   /* mains vides posées sur le bord de la table, devant lui, entre les deux tampons ; la main gauche qui montre Nour (le bras passe au-dessus du tampon étoile) */
   function mainTM(T,h){ const x=xTM(T), tp=h==='g'?tPrisG:tPrisD, kp=h==='g'?'etoile':'coeur', xk=PLAT.find(p=>p[0]===kp)[1];
     if(T<WALK1||T>=q1) return null;
@@ -173,13 +173,15 @@ FILMS['motif-inventer']=function(outils){
     const rep=[x+REPOS[h],YREP];
     if(T<tp+.5){ const u=passe(T,tp-.45,tp-.05), v=passe(T,tp+.1,tp+.5), top=[xk,YPL-HT]; if(T<tp+.1) return [mel(RV[h][0],top[0],u),mel(RV[h][1],top[1],u)]; return [mel(top[0],rep[0],v),mel(top[1],rep[1],v)]; }
     const L=COUPS.filter(e=>e[2]===h); let hand=rep;
-    for(let j=0;j<L.length;j++){ const [t,i]=L[j], a=t-.36, b=t+.34; if(T<a||T>=b+.25) continue; const haut=[XP(i),YP-HT-30], bas=[XP(i),YP-HT];
+    for(let j=0;j<L.length;j++){ const [t,i]=L[j], a=t-.36, b=t+.34; if(T<a||T>=b+.25) continue;
+      /* la place juste devant lui : le tampon ne monte presque pas (poing à plus de 40 px du menton) ; on y arrive en descendant d'abord sur le côté, on en repart de côté avant de remonter */
+      const ctr=Math.abs(XP(i)-x)<60, haut=[XP(i),ctr?YP-HT-8:YP-HT-30], bas=[XP(i),YP-HT];
       const prev=j>0&&L[j-1][0]>t-1.1?[XP(L[j-1][1]),YP-HT-30]:rep, next=j<L.length-1&&L[j+1][0]<t+1.1?[XP(L[j+1][1]),YP-HT-30]:rep;
-      if(T<t-.12){ const u=passe(T,a,t-.12); hand=[mel(prev[0],haut[0],u),mel(prev[1],haut[1],u)]; }
+      if(T<t-.12){ const ux=ctr?passe(T,a+.1,t-.12):passe(T,a,t-.12), uy=ctr?passe(T,a,t-.2):ux; hand=[mel(prev[0],haut[0],ux),mel(prev[1],haut[1],uy)]; }
       else if(T<t){ const u=entreE(T,t-.12,t); hand=[haut[0],mel(haut[1],bas[1],u*u)]; }
       else if(T<t+.1) hand=bas;
       else if(T<b){ const u=passe(T,t+.1,b); hand=[bas[0],mel(bas[1],haut[1],u)]; }
-      else { const u=passe(T,b,b+.25); hand=[mel(haut[0],next[0],u),mel(haut[1],next[1],u)]; }
+      else { const ux=ctr?passe(T,b,b+.17):passe(T,b,b+.25), uy=ctr?passe(T,b+.08,b+.25):ux; hand=[mel(haut[0],next[0],ux),mel(haut[1],next[1],uy)]; }
       return hand; }
     return rep; }
   /* le tampon est-il en train d'appuyer (pour l'écraser un peu) */
@@ -189,7 +191,7 @@ FILMS['motif-inventer']=function(outils){
   function atelier(c,T,av){ ATELIER(c); const lr=lumGF(T,tTis-.1,tTis+1.4);
     if(lr>.02){ c.save(); c.globalAlpha=lr; c.strokeStyle='#ffd43b'; c.shadowColor='#ffb700'; c.shadowBlur=30; c.lineWidth=12; for(const [y,x0,x1] of ETAG){ c.beginPath(); c.roundRect(x0-14,y-54,x1-x0+28,124,18); c.stroke(); } c.restore(); }
     mannequinIV(c,MX,SOL-250,Math.max(lumGF(T,tHab-.1,tHab+1.2),lumGF(T,tDes0-.1,tDessus+.9)));
-    nourIV(c,T,228,SOL,{l:lumGF(T,tNour0-.1,tSty+.7)});
+    nourIV(c,T,NXA,SOL,{l:lumGF(T,tNour0-.1,tSty+.7)});
     /* devant Ti Margo : la table, le tissu, les dessins, le plateau */
     tableIV(av);
     if(T>=s1){ const fin2=T>=s2+9.5;
@@ -205,8 +207,9 @@ FILMS['motif-inventer']=function(outils){
   /* ---------- 03 : trois rubans épinglés sur le grand panneau de feutre ---------- */
   const RUB={bleu:['#4dabf7','#1864ab','#a5d8ff'],vert:['#51cf66','#2b8a3e','#b2f2bb'],rose:['#f783ac','#c2255c','#ffd6e7']};
   const KRA='LSSLSSLSS', KRB='SLSSSLLSL', KRC='SLLLLSSLS', LK=ch=>ch==='L'?'lune':'soleil';
-  const RX0=120, RW=1060, RH=150, RYS=[215,540,865], RCOUL=['bleu','vert','rose'], RKS=[KRA,KRB,KRC];
-  const xR=(x0,w,i)=>x0+44+(w-88)/9*(i+.5);
+  /* le panneau laisse la place à Nour, à gauche, pendant la question 1 et sa réponse */
+  const RX0=390, RW=840, RH=150, RYS=[215,540,865], RCOUL=['bleu','vert','rose'], RKS=[KRA,KRB,KRC], RMG=34, RR=33, NX1=185;
+  const xR=(x0,w,i)=>x0+RMG+(w-2*RMG)/9*(i+.5);
   function rubanIV(c,k,x0,y,w,h,ks,{lum=()=>0,pale=0,tout=0,mg=44,R=Math.min((w-2*mg)/9*.42,h*.34),pin=true}={}){ const [f,b,cl]=RUB[k], e=Math.min(30,h*.2), forme=()=>{ c.beginPath(); c.moveTo(x0,y-h/2); c.lineTo(x0+w,y-h/2); c.lineTo(x0+w-e,y); c.lineTo(x0+w,y+h/2); c.lineTo(x0,y+h/2); c.lineTo(x0+e,y); c.closePath(); };
     c.save(); c.lineJoin='round';
     if(tout>.02){ c.save(); c.globalAlpha*=Math.min(1,tout); c.shadowColor='#ffb700'; c.shadowBlur=34; c.strokeStyle='#ffd43b'; c.lineWidth=16; forme(); c.stroke(); c.restore(); }
@@ -217,15 +220,15 @@ FILMS['motif-inventer']=function(outils){
     if(pin) for(const x of [x0+e+14,x0+w-e-14]){ c.fillStyle='#868e96'; c.beginPath(); c.arc(x,y-h/2+14,8,0,7); c.fill(); c.fillStyle='#f03e3e'; c.beginPath(); c.arc(x-2,y-h/2+12,5,0,7); c.fill(); }
     for(let i=0;i<9;i++) dessinIV(c,LK(ks[i]),x0+mg+(w-2*mg)/9*(i+.5),y+h*.04,R,{l:lum(i)});
     c.restore(); }
-  const FEUTRE=decorGF(c=>{ murIV(c); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(40,20,1240,1040,20); c.fill(); c.stroke(); c.fillStyle='#efe3cf'; c.beginPath(); c.roundRect(62,42,1196,996,12); c.fill();
-    c.fillStyle='rgba(160,130,90,.08)'; for(let k=0;k<400;k++){ c.beginPath(); c.arc(70+(k*173)%1180,50+(k*97)%980,3,0,7); c.fill(); } },true);
+  const FEUTRE=decorGF(c=>{ murIV(c); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(340,20,940,1040,20); c.fill(); c.stroke(); c.fillStyle='#efe3cf'; c.beginPath(); c.roundRect(362,42,896,996,12); c.fill();
+    c.fillStyle='rgba(160,130,90,.08)'; for(let k=0;k<330;k++){ c.beginPath(); c.arc(370+(k*173)%880,50+(k*97)%980,3,0,7); c.fill(); } },true);
   const RFORMES=RYS.map(y=>({type:'rectangle',x:RX0+RW/2,y,t:RW,r:RW/RH})), RDIRS={dirs:[-2.4,-2.4,-2.4],ep:8};
-  function question1(c,T){ FEUTRE(c); RCOUL.forEach((k,j)=>rubanIV(c,k,RX0,RYS[j],RW,RH,RKS[j],{tout:lumGF(T,cq1[j]-.1,cq1[j]+1.1)*.9})); K.pastilles(c,T,0,RFORMES,RDIRS); }
-  function reponse1(c,T){ FEUTRE(c); const tl=[LR[0],SR[0],SR[1],LR[1],SR[2],SR[3],LR[2],SR[4],SR[5]];
+  function question1(c,T){ FEUTRE(c); nourIV(c,T,NX1,SOL); RCOUL.forEach((k,j)=>rubanIV(c,k,RX0,RYS[j],RW,RH,RKS[j],{mg:RMG,R:RR,tout:lumGF(T,cq1[j]-.1,cq1[j]+1.1)*.9})); K.pastilles(c,T,0,RFORMES,RDIRS); }
+  function reponse1(c,T){ FEUTRE(c); nourIV(c,T,NX1,SOL); const tl=[LR[0],SR[0],SR[1],LR[1],SR[2],SR[3],LR[2],SR[4],SR[5]];
     RCOUL.forEach((k,j)=>{ const lum=j===0?(i=>Math.max(lumGF(T,tl[i]-.05,tl[i]+1),lumGF(T,tCa-.1,tCa+1.6))):()=>0;
       const pale=j===1?lumGF(T,tVertR-.1,tRien+1.6):j===2?lumGF(T,tRoseR-.1,tRien+1.6):0;
-      rubanIV(c,k,RX0,RYS[j],RW,RH,RKS[j],{lum,pale,tout:j===0?lumGF(T,tA,tA+1.3):0}); });
-    for(let g=0;g<3;g++){ const x0=xR(RX0,RW,3*g)-52, x1=xR(RX0,RW,3*g+2)+52; cadreIV(c,x0,RYS[0]-RH/2-14,x1,RYS[0]+RH/2+14,lumGF(T,tl[3*g+2]+.2,1e9,.35)*.9,24); }
+      rubanIV(c,k,RX0,RYS[j],RW,RH,RKS[j],{mg:RMG,R:RR,lum,pale,tout:j===0?lumGF(T,tA,tA+1.3):0}); });
+    for(let g=0;g<3;g++){ const x0=xR(RX0,RW,3*g)-41, x1=xR(RX0,RW,3*g+2)+41; cadreIV(c,x0,RYS[0]-RH/2-14,x1,RYS[0]+RH/2+14,lumGF(T,tl[3*g+2]+.2,1e9,.35)*.9,24); }
     K.pastilles(c,T,0,RFORMES,RDIRS); }
 
   /* ---------- 04 : trois écharpes épinglées ; Nour, à gauche, raconte sa règle (sans rien montrer) ---------- */
@@ -279,14 +282,14 @@ FILMS['motif-inventer']=function(outils){
     c.restore(); }
 
   /* ---------- 05 : trois panneaux, un par idée ---------- */
-  const P5=j=>[606,26+j*345,1284,338];
-  const FOND5=decorGF(c=>{ murIV(c); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(586,8,1324,1064,18); c.fill(); c.stroke();
+  const P5=j=>[620,46+j*334,1250,318];   /* le grand cadre et les panneaux à 30 px des bords */
+  const FOND5=decorGF(c=>{ murIV(c); c.fillStyle='#b9793f'; c.strokeStyle='#6b3f1a'; c.lineWidth=6; c.beginPath(); c.roundRect(600,30,1290,1020,18); c.fill(); c.stroke();
     for(let j=0;j<3;j++){ const [x,y,w,h]=P5(j); c.save(); c.shadowColor='rgba(50,25,5,.5)'; c.shadowBlur=18; c.fillStyle='#fffdf8'; c.beginPath(); c.roundRect(x,y,w,h,18); c.fill(); c.restore(); c.strokeStyle='#8a5a33'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); } },true);
   function appris(c,T){ FOND5(c); const vifs=[lumGF(T,tChoiA-.1,tDecA-.2),lumGF(T,tDecA-.1,tRecA-.2),lumGF(T,tRecA-.1)];
     for(let j=0;j<3;j++){ const [x,y,w,h]=P5(j), yc=y+h/2; if(vifs[j]>.02){ c.save(); c.strokeStyle='#ffd43b'; c.shadowColor='#ffb700'; c.shadowBlur=20; c.lineWidth=12*vifs[j]; c.beginPath(); c.roundRect(x,y,w,h,18); c.stroke(); c.restore(); }
       if(j===0){ c.save(); c.translate(x+w/2,yc+100); c.scale(1.7,1.7); tamponIV(c,'etoile',-90,0,{l:vifs[0]*.6}); tamponIV(c,'coeur',90,0,{l:vifs[0]*.6}); c.restore(); }
       if(j===1){ for(let i=0;i<3;i++) dessinIV(c,KP[i],x+w/2+(i-1)*150,yc,64); cadreIV(c,x+w/2-235,yc-92,x+w/2+235,yc+92,lumGF(T,tDecA+.3,1e9,.4)*.85); }
-      if(j===2){ const t0=tRecA+.1; for(let i=0;i<9;i++) dessinIV(c,KP[i],x+82+i*140,yc,50,{l:lumGF(T,t0+i*.13,t0+i*.13+.4,.1,.2)}); for(let g=0;g<3;g++) cadreIV(c,x+82+g*420-66,yc-72,x+82+g*420+280+66,yc+72,lumGF(T,t0+g*.39+.35,1e9,.35)*.85,24); } } }
+      if(j===2){ const t0=tRecA+.1; for(let i=0;i<9;i++) dessinIV(c,KP[i],x+82+i*136,yc,48,{l:lumGF(T,t0+i*.13,t0+i*.13+.4,.1,.2)}); for(let g=0;g<3;g++) cadreIV(c,x+82+g*408-64,yc-72,x+82+g*408+272+64,yc+72,lumGF(T,t0+g*.39+.35,1e9,.35)*.85,24); } } }
 
   /* ---------- Ti Margo : toile DEVANT lui (la table, les tampons, l'écharpe) ---------- */
   const toileAV=document.createElement('canvas'); toileAV.width=LARGEUR; toileAV.height=HAUTEUR; toileAV.style.cssText='position:fixed;left:0;top:0;z-index:2;'; document.body.append(toileAV); const av=toileAV.getContext('2d');
@@ -317,7 +320,7 @@ FILMS['motif-inventer']=function(outils){
       if(T>=q1) return false;
       const pl=plein(T), mv=marcheTM(T); let pris=false;
       if(mv) marcher((T-mv[0])*1.1,P);
-      if(T<WALK1&&T>=WALK0){ g.salut(Math.max(0,T-acc),WALK1-acc); return true; }
+      if(T<WALK1&&T>=WALK0) return true;   /* il arrive en marchant, sans lever la main : la main du salut passait sur la robe du mannequin */
       const pd=mainTM(T,'d'), pg=mainTM(T,'g');
       if(!pd&&!pg&&!mv) return false;
       if(pd){ mainVersGF(P,pd[0],pd[1],pl,'poing'); pris=true; } else if(!mv) g.ouvre();
