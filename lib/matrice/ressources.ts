@@ -1708,6 +1708,10 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * section (les mois, la durée, le motif caché, l'intrus, le motif qui grandit, le motif
      * sonore, la même règle), 6 de moyenne section (trier par couleur, le même solide, ce qui
      * roule) et 4 de petite section (reconnaître une couleur, plein et vide).
+     * 24/12 (push n° 1 : GS 59-65 ; MS 46 ; PS 29 ; short GS 58 refait) : + 14 vidéos de
+     * grande section (inventer un motif, classer par couleur, nommer un solide, l'empreinte
+     * d'un solide, ranger des contenances, jusqu'à 20, la bande de 20), 2 de moyenne section
+     * (le plus rempli) et 2 de petite section (les mêmes couleurs ensemble).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
