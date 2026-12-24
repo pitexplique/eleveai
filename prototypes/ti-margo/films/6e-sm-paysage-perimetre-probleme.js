@@ -44,9 +44,11 @@ function smBPoly(c,pts,u=1,coul=TOUR,lw=12,ferme=true,tirets=null){ if(u<=0) ret
   c.save(); c.strokeStyle=coul; c.lineWidth=lw; c.lineCap='round'; c.lineJoin='round'; if(tirets) c.setLineDash(tirets); c.beginPath(); c.moveTo(P[0][0],P[0][1]);
   for(let k=1;k<P.length&&reste>0;k++){ const [ax,ay]=P[k-1],[bx,by]=P[k], l=Math.hypot(bx-ax,by-ay), v=Math.min(1,reste/l); c.lineTo(ax+(bx-ax)*v,ay+(by-ay)*v); reste-=l; }
   c.stroke(); c.restore(); }
-/* Un potager vu de dessus : terre, rangs de salades ; coin (x, y), largeur w, hauteur h */
-function smBPotager(c,x,y,w,h,r=16){ c.save(); c.fillStyle='#8a5a2b'; c.fillRect(x,y,w,h); c.fillStyle='rgba(0,0,0,.12)';
-  const nl=Math.max(1,Math.floor(h/(3*r))); for(let i=0;i<nl;i++){ const yy=y+h*(i+.5)/nl; c.fillRect(x+6,yy-r-2,w-12,4); const nc=Math.max(1,Math.floor(w/(2.6*r))); for(let j=0;j<nc;j++) smBSalade(c,x+w*(j+.5)/nc,yy,r); }
+/* Un potager vu de dessus : terre, rangs de salades ; coin (x, y), largeur w, hauteur h ;
+   les salades restent dans une marge intérieure m (≥ 10 px du trait du cadre ou du grillage) */
+function smBPotager(c,x,y,w,h,r=16,m=18){ c.save(); c.fillStyle='#8a5a2b'; c.fillRect(x,y,w,h); c.fillStyle='rgba(0,0,0,.12)';
+  const xi=x+m, yi=y+m, wi=w-2*m, hi=h-2*m;
+  const nl=Math.max(1,Math.floor(hi/(3*r))); for(let i=0;i<nl;i++){ const yy=yi+hi*(i+.5)/nl; c.fillRect(xi,yy-r-2,wi,4); const nc=Math.max(1,Math.floor(wi/(2.7*r))); for(let j=0;j<nc;j++) smBSalade(c,xi+wi*(j+.5)/nc,yy,r); }
   c.restore(); }
 /* Un petit arbre fruitier : pied (x, yBas), hauteur h */
 function smBArbre(c,x,yBas,h=90){ c.save(); c.fillStyle='#8a5a2b'; c.fillRect(x-6,yBas-h*.45,12,h*.45); c.fillStyle='#40c057'; c.beginPath(); c.arc(x,yBas-h*.65,h*.35,0,7); c.fill();
@@ -191,11 +193,11 @@ FILMS['perimetre-probleme']=function(outils){
       if(T>=S.sit-.35){ /* Marius, maraîcher : les salades, le lapin qui grignote, le grillage */
         const ks=i=>K('01-situation',i);
         smBMarius(c,110,690,1.25,T,T>=ks(3)&&T<ks(10)?'montre':'bas');
-        if(T>=ks(6)) etiqCraie(c,'maraîcher',860,60,54*zz(T,ks(6)),JA);
-        if(T>=ks(10)){ c.save(); c.globalAlpha=ap(T,ks(10),.4); c.fillStyle='#8a5a2b'; c.fillRect(330,560,700,60); for(let k=0;k<7;k++) smBSalade(c,385+k*100,548,30); c.restore(); }
+        if(T>=ks(6)) etiqCraie(c,'maraîcher',560,60,54*zz(T,ks(6)),JA);
+        if(T>=ks(10)){ c.save(); c.globalAlpha=ap(T,ks(10),.4); c.fillStyle='#8a5a2b'; c.fillRect(330,560,700,60); for(let k=0;k<7;k++) smBSalade(c,380+k*100,548,28); /* une salade entre deux poteaux */ c.restore(); }
         if(T>=ks(13)){ const v=T>=ks(17)?borne01((T-ks(17))/Math.max(.6,ks(20)-ks(17)-.1)):0, x=640+v*640, hop=Math.sin(v*Math.PI)*70; smBLapin(c,x,560-hop,1,v>0?1:-1,T); }
         if(T>=ks(14)&&T<ks(20)) etiqCraie(c,'miam !',640,360,48*zz(T,ks(14)),'#ff8787');
-        if(T>=ks(20)){ c.save(); c.globalAlpha=ap(T,ks(20),.5); smBGrille(c,330,1030,490,120); c.fillStyle='#ced4da'; for(let x=330;x<=1030;x+=140) c.fillRect(x-4,425,8,135); c.restore(); }
+        if(T>=ks(20)){ c.save(); c.globalAlpha=ap(T,ks(20),.5); smBGrille(c,330,1030,490,120); c.fillStyle='#ced4da'; for(let x=330;x<=1030;x+=100) c.fillRect(x-4,425,8,135); c.restore(); }
         if(T>=ks(21)) etiqCraie(c,'un grillage tout autour',690,300,50*zz(T,ks(21)),AL_BLANC);
         return; }
     } });

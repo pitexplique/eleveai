@@ -104,7 +104,7 @@ FILMS['perimetre-comprendre']=function(outils){
         if(T>=kc(13)){ smBPoly(c,[[a,y0],[a+e,y0]],ap(T,kc(13),.4),RO,8,false,[10,9]); etiqCraie(c,'− 1 m',a+e/2,y0-40,40*zz(T,kc(13)),RO); }
         if(T>=kc(22)){ smBPoly(c,[[a,y0],[a,y0+e]],1,OK,12,false); smBPoly(c,[[a+e,y0],[a+e,y0+e]],1,OK,12,false); }
         if(T>=kc(25)) smBPoly(c,[[a,y0+e],[a+e,y0+e]],ap(T,kc(25),.3),OK,12,false);
-        if(T>=kc(20)) etiqCraie(c,'+ 3 m',x1+80,y0+e/2,42*zz(T,kc(20)),OK);
+        if(T>=kc(20)) etiqCraie(c,'+ 3 m',a+e/2,y0+e+54,42*zz(T,kc(20)),OK); /* sous l’encoche, dans le pré */
         rsLigne(c,T,[{s:'5',t:kc(2)},{s:'+',t:kc(3)},{s:'3',t:kc(4)},{s:'+',t:kc(5)},{s:'5',t:kc(6)},{s:'+',t:kc(7)},{s:'3',t:kc(8)},{s:'=',t:kc(9)},{s:'16 m',t:kc(9),coul:JA}],528,462,62);
         rsLigne(c,T,[{s:'16',t:kc(26)},{s:'−',t:kc(27)},{s:'1',t:kc(28),coul:RO},{s:'+',t:kc(29)},{s:'3',t:kc(30),coul:OK},{s:'=',t:kc(31)},{s:'18 m',t:kc(31),coul:OK}],528,560,70);
         if(T>=kc(35)) etiqCraie(c,'Ici, le tour grandit !',528,662,54*zz(T,kc(35)),OK);
@@ -208,7 +208,7 @@ FILMS['perimetre-comprendre']=function(outils){
         if(T>=kt(21)) etiqCraie(c,'30 m',(x0+x1)/2,y0-42,46*zz(T,kt(21)),JA,'rgba(0,0,0,0)');
         if(T>=kt(24)) etiqCraie(c,'20 m',x1+70,(y0+y1)/2,46*zz(T,kt(24)),JA,'rgba(0,0,0,0)');
         if(T>=kt(29)) etiqCraie(c,'30 m',(x0+x1)/2,y1+42,46*zz(T,kt(29)),JA,'rgba(0,0,0,0)');
-        if(T>=kt(31)) etiqCraie(c,'20 m',x0-70,(y0+y1)/2,46*zz(T,kt(31)),JA,'rgba(0,0,0,0)');
+        if(T>=kt(31)) etiqCraie(c,'20 m',x0-84,(y0+y1)/2,46*zz(T,kt(31)),JA,'rgba(0,0,0,0)');
         rsLigne(c,T,[{s:'30',t:kt(25)},{s:'+',t:kt(26)},{s:'20',t:kt(27)},{s:'+',t:kt(28)},{s:'30',t:kt(29)},{s:'+',t:kt(30)},{s:'20',t:kt(31)},{s:'=',t:kt(32)},{s:'100 m',t:kt(32),coul:OK}],528,665,66);
         return; }
       if(T>=S.sit-.35){ /* Ophélie, ses chèvres qui s'échappent, la clôture tout autour du pré */

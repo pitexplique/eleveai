@@ -114,15 +114,16 @@ FILMS['perimetre-figure']=function(outils){
       if(T>=S.q2){ /* question 2 : la terrasse en L (10, 7, 4, 3 m) ; deux côtés sans nombre */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=80, y0=120, q=(x,y)=>[x0+x*kQ,y0+y*kQ];
         const P=[q(0,0),q(4,0),q(4,4),q(10,4),q(10,7),q(0,7)];
-        smBTerrasse(c,P); smBChat(c,x0+8.7*kQ,y0+4*kQ-3,.55,T);
+        smBTerrasse(c,P); smBChat(c,x0+9.1*kQ,y0+4*kQ-3,.55,T);
         const enRep=T>=S.r2;
         if(T>=kq(7)) etiqCraie(c,'10 m',x0+5*kQ,y0+7*kQ+34,40*zz(T,kq(7)),JA,'rgba(0,0,0,0)');
         if(T>=kq(11)) etiqCraie(c,'7 m',x0-58,y0+3.5*kQ,40*zz(T,kq(11)),JA,'rgba(0,0,0,0)');
         if(T>=kq(15)) etiqCraie(c,'4 m',x0+2*kQ,y0-38,40*zz(T,kq(15)),JA,'rgba(0,0,0,0)');
         if(T>=kq(19)) etiqCraie(c,'3 m',x0+10*kQ+58,y0+5.5*kQ,40*zz(T,kq(19)),JA,'rgba(0,0,0,0)');
         const t6=enRep?kr(11):1e9, t4=enRep?kr(21):1e9;
-        if(T>=kq(21)){ etiqCraie(c,T>=t6?'6 m':'?',x0+6*kQ,y0+4*kQ-34,40*zz(T,T>=t6?t6:kq(21)),T>=t6?OK:RO,'rgba(0,0,0,0)');
-          etiqCraie(c,T>=t4?'4 m':'?',x0+4*kQ+60,y0+2*kQ,40*zz(T,T>=t4?t4:kq(21)),T>=t4?OK:RO,'rgba(0,0,0,0)'); }
+        /* « ? » puis « 6 m » au-dessus du milieu du côté horizontal intérieur ; « ? » puis « 4 m » contre le côté vertical intérieur, à mi-hauteur (haut) */
+        if(T>=kq(21)){ etiqCraie(c,T>=t6?'6 m':'?',x0+7*kQ,y0+4*kQ-34,40*zz(T,T>=t6?t6:kq(21)),T>=t6?OK:RO,'rgba(0,0,0,0)');
+          etiqCraie(c,T>=t4?'4 m':'?',x0+4*kQ+(T>=t4?48:30),y0+1.1*kQ,40*zz(T,T>=t4?t4:kq(21)),T>=t4?OK:RO,'rgba(0,0,0,0)'); }
         if(!enRep){ smBRayan(c,-6,700,.62,T,'bas');
           if(T>=kq(29)) etiqCraie(c,'le tour : ? m',300,500,44*zz(T,kq(29)),AL_BLANC);
           return; }
@@ -202,7 +203,7 @@ FILMS['perimetre-figure']=function(outils){
       if(T>=S.sit-.35){ /* Rayan, ferronnier : une rambarde forgée, la terrasse en L, le chat */
         const ks=i=>K('01-situation',i);
         smBRayan(c,110,690,1.25,T,T>=ks(3)&&T<ks(10)?'montre':'bas');
-        if(T>=ks(6)) etiqCraie(c,'ferronnier',860,60,54*zz(T,ks(6)),JA);
+        if(T>=ks(6)) etiqCraie(c,'ferronnier',560,60,54*zz(T,ks(6)),JA);
         if(T>=ks(10)){ c.save(); c.globalAlpha=ap(T,ks(10),.4); smBRambarde(c,330,640,200,360); c.restore(); etiqCraie(c,'rambarde',485,420,42*zz(T,ks(10)),AL_BLANC); }
         if(T>=ks(17)){ const P=[[730,150],[850,150],[850,300],[1010,300],[1010,420],[730,420]]; smBTerrasse(c,P,ap(T,ks(17),.4)); etiqCraie(c,'terrasse en L',870,480,42*zz(T,ks(17)),AL_BLANC); }
         if(T>=ks(24)){ c.save(); c.globalAlpha=ap(T,ks(24),.4); smBChat(c,520,194,.8,T); c.restore(); }

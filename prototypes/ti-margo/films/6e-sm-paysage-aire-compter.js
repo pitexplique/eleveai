@@ -83,7 +83,7 @@ FILMS['aire-compter']=function(outils){
       if(T>=S.q2){ /* question 2 : le mur de 24 petits carreaux ; un grand couvre 4 petits */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), u=58, x0=110, y0=140;
         smBMosaique(c,x0,y0,u,MUR,'#e9ecef');
-        if(T>=kq(6)) etiqCraie(c,'24 petits carreaux',x0+3*u,y0+4*u+30,38*zz(T,kq(6)),JA);
+        if(T>=kq(6)) etiqCraie(c,'24 petits carreaux',x0+3*u,y0+4*u+40,38*zz(T,kq(6)),JA);
         const enRep=T>=S.r2;
         if(!enRep){ smBGaelle(c,-6,700,.62,T,'bas');
           if(T>=kq(15)){ const g=2*u, gx=110, gy=466; smBCase(c,gx,gy,g,'p','#ffd43b','#e67700'); c.save(); c.strokeStyle='#e67700'; c.lineWidth=2; c.setLineDash([6,5]); c.beginPath(); c.moveTo(gx+u,gy); c.lineTo(gx+u,gy+g); c.moveTo(gx,gy+u); c.lineTo(gx+g,gy+u); c.stroke(); c.restore();
@@ -151,11 +151,11 @@ FILMS['aire-compter']=function(outils){
       if(T>=S.sit-.35){ /* Gaëlle, carreleuse et mosaïste : des carreaux, un dauphin en mosaïque au fond d'une piscine */
         const ks=i=>K('01-situation',i);
         smBGaelle(c,110,690,1.25,T,T>=ks(3)&&T<ks(10)?'montre':'bas');
-        if(T>=ks(6)) etiqCraie(c,'carreleuse et mosaïste',760,60,50*zz(T,ks(6)),JA);
+        if(T>=ks(6)) etiqCraie(c,'carreleuse et mosaïste',560,60,50*zz(T,ks(6)),JA);
         if(T>=ks(12)){ c.save(); c.globalAlpha=ap(T,ks(12),.4); for(let j=0;j<3;j++) for(let i=0;i<3;i++) smBCase(c,300+i*56,190+j*56,56,'p',(i+j)%2?'#e9ecef':'#ced4da','#868e96'); c.restore(); }
-        if(T>=ks(17)){ const a=ap(T,ks(17),.5); c.save(); c.globalAlpha=a; c.fillStyle='#4dabf7'; c.fillRect(560,150,500,320); c.restore();
-          smBGrillePlan(c,560,150,36,13,8,'rgba(255,255,255,.25)'); smBMosaique(c,596,204,36,DAUPHIN,'#748ffc','#a5d8ff',a);
-          c.save(); c.globalAlpha=a; c.fillStyle='#212529'; c.beginPath(); c.arc(596+9.2*36,204+1.75*36,5,0,7); c.fill(); c.restore(); }
+        if(T>=ks(17)){ const a=ap(T,ks(17),.5); c.save(); c.globalAlpha=a; c.fillStyle='#4dabf7'; c.fillRect(548,150,13*36,8*36); c.restore(); /* le quadrillage couvre tout le bleu : 13 × 8 carreaux */
+          smBGrillePlan(c,548,150,36,13,8,'rgba(255,255,255,.25)'); smBMosaique(c,584,222,36,DAUPHIN,'#748ffc','#a5d8ff',a);
+          c.save(); c.globalAlpha=a; c.fillStyle='#212529'; c.beginPath(); c.arc(584+9.2*36,222+1.75*36,5,0,7); c.fill(); c.restore(); }
         if(T>=ks(20)) etiqCraie(c,'au fond des piscines',810,530,46*zz(T,ks(20)),AL_BLANC);
         return; }
     } });

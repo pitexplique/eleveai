@@ -87,9 +87,10 @@ FILMS['perimetre-probleme']=function(outils){
       if(T<finR&&T>=m0(10)&&T<m0(44)) smBPoly(c,TOURF,lisse(borne01((T-m0(10))/1.2)),TOUR,8);
       /* les merles : d'abord sur les fraises ; dès que le filet est posé, dehors ; au « trou », l'un entre par le haut à gauche */
       const pose=T>=m0(44);
-      if(!pose){ if(T>=m0(1)){ smBMerle(c,X0+90,Y0+120,1.5,1,T,true); smBMerle(c,X0+210,Y0+230,1.5,-1,T+.7,true); } }
+      if(!pose){ if(T>=m0(1)){ /* deux merles plus petits, le corps entre deux fraises, le bec juste au-dessus d'une fraise (sans la cacher), la queue dans le cadre */
+        smBMerle(c,X0+118,Y0+176,.9,1,T,true); smBMerle(c,X0+203,Y0+272,.8,-1,T+.7,true); } }
       else { const v=T>=m1(9)&&T<finR?lisse(borne01((T-m1(9))/2)):0;
-        const mx=v<.5?230+(300-230)*v*2:300+(X0+22-300)*(v-.5)*2, my=v<.5?420-(420-(Y0+165))*v*2:Y0+165; /* le bec pique entre les fraises, à ~14 px des cercles */ /* entre par le trou, côté gauche, loin des coins */
+        const mx=230+(X0-82-230)*v, my=420+(Y0+150-420)*v-Math.sin(v*Math.PI)*40; /* il s'arrête juste à gauche du trou, le bec contre le pointillé, sans toucher les plants */
         smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+90,Y0+a+40,1.5,-1,T); }
       /* le filet : 2 rouleaux = 10 m sur 12 (de « j'en prends 2 » à la réponse), puis 3 rouleaux : le tour fermé */
       const nb=T>=finR?3:pose?2:0;
