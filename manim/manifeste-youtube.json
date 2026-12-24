@@ -176935,6 +176935,141 @@
       ]
     },
     {
+      "id": "margo-gs-solide-nommer",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_solide_nommer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-paysage-miniature.png",
+      "titre": "La cuisine de la cheffe : boule, cube, cylindre — Ti Margo — épisode 61 · Maths grande section",
+      "accroche": "Chloé est cheffe : elle prépare les repas d'un restaurant. Elle demande des objets par leur forme. Avec Ti Margo, on apprend le nom de ces formes.\n\nDans cette vidéo :\n• une boule est toute ronde\n• un cube a des faces carrées, toutes pareilles\n• un cylindre a deux bouts plats, et un côté arrondi\n• un pavé a des faces en rectangle\n\n⏸ 2 questions-pauses : l'enfant cherche les faces plates, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_nommer&display=simple\n\n🦎 Épisode 61 de Ti Margo d'EleveAI en grande section, série « Couleurs et solides ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La cuisine de la cheffe"
+        ],
+        [
+          "00:17",
+          "Boule, cube, cylindre"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "solides",
+        "boule",
+        "cube",
+        "cylindre",
+        "pavé",
+        "nommer les solides",
+        "cheffe cuisinière",
+        "écureuil",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Chloé demande l'objet qui a la forme d'un cylindre. Lequel est-ce ?",
+          "choix": [
+            "le glaçon",
+            "l'orange",
+            "le rouleau de papier"
+          ],
+          "reponse": 2,
+          "explication": "Le rouleau de papier a deux bouts plats, en forme de disque, et un côté arrondi : c'est un cylindre. Le glaçon est un cube. Et l'orange est une boule."
+        },
+        {
+          "t": "01:26",
+          "question": "Chloé pose trois objets sur la table. Deux ont la forme d'un cube. Lequel n'est pas un cube ?",
+          "choix": [
+            "la boîte de céréales",
+            "le glaçon",
+            "le morceau de sucre"
+          ],
+          "reponse": 0,
+          "explication": "La boîte de céréales a des faces en rectangle : c'est un pavé, pas un cube. Le glaçon et le morceau de sucre ont des faces carrées, toutes pareilles : ce sont deux cubes."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-solide-nommer-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_solide_nommer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-solide-nommer",
+      "fichier": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-short.mp4",
+      "miniature": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-short-miniature.png",
+      "titre": "La bûche de l'écureuil : le cylindre — grande section #Shorts",
+      "accroche": "Dans la forêt, une grosse bûche : deux bouts plats, tout ronds, et un côté arrondi. C'est un cylindre ! Un écureuil s'assoit dessus.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_nommer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "solides",
+        "boule",
+        "cube",
+        "cylindre",
+        "pavé",
+        "nommer les solides",
+        "cheffe cuisinière",
+        "écureuil",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Dans le sac de Ti Margo, il y a trois objets. Lequel est un cylindre, comme la bûche ?",
+          "choix": [
+            "le dé",
+            "la boîte de conserve",
+            "la balle"
+          ],
+          "reponse": 1,
+          "explication": "La boîte de conserve a deux bouts plats et un côté arrondi, comme la bûche : c'est un cylindre. Le dé est un cube. Et la balle est une boule."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

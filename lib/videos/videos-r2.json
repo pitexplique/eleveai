@@ -33783,5 +33783,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_trier&display=simple"
+ },
+ "margo-gs-solide-nommer": {
+  "fichier": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-paysage-miniature.vignette.webp",
+  "titre": "La cuisine de la cheffe : boule, cube, cylindre — Ti Margo — épisode 61 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_nommer&display=simple"
+ },
+ "margo-gs-solide-nommer-short": {
+  "fichier": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-short.mp4",
+  "poster": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/61-gs-solide-nommer/eleveai-maths-margo-gs-solide-nommer-short-miniature.vignette.webp",
+  "titre": "La bûche de l'écureuil : le cylindre — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_nommer&display=simple"
  }
 }
