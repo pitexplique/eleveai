@@ -2,10 +2,10 @@
    « 6e, 16 micros sans vidéo propre » — PAYSAGE 10 : « Problèmes de périmètre » (aire_perimetre_probleme), ceinture verte, 24/12/2026.
    Voix : manim/voix/6e-perimetre-probleme.json (Julie −6). Socle : films/6e-sm-paysage.js (filmAlgebreP du lot 6).
    Marius, maraîcher : les lapins grignotent ses salades ; un grillage tout autour du potager.
-   P = 2 × (L + l) : le carré d'herbes 4 × 2,5 → 2 × 6,5 = 13 m ; la vraie question (rouleaux, euros) ; les 3 étapes.
+   P = 2 × (L + l) : le rectangle de salades 4 × 2,5 → 2 × 6,5 = 13 m ; la vraie question (rouleaux, euros) ; les 3 étapes.
    Q1 → A (2 × 23,5 = 47 m) ; piège : 47 ÷ 10 = 4,7 → 5 rouleaux (4 rouleaux : il manque 7 m) ;
    Q2 → C (62 ÷ 25 = 2,48 → 3 rouleaux) ; défi : (47 − 1,5) × 2,40 = 109,20 €.
-   ⛔ Longueurs JUSTES (alVerifier) : 90 px/m (carré d'herbes), 24 px/m (potager de Q1), 10 px/m (piège), 5,5 px/m (verger), 26 px/m (défi).
+   ⛔ Longueurs JUSTES (alVerifier) : 90 px/m (rectangle de salades), 24 px/m (potager de Q1), 10 px/m (piège), 5,5 px/m (verger), 26 px/m (défi).
    Pendant une question, x < 512. Dessins propres à ce film : préfixe smB.
    ============================================================ */
 /* Marius, maraîcher : chemise à carreaux verte, salopette bleue, casquette, une cagette de salades */
@@ -58,7 +58,7 @@ function smBEuro(c,x,y,r=30){ c.save(); c.fillStyle='#ffd43b'; c.strokeStyle='#e
   c.fillStyle='#e67700'; c.font=`900 ${r*1.1}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText('€',x,y+2); c.restore(); }
 
 FILMS['perimetre-probleme']=function(outils){
-  const DUR={'00-garde':11.71,'01-situation':12.26,'02-formule':17.045,'03-vraie-question':10.735,'04-etapes':8.3,'05-question':19.62,'05b-reponse':18.745,
+  const DUR={'00-garde':11.71,'01-situation':12.26,'02-formule':17.61,'03-vraie-question':10.735,'04-etapes':8.3,'05-question':19.62,'05b-reponse':18.745,
     '06-piege':21.275,'07-question':21.995,'07b-reponse':18.05,'08-defi':19.53,'08b-correction':17.475,'09-finale':13.37,'10-abonne':6.1};
   const V=rsVoix(); let S0=null; const K=(cl,i)=>V.K(S0.A)(cl,i);
   const zz=alZ, ap=alAp, JA=AL_TOTAL, OK=AL_OK, RO=AL_FAUX, BL=AL_BAR_T, N=' ';
@@ -183,7 +183,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kv(14)){ smBEuro(c,440,380,38); etiqCraie(c,'combien d’euros ?',760,380,48*zz(T,kv(14)),JA); }
         if(T>=kv(18)) etiqCraie(c,'le périmètre : une étape',700,540,52*zz(T,kv(18)),OK);
         return; }
-      if(T>=S.e1){ /* la formule P = 2 × (L + l) ; le carré d'herbes 4 m sur 2,5 m : 2 × 6,5 = 13 m */
+      if(T>=S.e1){ /* la formule P = 2 × (L + l) ; le rectangle de salades 4 m sur 2,5 m : 2 × 6,5 = 13 m */
         const kf=i=>K('02-formule',i), x0=90, y0=250, w=4*kH, h=2.5*kH;
         rsLigne(c,T,[{s:'P',t:kf(3)},{s:'=',t:kf(4)},{s:'2 ×',t:kf(5)},{s:'(L',t:kf(7)},{s:'+',t:kf(8)},{s:'l)',t:kf(9)}],528,90,64,JA);
         if(T>=kf(10)&&T<kf(13)) etiqCraie(c,'d’abord : (L + l)',528,180,48*zz(T,kf(10)),OK);

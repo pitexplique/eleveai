@@ -288,7 +288,7 @@ Dates YouTube PROPOSÉES : une paire par jour, la paysage avant le short, **06/0
 ## 10 · 6e-perimetre-probleme (`aire_perimetre_probleme`) : Marius, maraîcher · verte · Q1 A, Q2 C · short B
 - **00-garde** : Salut, c'est Ti Margo ! Problèmes de périmètre. Je calcule le tour, puis je réponds à la vraie question : combien de rouleaux, combien d'euros.
 - **01-situation** : Je te présente Marius. Il est maraîcher : il cultive des légumes. Mais les lapins grignotent ses salades ! Il veut un grillage tout autour de son potager.
-- **02-formule** : Pour un rectangle, P égale 2 fois, L plus l. D'abord la parenthèse. Un petit carré d'herbes de 4 mètres sur 2,5 : 4 plus 2,5, 6,5. Fois 2 : 13 mètres.
+- **02-formule** : Pour un rectangle, P égale 2 fois, L plus l. D'abord la parenthèse. Un petit rectangle de salades, 4 mètres sur 2,5 : 4 plus 2,5, 6,5. Fois 2 : 13 mètres.
 - **03-vraie-question** : Mais Marius ne demande pas le périmètre. Il demande combien de rouleaux acheter, et combien il va payer. Le périmètre n'est qu'une étape.
 - **04-etapes** : Je note les étapes. Un : le tour. Deux : le nombre de rouleaux. Trois : le prix.
 - **05-question** : Question ! Le potager mesure 14 mètres sur 9,5 mètres. Quel est son périmètre ? A : 47 mètres. B : 133 mètres carrés. C : 23,5 mètres. Mets pause, et choisis !
