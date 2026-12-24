@@ -127,8 +127,9 @@ FILMS['solide-nommer']=function(outils){
     /* le tronc du grand arbre */ const {x,y,w}=TR; forme(c,'#8b5a2b','#4d2c10',6,d=>{ d.moveTo(x-w/2,-20); d.lineTo(x-w/2,y-40); d.quadraticCurveTo(x-w/2-16,y-6,x-w/2-46,y+6); d.lineTo(x+w/2+46,y+6); d.quadraticCurveTo(x+w/2+16,y-6,x+w/2,y-40); d.lineTo(x+w/2,-20); d.closePath(); });
     c.strokeStyle='rgba(60,30,10,.5)'; c.lineWidth=5; for(const u of [-.3,.05,.32]){ c.beginPath(); for(let v=0;v<y-30;v+=24) c.lineTo(x+u*w+5*Math.sin(v/40+u*9),v); c.stroke(); } },true);
   /* le feuillage : il passe devant l'écureuil qui grimpe */
-  const FEUILLES=decorGF(c=>{ for(const [x,y,rr,k] of [[770,160,140,'#2f9e44'],[1060,130,170,'#37a24b'],[930,80,190,'#2b8a3e'],[850,250,115,'#40a94f'],[1030,260,120,'#2f9e44'],[700,80,110,'#37a24b']]){ forme(c,k,'#1b5e20',5,ell(x,y,rr,rr*.86)); }
-    c.fillStyle='rgba(255,255,255,.18)'; for(const [x,y,rr] of [[730,110,40],[900,40,50],[1010,90,40],[830,215,34]]){ c.beginPath(); c.ellipse(x,y,rr,rr*.6,-.4,0,7); c.fill(); } },true);
+  /* (24/12) les touffes du bas à gauche sont remontées et plus petites : sous elles, l'écureuil passe de la bûche à la boîte loin des feuilles */
+  const FEUILLES=decorGF(c=>{ for(const [x,y,rr,k] of [[785,62,125,'#2f9e44'],[1060,130,170,'#37a24b'],[930,80,190,'#2b8a3e'],[900,200,80,'#40a94f'],[1030,260,120,'#2f9e44'],[700,62,110,'#37a24b']]){ forme(c,k,'#1b5e20',5,ell(x,y,rr,rr*.86)); }
+    c.fillStyle='rgba(255,255,255,.18)'; for(const [x,y,rr] of [[730,95,40],[900,40,50],[1010,90,40],[890,178,28]]){ c.beginPath(); c.ellipse(x,y,rr,rr*.6,-.4,0,7); c.fill(); } },true);
 
   /* ---------- les places ---------- */
   const GRAND={x:360,sol:1760,ech:205,ry:.05}, PETIT={x:176,sol:1650,ech:150,ry:.14};
@@ -138,27 +139,28 @@ FILMS['solide-nommer']=function(outils){
   /* les trois au choix */
   const choixSN=[(c,x,y,o)=>cubeSN(c,x,y,TC,DE,o),(c,x,y,o)=>cylSN(c,x,y,RC[0],RC[1],CONSERVE,o),(c,x,y,o)=>balleSN(c,x,y,RB,o)];
   const HAUTB=YB-RC[1]-.3*RC[0];   /* le dessus de la boîte de conserve */
-  const TRONC=[TR.x-TR.w/2-4,430], SE=1.2;  /* là où l'écureuil s'accroche au tronc */
+  const TRONC=[TR.x-TR.w/2-4,430], SE=1.1;  /* là où l'écureuil s'accroche au tronc */
   /* l'écureuil : où il est à l'instant T (null = caché dans l'arbre) */
   const saut=(A,B,u,h)=>[mel(A[0],B[0],u),mel(A[1],B[1],u)-h*Math.sin(PI*u)];
-  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+30,HAUTB];
+  const bez2=(A,C,B,v)=>[0,1].map(i=>(1-v)**2*A[i]+2*(1-v)*v*C[i]+v*v*B[i]), bez3=(A,C,D,B,v)=>[0,1].map(i=>(1-v)**3*A[i]+3*(1-v)**2*v*C[i]+3*(1-v)*v*v*D[i]+v**3*B[i]);
+  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+27,HAUTB+12];   /* sur le couvercle, à ≥ 30 px du bout de la bûche et des pastilles B et C */
     /* 00 : il descend du feuillage à reculons (la tête en haut), puis saute sur la bûche */
     if(T<r){ const t0=tEcu0-.2, t1=t0+.7, t2=tAss0+.35; if(T<t0) return null;
-      if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(250,TRONC[1],u),pose:'grimpe'}; }
+      if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(80,TRONC[1],u),pose:'grimpe'}; }   /* il part de tout en haut, caché par le feuillage */
       if(T<t2){ const u=passe(T,t1,t2), [x,y]=saut(TRONC,surBu,u,140); return {x,y,pose:'court',sens:-1,a:mel(-.7,-.1,Math.min(1,u*3))+.25*Math.sin(PI*u)}; }
       return {x:surBu[0],y:surBu[1],pose:'assis',sens:1}; }
     /* 01b : sur la boîte au mot « cylindre », puis « Hop » vers l'arbre, et il grimpe */
     const j0=tCylR-.35, j1=tCylR+.35, h0=tHop-.1, h1=tHop+.55, g0=tGri-.5, g1=tArb+1.2;
     if(T<j0) return {x:surBu[0],y:surBu[1],pose:'assis',sens:1};
-    if(T<j1){ const u=passe(T,j0,j1), HAUT=[770,surBu[1]+50];   /* un arc par la droite : il passe AU-DESSUS du bout de la bûche (x > 680), puis descend sur la boîte */
-      if(u<.55){ const [x,y]=saut(surBu,HAUT,u/.55,25); return {x,y,pose:'court',sens:1,a:-.15*Math.sin(PI*u/.55)}; }
-      const v=(u-.55)/.45, [x,y]=saut(HAUT,surB,v,0); return {x,y,pose:'court',sens:-1,a:.15*v}; }
+    if(T<j1){ const u=passe(T,j0,j1), M=[711,417];   /* trajet calculé (24/12) : il court sur la bûche, bondit au-dessus du bout (sous le feuillage), se retourne et descend assis sur la boîte ; tout le saut à ~30 px du bout, des feuilles, du tronc et des pastilles */
+      if(u<.72){ const v=u/.72, [x,y]=bez2(surBu,[792,220],M,v); return {x,y,pose:'court',sens:1,a:-.7*Math.sin(PI*v)+.45*v}; }
+      const v=(u-.72)/.28, [x,y]=bez3(M,[676,432],[775,462],surB,v); return {x,y,pose:'assis',sens:-1,a:.1*(1-v)**2+.18*Math.sin(PI*v)}; }
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1};
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
       if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v,y:surB[1]-150*v,pose:'assis',sens:-1}; }  /* en biais vers la droite : loin du bout de la bûche */
       const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe'}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
-    if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],120,u),pose:'grimpe'}; }
+    if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],80,u),pose:'grimpe'}; }   /* il finit caché par le feuillage */
     return null; }
 
   function dessiner(T){ const c=K.fond; FORET(c); const enQ=T>=q, enR=T>=r;
