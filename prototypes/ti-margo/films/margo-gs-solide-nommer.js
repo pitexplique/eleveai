@@ -153,12 +153,17 @@ FILMS['solide-nommer']=function(outils){
     const j0=tCylR-.35, j1=tCylR+.35, h0=tHop-.1, h1=tHop+.55, g0=tGri-.5, g1=tArb+1.2;
     if(T<j0) return {x:surBu[0],y:surBu[1],pose:'assis',sens:1};
     if(T<j1){ const u=passe(T,j0,j1), M=[711,417];   /* trajet calculé (24/12) : il court sur la bûche, bondit au-dessus du bout (sous le feuillage), se retourne et descend assis sur la boîte ; tout le saut à ~30 px du bout, des feuilles, du tronc et des pastilles */
-      if(u<.72){ const v=u/.72, [x,y]=bez2(surBu,[792,220],M,v); return {x,y,pose:'court',sens:1,a:-.7*Math.sin(PI*v)+.45*v}; }
-      const v=(u-.72)/.28, [x,y]=bez3(M,[716,503],[772,469],surB,v); return {x,y,pose:'assis',sens:-1,a:aB-.22*(1-v)**2+.09*Math.sin(PI*v)}; }
+      const p1=v=>[...bez2(surBu,[792,220],M,v),-.7*Math.sin(PI*v)+.45*v], p2=v=>[...bez3(M,[716,503],[772,469],surB,v),aB-.22*(1-v)**2+.09*Math.sin(PI*v)];
+      const [x,y,a0]=u<.72?p1(u/.72):p2((u-.72)/.28), U0=.58, U1=.86;
+      if(u<U0) return {x,y,pose:'court',sens:1,a:a0};
+      if(u>=U1) return {x,y,pose:'assis',sens:-1,a:a0};
+      /* (24/12) le demi-tour en l'air, en ~0,15 s : il se retourne (échelle horizontale 1 → 0 → -1), la pose change au passage par 0, l'angle glisse doucement */
+      const w=(u-U0)/(U1-U0), aA=p1(U0/.72)[2], aZ=p2((U1-.72)/.28)[2];
+      return {x,y,pose:w<.5?'court':'assis',sens:Math.cos(PI*w),a:mel(aA,aZ,douxE(w))}; }
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1,a:aB};   /* à peine penché en arrière : la tête loin du bout de la bûche */
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
-      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v,y:surB[1]-150*v,pose:'assis',sens:-1,a:aB*(1-v)}; }  /* en biais vers la droite : loin du bout de la bûche */
+      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v*v,y:surB[1]-150*v,pose:'assis',sens:-1,a:aB*(1-v)}; }  /* en biais vers la droite : loin du bout de la bûche */
       const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe'}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
     if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],80,u),pose:'grimpe'}; }   /* il finit caché par le feuillage */
     return null; }
