@@ -40,7 +40,7 @@ FILMS['bande-20']=function(outils){
   const RIV=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,140); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1080,150);
     forme(c,'#69db7c',null,0,d=>{ d.moveTo(0,132); for(let x=0;x<=1080;x+=90) d.quadraticCurveTo(x+45,76+(x%180?14:0),x+90,118); d.lineTo(1080,140); d.lineTo(0,140); d.closePath(); });
     for(const [x,h] of [[90,70],[300,52],[620,64],[930,58]]){ forme(c,'#2f9e44','#1b5e20',3,ell(x,118-h*.6,h*.55,h*.5)); forme(c,'#8b5a2b',null,0,boite(x-6,118-h*.2,12,h*.3,2)); }
-    g=c.createLinearGradient(0,EAU[0],0,EAU[1]); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#1c7ed6'); c.fillStyle=g; c.fillRect(0,EAU[0],1080,EAU[1]-EAU[0]);
+    g=c.createLinearGradient(0,EAU[0],0,EAU[1]); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#1c7ed6'); c.fillStyle=g; c.fillRect(0,EAU[0],1080,EAU[1]-EAU[0]+10);   /* (24/12) +10 : plus de fente entre l'eau et l'herbe */
     c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=4; for(let i=0;i<34;i++){ const x=(i*317)%1080, y=EAU[0]+40+(i*197)%(EAU[1]-EAU[0]-60); c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+22,y-8,x+44,y); c.stroke(); }
     g=c.createLinearGradient(0,EAU[1],0,1920); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g;
     c.beginPath(); c.moveTo(0,EAU[1]+6); for(let x=0;x<=1080;x+=120) c.quadraticCurveTo(x+60,EAU[1]-10,x+120,EAU[1]+6); c.lineTo(1080,1920); c.lineTo(0,1920); c.closePath(); c.fill();
@@ -108,7 +108,7 @@ FILMS['bande-20']=function(outils){
     for(let i=0;i<5;i++) for(let j=0;j<3;j++){ c.fillStyle=(i+j)%2?'#212529':'#fff'; c.fillRect(-130+i*26,-214+j*32,26,32); } c.restore(); c.strokeStyle='#212529'; c.lineWidth=3; c.stroke(); c.restore(); }
 
   /* ---------- l'image ---------- */
-  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1170], HERON=[975,1660], LIB=[900,1100];   /* la libellule à droite : le drapeau ne passe jamais sur elle */
+  const GRAND={x:520,sol:1800,ech:200,ry:-.1}, PETIT={x:215,sol:1840,ech:120,ry:.15}, MAIN_D=[GRAND.x-250,1230], HERON=[975,1660], LIB=[900,1100];   /* la libellule à droite : le drapeau ne passe jamais sur elle */
   function dessiner(T){ const c=K.fond; RIV(c);
     const enQ=T>=q&&T<tCam, enR=T>=r;
     if(!enQ){ heronK(c,...HERON,T); libelluleK(c,...LIB,T); }
@@ -133,9 +133,9 @@ FILMS['bande-20']=function(outils){
   const plaqueSvg=n=>`<svg width="330" height="186" viewBox="0 0 330 186" style="display:block"><rect x="45" y="13" width="240" height="160" rx="14" fill="#fff" stroke="#1d2b53" stroke-width="7"/><text x="165" y="96" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI" font-weight="900" font-size="118" fill="#1d2b53">${n}</text></svg>`;
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:tCam,choix:[18,8,20].map((n,i)=>[plaqueSvg(n),cq[i]])});
   /* la miniature : les kayaks 15, 16, 17 et celui qui a perdu son numéro, un « ? » sur sa plaque (aucune réponse) */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=520; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,520,40); c.clip(); c.save(); c.scale(.875,.875); c.translate(-20,-25); c.save(); c.scale(1.09,1); RIV(c); c.restore();   /* la rivière remplit les 1000 px ; le canard 15 entier en haut, le 4e kayak entier en bas */
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=520; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,520,40); c.clip(); c.save(); c.scale(.82,.82); c.translate(0,-40); c.save(); c.scale(1.14,1); RIV(c); c.restore();   /* (24/12) .82 : le 4e kayak entier, la plaque « ? » loin du bord */   /* la rivière remplit les 1000 px ; le canard 15 entier en haut, le 4e kayak entier en bas */
     YK.slice(0,4).forEach((y,k)=>{ coqueK(c,XK+120,y,COQUES[k]); pagayeurK(c,XK+120,y,PAG[k],-.38); const [px,py]=plaqueXY(XK+120,y); c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(px,py+PH/2); c.lineTo(px,y-16); c.stroke(); plaqueK(c,px,py,PW,PH,{n:k<3?NK[k]:null}); });
-    c.restore(); const [px,py]=plaqueXY(XK+120,YK[3]); demandeCT(c,(px-20)*.875,(py-25)*.875,44,1); }
+    c.restore(); const [px,py]=plaqueXY(XK+120,YK[3]); demandeCT(c,px*.82,(py-40)*.82,44,1); }
   miniShortGS(outils,q-.3,`Quel numéro${NBSP}?`,`<svg width="1000" height="520" viewBox="0 0 1000 520"><image href="${cv.toDataURL('image/png')}" width="1000" height="520"/></svg>`);
 
   /* ---------- Ti Margo : gestes LOCAUX (la main toujours à plus de 40 px de la tête) ---------- */
