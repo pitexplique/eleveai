@@ -177070,6 +177070,141 @@
       ]
     },
     {
+      "id": "margo-gs-motif-inventer",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-paysage-miniature.png",
+      "titre": "Les tissus de la styliste : inventer un motif — Ti Margo — épisode 59 · Maths grande section",
+      "accroche": "Nour est styliste : elle invente des habits, et les dessins qu'il y a dessus. Aujourd'hui, avec Ti Margo, c'est toi l'artiste : on apprend à inventer une règle.\n\nDans cette vidéo :\n• pour inventer un motif, je choisis mes objets\n• je décide d'une règle\n• et je recommence toujours pareil : à toi d'inventer avec tes jouets !\n\n⏸ 2 questions-pauses : l'enfant dit les dessins tout haut, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n🦎 Épisode 59 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tissus de la styliste"
+        ],
+        [
+          "00:17",
+          "Deux dessins, une règle"
+        ],
+        [
+          "00:28",
+          "Je recommence, toujours pareil"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "inventer un motif",
+        "motif",
+        "algorithme",
+        "la règle",
+        "styliste",
+        "tissus",
+        "parcours de sport",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Trois rubans de lunes et de soleils. Sur un seul, il y a une règle, qui revient toujours pareil. Lequel ?",
+          "choix": [
+            "le ruban bleu",
+            "le ruban vert",
+            "le ruban rose"
+          ],
+          "reponse": 0,
+          "explication": "Lune, soleil, soleil. Lune, soleil, soleil. Lune, soleil, soleil. Ça revient toujours pareil ! Sur le vert et sur le rose, c'est joli aussi, mais tout est mélangé : rien ne revient pareil."
+        },
+        {
+          "t": "01:36",
+          "question": "Nour raconte sa règle : un grand disque, deux petits, et on recommence. L'écharpe rouge fait : petit, grand, grand. La violette : grand, petit. La verte : grand, petit, petit. Quelle écharpe a-t-elle faite ?",
+          "choix": [
+            "l'écharpe rouge",
+            "l'écharpe violette",
+            "l'écharpe verte"
+          ],
+          "reponse": 2,
+          "explication": "Un grand, deux petits. Un grand, deux petits. C'est l'écharpe verte ! Sur la rouge, il y a un petit, et deux grands. Et sur la violette, il y a un seul petit à chaque fois. Quand on raconte bien sa règle, tout le monde comprend !"
+        }
+      ],
+      "centres": [
+        "mode",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-inventer-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-inventer",
+      "fichier": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-short.mp4",
+      "miniature": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-short-miniature.png",
+      "titre": "Mon parcours de sport : qu'est-ce que je pose ? — grande section #Shorts",
+      "accroche": "Ti Margo invente un parcours de sport. Sa règle, c'est : un cerceau, deux plots, et il recommence !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "inventer un motif",
+        "motif",
+        "algorithme",
+        "la règle",
+        "styliste",
+        "tissus",
+        "parcours de sport",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Cerceau, plot, plot. Cerceau, plot, plot. Qu'est-ce que je pose maintenant, pour garder ma règle ?",
+          "choix": [
+            "un plot",
+            "un cerceau",
+            "un banc"
+          ],
+          "reponse": 1,
+          "explication": "Un cerceau, deux plots : la règle est finie. Alors, je recommence, avec un cerceau ! Les deux plots sont déjà posés : un de plus, ce serait trop. Et le banc n'est pas dans ma règle."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

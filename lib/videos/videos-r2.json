@@ -33801,5 +33801,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_nommer&display=simple"
+ },
+ "margo-gs-motif-inventer": {
+  "fichier": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-paysage-miniature.vignette.webp",
+  "titre": "Les tissus de la styliste : inventer un motif — Ti Margo — épisode 59 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": null
+ },
+ "margo-gs-motif-inventer-short": {
+  "fichier": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-short.mp4",
+  "poster": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/59-gs-motif-inventer/eleveai-maths-margo-gs-motif-inventer-short-miniature.vignette.webp",
+  "titre": "Mon parcours de sport : qu'est-ce que je pose ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": null
  }
 }
