@@ -210706,6 +210706,711 @@
         "sport",
         "nature-ecologie"
       ]
+    },
+    {
+      "id": "6e-perimetre-comprendre",
+      "pas_avant": "2029-04-12",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_comprendre",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre.mp4",
+      "miniature": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-miniature.png",
+      "titre": "Le périmètre : la longueur du tour, en mètres · Maths 6e",
+      "accroche": "Ophélie élève des chèvres, et ses chèvres adorent s'échapper ! Pour les garder, il faut une clôture tout autour du pré. Quelle longueur de clôture ?\n\nDans cette vidéo :\n• le périmètre, c'est la longueur du tour : 30 + 20 + 30 + 20 = 100 m\n• un périmètre s'écrit en m, en cm, en km ; les m², c'est pour l'aire\n• l'astuce de l'escalier : je pousse les marches vers l'extérieur, et je retrouve le tour du rectangle\n• le piège : quand je découpe un coin, l'aire diminue, mais le périmètre peut rester pareil, ou même grandir\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Un enclos rectangle de 5 m sur 3 m a une encoche carrée de 1 m au milieu d'un grand côté. Quel est son nouveau périmètre ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_comprendre&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le périmètre.",
+      "chapitres": [
+        [
+          "00:00",
+          "Ophélie et ses chèvres"
+        ],
+        [
+          "00:22",
+          "Le tour du pré"
+        ],
+        [
+          "00:37",
+          "Un périmètre se dit en mètres"
+        ],
+        [
+          "00:49",
+          "Le pré en escalier"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Le piège"
+        ],
+        [
+          "01:56",
+          "Question 2"
+        ],
+        [
+          "02:41",
+          "À toi de jouer"
+        ],
+        [
+          "03:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre",
+        "longueur du tour",
+        "clôture",
+        "aire et périmètre",
+        "unité de longueur",
+        "chèvres",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "Quelle écriture peut être le périmètre d'un pré ?",
+          "choix": [
+            "24 m²",
+            "24 m³",
+            "24 m"
+          ],
+          "reponse": 2,
+          "explication": "Un périmètre est une longueur : 24 m. Les m² mesurent une surface (l'aire), et les m³ un volume."
+        },
+        {
+          "t": "01:56",
+          "question": "Un enclos en escalier tient pile dans un rectangle de 6 m sur 4 m, ses marches rentrent vers l'intérieur. Quel est son périmètre ?",
+          "choix": [
+            "20 m",
+            "moins de 20 m",
+            "plus de 20 m"
+          ],
+          "reponse": 0,
+          "explication": "Je pousse les marches vers l'extérieur : je retrouve le rectangle. 6 + 4 + 6 + 4 = 20 m. Moins d'herbe, mais autant de clôture."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-perimetre-comprendre-short",
+      "pas_avant": "2029-04-12",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_comprendre",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-perimetre-comprendre",
+      "fichier": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-short.mp4",
+      "miniature": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-short-miniature.png",
+      "titre": "Même ficelle, en cœur ou en carré : plus de tour ? — 6e #Shorts",
+      "accroche": "Ti Margo fait un cœur avec une ficelle de 30 centimètres, puis la tend en carré. Il croit qu'un carré demande plus de ficelle… alors qu'il n'a rien coupé, rien ajouté !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec la ficelle de 36 cm du chaton, on fait un carré. Combien mesure un côté ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_comprendre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #perimetre #6e",
+      "tags": [
+        "périmètre",
+        "longueur du tour",
+        "ficelle",
+        "carré",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Quel est le périmètre du carré fait avec la ficelle de 30 cm ?",
+          "choix": [
+            "plus de 30 cm",
+            "30 cm",
+            "moins de 30 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le tour, c'est la ficelle. Même ficelle, même longueur : 30 cm, pour le cœur comme pour le carré."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-carre",
+      "pas_avant": "2029-04-13",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_carre",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre.mp4",
+      "miniature": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-miniature.png",
+      "titre": "Le périmètre du carré : P = 4 × c · Maths 6e",
+      "accroche": "Antoine est menuisier : il fabrique des cadres, des bacs à sable et des cabanes à hérissons, toutes carrées. Quelle longueur de baguette pour en faire le tour ?\n\nDans cette vidéo :\n• un carré a 4 côtés égaux : P = 4 × c\n• la cabane de 35 cm de côté : 4 × 35 = 140 cm, c'est 1,4 m\n• dans l'autre sens : un tour de 1 m, c'est 100 cm ÷ 4 = 25 cm de côté\n• le piège des unités : 4 × 80 cm = 320 cm, c'est 3,2 m et pas 320 m\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Une cabane rectangulaire mesure 7 dm sur 3 dm. Antoine veut une cabane carrée avec le même périmètre. Quel sera son côté ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_carre&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le périmètre.",
+      "chapitres": [
+        [
+          "00:00",
+          "Antoine le menuisier"
+        ],
+        [
+          "00:20",
+          "P = 4 × c"
+        ],
+        [
+          "00:33",
+          "La cabane à hérissons"
+        ],
+        [
+          "00:47",
+          "Retrouver le côté"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Le piège des unités"
+        ],
+        [
+          "01:59",
+          "Question 2"
+        ],
+        [
+          "02:49",
+          "À toi de jouer"
+        ],
+        [
+          "03:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre du carré",
+        "P = 4 × c",
+        "carré",
+        "nombres décimaux",
+        "convertir",
+        "menuisier",
+        "hérisson",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "Un bac à sable carré a un côté de 1,25 m. Quelle longueur de bordure faut-il pour en faire le tour ?",
+          "choix": [
+            "2,5 m",
+            "5,25 m",
+            "5 m"
+          ],
+          "reponse": 2,
+          "explication": "4 × 1,25 = 5 m. 2,5 m ne compte que 2 côtés ; 5,25 m ajoute 4 au lieu de multiplier par 4."
+        },
+        {
+          "t": "01:59",
+          "question": "Une baguette de 90 cm fait juste le tour d'un cadre carré. Combien mesure un côté ?",
+          "choix": [
+            "45 cm",
+            "22,5 cm",
+            "30 cm"
+          ],
+          "reponse": 1,
+          "explication": "Un carré a 4 côtés : 90 ÷ 4 = 22,5 cm, et 4 × 22,5 = 90. Diviser par 2 ou par 3, c'est oublier des côtés."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-carre-short",
+      "pas_avant": "2029-04-13",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_carre",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-perimetre-carre",
+      "fichier": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-short.mp4",
+      "miniature": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-short-miniature.png",
+      "titre": "Un cadre carré de 15 cm : 30 cm de baguette ? — 6e #Shorts",
+      "accroche": "Ti Margo fabrique un cadre carré de 15 centimètres de côté pour la photo de son poisson rouge. Il achète 30 centimètres de baguette, 2 fois 15… et son cadre n'a que deux bords !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : un nichoir carré a 18 cm de côté. Quelle longueur de ruban faut-il pour en faire le tour ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_carre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #perimetre #6e",
+      "tags": [
+        "périmètre du carré",
+        "P = 4 × c",
+        "cadre",
+        "carré",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Un cadre carré a 15 cm de côté. Quelle longueur de baguette fallait-il ?",
+          "choix": [
+            "60 cm",
+            "30 cm",
+            "225 cm"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a 4 côtés : 4 × 15 = 60 cm. Et 225, c'est 15 × 15 : une aire, pas un tour."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-figure",
+      "pas_avant": "2029-04-14",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_figure",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure.mp4",
+      "miniature": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-miniature.png",
+      "titre": "Le périmètre d'une figure : retrouver les côtés sans nombre · Maths 6e",
+      "accroche": "Rayan est ferronnier : il forge des rambardes en métal. Sa cliente a une terrasse en forme de L… et un chat qui adore marcher sur les rambardes !\n\nDans cette vidéo :\n• faire le tour dans un seul sens, en cochant chaque côté\n• retrouver un côté sans nombre : 8 m en bas, 3 m en haut, le côté du milieu fait 8 − 3 = 5 m\n• les petits traits pareils : même longueur, un seul nombre suffit\n• le piège : un côté sans nombre ne vaut pas 0\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Un kiosque a la forme d'un hexagone : 6 côtés codés pareil. Sa rambarde mesure 13,2 m en tout. Combien mesure un côté ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_figure&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le périmètre.",
+      "chapitres": [
+        [
+          "00:00",
+          "Rayan le ferronnier"
+        ],
+        [
+          "00:25",
+          "Le tour dans un seul sens"
+        ],
+        [
+          "00:37",
+          "Le côté sans nombre, le codage"
+        ],
+        [
+          "01:03",
+          "Question 1"
+        ],
+        [
+          "01:53",
+          "Le piège"
+        ],
+        [
+          "02:05",
+          "Question 2"
+        ],
+        [
+          "03:08",
+          "À toi de jouer"
+        ],
+        [
+          "03:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre",
+        "figure en L",
+        "polygone",
+        "codage",
+        "côté sans nombre",
+        "ferronnier",
+        "chat",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:03",
+          "question": "Une rambarde pour un balcon à 5 côtés : 3 m, 3 m, 2,5 m, 2,5 m et 4 m. Quelle longueur de rambarde ?",
+          "choix": [
+            "11 m",
+            "15 m",
+            "12,5 m"
+          ],
+          "reponse": 1,
+          "explication": "3 + 3 + 2,5 + 2,5 + 4 = 15 m. 11 m oublie le côté de 4 m ; 12,5 m oublie un côté de 2,5 m."
+        },
+        {
+          "t": "02:05",
+          "question": "Une terrasse en L : en bas 10 m, à gauche 7 m, en haut 4 m, à droite 3 m ; deux côtés n'ont pas de nombre. Quel est son périmètre ?",
+          "choix": [
+            "34 m",
+            "24 m",
+            "70 m"
+          ],
+          "reponse": 0,
+          "explication": "10 − 4 = 6 m et 7 − 3 = 4 m. 10 + 3 + 6 + 4 + 4 + 7 = 34 m. 24 m oublie les deux côtés sans nombre ; 70, c'est 10 × 7, une aire."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-figure-short",
+      "pas_avant": "2029-04-14",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_figure",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-perimetre-figure",
+      "fichier": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-short.mp4",
+      "miniature": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-short-miniature.png",
+      "titre": "Étoile à 5 branches : 5 × 3 = 15 cm de tour ? — 6e #Shorts",
+      "accroche": "Ti Margo a trouvé une étoile de mer : 5 branches, des côtés de 3 centimètres. Il calcule 5 fois 3, 15 centimètres de tour… puis il suit le contour avec son doigt.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : un panneau stop a 8 côtés égaux de 25 cm. Quel est son périmètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_figure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #perimetre #6e",
+      "tags": [
+        "périmètre",
+        "étoile",
+        "polygone",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:22",
+          "question": "Une étoile à 5 branches a tous ses côtés codés pareil, de 3 cm. Quel est son périmètre ?",
+          "choix": [
+            "15 cm",
+            "18 cm",
+            "30 cm"
+          ],
+          "reponse": 2,
+          "explication": "Chaque branche a 2 côtés : 10 côtés. 10 × 3 = 30 cm."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-probleme",
+      "pas_avant": "2029-04-15",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_probleme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme.mp4",
+      "miniature": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-miniature.png",
+      "titre": "Problèmes de périmètre : combien de rouleaux de grillage ? · Maths 6e",
+      "accroche": "Marius est maraîcher : il cultive des légumes. Mais les lapins grignotent ses salades ! Il veut un grillage tout autour de son potager. Combien de rouleaux acheter, et combien va-t-il payer ?\n\nDans cette vidéo :\n• pour un rectangle : P = 2 × (L + l), d'abord la parenthèse\n• le périmètre n'est qu'une étape : les 3 étapes, le tour, les rouleaux, le prix\n• le piège : 47 ÷ 10 = 4,7, on n'achète pas 4,7 rouleaux ; avec 4, il manque 7 m\n• pour des rouleaux, on arrondit au-dessus\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Autour du potager de 47 m, Marius laisse un portail de 1,5 m sans grillage. Le grillage coûte 2,40 € le mètre. Combien va-t-il payer ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_probleme&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le périmètre.",
+      "chapitres": [
+        [
+          "00:00",
+          "Marius le maraîcher"
+        ],
+        [
+          "00:25",
+          "P = 2 × (L + l)"
+        ],
+        [
+          "00:44",
+          "La vraie question"
+        ],
+        [
+          "00:55",
+          "Les 3 étapes"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:53",
+          "Le piège des rouleaux"
+        ],
+        [
+          "02:16",
+          "Question 2"
+        ],
+        [
+          "03:06",
+          "À toi de jouer"
+        ],
+        [
+          "03:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre du rectangle",
+        "problème",
+        "arrondir",
+        "division",
+        "maraîcher",
+        "lapins",
+        "potager",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "Le potager mesure 14 m sur 9,5 m. Quel est son périmètre ?",
+          "choix": [
+            "47 m",
+            "133 m²",
+            "23,5 m"
+          ],
+          "reponse": 0,
+          "explication": "14 + 9,5 = 23,5 et 2 × 23,5 = 47 m. 23,5 m oublie de doubler ; 133 m², c'est l'aire."
+        },
+        {
+          "t": "02:16",
+          "question": "Le verger fait 62 m de tour, et les rouleaux de grillage font 25 m. Combien de rouleaux faut-il ?",
+          "choix": [
+            "2 rouleaux",
+            "2,48 rouleaux",
+            "3 rouleaux"
+          ],
+          "reponse": 2,
+          "explication": "62 ÷ 25 = 2,48. 2 rouleaux font 50 m : il manque 12 m. Il faut 3 rouleaux. 2,48 rouleaux ne s'achète pas."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-perimetre-probleme-short",
+      "pas_avant": "2029-04-15",
+      "notionId": "aire_perimetre",
+      "microId": "aire_perimetre_probleme",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-perimetre-probleme",
+      "fichier": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-short.mp4",
+      "miniature": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-short-miniature.png",
+      "titre": "12 m de filet en rouleaux de 5 m : j'en prends 2 ? — 6e #Shorts",
+      "accroche": "Les merles mangent les fraises de Ti Margo ! Il pose un filet autour de son carré de 3 mètres : 12 mètres. Les rouleaux font 5 mètres, 12 divisé par 5, 2 et un petit bout : il en prend 2… et les merles entrent par le trou !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : un enclos à poules mesure 9 m sur 7 m, le grillage se vend en rouleaux de 10 m. Combien de rouleaux faut-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #perimetre #6e",
+      "tags": [
+        "périmètre",
+        "problème",
+        "arrondir",
+        "merles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "Il faut 12 m de filet, vendu en rouleaux de 5 m. Combien de rouleaux fallait-il ?",
+          "choix": [
+            "2 rouleaux",
+            "3 rouleaux",
+            "12 rouleaux"
+          ],
+          "reponse": 1,
+          "explication": "2 rouleaux font 10 m : c'est trop peu pour 12 m. Il faut un rouleau de plus : 3 rouleaux."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-compter",
+      "pas_avant": "2029-04-16",
+      "notionId": "aire_unite",
+      "microId": "aire_compter",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter.mp4",
+      "miniature": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-miniature.png",
+      "titre": "L'aire par comptage : carreaux et demi-carreaux · Maths 6e",
+      "accroche": "Gaëlle est carreleuse et mosaïste : elle pose des carreaux, et elle dessine des animaux en mosaïque au fond des piscines. Combien de carreaux pour couvrir une figure ?\n\nDans cette vidéo :\n• l'aire, c'est la surface couverte : on choisit une unité, un petit carreau, et on compte\n• compter par rangées : 4 rangées de 6, 4 × 6 = 24 carreaux\n• deux demi-carreaux font un carreau entier\n• le piège : le nombre dépend de l'unité ; un grand carreau couvre 4 petits\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Une tortue en mosaïque a 14 carreaux entiers et 6 demi-carreaux ; chaque carreau mesure 1 dm². Quelle est l'aire de la tortue ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_compter&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : l'aire.",
+      "chapitres": [
+        [
+          "00:00",
+          "Gaëlle la mosaïste"
+        ],
+        [
+          "00:21",
+          "L'unité d'aire, par rangées"
+        ],
+        [
+          "00:43",
+          "Les demi-carreaux"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Le piège de l'unité"
+        ],
+        [
+          "01:50",
+          "Question 2"
+        ],
+        [
+          "02:36",
+          "À toi de jouer"
+        ],
+        [
+          "03:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "aire",
+        "compter des carreaux",
+        "unité d'aire",
+        "demi-carreau",
+        "mosaïque",
+        "dauphin",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "La nageoire d'un dauphin en mosaïque : 8 carreaux entiers et 4 demi-carreaux. Quelle est son aire, en carreaux ?",
+          "choix": [
+            "12 carreaux",
+            "8 carreaux",
+            "10 carreaux"
+          ],
+          "reponse": 2,
+          "explication": "4 demis, c'est 2 carreaux entiers : 8 + 2 = 10 carreaux. 12 compte les demis comme des entiers ; 8 les oublie."
+        },
+        {
+          "t": "01:50",
+          "question": "Un mur est couvert par 24 petits carreaux. Un grand carreau couvre 4 petits. Combien de grands carreaux faut-il ?",
+          "choix": [
+            "12 grands",
+            "6 grands",
+            "96 grands"
+          ],
+          "reponse": 1,
+          "explication": "24 ÷ 4 = 6 grands carreaux. 12 divise par 2 ; 96 multiplie au lieu de diviser."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-compter-short",
+      "pas_avant": "2029-04-16",
+      "notionId": "aire_unite",
+      "microId": "aire_compter",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-aire-compter",
+      "fichier": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-short.mp4",
+      "miniature": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-short-miniature.png",
+      "titre": "6 carreaux + 4 demis = 10 carreaux ? — 6e #Shorts",
+      "accroche": "Ti Margo fait un poisson en mosaïque : 6 carreaux entiers et 4 triangles, des demi-carreaux. Il compte 6 plus 4, 10 carreaux… puis il pose ses triangles deux par deux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un papillon en mosaïque a 10 carreaux entiers et 8 demi-carreaux. Quelle est son aire, en carreaux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_compter&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #aire #6e",
+      "tags": [
+        "aire",
+        "mosaïque",
+        "demi-carreau",
+        "compter",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "Un poisson en mosaïque : 6 carreaux entiers et 4 demi-carreaux. Quelle est son aire, en carreaux ?",
+          "choix": [
+            "8 carreaux",
+            "10 carreaux",
+            "6 carreaux"
+          ],
+          "reponse": 0,
+          "explication": "4 demi-carreaux, c'est 2 carreaux entiers : 6 + 2 = 8 carreaux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }

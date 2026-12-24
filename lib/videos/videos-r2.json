@@ -33819,5 +33819,95 @@
   "short": true,
   "youtube": null,
   "coach": null
+ },
+ "6e-perimetre-comprendre": {
+  "fichier": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre.mp4",
+  "poster": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-miniature.png",
+  "vignette": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-miniature.vignette.webp",
+  "titre": "Le périmètre : la longueur du tour, en mètres · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_comprendre&display=simple"
+ },
+ "6e-perimetre-comprendre-short": {
+  "fichier": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-short.mp4",
+  "poster": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/07-perimetre-comprendre/eleveai-maths-6e-perimetre-comprendre-short-miniature.vignette.webp",
+  "titre": "Même ficelle, en cœur ou en carré : plus de tour ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_comprendre&display=simple"
+ },
+ "6e-perimetre-carre": {
+  "fichier": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre.mp4",
+  "poster": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-miniature.png",
+  "vignette": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-miniature.vignette.webp",
+  "titre": "Le périmètre du carré : P = 4 × c · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_carre&display=simple"
+ },
+ "6e-perimetre-carre-short": {
+  "fichier": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-short.mp4",
+  "poster": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/08-perimetre-carre/eleveai-maths-6e-perimetre-carre-short-miniature.vignette.webp",
+  "titre": "Un cadre carré de 15 cm : 30 cm de baguette ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_carre&display=simple"
+ },
+ "6e-perimetre-figure": {
+  "fichier": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure.mp4",
+  "poster": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-miniature.png",
+  "vignette": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-miniature.vignette.webp",
+  "titre": "Le périmètre d'une figure : retrouver les côtés sans nombre · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_figure&display=simple"
+ },
+ "6e-perimetre-figure-short": {
+  "fichier": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-short.mp4",
+  "poster": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/09-perimetre-figure/eleveai-maths-6e-perimetre-figure-short-miniature.vignette.webp",
+  "titre": "Étoile à 5 branches : 5 × 3 = 15 cm de tour ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_figure&display=simple"
+ },
+ "6e-perimetre-probleme": {
+  "fichier": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme.mp4",
+  "poster": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-miniature.png",
+  "vignette": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-miniature.vignette.webp",
+  "titre": "Problèmes de périmètre : combien de rouleaux de grillage ? · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_probleme&display=simple"
+ },
+ "6e-perimetre-probleme-short": {
+  "fichier": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-short.mp4",
+  "poster": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/10-perimetre-probleme/eleveai-maths-6e-perimetre-probleme-short-miniature.vignette.webp",
+  "titre": "12 m de filet en rouleaux de 5 m : j'en prends 2 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&microId=aire_perimetre_probleme&display=simple"
+ },
+ "6e-aire-compter": {
+  "fichier": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter.mp4",
+  "poster": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-miniature.png",
+  "vignette": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-miniature.vignette.webp",
+  "titre": "L'aire par comptage : carreaux et demi-carreaux · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_compter&display=simple"
+ },
+ "6e-aire-compter-short": {
+  "fichier": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-short.mp4",
+  "poster": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/11-aire-compter/eleveai-maths-6e-aire-compter-short-miniature.vignette.webp",
+  "titre": "6 carreaux + 4 demis = 10 carreaux ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_compter&display=simple"
  }
 }

@@ -14733,5 +14733,103 @@
       ]
     ],
     "ceinture": "jaune"
+  },
+  "6e-perimetre-comprendre-short": {
+    "question": [
+      "Ma ficelle de 30 cm :",
+      "un cœur, puis un carré."
+    ],
+    "calcul": [
+      [
+        "carré plus grand",
+        "blanc",
+        160
+      ],
+      [
+        "plus de ficelle ?",
+        "rouge",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-perimetre-carre-short": {
+    "question": [
+      "Un cadre carré",
+      "de 15 cm de côté."
+    ],
+    "accroche": "QUELLE BAGUETTE ?",
+    "calcul": [
+      [
+        "2 × 15",
+        "blanc",
+        190
+      ],
+      [
+        "= 30 cm ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-perimetre-figure-short": {
+    "question": [
+      "Une étoile à 5 branches,",
+      "côtés de 3 cm."
+    ],
+    "accroche": "QUEL TOUR ?",
+    "calcul": [
+      [
+        "5 × 3",
+        "blanc",
+        190
+      ],
+      [
+        "= 15 cm ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-perimetre-probleme-short": {
+    "question": [
+      "Un carré de fraises",
+      "de 3 m de côté."
+    ],
+    "accroche": "ROULEAUX DE 5 m",
+    "calcul": [
+      [
+        "12 ÷ 5 = 2,4",
+        "blanc",
+        160
+      ],
+      [
+        "2 rouleaux ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-aire-compter-short": {
+    "question": [
+      "6 carreaux entiers",
+      "et 4 demi-carreaux"
+    ],
+    "calcul": [
+      [
+        "6 + 4",
+        "blanc",
+        190
+      ],
+      [
+        "= 10 carreaux ?",
+        "rouge",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
