@@ -149,7 +149,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kp(28)&&T<kp(36)){ c.save(); c.strokeStyle=RO; c.lineWidth=5; c.setLineDash([10,8]); c.strokeRect(x0+4*R,y+56,L-4*R,26); c.restore(); }
         if(T>=kp(25)&&T<kp(36)) etiqCraie(c,'4 rouleaux = 40 m',260,y+130,40*zz(T,kp(25)),AL_BLANC); /* 24/12 (mère 6) : la voix dit « 4 rouleaux » */
         if(T>=kp(29)&&T<kp(36)) etiqCraie(c,'il manque 7 m',260,y+195,40*zz(T,kp(29)),RO);
-        if(T>=kp(32)&&T<kp(36)+.4){ const v=borne01((T-kp(32))/1.4); c.save(); c.globalAlpha=1-borne01((T-kp(36))/.4); smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*8,.7,-1,T); c.restore(); } /* 24/12 (mère 6) : il s'efface en 0,4 s quand le trou se ferme */ /* oreilles à ≥ 10 px sous le pointillé du trou (24/12, mère 7 : sauts de 8 px, ≈ 14 px au plus haut) */
+        if(T>=kp(32)&&T<kp(36)+.4){ const v=borne01((T-kp(32))/1.4); c.save(); c.globalAlpha=Math.min(borne01((T-kp(32))/.3),1-borne01((T-kp(36))/.4)); /* 24/12 (mère 7) : il apparaît en fondu de 0,3 s */ smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*8,.7,-1,T); c.restore(); } /* 24/12 (mère 6) : il s'efface en 0,4 s quand le trou se ferme */ /* oreilles à ≥ 10 px sous le pointillé du trou (24/12, mère 7 : sauts de 8 px, ≈ 14 px au plus haut) */
         if(T>=kp(36)) etiqCraie(c,'5 rouleaux ✓',860,520,54*zz(T,kp(36)),OK);
         if(T>=kp(38)) etiqCraie(c,'j’arrondis au-dessus',840,610,48*zz(T,kp(38)),OK);
         return; }
