@@ -50,7 +50,7 @@ FILMS['aire-compter']=function(outils){
         phrase:S=>{ S0=S; const d=S.d('05-question'); d('Question !'); return [d('La nageoire d’un dauphin'),d('en mosaïque :'),d('8 carreaux entiers,'),d('et 4 demi-carreaux.'),d('Quelle est son aire,'),d('en carreaux ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('05b-reponse',i); return [ph('4 demis = 2 entiers ;',r(2),r(3),r(4),r(5),r(7),r(7)),ph('8 + 2 = 10 carreaux.',r(8),r(9),r(10),r(11),r(11),r(12))]; } },
       { choix:['12 grands','6 grands','96 grands'], bonne:1, lettres:[1,1,1],
-        phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('Un mur est couvert'),d('par 24 petits carreaux.'),d('Gaëlle veut le couvrir'),d('avec de grands carreaux :'),d('un grand carreau couvre 4 petits.'),d('Combien de grands carreaux ?')]; },
+        phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('Un mur est couvert'),d('par 24 petits carreaux.'),d('Gaëlle veut le couvrir'),d('avec de grands carreaux :'),d('un grand carreau'),d('couvre 4 petits.'),d('Combien de grands carreaux ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('24 ÷ 4 = 6 grands carreaux.',r(2),r(3),r(5),r(6),r(6),r(7),r(8))]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris */
@@ -73,7 +73,7 @@ FILMS['aire-compter']=function(outils){
       if(T>=S.de){ /* le défi : la tortue, 14 entiers et 6 demis ; 1 carreau = 1 dm² */
         alBandeauDefi(c,T,S.de);
         const kd=i=>K('08-defi',i), u=60, x0=260, y0=190;
-        c.fillStyle='#868e96'; c.fillRect(-40,566,1180,18); smBGaelle(c,150,566,.95,T,T>=kd(4)&&T<kd(16)?'montre':'bas');
+        c.fillStyle='#868e96'; c.fillRect(-40,540,1180,18); smBGaelle(c,150,540,.95,T,T>=kd(4)&&T<kd(16)?'montre':'bas');
         if(T>=kd(7)){ const a=ap(T,kd(7),.5); smBGrillePlan(c,x0,y0,u,6,4); smBMosaique(c,x0,y0,u,TORTUE,'#40c057','#b2f2bb',a); c.save(); c.globalAlpha=a; tortueDecor(c,x0,y0,u); c.restore(); }
         if(T>=kd(10)) etiqCraie(c,'14 entiers',890,220,44*zz(T,kd(10)),JA);
         if(T>=kd(14)) etiqCraie(c,'6 demis',890,285,44*zz(T,kd(14)),'#b2f2bb');
@@ -83,12 +83,12 @@ FILMS['aire-compter']=function(outils){
       if(T>=S.q2){ /* question 2 : le mur de 24 petits carreaux ; un grand couvre 4 petits */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), u=58, x0=110, y0=140;
         smBMosaique(c,x0,y0,u,MUR,'#e9ecef');
-        if(T>=kq(6)) etiqCraie(c,'24 petits carreaux',x0+3*u,y0+4*u+40,38*zz(T,kq(6)),JA);
+        if(T>=kq(6)) etiqCraie(c,'24 petits carreaux',x0+3*u,y0+4*u+30,38*zz(T,kq(6)),JA);
         const enRep=T>=S.r2;
         if(!enRep){ smBGaelle(c,-6,700,.62,T,'bas');
-          if(T>=kq(15)){ const g=2*u, gx=110, gy=450; smBCase(c,gx,gy,g,'p','#ffd43b','#e67700'); c.save(); c.strokeStyle='#e67700'; c.lineWidth=2; c.setLineDash([6,5]); c.beginPath(); c.moveTo(gx+u,gy); c.lineTo(gx+u,gy+g); c.moveTo(gx,gy+u); c.lineTo(gx+g,gy+u); c.stroke(); c.restore();
+          if(T>=kq(15)){ const g=2*u, gx=110, gy=466; smBCase(c,gx,gy,g,'p','#ffd43b','#e67700'); c.save(); c.strokeStyle='#e67700'; c.lineWidth=2; c.setLineDash([6,5]); c.beginPath(); c.moveTo(gx+u,gy); c.lineTo(gx+u,gy+g); c.moveTo(gx,gy+u); c.lineTo(gx+g,gy+u); c.stroke(); c.restore();
             if(T>=kq(21)) etiqCraie(c,'= 4 petits',350,gy+u,42*zz(T,kq(21)),'#ffd43b'); }
-          if(T>=kq(23)) etiqCraie(c,'combien de grands ?',290,612,42*zz(T,kq(23)),AL_BLANC);
+          if(T>=kq(23)) etiqCraie(c,'combien de grands ?',290,628,42*zz(T,kq(23)),AL_BLANC);
           return; }
         for(let k=0;k<6;k++){ const tk=kr(2)+(kr(6)-kr(2))*k/6; if(T<tk) continue; const i=k%3, j=Math.floor(k/3);
           c.save(); c.globalAlpha=ap(T,tk,.3); c.fillStyle='rgba(255,212,59,.35)'; c.fillRect(x0+i*2*u,y0+j*2*u,2*u,2*u); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.strokeRect(x0+i*2*u+3,y0+j*2*u+3,2*u-6,2*u-6); c.restore();
@@ -118,8 +118,8 @@ FILMS['aire-compter']=function(outils){
         if(T>=kq(2)) smBMosaique(c,x0,y0,u,N4,'#748ffc','#a5d8ff',ap(T,kq(2),.5));
         if(!enRep){ smBGaelle(c,-6,700,.62,T,'bas');
           if(T>=kq(7)) etiqCraie(c,'8 entiers',250,432,40*zz(T,kq(7)),JA);
-          if(T>=kq(11)) etiqCraie(c,'4 demis',250,480,40*zz(T,kq(11)),'#a5d8ff');
-          if(T>=kq(16)) etiqCraie(c,'aire : ? carreaux',270,545,42*zz(T,kq(16)),AL_BLANC);
+          if(T>=kq(11)) etiqCraie(c,'4 demis',250,494,40*zz(T,kq(11)),'#a5d8ff');
+          if(T>=kq(16)) etiqCraie(c,'aire : ? carreaux',270,556,42*zz(T,kq(16)),AL_BLANC);
           return; }
         rsLigne(c,T,[{s:'4 demis',t:kr(2)},{s:'=',t:kr(4)},{s:'2 entiers',t:kr(5),coul:JA}],256,442,44);
         rsLigne(c,T,[{s:'8',t:kr(8)},{s:'+',t:kr(9)},{s:'2',t:kr(10)},{s:'=',t:kr(11)},{s:'10 carreaux',t:kr(11),coul:OK}],256,507,44);
@@ -146,7 +146,7 @@ FILMS['aire-compter']=function(outils){
           smBCase(c,x0+i*u,y0+j*u,u,'p',coul,'#e67700'); if(!enR) ecrire(c,String(k+1),x0+(i+.5)*u,y0+(j+.5)*u,26,'#7c4a03'); }
         if(enR){ if(T>=kr(10)) etiqCraie(c,'6 carreaux',x0+3*u,y0-36,42*zz(T,kr(10)),JA);
           if(T>=kr(7)) etiqCraie(c,'4 rangées',x0-150,y0+2*u,42*zz(T,kr(7)),JA);
-          rsLigne(c,T,[{s:'4',t:kr(12)},{s:'×',t:kr(13)},{s:'6',t:kr(14)},{s:'=',t:kr(15)},{s:'24 carreaux',t:kr(15),coul:OK}],x0+3*u,520,60); }
+          rsLigne(c,T,[{s:'4',t:kr(12)},{s:'×',t:kr(13)},{s:'6',t:kr(14)},{s:'=',t:kr(15)},{s:N+'24 carreaux',t:kr(15),coul:OK}],x0+3*u,520,60); }
         return; }
       if(T>=S.sit-.35){ /* Gaëlle, carreleuse et mosaïste : des carreaux, un dauphin en mosaïque au fond d'une piscine */
         const ks=i=>K('01-situation',i);

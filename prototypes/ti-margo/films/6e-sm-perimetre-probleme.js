@@ -89,7 +89,7 @@ FILMS['perimetre-probleme']=function(outils){
       const pose=T>=m0(44);
       if(!pose){ if(T>=m0(1)){ smBMerle(c,X0+90,Y0+120,1.5,1,T,true); smBMerle(c,X0+210,Y0+230,1.5,-1,T+.7,true); } }
       else { const v=T>=m1(9)&&T<finR?lisse(borne01((T-m1(9))/2)):0;
-        const mx=v<.5?230+(300-230)*v*2:300+(X0+95-300)*(v-.5)*2, my=v<.5?420-(420-(Y0+135))*v*2:Y0+135; /* entre par le trou, côté gauche, loin des coins */
+        const mx=v<.5?230+(300-230)*v*2:300+(X0+22-300)*(v-.5)*2, my=v<.5?420-(420-(Y0+165))*v*2:Y0+165; /* le bec pique entre les fraises, à ~14 px des cercles */ /* entre par le trou, côté gauche, loin des coins */
         smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+90,Y0+a+40,1.5,-1,T); }
       /* le filet : 2 rouleaux = 10 m sur 12 (de « j'en prends 2 » à la réponse), puis 3 rouleaux : le tour fermé */
       const nb=T>=finR?3:pose?2:0;

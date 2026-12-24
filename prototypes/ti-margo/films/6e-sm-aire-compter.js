@@ -67,7 +67,7 @@ FILMS['aire-compter']=function(outils){
       const nP=T>=m0(9)?6:T>=m0(7)?Math.min(6,1+Math.floor((T-m0(7))/.12)):0, nD=T>=m0(12)?4:0;
       poisson(c,T,{nP,nD});
       if(T>=m0(7)) etiqCraie(c,'6 entiers',X0+2.5*U,Y0-40+10,46*alZ(T,m0(7)),'#ff922b');
-      if(T>=m0(14)) etiqCraie(c,'4 demi-carreaux',X0+2.5*U,Y0+4*U+30,40*alZ(T,m0(14)),'#ffd43b');
+      if(T>=m0(14)) etiqCraie(c,'4 demi-carreaux',X0+2.5*U,Y0+4*U+42,40*alZ(T,m0(14)),'#ffd43b');
       /* les paires : les 4 triangles (copies) glissent à droite et font 2 carreaux */
       const v=T>=finR?1:T>=m1(4)?lisse(borne01((T-m1(4))/Math.max(.5,m1(10)-m1(4)))):0;
       if(v>0) DEMIS.forEach(([i,j,t],k)=>{ const [cx,cy]=CIBLE[k], x=X0+i*U+(cx-(X0+i*U))*v, y=Y0+j*U+(cy-(Y0+j*U))*v; smBCase(c,x,y,U,t,'#ffd43b'); });

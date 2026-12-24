@@ -31,6 +31,7 @@ function smBPoly(c,pts,u=1,coul=TOUR,lw=12,ferme=true,tirets=null){ if(u<=0) ret
 function smBBaguette(c,x,y,L,h,a=0,coul='#d9a066'){ c.save(); c.translate(x,y); c.rotate(a); rsBois(c,-L/2,-h/2,L,h,{coul,veines:false}); c.restore(); }
 /* Une baguette coupée en 4 qui devient un carré : de (x1, y) à x1 + 4c en ligne, vers le carré centré (cx, cy) de côté c ; u = 0 → 1 */
 function smBBaguetteCarre(c,x1,y,cote,h,cx,cy,u=0,coupe=0){ const a=cote/2;
+  if(coupe<=0&&u<=0){ smBBaguette(c,x1+2*cote,y,4*cote,h,0); return; } /* 24/12 : d'un seul tenant tant qu'on ne la coupe pas (sinon c'est un indice) */
   const cible=[[cx,cy-a,0],[cx+a,cy,Math.PI/2],[cx,cy+a,Math.PI],[cx-a,cy,-Math.PI/2]];
   for(let i=0;i<4;i++){ const x0=x1+cote*(i+.5), [tx,ty,ta]=cible[i], v=u*u*(3-2*u);
     smBBaguette(c,x0+(tx-x0)*v,y+(ty-y)*v,cote-(coupe>0||u>0?4:0),h,ta*v); }
@@ -103,7 +104,7 @@ FILMS['perimetre-carre']=function(outils){
         if(T>=kd(4)) smBHerisson(c,x1+210,y1+4,.9,-1,T);
         if(T>=kd(8)) etiqCraie(c,'7 dm',(x0+x1)/2,y0-46,46*zz(T,kd(8)),JA,'rgba(0,0,0,0)');
         if(T>=kd(11)) etiqCraie(c,'3 dm',x1+84,(y0+y1)/2,46*zz(T,kd(11)),JA,'rgba(0,0,0,0)');
-        if(T>=kd(15)) alProg(c,[[kd(15),'une cabane carrée'],[kd(19),'une cabane carrée, même périmètre'],[kd(24),'cabane carrée : côté ? dm']],T,528,500,48,AL_BLANC);
+        if(T>=kd(15)){ const tx=T>=kd(24)?'cabane carrée : côté ? dm':T>=kd(19)?'une cabane carrée, même périmètre':'une cabane carrée'; c.save(); c.globalAlpha=ap(T,kd(15),.3); ecrire(c,tx,528,500,48,AL_BLANC); c.restore(); } /* 24/12 : centré à chaque étape */
         return; }
       if(T>=S.q2){ /* question 2 : la baguette de 90 cm ; réponse : coupée en 4, elle fait le cadre */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x1=70, y=230, cote=22.5*kQ2, cx=250, cy=430;
@@ -115,9 +116,9 @@ FILMS['perimetre-carre']=function(outils){
           if(T>=kq(20)) etiqCraie(c,'un côté : ? cm',cx,cy+165,44*zz(T,kq(20)),AL_BLANC);
           return; }
         if(T>=kr(11)) etiqCraie(c,'22,5 cm',cx,cy-cote/2-42,40*zz(T,kr(11)),OK,'rgba(0,0,0,0)');
-        rsLigne(c,T,[{s:'90',t:kr(7)},{s:'÷',t:kr(8)},{s:'4',t:kr(10)},{s:'=',t:kr(11)},{s:'22,5 cm',t:kr(11),coul:OK}],250,550,50);
-        rsLigne(c,T,[{s:'4',t:kr(13)},{s:'×',t:kr(15)},{s:'22,5',t:kr(16)},{s:'=',t:kr(17)},{s:'90',t:kr(17)},{s:'✓',t:kr(17),coul:OK}],250,614,46);
-        rsLigne(c,T,[{s:'A :',t:kr(18),coul:RO},{s:'÷ 2 ✗',t:kr(21),coul:RO},{s:N},{s:'C :',t:kr(23),coul:RO},{s:'÷ 3 ✗',t:kr(25),coul:RO}],250,674,38);
+        rsLigne(c,T,[{s:'90',t:kr(7)},{s:'÷',t:kr(8)},{s:'4',t:kr(10)},{s:'=',t:kr(11)},{s:'22,5 cm',t:kr(11),coul:OK}],250,532,46);
+        rsLigne(c,T,[{s:'4',t:kr(13)},{s:'×',t:kr(15)},{s:'22,5',t:kr(16)},{s:'=',t:kr(17)},{s:'90',t:kr(17)},{s:'✓',t:kr(17),coul:OK}],250,600,42);
+        rsLigne(c,T,[{s:'A :',t:kr(18),coul:RO},{s:'÷ 2 ✗',t:kr(21),coul:RO},{s:N},{s:'C :',t:kr(23),coul:RO},{s:'÷ 3 ✗',t:kr(25),coul:RO}],250,666,34);
         return; }
       if(T>=S.pi){ /* le piège : les unités ; 4 × 80 = 320 cm = 3,2 m, pas 320 m */
         alBandeauPiege(c,T,S.pi);

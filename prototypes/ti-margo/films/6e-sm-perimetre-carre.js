@@ -52,7 +52,7 @@ FILMS['perimetre-carre']=function(outils){
         m3=k=>marque('03-ouf',k), m4=k=>marque('04-commentaire',k), m5=k=>marque('05-abonne',k);
   const finTitre=m0(13)-.08, finR=mr(7)-.08, tB=mr(1);
   const JA=AL_TOTAL, OK=AL_OK, RO=AL_FAUX;
-  const KC=22, a=15*KC, X0=528-a/2, Y0=118, CY=Y0+a/2, XB=528-a, YB=590;
+  const KC=20, a=15*KC, X0=528-a/2, Y0=118, CY=Y0+a/2, XB=528-a, YB=590;
   alVerifier(KC,[[a,15,'photo 15 cm'],[2*a,30,'baguette 30 cm'],[18*KC,18,'nichoir 18 cm']],'cadre');
   /* les 4 places des morceaux autour de la photo : haut, bas, gauche, droite */
   const PL=[[528,Y0,0],[528,Y0+a,0],[X0,CY,Math.PI/2],[X0+a,CY,Math.PI/2]];
@@ -61,7 +61,7 @@ FILMS['perimetre-carre']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : un nichoir carré de 18 cm ; le ruban fait le tour */
       const n=18*KC, x=528-n/2, y=190; smBNichoir(c,x,y,n,T);
-      if(T>=m4(6)){ rsCote(c,x,x+n,y+n+42,'',{u:alAp(T,m4(6),.4),coul:JA}); etiqCraie(c,'18 cm',528,y+n+42,54*alZ(T,m4(6)),JA,'rgba(0,0,0,0)'); }
+      if(T>=m4(6)){ rsCote(c,x,x+n,y+n+42,'',{u:alAp(T,m4(6),.4),coul:JA}); etiqCraie(c,'18 cm',528,y+n+42,54*alZ(T,m4(6)),JA); /* fond sombre : la flèche est coupée autour du texte */ }
       if(T>=m4(13)){ c.save(); c.strokeStyle='#e64980'; c.lineWidth=9; c.setLineDash([16,10]); c.strokeRect(x-8,y-8,n+16,n+16); c.restore(); }
       if(T>=m4(13)){ etiqCraie(c,'le ruban :',885,360,50*alZ(T,m4(13)),AL_BLANC); etiqCraie(c,'? cm',885,430,56*alZ(T,m4(13)),'#e64980','rgba(0,0,0,0)'); }
       tab.maj(); return; }
@@ -80,11 +80,11 @@ FILMS['perimetre-carre']=function(outils){
     if(T>=finR&&T<com){ /* la réponse au tableau ; puis ouf : le cadre complet, le poisson fait des bulles */
       smBPhoto(c,X0,Y0,a,T,T>=m3(13)?(T-m3(13))/2.2:0);
       PL.forEach(([x,y,rr],i)=>smBMorceau(c,x,y,a+24,24,rr,i<2?'#d9a066':'#b5e48c'));
-      if(T<ouf){ rsLigne(c,T,[{s:'4',t:mr(7)},{s:'×',t:mr(8)},{s:'15',t:mr(9)},{s:'=',t:mr(10)},{s:'60 cm',t:mr(10),coul:OK}],528,540,56);
+      if(T<ouf){ rsLigne(c,T,[{s:'4',t:mr(7)},{s:'×',t:mr(8)},{s:'15',t:mr(9)},{s:'=',t:mr(10)},{s:'60 cm',t:mr(10),coul:OK}],528,500,54);
         if(T>=mr(12)){ c.save(); c.globalAlpha=.45; c.fillStyle=RO; c.fillRect(X0+12,Y0+12,a-24,a-24); c.restore(); }
-        rsLigne(c,T,[{s:'225',t:mr(12),coul:RO},{s:'=',t:mr(14),coul:RO},{s:'15',t:mr(15),coul:RO},{s:'×',t:mr(16),coul:RO},{s:'15',t:mr(17),coul:RO}],528,606,48);
-        if(T>=mr(18)) etiqCraie(c,T>=mr(20)?'une aire, pas un tour !':'une aire',790,662,38*alZ(T,mr(18)),RO); }
-      else { if(T>=m3(0)) etiqCraie(c,'60 cm ✓',528,540,70*alZ(T,m3(0)),OK);
+        rsLigne(c,T,[{s:'225',t:mr(12),coul:RO},{s:'=',t:mr(14),coul:RO},{s:'15',t:mr(15),coul:RO},{s:'×',t:mr(16),coul:RO},{s:'15',t:mr(17),coul:RO}],528,566,46);
+        if(T>=mr(18)) etiqCraie(c,T>=mr(20)?'une aire, pas un tour !':'une aire',528,626,38*alZ(T,mr(18)),RO); }
+      else { if(T>=m3(0)) etiqCraie(c,'60 cm ✓',528,500,70*alZ(T,m3(0)),OK);
         if(T>=m3(14)) etiqCraie(c,'des bulles de joie !',688,625,54*alZ(T,m3(14)),AL_BLANC); } }
     tab.maj();
   }

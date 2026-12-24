@@ -99,30 +99,30 @@ FILMS['perimetre-comprendre']=function(outils){
         return; }
       if(T>=S.co){ /* correction : 5 + 3 + 5 + 3 = 16 m ; − 1 m ; + 3 m ; 16 − 1 + 3 = 18 m */
         alBandeauDefi(c,T,S.co,'Correction');
-        const kc=i=>K('08b-correction',i), x0=353, y0=150, x1=x0+5*k4, y1=y0+3*k4, a=x0+2*k4, e=k4;
+        const kc=i=>K('08b-correction',i), x0=353, y0=185, x1=x0+5*k4, y1=y0+3*k4, a=x0+2*k4, e=k4;
         const pts=encoche(x0,y0,x1,y1,a,e); smBHerbe(c,pts,.9); smBPoly(c,pts,1,TOUR,10);
-        if(T>=kc(13)){ smBPoly(c,[[a,y0],[a+e,y0]],ap(T,kc(13),.4),RO,8,false,[10,9]); etiqCraie(c,'− 1 m',a+e/2,y0+e+42,44*zz(T,kc(13)),RO); }
+        if(T>=kc(13)){ smBPoly(c,[[a,y0],[a+e,y0]],ap(T,kc(13),.4),RO,8,false,[10,9]); etiqCraie(c,'− 1 m',a+e/2,y0-40,40*zz(T,kc(13)),RO); }
         if(T>=kc(22)){ smBPoly(c,[[a,y0],[a,y0+e]],1,OK,12,false); smBPoly(c,[[a+e,y0],[a+e,y0+e]],1,OK,12,false); }
         if(T>=kc(25)) smBPoly(c,[[a,y0+e],[a+e,y0+e]],ap(T,kc(25),.3),OK,12,false);
-        if(T>=kc(20)) etiqCraie(c,'+ 3 m',x1+110,y0+90,44*zz(T,kc(20)),OK);
-        rsLigne(c,T,[{s:'5',t:kc(2)},{s:'+',t:kc(3)},{s:'3',t:kc(4)},{s:'+',t:kc(5)},{s:'5',t:kc(6)},{s:'+',t:kc(7)},{s:'3',t:kc(8)},{s:'=',t:kc(9)},{s:'16 m',t:kc(9),coul:JA}],528,440,64);
-        rsLigne(c,T,[{s:'16',t:kc(26)},{s:'−',t:kc(27)},{s:'1',t:kc(28),coul:RO},{s:'+',t:kc(29)},{s:'3',t:kc(30),coul:OK},{s:'=',t:kc(31)},{s:'18 m',t:kc(31),coul:OK}],528,550,72);
-        if(T>=kc(35)) etiqCraie(c,'Ici, le tour grandit !',528,655,54*zz(T,kc(35)),OK);
+        if(T>=kc(20)) etiqCraie(c,'+ 3 m',x1+80,y0+e/2,42*zz(T,kc(20)),OK);
+        rsLigne(c,T,[{s:'5',t:kc(2)},{s:'+',t:kc(3)},{s:'3',t:kc(4)},{s:'+',t:kc(5)},{s:'5',t:kc(6)},{s:'+',t:kc(7)},{s:'3',t:kc(8)},{s:'=',t:kc(9)},{s:'16 m',t:kc(9),coul:JA}],528,462,62);
+        rsLigne(c,T,[{s:'16',t:kc(26)},{s:'−',t:kc(27)},{s:'1',t:kc(28),coul:RO},{s:'+',t:kc(29)},{s:'3',t:kc(30),coul:OK},{s:'=',t:kc(31)},{s:'18 m',t:kc(31),coul:OK}],528,560,70);
+        if(T>=kc(35)) etiqCraie(c,'Ici, le tour grandit !',528,662,54*zz(T,kc(35)),OK);
         return; }
       if(T>=S.de){ /* le défi : l'enclos 5 × 3 et l'encoche de 1 m pour l'abreuvoir */
         alBandeauDefi(c,T,S.de);
-        const kd=i=>K('08-defi',i), x0=280, y0=190, x1=x0+5*k3, y1=y0+3*k3, a=x0+2*k3, e=k3;
+        const kd=i=>K('08-defi',i), x0=280, y0=165, x1=x0+5*k3, y1=y0+3*k3, a=x0+2*k3, e=k3;
         smBOphelie(c,105,600,1,T,T>=kd(12)&&T<kd(27)?'montre':'bas');
         const creuse=T>=kd(15);
         const pts=creuse?encoche(x0,y0,x1,y1,a,e):rect(x0,y0,x1,y1);
         smBHerbe(c,pts,ap(T,kd(4),.5)); smBPoly(c,pts,ap(T,kd(4),.8),TOUR,10);
         if(T>=kd(4)){ smBChevre(c,x0+120,y1-30,1.1,1,T,true); smBChevre(c,x1-120,y1-110,1.1,-1,T+1.3,true); }
-        if(T>=kd(8)) rsCote(c,x0,x1,y1+42,'',{u:ap(T,kd(8),.4),coul:JA});
-        if(T>=kd(8)) etiqCraie(c,'5 m',(x0+x1)/2,y1+42,44*zz(T,kd(8)),JA,'rgba(0,0,0,0)');
-        if(T>=kd(11)){ c.save(); c.strokeStyle=JA; c.lineWidth=5; c.beginPath(); c.moveTo(x1+38,y0); c.lineTo(x1+38,y1); c.stroke(); c.restore(); etiqCraie(c,'3 m',x1+40,(y0+y1)/2,44*zz(T,kd(11)),JA,'rgba(0,0,0,0)'); }
+        if(T>=kd(8)) rsCote(c,x0,x1,y1+34,'',{u:ap(T,kd(8),.4),coul:JA});
+        if(T>=kd(8)) etiqCraie(c,'5 m',(x0+x1)/2,y1+34,44*zz(T,kd(8)),JA); /* fond sombre : la flèche est coupée autour du texte */
+        if(T>=kd(11)){ c.save(); c.strokeStyle=JA; c.lineWidth=5; c.beginPath(); c.moveTo(x1+38,y0); c.lineTo(x1+38,y1); c.stroke(); c.restore(); etiqCraie(c,'3 m',x1+86,(y0+y1)/2,44*zz(T,kd(11)),JA,'rgba(0,0,0,0)'); }
         if(creuse&&T>=kd(18)) etiqCraie(c,'1 m',a+e/2,y0-32,40*zz(T,kd(18)),AL_BLANC,'rgba(0,0,0,0)');
         if(T>=kd(26)) smBAbreuvoir(c,a+e/2,y0+e-14,76);
-        if(T>=kd(31)) etiqCraie(c,'tour : ? m',920,y1+45,50*zz(T,kd(31)),AL_BLANC);
+        if(T>=kd(31)) etiqCraie(c,'tour : ? m',970,y0+30,48*zz(T,kd(31)),AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : l'enclos en escalier dans le rectangle 6 × 4 ; réponse : on pousse les marches */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=40, y0=210, x1=x0+6*k2, y1=y0+4*k2, s=k2;
@@ -131,7 +131,7 @@ FILMS['perimetre-comprendre']=function(outils){
         const pts=smBEscalier(c,x0,y0,x1,y1,s,2,0,{trace:false}); smBHerbe(c,pts,1); smBEscalier(c,x0,y0,x1,y1,s,2,u,{lw:10});
         smBChevre(c,x0+105,y1-28,.72,1,T,true);
         if(T>=kq(11)) etiqCraie(c,'6 m',(x0+x1)/2,y0-44,44*zz(T,kq(11)),JA,'rgba(0,0,0,0)');
-        if(T>=kq(14)) etiqCraie(c,'4 m',x1+46,(y0+y1)/2+50,44*zz(T,kq(14)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(14)) etiqCraie(c,'4 m',x1+74,(y0+y1)/2+50,44*zz(T,kq(14)),JA,'rgba(0,0,0,0)');
         if(T<S.r2){ c.fillStyle='#5c940d'; c.fillRect(380,646,130,16); smBOphelie(c,448,650,.68,T,'bas');
           if(T>=kq(16)) etiqCraie(c,'marches dedans',190,500,42*zz(T,kq(16)),AL_BLANC);
           return; }
