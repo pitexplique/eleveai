@@ -97,7 +97,8 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kc(9)) etiqCraie(c,'le prix',250,360,46*zz(T,kc(9)),'#ffd43b');
         rsLigne(c,T,[{s:'45,5',t:kc(10)},{s:'×',t:kc(11)},{s:'2,40',t:kc(12)},{s:'=',t:kc(13)},{s:'109,20 €',t:kc(13),coul:OK}],690,360,62);
         if(T>=kc(15)){ const u=borne01((T-kc(15))/2.2); etiqCraie(c,'les lapins vont brouter ailleurs !',528,462,46*zz(T,kc(15)),AL_BLANC);
-          for(const [x0,d] of [[700,0],[860,.4]]){ const v=borne01(u*1.3-d*.5), x=x0+v*300, hop=Math.abs(Math.sin(v*Math.PI*3))*26; smBLapin(c,x,640-hop,.7,1,T+d); } }
+          c.save(); c.globalAlpha=ap(T,kc(15),.4); c.fillStyle='#5c940d'; c.fillRect(-40,640,1180,14); c.restore(); /* un sol sous les lapins */
+          for(const [x0,d] of [[700,0],[860,.4]]){ const v=borne01(u*1.3-d*.5), x=x0+v*140, hop=Math.abs(Math.sin(v*Math.PI*3))*26; c.save(); c.globalAlpha=1-borne01((v-.6)/.35); smBLapin(c,x,640-hop,.7,1,T+d); c.restore(); } } /* ils s'effacent avant le bord */
         return; }
       if(T>=S.de){ /* le défi : potager de 47 m, un portail de 1,5 m ; 2,40 € le mètre */
         alBandeauDefi(c,T,S.de);
@@ -143,7 +144,7 @@ FILMS['perimetre-probleme']=function(outils){
         for(let k=0;k<nb;k++){ c.save(); c.globalAlpha=ap(T,k<4?kp(25):kp(36),.4); c.fillStyle=k<4?'#69db7c':'#40c057'; c.fillRect(x0+k*R+3,y+60,R-6,18); c.restore(); }
         if(T>=kp(28)&&T<kp(36)){ c.save(); c.strokeStyle=RO; c.lineWidth=5; c.setLineDash([10,8]); c.strokeRect(x0+4*R,y+56,L-4*R,26); c.restore(); }
         if(T>=kp(29)&&T<kp(36)) etiqCraie(c,'il manque 7 m',300,y+130,40*zz(T,kp(29)),RO);
-        if(T>=kp(32)&&T<kp(36)){ const v=borne01((T-kp(32))/1.4); smBLapin(c,x0+4*R+30+v*16,y+170-Math.abs(Math.sin(v*Math.PI*2))*14,.7,-1,T); }
+        if(T>=kp(32)&&T<kp(36)){ const v=borne01((T-kp(32))/1.4); smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*14,.7,-1,T); } /* oreilles à ≥ 10 px sous le pointillé du trou */
         if(T>=kp(36)) etiqCraie(c,'5 rouleaux ✓',860,520,54*zz(T,kp(36)),OK);
         if(T>=kp(38)) etiqCraie(c,'j’arrondis au-dessus',860,610,48*zz(T,kp(38)),OK);
         return; }
@@ -197,7 +198,8 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=ks(10)){ c.save(); c.globalAlpha=ap(T,ks(10),.4); c.fillStyle='#8a5a2b'; c.fillRect(330,560,700,60); for(let k=0;k<7;k++) smBSalade(c,380+k*100,548,28); /* une salade entre deux poteaux */ c.restore(); }
         if(T>=ks(13)){ const v=T>=ks(17)?borne01((T-ks(17))/Math.max(.6,ks(20)-ks(17)-.1)):0, x=640+v*640, hop=Math.sin(v*Math.PI)*70; smBLapin(c,x,560-hop,1,v>0?1:-1,T); }
         if(T>=ks(14)&&T<ks(20)) etiqCraie(c,'miam !',640,360,48*zz(T,ks(14)),'#ff8787');
-        if(T>=ks(20)){ c.save(); c.globalAlpha=ap(T,ks(20),.5); smBGrille(c,330,1030,490,120); c.fillStyle='#ced4da'; for(let x=330;x<=1030;x+=100) c.fillRect(x-4,425,8,135); c.restore(); }
+        if(T>=ks(20)){ c.save(); c.globalAlpha=ap(T,ks(20),.5); smBGrille(c,330,1030,500,120); c.fillStyle='#ced4da'; for(let x=330;x<=1030;x+=100) c.fillRect(x-4,425,8,135); c.restore();
+          for(let k=0;k<7;k++) smBSalade(c,380+k*100,548,28); } /* le grillage descend jusqu'à la terre, DERRIÈRE les salades (redessinées devant) */
         if(T>=ks(21)) etiqCraie(c,'un grillage tout autour',690,300,50*zz(T,ks(21)),AL_BLANC);
         return; }
     } });

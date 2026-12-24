@@ -90,7 +90,7 @@ FILMS['perimetre-probleme']=function(outils){
       if(!pose){ if(T>=m0(1)){ /* deux merles plus petits, le corps entre deux fraises, le bec juste au-dessus d'une fraise (sans la cacher), la queue dans le cadre */
         smBMerle(c,X0+118,Y0+176,.9,1,T,true); smBMerle(c,X0+203,Y0+272,.8,-1,T+.7,true); } }
       else { const v=T>=m1(9)&&T<finR?lisse(borne01((T-m1(9))/2)):0;
-        const mx=230+(X0-82-230)*v, my=420+(Y0+150-420)*v-Math.sin(v*Math.PI)*40; /* il s'arrête juste à gauche du trou, le bec contre le pointillé, sans toucher les plants */
+        const mx=230+(X0-96-230)*v, my=420+(Y0+150-420)*v-Math.sin(v*Math.PI)*40; /* il s'arrête juste à gauche du trou, le bec contre le pointillé, sans toucher les plants */
         smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+90,Y0+a+40,1.5,-1,T); }
       /* le filet : 2 rouleaux = 10 m sur 12 (de « j'en prends 2 » à la réponse), puis 3 rouleaux : le tour fermé */
       const nb=T>=finR?3:pose?2:0;
