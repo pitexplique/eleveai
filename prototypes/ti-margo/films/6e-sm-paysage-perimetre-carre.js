@@ -75,6 +75,8 @@ FILMS['perimetre-carre']=function(outils){
         phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('Antoine a une baguette'),d('de 90 centimètres,'),d('juste assez pour faire le tour'),d('d’un cadre carré.'),d('Combien mesure un côté ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('Le tour, c’est 4 côtés :',r(2),r(3),r(4),r(5),r(6),r(6)),ph('90 ÷ 4 = 22,5 cm.',r(7),r(8),r(10),r(11),r(11),r(12))]; } } ],
     dessiner(c,T,S){ S0=S;
+      /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(9),'P'],[kf(10),'P ='],[kf(13),'P = 4 × c']],T,528,200,72,TOUR);

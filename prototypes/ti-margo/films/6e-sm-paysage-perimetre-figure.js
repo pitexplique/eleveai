@@ -81,6 +81,8 @@ FILMS['perimetre-figure']=function(outils){
         phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('La terrasse en L :'),d('en bas, 10 m.'),d('À gauche, 7 m.'),d('En haut, 4 m.'),d('À droite, 3 m.'),d('Deux côtés'),d('n’ont pas de nombre.'),d('Quel est le périmètre ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('10 − 4 = 6 et 7 − 3 = 4 ;',r(8),r(9),r(10),r(11),r(11),r(13),r(18),r(19),r(20),r(21),r(21),r(21)),ph('le tour fait 34 m.',r(23),r(24),r(25),r(36),r(37))]; } } ],
     dessiner(c,T,S){ S0=S;
+      /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(8),'le tour'],[kf(12),'le tour, un seul sens'],[kf(16),'le tour, un seul sens : je coche']],T,528,190,56,TOUR);

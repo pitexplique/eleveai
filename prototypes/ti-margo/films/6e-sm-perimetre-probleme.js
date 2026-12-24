@@ -107,7 +107,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T<rat) rsLigne(c,T,[{s:'12',t:m0(35)},{s:'÷',t:m0(36)},{s:'5',t:m0(38)},{s:'=',t:m0(43)},{s:'2',t:m0(43),coul:JA},{s:'et un bout',t:m0(43),coul:JA}],528,570,52);
         else if(T<finR) rsLigne(c,T,[{s:'2 rouleaux',t:m1(1)},{s:'=',t:m1(3)},{s:'10 m',t:m1(3),coul:RO}],528,570,54);
         else rsLigne(c,T,[{s:'3 rouleaux',t:mr(19),coul:OK},{s:'✓',t:mr(19),coul:OK}],528,570,60); }
-      else { if(T>=m3(3)) etiqCraie(c,'le tour est fermé ✓',528,480,56*alZ(T,m3(3)),OK);
+      else { if(T>=m3(3)) etiqCraie(c,'le tour est fermé ✓',528,490,56*alZ(T,m3(3)),OK,'rgba(0,0,0,0)'); /* 24/12 (mère 6) : sans fond, 10 px plus bas : il ne cache plus les pieds du merle */
         if(T>=m3(10)) etiqCraie(c,'les fraises sont pour moi !',528,570,52*alZ(T,m3(10)),AL_BLANC); } }
     tab.maj();
   }

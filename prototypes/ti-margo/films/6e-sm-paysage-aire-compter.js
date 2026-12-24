@@ -53,6 +53,8 @@ FILMS['aire-compter']=function(outils){
         phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('Un mur est couvert'),d('par 24 petits carreaux.'),d('Gaëlle veut le couvrir'),d('avec de grands carreaux :'),d('un grand carreau'),d('couvre 4 petits.'),d('Combien de grands carreaux ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('24 ÷ 4 = 6 grands carreaux.',r(2),r(3),r(5),r(6),r(6),r(7),r(8))]; } } ],
     dessiner(c,T,S){ S0=S;
+      /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(5),'l’aire'],[kf(9),'l’aire = un nombre d’unités']],T,528,180,54,TOUR);

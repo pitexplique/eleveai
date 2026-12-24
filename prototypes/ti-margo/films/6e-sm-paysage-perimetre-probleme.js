@@ -81,13 +81,15 @@ FILMS['perimetre-probleme']=function(outils){
         phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('Marius protège aussi'),d('son verger : 62 m de tour.'),d('Cette fois,'),d('les rouleaux font 25 m.'),d('Combien de'),d('rouleaux faut-il ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('62 ÷ 25 = 2,48 :',r(2),r(3),r(5),r(5),r(6),r(6)),ph('il faut 3 rouleaux.',r(16),r(17),r(22),r(23))]; } } ],
     dessiner(c,T,S){ S0=S;
+      /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(8),'le périmètre'],[kf(13),'le périmètre : une étape']],T,528,190,56,TOUR);
         alProg(c,[[kf(15),'je réponds'],[kf(19),'je réponds à la vraie question']],T,528,300,52,JA);
         alProg(c,[[kf(23),'des rouleaux'],[kf(29),'des rouleaux : j’arrondis au-dessus']],T,528,410,52,OK);
         for(let k=0;k<5;k++) if(T>=(k<4?kf(23):kf(29))){ c.save(); c.globalAlpha=k<4?ap(T,kf(23),.4):ap(T,kf(29),.4); smBRouleau(c,360+k*84,560,78); c.restore(); }
-        if(T>=kf(29)) etiqCraie(c,'+ 1',728,488,44*zz(T,kf(29)),OK,'rgba(0,0,0,0)'); /* 24/12 (mère 6) : sans fond, il ne masque plus le haut du 5e rouleau */
+        if(T>=kf(29)) etiqCraie(c,'+ 1',696,488,44*zz(T,kf(29)),OK,'rgba(0,0,0,0)'); /* 24/12 (mère 6) : sans fond, il ne masque plus le haut du 5e rouleau */
         return; }
       if(T>=S.co){ /* correction : 47 − 1,5 = 45,5 m ; 45,5 × 2,40 = 109,20 € */
         alBandeauDefi(c,T,S.co,'Correction');
@@ -113,7 +115,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kd(4)) smBLapin(c,800,540,.65,-1,T);
         if(T>=kd(8)) etiqCraie(c,'tour : 47 m',915,230,46*zz(T,kd(8)),TOUR);
         if(T>=kd(27)) etiqCraie(c,'2,40 € le mètre',915,330,46*zz(T,kd(27)),JA);
-        if(T>=kd(31)) etiqCraie(c,'prix : ? €',915,430,48*zz(T,kd(31)),AL_BLANC);
+        if(T>=kd(31)) etiqCraie(c,'prix : ? €',940,430,48*zz(T,kd(31)),AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : le verger, 62 m de tour ; rouleaux de 25 m */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=70, y=220, L=62*kV, R=25*kV;
@@ -147,7 +149,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kp(28)&&T<kp(36)){ c.save(); c.strokeStyle=RO; c.lineWidth=5; c.setLineDash([10,8]); c.strokeRect(x0+4*R,y+56,L-4*R,26); c.restore(); }
         if(T>=kp(25)&&T<kp(36)) etiqCraie(c,'4 rouleaux = 40 m',260,y+130,40*zz(T,kp(25)),AL_BLANC); /* 24/12 (mère 6) : la voix dit « 4 rouleaux » */
         if(T>=kp(29)&&T<kp(36)) etiqCraie(c,'il manque 7 m',260,y+195,40*zz(T,kp(29)),RO);
-        if(T>=kp(32)&&T<kp(36)){ const v=borne01((T-kp(32))/1.4); smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*14,.7,-1,T); } /* oreilles à ≥ 10 px sous le pointillé du trou */
+        if(T>=kp(32)&&T<kp(36)+.4){ const v=borne01((T-kp(32))/1.4); c.save(); c.globalAlpha=1-borne01((T-kp(36))/.4); smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*14,.7,-1,T); c.restore(); } /* 24/12 (mère 6) : il s'efface en 0,4 s quand le trou se ferme */ /* oreilles à ≥ 10 px sous le pointillé du trou */
         if(T>=kp(36)) etiqCraie(c,'5 rouleaux ✓',860,520,54*zz(T,kp(36)),OK);
         if(T>=kp(38)) etiqCraie(c,'j’arrondis au-dessus',860,610,48*zz(T,kp(38)),OK);
         return; }
