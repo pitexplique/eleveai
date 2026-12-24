@@ -87,9 +87,9 @@ FILMS['perimetre-carre']=function(outils){
         const kc=i=>K('08b-correction',i);
         smBPoly(c,[[150,170],[150+7*kC,170],[150+7*kC,170+3*kC],[150,170+3*kC]],1,TOUR,9);
         c.save(); c.globalAlpha=.85; rsBois(c,154,174,7*kC-8,3*kC-8,{coul:'#c08552',veines:false}); c.restore();
-        etiqCraie(c,'7 dm',150+3.5*kC,170+3*kC+34,38,JA); etiqCraie(c,'3 dm',98,170+1.5*kC,38,JA);
+        etiqCraie(c,'7 dm',150+3.5*kC,170+3*kC+44,38,JA,'rgba(0,0,0,0)'); etiqCraie(c,'3 dm',82,170+1.5*kC,38,JA,'rgba(0,0,0,0)');
         if(T>=kc(13)){ const u=ap(T,kc(13),.5); c.save(); c.globalAlpha=u; rsBois(c,644,144,5*kC-8,5*kC-8,{coul:'#c08552',veines:false}); c.restore(); smBPoly(c,[[640,140],[640+5*kC,140],[640+5*kC,140+5*kC],[640,140+5*kC]],u,TOUR,9); }
-        if(T>=kc(19)) etiqCraie(c,'5 dm',640+2.5*kC,140+5*kC+34,40*zz(T,kc(19)),OK);
+        if(T>=kc(19)) etiqCraie(c,'5 dm',640+2.5*kC,140+5*kC+44,40*zz(T,kc(19)),OK,'rgba(0,0,0,0)');
         rsLigne(c,T,[{s:'7',t:kc(3)},{s:'+',t:kc(4)},{s:'3',t:kc(5)},{s:'=',t:kc(6)},{s:'10',t:kc(6)}],270,430,58);
         rsLigne(c,T,[{s:'2',t:kc(8)},{s:'×',t:kc(9)},{s:'10',t:kc(10)},{s:'=',t:kc(11)},{s:'20 dm',t:kc(11),coul:JA}],760,430,58);
         rsLigne(c,T,[{s:'20',t:kc(15)},{s:'÷',t:kc(16)},{s:'4',t:kc(18)},{s:'=',t:kc(19)},{s:'5 dm',t:kc(19),coul:OK}],528,540,66);
@@ -98,32 +98,32 @@ FILMS['perimetre-carre']=function(outils){
       if(T>=S.de){ /* le défi : la cabane rectangulaire 7 dm × 3 dm ; une cabane carrée de même tour ? */
         alBandeauDefi(c,T,S.de);
         const kd=i=>K('08-defi',i), x0=230, y0=200, x1=x0+7*kD, y1=y0+3*kD;
-        c.fillStyle='#5c940d'; c.fillRect(-40,y1,1180,22); smBAntoine(c,105,y1+6,.95,T,T>=kd(12)&&T<kd(21)?'montre':'bas');
+        c.fillStyle='#5c940d'; c.fillRect(-40,y1,1180,22); smBAntoine(c,80,y1+6,.95,T,T>=kd(12)&&T<kd(21)?'montre':'bas');
         if(T>=kd(4)){ c.save(); c.globalAlpha=ap(T,kd(4),.5); rsBois(c,x0,y0,x1-x0,y1-y0,{coul:'#c08552'}); c.fillStyle='#2b1a0a'; c.beginPath(); c.arc((x0+x1)/2,y1,40,Math.PI,0); c.closePath(); c.fill(); c.restore(); }
         if(T>=kd(4)) smBHerisson(c,x1+210,y1+4,.9,-1,T);
-        if(T>=kd(8)) etiqCraie(c,'7 dm',(x0+x1)/2,y0-40,46*zz(T,kd(8)),JA);
-        if(T>=kd(11)) etiqCraie(c,'3 dm',x1+72,(y0+y1)/2,46*zz(T,kd(11)),JA);
+        if(T>=kd(8)) etiqCraie(c,'7 dm',(x0+x1)/2,y0-46,46*zz(T,kd(8)),JA,'rgba(0,0,0,0)');
+        if(T>=kd(11)) etiqCraie(c,'3 dm',x1+84,(y0+y1)/2,46*zz(T,kd(11)),JA,'rgba(0,0,0,0)');
         if(T>=kd(15)) alProg(c,[[kd(15),'une cabane carrée'],[kd(19),'une cabane carrée, même périmètre'],[kd(24),'cabane carrée : côté ? dm']],T,528,500,48,AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : la baguette de 90 cm ; réponse : coupée en 4, elle fait le cadre */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x1=70, y=230, cote=22.5*kQ2, cx=250, cy=430;
         const enRep=T>=S.r2, u=enRep?borne01((T-kr(7))/Math.max(.4,kr(11)-kr(7))):0, coupe=enRep?ap(T,kr(5),.4):0;
         if(T>=kq(4)) smBBaguetteCarre(c,x1,y,cote,22,cx,cy,u,coupe);
-        if(T>=kq(6)&&u<.05) etiqCraie(c,'90 cm',x1+2*cote,y-56,46*zz(T,kq(6)),JA);
+        if(T>=kq(6)&&u<.05) etiqCraie(c,'90 cm',x1+2*cote,y-56,46*zz(T,kq(6)),JA,'rgba(0,0,0,0)');
         if(!enRep){ smBAntoine(c,0,700,.72,T,'bas');
           if(T>=kq(16)){ c.save(); c.globalAlpha=ap(T,kq(16),.4); c.strokeStyle='rgba(248,249,250,.7)'; c.lineWidth=4; c.setLineDash([10,9]); c.strokeRect(cx-cote/2,cy-cote/2,cote,cote); c.restore(); etiqCraie(c,'un cadre carré',cx,cy+95,40*zz(T,kq(16)),AL_BLANC); }
           if(T>=kq(20)) etiqCraie(c,'un côté : ? cm',cx,cy+165,44*zz(T,kq(20)),AL_BLANC);
           return; }
-        if(T>=kr(11)) etiqCraie(c,'22,5 cm',cx,cy-cote/2-42,40*zz(T,kr(11)),OK);
-        rsLigne(c,T,[{s:'90',t:kr(7)},{s:'÷',t:kr(8)},{s:'4',t:kr(10)},{s:'=',t:kr(11)},{s:'22,5 cm',t:kr(11),coul:OK}],250,560,52);
-        rsLigne(c,T,[{s:'4',t:kr(13)},{s:'×',t:kr(15)},{s:'22,5',t:kr(16)},{s:'=',t:kr(17)},{s:'90',t:kr(17)},{s:'✓',t:kr(17),coul:OK}],250,628,48);
-        rsLigne(c,T,[{s:'A :',t:kr(18),coul:RO},{s:'÷ 2 ✗',t:kr(21),coul:RO},{s:N},{s:'C :',t:kr(23),coul:RO},{s:'÷ 3 ✗',t:kr(25),coul:RO}],250,676,42);
+        if(T>=kr(11)) etiqCraie(c,'22,5 cm',cx,cy-cote/2-42,40*zz(T,kr(11)),OK,'rgba(0,0,0,0)');
+        rsLigne(c,T,[{s:'90',t:kr(7)},{s:'÷',t:kr(8)},{s:'4',t:kr(10)},{s:'=',t:kr(11)},{s:'22,5 cm',t:kr(11),coul:OK}],250,550,50);
+        rsLigne(c,T,[{s:'4',t:kr(13)},{s:'×',t:kr(15)},{s:'22,5',t:kr(16)},{s:'=',t:kr(17)},{s:'90',t:kr(17)},{s:'✓',t:kr(17),coul:OK}],250,614,46);
+        rsLigne(c,T,[{s:'A :',t:kr(18),coul:RO},{s:'÷ 2 ✗',t:kr(21),coul:RO},{s:N},{s:'C :',t:kr(23),coul:RO},{s:'÷ 3 ✗',t:kr(25),coul:RO}],250,674,38);
         return; }
       if(T>=S.pi){ /* le piège : les unités ; 4 × 80 = 320 cm = 3,2 m, pas 320 m */
         alBandeauPiege(c,T,S.pi);
         const kp=i=>K('06-piege',i), x0=100, y0=200, a=80*kPi;
         if(T>=kp(5)) { c.save(); c.globalAlpha=ap(T,kp(5),.4); smBCadre(c,x0,y0,a,20); c.restore(); }
-        if(T>=kp(8)) etiqCraie(c,'80 cm',x0+a/2,y0-36,46*zz(T,kp(8)),JA);
+        if(T>=kp(8)) etiqCraie(c,'80 cm',x0+a/2,y0-36,46*zz(T,kp(8)),JA,'rgba(0,0,0,0)');
         if(T>=kp(3)) etiqCraie(c,'les unités !',x0+a/2,y0+a+70,50*zz(T,kp(3)),RO);
         rsLigne(c,T,[{s:'4',t:kp(12)},{s:'×',t:kp(13)},{s:'80',t:kp(14)},{s:'=',t:kp(15)},{s:'320 cm',t:kp(15),coul:JA}],730,260,64);
         rsLigne(c,T,[{s:'320 cm',t:kp(17)},{s:'=',t:kp(19)},{s:'3,2 m',t:kp(20),coul:OK},{s:'✓',t:kp(21),coul:OK}],730,390,64);
@@ -132,7 +132,7 @@ FILMS['perimetre-carre']=function(outils){
       if(T>=S.q1){ /* question 1 : le bac à sable carré de 1,25 m ; réponse : 4 × 1,25 = 5 m */
         const kq=i=>K('05-question',i), kr=i=>K('05b-reponse',i), x0=170, y0=150, a=1.25*kBac;
         smBBac(c,x0,y0,a);
-        if(T>=kq(10)) etiqCraie(c,'1,25 m',x0+a/2,y0-36,44*zz(T,kq(10)),JA);
+        if(T>=kq(10)) etiqCraie(c,'1,25 m',x0+a/2,y0-36,44*zz(T,kq(10)),JA,'rgba(0,0,0,0)');
         if(T<S.r1){ smBAntoine(c,10,700,.72,T,'bas');
           if(T>=kq(15)) etiqCraie(c,'la bordure : ? m',300,y0+a+70,44*zz(T,kq(15)),AL_BLANC);
           return; }
@@ -148,19 +148,19 @@ FILMS['perimetre-carre']=function(outils){
         smBBaguetteCarre(c,x1,y,cote,26,cx,cy,u,coupe);
         if(T>=kz(8)&&u<.05) etiqCraie(c,'1 m = 100 cm',528,y+75,44*zz(T,kz(8)),JA);
         if(T>=kz(13)&&T<kz(17)) etiqCraie(c,'4 fois plus petit',528,y+160,46*zz(T,kz(13)),RO);
-        if(T>=kz(22)) etiqCraie(c,'25 cm',cx+cote/2+90,cy,44*zz(T,kz(22)),OK);
+        if(T>=kz(22)) etiqCraie(c,'25 cm',cx+cote/2+90,cy,44*zz(T,kz(22)),OK,'rgba(0,0,0,0)');
         rsLigne(c,T,[{s:'100 cm',t:kz(17)},{s:'÷',t:kz(19)},{s:'4',t:kz(21)},{s:'=',t:kz(22)},{s:'25 cm',t:kz(22),coul:OK}],528,630,64);
         return; }
       if(T>=S.e2){ /* la cabane à hérissons : 4 × 35 = 140 cm = 1,4 m */
         const kd=i=>K('03-decimal',i), a=35*kCab, x0=120, y0=170;
         c.fillStyle='#5c940d'; c.fillRect(40,y0+a,560,22);
         smBCabane(c,x0,y0,a); smBHerisson(c,x0+a+125,y0+a+6,1.0,-1,T);
-        if(T>=kd(8)) etiqCraie(c,'35 cm',x0+a/2,y0-60,48*zz(T,kd(8)),JA);
+        if(T>=kd(8)) etiqCraie(c,'35 cm',x0+a/2,y0-66,48*zz(T,kd(8)),JA,'rgba(0,0,0,0)');
         const ub=T>=kd(13)?borne01((T-kd(13))/Math.max(.5,kd(16)-kd(13))):0;
         smBPoly(c,[[x0-8,y0-8],[x0+a+8,y0-8],[x0+a+8,y0+a+8],[x0-8,y0+a+8]],ub,'#e8590c',12);
         if(T>=kd(13)) etiqCraie(c,'la baguette',x0+a/2,y0+a+80,42*zz(T,kd(13)),'#ffa94d');
-        rsLigne(c,T,[{s:'4',t:kd(16)},{s:'×',t:kd(17)},{s:'35',t:kd(18)},{s:'=',t:kd(19)},{s:'140 cm',t:kd(19),coul:JA}],820,280,62);
-        rsLigne(c,T,[{s:'140 cm',t:kd(21)},{s:'=',t:kd(21)},{s:'1,4 m',t:kd(22),coul:OK}],820,420,62);
+        rsLigne(c,T,[{s:'4',t:kd(16)},{s:'×',t:kd(17)},{s:'35',t:kd(18)},{s:'=',t:kd(19)},{s:'140 cm',t:kd(19),coul:JA}],860,280,60);
+        rsLigne(c,T,[{s:'140 cm',t:kd(21)},{s:'=',t:kd(21)},{s:'1,4 m',t:kd(22),coul:OK}],860,420,60);
         return; }
       if(T>=S.e1){ /* la formule : c + c + c + c = 4 × c ; P = 4 × c */
         const kf=i=>K('02-formule',i), x0=393, y0=175, a=270, x1=x0+a, y1=y0+a;

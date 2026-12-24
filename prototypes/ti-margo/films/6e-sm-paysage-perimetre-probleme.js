@@ -123,7 +123,7 @@ FILMS['perimetre-probleme']=function(outils){
         const nb=T>=kr(22)?3:T>=kr(7)?2:0;
         for(let k=0;k<nb;k++){ c.save(); c.globalAlpha=ap(T,k<2?kr(7):kr(22),.4); c.fillStyle=k<2?'#69db7c':'#40c057'; c.fillRect(x0+k*R+3,y+80,R-6,16); c.restore(); }
         if(T>=kr(13)&&T<kr(22)){ c.save(); c.strokeStyle=RO; c.lineWidth=5; c.setLineDash([10,8]); c.strokeRect(x0+2*R,y+76,L-2*R,24); c.restore(); }
-        if(T>=kr(14)) etiqCraie(c,'12 m',x0+2*R+(L-2*R)/2,y+128,36*zz(T,kr(14)),RO);
+        if(T>=kr(14)) etiqCraie(c,'12 m',x0+2*R+(L-2*R)/2,y+128,36*zz(T,kr(14)),RO,'rgba(0,0,0,0)');
         rsLigne(c,T,[{s:'62',t:kr(2)},{s:'÷',t:kr(3)},{s:'25',t:kr(5)},{s:'=',t:kr(6)},{s:'2,48',t:kr(6),coul:JA}],256,410,44);
         rsLigne(c,T,[{s:'2 × 25 = 50 m',t:kr(10)},{s:': il manque 12 m',t:kr(14),coul:RO}],256,475,34);
         rsLigne(c,T,[{s:'3 rouleaux',t:kr(22),coul:OK},{s:N+'✓',t:kr(23),coul:OK}],256,545,50);
@@ -133,8 +133,8 @@ FILMS['perimetre-probleme']=function(outils){
       if(T>=S.pi){ /* le piège : 47 ÷ 10 = 4,7 ; 4 rouleaux, il manque 7 m ; 5 rouleaux */
         alBandeauPiege(c,T,S.pi);
         const kp=i=>K('06-piege',i), x0=90, y=230, L=47*kP, R=10*kP;
-        smBGrille(c,x0,x0+L,y,30); etiqCraie(c,'47 m',x0+L/2,y-46,46,TOUR);
-        if(T>=kp(8)){ smBRouleau(c,690,230,70); etiqCraie(c,'10 m',800,230,46*zz(T,kp(10)),JA); }
+        smBGrille(c,x0,x0+L,y,30); etiqCraie(c,'47 m',x0+L/2,y-46,46,TOUR,'rgba(0,0,0,0)');
+        if(T>=kp(8)){ smBRouleau(c,690,230,70); etiqCraie(c,'10 m',800,230,46*zz(T,kp(10)),JA,'rgba(0,0,0,0)'); }
         rsLigne(c,T,[{s:'47',t:kp(12)},{s:'÷',t:kp(13)},{s:'10',t:kp(15)},{s:'=',t:kp(16)},{s:'4,7',t:kp(16),coul:JA}],860,330,56);
         if(T>=kp(21)){ const w=rsLigne(c,T,[{s:'pas'+N,t:kp(20)},{s:'4,7 rouleaux',t:kp(21),coul:RO}],860,420,48); ecrire(c,'✗',860+w/2+36,420,56,RO); }
         const nb=T>=kp(36)?5:T>=kp(25)?4:0;
@@ -148,8 +148,8 @@ FILMS['perimetre-probleme']=function(outils){
       if(T>=S.q1){ /* question 1 : le potager 14 m × 9,5 m ; réponse : 2 × (14 + 9,5) = 47 m */
         const kq=i=>K('05-question',i), kr=i=>K('05b-reponse',i), x0=150, y0=130, w=14*kQ, h=9.5*kQ;
         smBPotager(c,x0,y0,w,h,14);
-        if(T>=kq(4)) etiqCraie(c,'14 m',x0+w/2,y0-34,42*zz(T,kq(4)),JA);
-        if(T>=kq(7)) etiqCraie(c,'9,5 m',x0-80,y0+h/2,42*zz(T,kq(7)),JA);
+        if(T>=kq(4)) etiqCraie(c,'14 m',x0+w/2,y0-34,42*zz(T,kq(4)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(7)) etiqCraie(c,'9,5 m',x0-80,y0+h/2,42*zz(T,kq(7)),JA,'rgba(0,0,0,0)');
         if(T<S.r1){ smBMarius(c,-6,700,.62,T,'bas');
           if(T>=kq(12)) etiqCraie(c,'le grillage : ? m',290,430,44*zz(T,kq(12)),AL_BLANC);
           return; }
@@ -163,9 +163,9 @@ FILMS['perimetre-probleme']=function(outils){
       if(T>=S.e3){ /* les étapes : 1 le tour, 2 les rouleaux, 3 le prix */
         const kt=i=>K('04-etapes',i);
         if(T>=kt(3)) etiqCraie(c,'les étapes',528,70,54*zz(T,kt(3)),AL_BLANC);
-        if(T>=kt(4)){ smBPoly(c,[[170,170],[290,170],[290,250],[170,250]],ap(T,kt(4),.6),TOUR,8); rsLigne(c,T,[{s:'1.'+N+N,t:kt(4),coul:TOUR},{s:'le tour',t:kt(6)}],340,210,58,AL_BLANC,{align:'left'}); }
-        if(T>=kt(7)){ smBRouleau(c,230,350,80); rsLigne(c,T,[{s:'2.'+N+N,t:kt(7),coul:JA},{s:'le nombre de rouleaux',t:kt(9)}],340,350,58,AL_BLANC,{align:'left'}); }
-        if(T>=kt(12)){ smBEuro(c,230,490,40); rsLigne(c,T,[{s:'3.'+N+N,t:kt(12),coul:OK},{s:'le prix',t:kt(14)}],340,490,58,AL_BLANC,{align:'left'}); }
+        if(T>=kt(4)){ smBPoly(c,[[170,170],[290,170],[290,250],[170,250]],ap(T,kt(4),.6),TOUR,8); c.save(); c.globalAlpha=ap(T,kt(4),.3); ecrire(c,'1.',340,210,54,TOUR); c.restore(); rsLigne(c,T,[{s:'le tour',t:kt(6)}],420,210,52,AL_BLANC,{align:'left'}); }
+        if(T>=kt(7)){ smBRouleau(c,230,350,80); c.save(); c.globalAlpha=ap(T,kt(7),.3); ecrire(c,'2.',340,350,54,JA); c.restore(); rsLigne(c,T,[{s:'le nombre de rouleaux',t:kt(9)}],420,350,52,AL_BLANC,{align:'left'}); }
+        if(T>=kt(12)){ smBEuro(c,230,490,40); c.save(); c.globalAlpha=ap(T,kt(12),.3); ecrire(c,'3.',340,490,54,OK); c.restore(); rsLigne(c,T,[{s:'le prix',t:kt(14)}],420,490,52,AL_BLANC,{align:'left'}); }
         return; }
       if(T>=S.e2){ /* la vraie question : combien de rouleaux, combien d'euros ; le périmètre n'est qu'une étape */
         const kv=i=>K('03-vraie-question',i);
@@ -180,8 +180,8 @@ FILMS['perimetre-probleme']=function(outils){
         rsLigne(c,T,[{s:'P',t:kf(3)},{s:'=',t:kf(4)},{s:'2 ×',t:kf(5)},{s:'(L',t:kf(7)},{s:'+',t:kf(8)},{s:'l)',t:kf(9)}],528,90,64,JA);
         if(T>=kf(10)&&T<kf(13)) etiqCraie(c,'d’abord : (L + l)',528,180,48*zz(T,kf(10)),OK);
         if(T>=kf(13)){ c.save(); c.globalAlpha=ap(T,kf(13),.5); smBPotager(c,x0,y0,w,h,20); c.fillStyle='rgba(105,219,124,.25)'; c.fillRect(x0,y0,w,h); c.restore(); }
-        if(T>=kf(18)) etiqCraie(c,'4 m',x0+w/2,y0-36,44*zz(T,kf(18)),JA);
-        if(T>=kf(21)) etiqCraie(c,'2,5 m',x0+w+88,y0+h/2,44*zz(T,kf(21)),JA);
+        if(T>=kf(18)) etiqCraie(c,'4 m',x0+w/2,y0-36,44*zz(T,kf(18)),JA,'rgba(0,0,0,0)');
+        if(T>=kf(21)) etiqCraie(c,'2,5 m',x0+w+88,y0+h/2,44*zz(T,kf(21)),JA,'rgba(0,0,0,0)');
         const P=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]];
         if(T>=kf(22)) smBPoly(c,[P[0],P[1],P[2]],ap(T,kf(22),1.2),TOUR,10,false);
         if(T>=kf(26)) smBPoly(c,[P[2],P[3],P[0]],ap(T,kf(26),1.2),TOUR,10,false);

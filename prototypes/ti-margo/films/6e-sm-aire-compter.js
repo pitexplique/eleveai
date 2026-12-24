@@ -56,7 +56,7 @@ FILMS['aire-compter']=function(outils){
       c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.lineCap='round'; c.beginPath(); c.moveTo(x0+4.4*u,y0); c.quadraticCurveTo(x0+4.2*u,y0-40,x0+3.8*u,y0-52); c.moveTo(x0+4.6*u,y0); c.quadraticCurveTo(x0+4.8*u,y0-40,x0+5.2*u,y0-52); c.stroke();
       if(T>=m4(7)) etiqCraie(c,'10 entiers',528,470,52*alZ(T,m4(7)),'#e599f7');
       if(T>=m4(11)) etiqCraie(c,'8 demis',528,540,52*alZ(T,m4(11)),'#ffc9c9');
-      if(T>=m4(16)) etiqCraie(c,'aire : ? carreaux',740,620,56*alZ(T,m4(16)),AL_BLANC);
+      if(T>=m4(16)) etiqCraie(c,'aire : ? carreaux',528,630,54*alZ(T,m4(16)),AL_BLANC);
       tab.maj(); return; }
     if(T>=ouf){ /* ouf : 8 carreaux, le poisson ravi, des bulles */
       poisson(c,T,{ravi:true});
@@ -67,13 +67,13 @@ FILMS['aire-compter']=function(outils){
       const nP=T>=m0(9)?6:T>=m0(7)?Math.min(6,1+Math.floor((T-m0(7))/.12)):0, nD=T>=m0(12)?4:0;
       poisson(c,T,{nP,nD});
       if(T>=m0(7)) etiqCraie(c,'6 entiers',X0+2.5*U,Y0-40+10,46*alZ(T,m0(7)),'#ff922b');
-      if(T>=m0(14)) etiqCraie(c,'4 demi-carreaux',X0+2.5*U,Y0+4*U+34,44*alZ(T,m0(14)),'#ffd43b');
+      if(T>=m0(14)) etiqCraie(c,'4 demi-carreaux',X0+2.5*U,Y0+4*U+30,40*alZ(T,m0(14)),'#ffd43b');
       /* les paires : les 4 triangles (copies) glissent à droite et font 2 carreaux */
       const v=T>=finR?1:T>=m1(4)?lisse(borne01((T-m1(4))/Math.max(.5,m1(10)-m1(4)))):0;
       if(v>0) DEMIS.forEach(([i,j,t],k)=>{ const [cx,cy]=CIBLE[k], x=X0+i*U+(cx-(X0+i*U))*v, y=Y0+j*U+(cy-(Y0+j*U))*v; smBCase(c,x,y,U,t,'#ffd43b'); });
       if(T>=m1(10)&&T<q) etiqCraie(c,'1 paire = 1 carreau',805,460,48*alZ(T,m1(10)),OK);
-      if(T<q){ if(T>=m0(15)) rsLigne(c,T,[{s:'6',t:m0(15)},{s:'+',t:m0(16)},{s:'4',t:m0(17)},{s:'=\u00a0',t:m0(18)},{s:'10 carreaux',t:m0(18),coul:T>=dou?RO:JA},{s:'?',t:T>=m1(0)?m1(0):1e9,coul:RO}],X0+2.5*U,Y0+4*U+96,52); }
-      else rsLigne(c,T,[{s:'6',t:mr(8)},{s:'+',t:mr(9)},{s:'2',t:mr(10)},{s:'=\u00a0',t:mr(11)},{s:'8 carreaux',t:mr(11),coul:OK}],X0+2.5*U,Y0+4*U+96,58);
+      if(T<q){ if(T>=m0(15)) rsLigne(c,T,[{s:'6',t:m0(15)},{s:'+',t:m0(16)},{s:'4',t:m0(17)},{s:'=\u00a0',t:m0(18)},{s:'10 carreaux',t:m0(18),coul:T>=dou?RO:JA},{s:'?',t:T>=m1(0)?m1(0):1e9,coul:RO}],X0+2.5*U,Y0+4*U+110,52); }
+      else rsLigne(c,T,[{s:'6',t:mr(8)},{s:'+',t:mr(9)},{s:'2',t:mr(10)},{s:'=\u00a0',t:mr(11)},{s:'8 carreaux',t:mr(11),coul:OK}],X0+2.5*U,Y0+4*U+110,58);
       tab.maj(); return; }
     tab.maj();
   }

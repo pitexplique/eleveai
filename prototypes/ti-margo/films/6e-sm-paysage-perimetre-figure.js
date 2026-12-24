@@ -64,7 +64,7 @@ FILMS['perimetre-figure']=function(outils){
   /* la figure en L de l'exposé : haut 3, droite 3, milieu 5, droite 3, bas 8, gauche 6 (sens des aiguilles d'une montre) */
   const LX=250, LY=110, L=(x,y,k=kL,x0=LX,y0=LY)=>[x0+x*k,y0+y*k];
   const ptsL=[L(0,0),L(3,0),L(3,3),L(8,3),L(8,6),L(0,6)];
-  const etiqL=[['3 m',LX+1.5*kL,LY-34],['3 m',LX+3*kL+64,LY+1.5*kL],['5 m',LX+5.5*kL,LY+3*kL-34],['3 m',LX+8*kL+50,LY+4.5*kL],['8 m',LX+4*kL,LY+6*kL+36],['6 m',LX-56,LY+3*kL]];
+  const etiqL=[['3 m',LX+1.5*kL,LY-40],['3 m',LX+3*kL+82,LY+1.5*kL],['5 m',LX+5.5*kL,LY+3*kL-40],['3 m',LX+8*kL+82,LY+4.5*kL],['8 m',LX+4*kL,LY+6*kL+42],['6 m',LX-62,LY+3*kL]];
   const cocheL=[[LX+1.5*kL,LY+42],[LX+3*kL-44,LY+1.5*kL],[LX+5.5*kL,LY+3*kL+42],[LX+8*kL-44,LY+4.5*kL],[LX+4*kL,LY+6*kL-42],[LX+44,LY+3*kL]];
   const coche=(c,x,y,a)=>{ if(a<=0) return; c.save(); c.globalAlpha=Math.min(1,a); c.strokeStyle=OK; c.lineWidth=7; c.lineCap='round'; c.lineJoin='round';
     c.beginPath(); c.moveTo(x-14,y); c.lineTo(x-4,y+11); c.lineTo(x+16,y-13); c.stroke(); c.restore(); };
@@ -75,10 +75,10 @@ FILMS['perimetre-figure']=function(outils){
     questions:[
       { choix:['11'+N+'m','15'+N+'m','12,5'+N+'m'], bonne:1, lettres:[1,1,1],
         phrase:S=>{ S0=S; const q=(txt,...ix)=>ph(txt,...ix.map(i=>K('05-question',i))); /* « 3 mètres, 3 mètres » : deux instants seulement, on écrit les lignes à la main */
-          return [q('Une rambarde pour un balcon',1,2,3,4,5),q('à 5 côtés : 3 m, 3 m,',6,7,8,8,9,9,10,10),q('2,5 m, 2,5 m et 4 m.',11,12,13,14,15,16,17),q('Quelle longueur de rambarde ?',18,19,20,21,21)]; },
+          return [q('Une rambarde',1,2),q('pour un balcon',3,4,5),q('à 5 côtés : 3 m, 3 m,',6,7,8,8,9,9,10,10),q('2,5 m, 2,5 m et 4 m.',11,12,13,14,15,16,17),q('Quelle longueur de rambarde ?',18,19,20,21,21)]; },
         reponse:S=>{ S0=S; const r=i=>K('05b-reponse',i); return [ph('3 + 3 + 2,5 + 2,5 + 4',r(2),r(3),r(4),r(6),r(7),r(8),r(9),r(11),r(12)),ph('= 15 m.',r(13),r(13),r(14))]; } },
       { choix:['34'+N+'m','24'+N+'m','70'+N+'m'], bonne:0, lettres:[1,1,1],
-        phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('La terrasse en L : en bas, 10 m.'),d('À gauche, 7 m. En haut, 4 m.'),d('À droite, 3 m.'),d('Deux côtés n’ont pas de nombre.'),d('Quel est le périmètre ?')]; },
+        phrase:S=>{ S0=S; const d=S.d('07-question'); d('Question !'); return [d('La terrasse en L :'),d('en bas, 10 m.'),d('À gauche, 7 m.'),d('En haut, 4 m.'),d('À droite, 3 m.'),d('Deux côtés'),d('n’ont pas de nombre.'),d('Quel est le périmètre ?')]; },
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('10 − 4 = 6 et 7 − 3 = 4 ;',r(8),r(9),r(10),r(11),r(11),r(13),r(18),r(19),r(20),r(21),r(21),r(21)),ph('le tour fait 34 m.',r(23),r(24),r(25),r(36),r(37))]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris */
@@ -94,7 +94,7 @@ FILMS['perimetre-figure']=function(outils){
         alBandeauDefi(c,T,S.co,'Correction');
         const kc=i=>K('08b-correction',i), H=smBHexa(290,370,130);
         smBTerrasse(c,H); smBPoly(c,H,1,TOUR,9); for(let k=0;k<6;k++) smBCode(c,H[k],H[(k+1)%6],1,JA);
-        if(T>=kc(10)) etiqCraie(c,'2,2 m',290,370-113-40,44*zz(T,kc(10)),OK);
+        if(T>=kc(10)) etiqCraie(c,'2,2 m',290,370-113-40,44*zz(T,kc(10)),OK,'rgba(0,0,0,0)');
         rsLigne(c,T,[{s:'13,2',t:kc(6)},{s:'÷',t:kc(7)},{s:'6',t:kc(9)},{s:'=',t:kc(10)},{s:'2,2 m',t:kc(10),coul:OK}],760,280,60);
         rsLigne(c,T,[{s:'6',t:kc(12)},{s:'×',t:kc(14)},{s:'2,2',t:kc(15)},{s:'=',t:kc(16)},{s:'13,2',t:kc(16)},{s:'✓',t:kc(17),coul:OK}],760,400,60);
         if(T>=kc(17)) etiqCraie(c,'c’est juste !',760,510,54*zz(T,kc(17)),OK);
@@ -116,56 +116,56 @@ FILMS['perimetre-figure']=function(outils){
         const P=[q(0,0),q(4,0),q(4,4),q(10,4),q(10,7),q(0,7)];
         smBTerrasse(c,P); smBChat(c,385,y0+4*kQ-3,.55,T);
         const enRep=T>=S.r2;
-        if(T>=kq(7)) etiqCraie(c,'10 m',x0+5*kQ,y0+7*kQ+34,40*zz(T,kq(7)),JA);
-        if(T>=kq(11)) etiqCraie(c,'7 m',x0-52,y0+3.5*kQ,40*zz(T,kq(11)),JA);
-        if(T>=kq(15)) etiqCraie(c,'4 m',x0+2*kQ,y0-32,40*zz(T,kq(15)),JA);
-        if(T>=kq(19)) etiqCraie(c,'3 m',x0+10*kQ+42,y0+5.5*kQ,40*zz(T,kq(19)),JA);
+        if(T>=kq(7)) etiqCraie(c,'10 m',x0+5*kQ,y0+7*kQ+34,40*zz(T,kq(7)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(11)) etiqCraie(c,'7 m',x0-58,y0+3.5*kQ,40*zz(T,kq(11)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(15)) etiqCraie(c,'4 m',x0+2*kQ,y0-38,40*zz(T,kq(15)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(19)) etiqCraie(c,'3 m',x0+10*kQ+58,y0+5.5*kQ,40*zz(T,kq(19)),JA,'rgba(0,0,0,0)');
         const t6=enRep?kr(11):1e9, t4=enRep?kr(21):1e9;
-        if(T>=kq(21)){ etiqCraie(c,T>=t6?'6 m':'?',x0+7*kQ,y0+4*kQ+32,40*zz(T,T>=t6?t6:kq(21)),T>=t6?OK:RO);
-          etiqCraie(c,T>=t4?'4 m':'?',x0+4*kQ+50,y0+2*kQ,40*zz(T,T>=t4?t4:kq(21)),T>=t4?OK:RO); }
+        if(T>=kq(21)){ etiqCraie(c,T>=t6?'6 m':'?',x0+7*kQ,y0+4*kQ+42,40*zz(T,T>=t6?t6:kq(21)),T>=t6?OK:RO,'rgba(0,0,0,0)');
+          etiqCraie(c,T>=t4?'4 m':'?',x0+4*kQ+60,y0+2*kQ,40*zz(T,T>=t4?t4:kq(21)),T>=t4?OK:RO,'rgba(0,0,0,0)'); }
         if(!enRep){ smBRayan(c,-6,700,.62,T,'bas');
           if(T>=kq(29)) etiqCraie(c,'le tour : ? m',300,500,44*zz(T,kq(29)),AL_BLANC);
           return; }
         /* le tour, dans l'ordre dit : 10 (bas), 3 (droite), 6, 4, 4 (haut), 7 (gauche) */
         const ordre=[P[5],P[4],P[3],P[2],P[1],P[0]];
         smBPoly(c,ordre,borne01((T-kr(25))/Math.max(.5,kr(35)-kr(25))),TOUR,9);
-        rsLigne(c,T,[{s:'10 − 4 = 6',t:kr(11)},{s:N},{s:'7 − 3 = 4',t:kr(21)}],256,462,38);
-        rsLigne(c,T,[{s:'10',t:kr(25)},{s:'+',t:kr(26)},{s:'3',t:kr(27)},{s:'+',t:kr(28)},{s:'6',t:kr(29)},{s:'+',t:kr(30)},{s:'4',t:kr(31)},{s:'+',t:kr(32)},{s:'4',t:kr(33)},{s:'+',t:kr(34)},{s:'7',t:kr(35)}],256,520,38);
-        rsLigne(c,T,[{s:'=',t:kr(36)},{s:'34 m',t:kr(36),coul:OK}],256,578,46);
-        rsLigne(c,T,[{s:'B :',t:kr(38),coul:RO},{s:'sans les 2 cachés ✗',t:kr(42),coul:RO}],256,626,36);
-        rsLigne(c,T,[{s:'C :',t:kr(45),coul:RO},{s:'10 × 7, une aire ✗',t:kr(50),coul:RO}],256,672,36);
+        rsLigne(c,T,[{s:'10 − 4 = 6',t:kr(11)},{s:N},{s:'7 − 3 = 4',t:kr(21)}],256,456,36);
+        rsLigne(c,T,[{s:'10',t:kr(25)},{s:'+',t:kr(26)},{s:'3',t:kr(27)},{s:'+',t:kr(28)},{s:'6',t:kr(29)},{s:'+',t:kr(30)},{s:'4',t:kr(31)},{s:'+',t:kr(32)},{s:'4',t:kr(33)},{s:'+',t:kr(34)},{s:'7',t:kr(35)}],256,512,36);
+        rsLigne(c,T,[{s:'=',t:kr(36)},{s:'34 m',t:kr(36),coul:OK}],256,568,42);
+        rsLigne(c,T,[{s:'B :',t:kr(38),coul:RO},{s:'sans les 2 cachés ✗',t:kr(42),coul:RO}],256,624,34);
+        rsLigne(c,T,[{s:'C :',t:kr(45),coul:RO},{s:'10 × 7, une aire ✗',t:kr(50),coul:RO}],256,676,34);
         return; }
       if(T>=S.pi){ /* le piège : un côté sans nombre ne vaut pas 0 */
         alBandeauPiege(c,T,S.pi);
         const kp=i=>K('06-piege',i), x0=120, y0=190, q=(x,y)=>[x0+x*kP,y0+y*kP];
         const P=[q(0,0),q(3,0),q(3,3),q(8,3),q(8,6),q(0,6)];
-        smBTerrasse(c,P); etiqCraie(c,'3 m',x0+1.5*kP,y0-32,40,JA); etiqCraie(c,'8 m',x0+4*kP,y0+6*kP+34,40,JA);
+        smBTerrasse(c,P); etiqCraie(c,'3 m',x0+1.5*kP,y0-32,40,JA,'rgba(0,0,0,0)'); etiqCraie(c,'8 m',x0+4*kP,y0+6*kP+34,40,JA,'rgba(0,0,0,0)');
         if(T>=kp(3)) smBPoly(c,[P[2],P[3]],ap(T,kp(3),.5),RO,10,false,[14,10]);
         const ok=T>=kp(17);
-        if(T>=kp(5)&&!ok) etiqCraie(c,'?',x0+5.5*kP,y0+3*kP-34,46*zz(T,kp(5)),RO);
-        if(T>=kp(13)&&!ok){ etiqCraie(c,'0 m',820,300,64*zz(T,kp(13)),RO); ecrire(c,'✗',935,300,70,RO); }
-        if(ok){ etiqCraie(c,'5 m',x0+5.5*kP,y0+3*kP-34,46*zz(T,kp(17)),OK); rsLigne(c,T,[{s:'8',t:kp(17)},{s:'−',t:kp(17)},{s:'3',t:kp(17)},{s:'=',t:kp(17)},{s:'5 m',t:kp(17),coul:OK},{s:'✓',t:kp(17),coul:OK}],830,300,60); }
+        if(T>=kp(5)&&!ok) etiqCraie(c,'?',x0+5.5*kP,y0+3*kP-34,46*zz(T,kp(5)),RO,'rgba(0,0,0,0)');
+        if(T>=kp(13)&&!ok){ etiqCraie(c,'0 m',820,300,64*zz(T,kp(13)),RO,'rgba(0,0,0,0)'); ecrire(c,'✗',935,300,70,RO); }
+        if(ok){ etiqCraie(c,'5 m',x0+5.5*kP,y0+3*kP-34,46*zz(T,kp(17)),OK,'rgba(0,0,0,0)'); rsLigne(c,T,[{s:'8',t:kp(17)},{s:'−',t:kp(17)},{s:'3',t:kp(17)},{s:'=',t:kp(17)},{s:'5 m',t:kp(17),coul:OK},{s:'✓',t:kp(17),coul:OK}],830,300,60); }
         if(T>=kp(18)) etiqCraie(c,'sinon : tour trop court !',830,450,46*zz(T,kp(18)),RO);
         return; }
       if(T>=S.q1){ /* question 1 : le balcon à 5 côtés (4 ; 3 et 3 ; 2,5 et 2,5) */
-        const kq=i=>K('05-question',i), kr=i=>K('05b-reponse',i), cx=250, yb=380, P=[[cx-2*kB,yb],[cx-2*kB,yb-3*kB],[cx,yb-3*kB-1.5*kB],[cx+2*kB,yb-3*kB],[cx+2*kB,yb]];
+        const kq=i=>K('05-question',i), kr=i=>K('05b-reponse',i), cx=250, yb=352, P=[[cx-2*kB,yb],[cx-2*kB,yb-3*kB],[cx,yb-3*kB-1.5*kB],[cx+2*kB,yb-3*kB],[cx+2*kB,yb]];
         if(T>=kq(2)) smBTerrasse(c,P,ap(T,kq(2),.5));
-        if(T>=kq(9)) etiqCraie(c,'3 m',cx-2*kB-44,yb-1.5*kB,40*zz(T,kq(9)),JA);
-        if(T>=kq(10)) etiqCraie(c,'3 m',cx+2*kB+44,yb-1.5*kB,40*zz(T,kq(10)),JA);
-        if(T>=kq(11)) etiqCraie(c,'2,5 m',cx-1.5*kB-40,yb-3.75*kB-30,40*zz(T,kq(11)),JA);
-        if(T>=kq(13)) etiqCraie(c,'2,5 m',cx+1.5*kB+40,yb-3.75*kB-30,40*zz(T,kq(13)),JA);
-        if(T>=kq(16)) etiqCraie(c,'4 m',cx,yb+34,40*zz(T,kq(16)),JA);
+        if(T>=kq(9)) etiqCraie(c,'3 m',cx-2*kB-64,yb-1.5*kB,40*zz(T,kq(9)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(10)) etiqCraie(c,'3 m',cx+2*kB+64,yb-1.5*kB,40*zz(T,kq(10)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(11)) etiqCraie(c,'2,5 m',cx-1.5*kB-58,yb-3.75*kB-34,40*zz(T,kq(11)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(13)) etiqCraie(c,'2,5 m',cx+1.5*kB+58,yb-3.75*kB-34,40*zz(T,kq(13)),JA,'rgba(0,0,0,0)');
+        if(T>=kq(16)) etiqCraie(c,'4 m',cx,yb+40,40*zz(T,kq(16)),JA,'rgba(0,0,0,0)');
         if(T<S.r1){ smBRayan(c,-6,700,.62,T,'bas');
-          if(T>=kq(19)) etiqCraie(c,'la rambarde : ? m',330,500,40*zz(T,kq(19)),AL_BLANC);
+          if(T>=kq(19)) etiqCraie(c,'la rambarde : ? m',290,500,36*zz(T,kq(19)),AL_BLANC);
           return; }
         /* le tour dans l'ordre dit : 3, 3, 2,5, 2,5, 4 */
         const ordre=[P[0],P[1],P[2],P[3],P[4]], tr=[kr(2),kr(4),kr(7),kr(9),kr(12)];
         for(let i=0;i<5;i++) if(T>=tr[i]) smBPoly(c,[...ordre,ordre[0]].slice(i,i+2),ap(T,tr[i],.4),TOUR,10,false);
-        rsLigne(c,T,[{s:'3',t:kr(2)},{s:'+',t:kr(3)},{s:'3',t:kr(4)},{s:'=',t:kr(5)},{s:'6',t:kr(5)}],256,462,44);
-        rsLigne(c,T,[{s:'6',t:kr(6)},{s:'+',t:kr(6)},{s:'2,5',t:kr(7)},{s:'+',t:kr(8)},{s:'2,5',t:kr(9)},{s:'=',t:kr(10)},{s:'11',t:kr(10)}],256,517,44);
-        rsLigne(c,T,[{s:'11',t:kr(11)},{s:'+',t:kr(11)},{s:'4',t:kr(12)},{s:'=',t:kr(13)},{s:'15 m',t:kr(13),coul:OK}],256,572,44);
-        rsLigne(c,T,[{s:'A :',t:kr(15),coul:RO},{s:'sans le 4 m ✗',t:kr(20),coul:RO}],256,626,36);
-        rsLigne(c,T,[{s:'C :',t:kr(22),coul:RO},{s:'sans un 2,5 m ✗',t:kr(27),coul:RO}],256,676,36);
+        rsLigne(c,T,[{s:'3',t:kr(2)},{s:'+',t:kr(3)},{s:'3',t:kr(4)},{s:'=',t:kr(5)},{s:'6',t:kr(5)}],256,452,40);
+        rsLigne(c,T,[{s:'6',t:kr(6)},{s:'+',t:kr(6)},{s:'2,5',t:kr(7)},{s:'+',t:kr(8)},{s:'2,5',t:kr(9)},{s:'=',t:kr(10)},{s:'11',t:kr(10)}],256,508,40);
+        rsLigne(c,T,[{s:'11',t:kr(11)},{s:'+',t:kr(11)},{s:'4',t:kr(12)},{s:'=',t:kr(13)},{s:'15 m',t:kr(13),coul:OK}],256,566,42);
+        rsLigne(c,T,[{s:'A :',t:kr(15),coul:RO},{s:'sans le 4 m ✗',t:kr(20),coul:RO}],256,624,34);
+        rsLigne(c,T,[{s:'C :',t:kr(22),coul:RO},{s:'sans un 2,5 m ✗',t:kr(27),coul:RO}],256,678,34);
         return; }
       if(T>=S.e1){ /* la même figure en L : 02 le tour (coin, un seul sens, cocher) ; 03 le côté sans nombre ; 04 le codage */
         smBTerrasse(c,ptsL);
@@ -173,11 +173,11 @@ FILMS['perimetre-figure']=function(outils){
         const kt=i=>K('02-tour',i), kn=i=>K('03-sans-nombre',i), kc=i=>K('04-codage',i);
         /* les nombres : le côté du milieu (5 m) est « sans nombre » pendant 03 jusqu'à « 5 mètres » ; au 04, le 2ᵉ « 3 m » codé s'efface */
         for(let i=0;i<6;i++){ const [s,x,y]=etiqL[i];
-          if(enSans&&i===2){ if(T>=kn(44)) etiqCraie(c,'5 m',x,y,46*zz(T,kn(44)),OK); else if(T>=kn(2)) etiqCraie(c,'?',x,y,50*zz(T,kn(2)),RO); continue; }
-          if(enCode&&i===3&&T>=kc(15)){ const a=1-ap(T,kc(15),.5); if(a>0){ c.save(); c.globalAlpha=a; etiqCraie(c,s,x,y,40,JA); c.restore(); } continue; }
-          etiqCraie(c,s,x,y,40,JA); }
+          if(enSans&&i===2){ if(T>=kn(44)) etiqCraie(c,'5 m',x,y,46*zz(T,kn(44)),OK,'rgba(0,0,0,0)'); else if(T>=kn(2)) etiqCraie(c,'?',x,y,50*zz(T,kn(2)),RO,'rgba(0,0,0,0)'); continue; }
+          if(enCode&&i===3&&T>=kc(15)){ const a=1-ap(T,kc(15),.5); if(a>0){ c.save(); c.globalAlpha=a; etiqCraie(c,s,x,y,40,JA,'rgba(0,0,0,0)'); c.restore(); } continue; }
+          etiqCraie(c,s,x,y,40,JA,'rgba(0,0,0,0)'); }
         if(enTour){
-          if(T>=kt(7)){ c.fillStyle=OK; c.beginPath(); c.arc(ptsL[0][0],ptsL[0][1],14,0,7); c.fill(); etiqCraie(c,'départ',ptsL[0][0]-70,ptsL[0][1]-30,38*zz(T,kt(7)),OK); }
+          if(T>=kt(7)){ c.fillStyle=OK; c.beginPath(); c.arc(ptsL[0][0],ptsL[0][1],14,0,7); c.fill(); etiqCraie(c,'départ',ptsL[0][0]-84,ptsL[0][1]-44,38*zz(T,kt(7)),OK); }
           const u=T>=kt(9)?borne01((T-kt(9))/Math.max(.5,kt(22)-kt(9))):0;
           smBPoly(c,ptsL,u,TOUR,10);
           if(T>=kt(9)&&T<kt(16)) etiqCraie(c,'→ un seul sens',LX+5.8*kL,LY+20,40*zz(T,kt(9)),TOUR);

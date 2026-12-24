@@ -83,7 +83,7 @@ FILMS['perimetre-comprendre']=function(outils){
       smBChaton(c,105,560,1.9,T); smBPelote(c,330,478,48);
       const u=T>=m4(13)?borne01((T-m4(12))/.9):0, pts=smBMelange(D36,C36,u);
       if(T>=m4(4)) smBFicelle(c,pts,{alpha:alAp(T,m4(4),.4),ouvert:true});
-      if(T>=m4(6)&&u<.05) etiqCraie(c,'36 cm',380+LC/2,390,62*alZ(T,m4(6)),JA);
+      if(T>=m4(6)&&u<.05) etiqCraie(c,'36 cm',380+LC/2,390,62*alZ(T,m4(6)),JA,'rgba(0,0,0,0)');
       if(u>=1) etiqCraie(c,'tour : 36 cm',720,465,58,JA);
       if(T>=m4(17)) etiqCraie(c,'un côté : ? cm',740,560,60*alZ(T,m4(17)),AL_BLANC);
       tab.maj(); return; }
@@ -101,7 +101,7 @@ FILMS['perimetre-comprendre']=function(outils){
       if(T<ouf){ const xC=300, xQ=820, dC=smBCoeur(LF*.8,xC,CY), dQ=smBCarre(LF*.8,xQ,CY);
         smBFicelle(c,dC,{lw:10}); smBFicelle(c,dQ,{lw:10});
         if(T>=mr(9)) ecrire(c,'=',560,CY,110*alZ(T,mr(9)),AL_BLANC);
-        if(T>=mr(11)){ etiqCraie(c,'30 cm',xC,545,60*alZ(T,mr(11)),OK); etiqCraie(c,'30 cm',xQ,545,60*alZ(T,mr(11)),OK); }
+        if(T>=mr(11)){ etiqCraie(c,'30 cm',xC,545,60*alZ(T,mr(11)),OK,'rgba(0,0,0,0)'); etiqCraie(c,'30 cm',xQ,545,60*alZ(T,mr(11)),OK,'rgba(0,0,0,0)'); }
         if(T>=mr(15)) etiqCraie(c,'le cœur',xC,115,52*alZ(T,mr(15)),AL_BLANC);
         if(T>=mr(19)) etiqCraie(c,'le carré',xQ,115,52*alZ(T,mr(19)),AL_BLANC); }
       else { const u=borne01((T-m3(3))/Math.max(.4,m3(7)-m3(3)));

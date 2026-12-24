@@ -62,7 +62,7 @@ FILMS['perimetre-figure']=function(outils){
     if(T>=com){ /* le défi en commentaire : un panneau stop, 8 côtés égaux de 25 cm */
       const p=smBStop(c,528,330,25*KS);
       if(T>=m4(8)) for(let k=0;k<8;k++) smBCode(c,p[k],p[(k+1)%8],JA);
-      if(T>=m4(10)){ const [ax,ay]=p[5],[bx,by]=p[6]; etiqCraie(c,'25 cm',(ax+bx)/2,(ay+by)/2-48,54*alZ(T,m4(10)),JA); }
+      if(T>=m4(10)){ const [ax,ay]=p[5],[bx,by]=p[6]; etiqCraie(c,'25 cm',(ax+bx)/2,(ay+by)/2-48,54*alZ(T,m4(10)),JA,'rgba(0,0,0,0)'); }
       if(T>=m4(15)) etiqCraie(c,'périmètre : ? cm',760,600,58*alZ(T,m4(15)),AL_BLANC);
       tab.maj(); return; }
     if(T>=ouf){ /* ouf : l'étoile retourne dans l'eau */
@@ -75,7 +75,7 @@ FILMS['perimetre-figure']=function(outils){
       tab.maj(); return; }
     if(T>=finR&&T<ouf){ /* la réponse : 10 côtés, 10 × 3 = 30 cm */
       smBEtoileMer(c,E,CX,CY); smBPoly(c,E,1,TOUR,9);
-      for(let i=0;i<10;i++){ smBCode(c,E[i],E[(i+1)%10],JA); const [x,y]=normale(i,44); etiqCraie(c,String(i+1),x,y,46*alZ(T,finR+i*.12),AL_BLANC); }
+      for(let i=0;i<10;i++){ smBCode(c,E[i],E[(i+1)%10],JA); const [x,y]=normale(i,64); etiqCraie(c,String(i+1),x,y,44*alZ(T,finR+i*.12),AL_BLANC,'rgba(0,0,0,0)'); }
       rsLigne(c,T,[{s:'10',t:mr(9)},{s:'×',t:mr(10)},{s:'3',t:mr(11)},{s:'=',t:mr(12)},{s:'30 cm',t:mr(12),coul:OK}],600,600,66);
       tab.maj(); return; }
     if(T>=finTitre&&T<q){ /* le contour, 5 branches, 3 cm ; le faux calcul 5 × 3 ; le doigt qui suit le contour */
@@ -83,7 +83,7 @@ FILMS['perimetre-figure']=function(outils){
       smBPoly(c,E,lisse(borne01((T-m0(10))/1.6)),TOUR,9);
       if(T>=m0(11)) for(let k=0;k<5;k++){ const [x,y]=E[2*k], l=Math.hypot(x-CX,y-CY); etiqCraie(c,String(k+1),x+(x-CX)/l*44,y+(y-CY)/l*44,42*alZ(T,m0(11)+k*.12),AL_BLANC); }
       if(T>=m0(17)){ for(let i=0;i<10;i++) smBCode(c,E[i],E[(i+1)%10],JA); }
-      if(T>=m0(17)&&T<dou){ const x=CX+R+40, y=CY+50; etiqCraie(c,'3 cm',x,y,48*alZ(T,m0(17)),JA); }
+      if(T>=m0(17)&&T<dou){ const x=CX+R+40, y=CY+50; etiqCraie(c,'3 cm',x,y,48*alZ(T,m0(17)),JA,'rgba(0,0,0,0)'); }
       /* « 5 fois » : Ti Margo ne compte qu'un côté par branche (celui qui descend de la pointe vers la droite) */
       if(T>=m0(19)&&T<dou) for(let k=0;k<5;k++) smBPoly(c,[E[2*k],E[2*k+1]],1,'#ffd43b',13,false);
       if(T>=m0(19)) rsLigne(c,T,[{s:'5',t:m0(19)},{s:'×',t:m0(20)},{s:'3',t:m0(21)},{s:'=',t:m0(22)},{s:'15 cm',t:m0(22),coul:T>=dou?RO:JA},{s:'?',t:T>=m1(11)?m1(11):1e9,coul:RO}],600,600,62);

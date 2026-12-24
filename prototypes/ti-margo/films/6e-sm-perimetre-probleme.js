@@ -76,20 +76,20 @@ FILMS['perimetre-probleme']=function(outils){
       const x0=230, y0=100, w=9*KE, h=7*KE;
       c.fillStyle='#94d82d'; c.fillRect(x0,y0,w,h); c.strokeStyle='#ced4da'; c.lineWidth=7; c.setLineDash([6,6]); c.strokeRect(x0,y0,w,h); c.setLineDash([]);
       smBPoule(c,x0+150,y0+220,1.2,1); smBPoule(c,x0+340,y0+290,1.1,-1);
-      if(T>=m4(7)) etiqCraie(c,'9 m',x0+w/2,y0-40,54*alZ(T,m4(7)),JA);
-      if(T>=m4(10)) etiqCraie(c,'7 m',x0+w+60,y0+h/2,54*alZ(T,m4(10)),JA);
+      if(T>=m4(7)) etiqCraie(c,'9 m',x0+w/2,y0-40,54*alZ(T,m4(7)),JA,'rgba(0,0,0,0)');
+      if(T>=m4(10)) etiqCraie(c,'7 m',x0+w+82,y0+h/2,54*alZ(T,m4(10)),JA,'rgba(0,0,0,0)');
       if(T>=m4(16)){ smBRouleau(c,x0+w+70,y0+h+65,74); etiqCraie(c,'rouleaux de 10 m',x0+w/2,y0+h+65,50*alZ(T,m4(18)),AL_BLANC); }
-      if(T>=m4(22)) etiqCraie(c,'combien de rouleaux ?',640,640,54*alZ(T,m4(22)),AL_BLANC);
+      if(T>=m4(22)) etiqCraie(c,'combien de rouleaux ?',528,646,54*alZ(T,m4(22)),AL_BLANC);
       tab.maj(); return; }
     if(T>=finTitre){
       smBCarreFraises(c,X0,Y0,a);
-      if(T>=m0(17)) etiqCraie(c,'3 m',X0+a/2,Y0-36,54*alZ(T,m0(17)),JA);
+      if(T>=m0(17)) etiqCraie(c,'3 m',X0+a/2,Y0-44,54*alZ(T,m0(17)),JA,'rgba(0,0,0,0)');
       if(T<finR&&T>=m0(10)&&T<m0(44)) smBPoly(c,TOURF,lisse(borne01((T-m0(10))/1.2)),TOUR,8);
       /* les merles : d'abord sur les fraises ; dès que le filet est posé, dehors ; au « trou », l'un entre par le haut à gauche */
       const pose=T>=m0(44);
       if(!pose){ if(T>=m0(1)){ smBMerle(c,X0+90,Y0+120,1.5,1,T,true); smBMerle(c,X0+210,Y0+230,1.5,-1,T+.7,true); } }
       else { const v=T>=m1(9)&&T<finR?lisse(borne01((T-m1(9))/2)):0;
-        const mx=v<.5?250+(320-250)*v*2:320+(X0+70-320)*(v-.5)*2, my=v<.5?420-(420-200)*v*2:200;
+        const mx=v<.5?230+(300-230)*v*2:300+(X0+95-300)*(v-.5)*2, my=v<.5?420-(420-(Y0+135))*v*2:Y0+135; /* entre par le trou, côté gauche, loin des coins */
         smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+90,Y0+a+40,1.5,-1,T); }
       /* le filet : 2 rouleaux = 10 m sur 12 (de « j'en prends 2 » à la réponse), puis 3 rouleaux : le tour fermé */
       const nb=T>=finR?3:pose?2:0;
@@ -100,10 +100,10 @@ FILMS['perimetre-probleme']=function(outils){
         etiqCraie(c,'il manque 2 m',200,60,48*alZ(T,m1(6)),RO); }
       /* les rouleaux de 5 m */
       if(T>=m0(31)){ const n=T>=finR?3:2; for(let k=0;k<n;k++){ c.save(); c.globalAlpha=k<2?alAp(T,m0(31),.4):alAp(T,finR,.4); smBRouleau(c,790+k*80,220,80); c.restore(); }
-        etiqCraie(c,'5 m',870,300,50*alZ(T,m0(33)),JA); }
+        etiqCraie(c,'5 m',870,300,50*alZ(T,m0(33)),JA,'rgba(0,0,0,0)'); }
       if(T<ouf){
         rsLigne(c,T,[{s:'4',t:m0(21)},{s:'×',t:m0(22)},{s:'3',t:m0(23)},{s:'=',t:m0(24)},{s:'12 m',t:m0(24),coul:JA}],528,480,60);
-        if(T<rat) rsLigne(c,T,[{s:'12',t:m0(35)},{s:'÷',t:m0(36)},{s:'5',t:m0(38)},{s:'=',t:m0(39)},{s:'2',t:m0(39),coul:JA},{s:'et un bout',t:m0(43),coul:JA}],528,570,52);
+        if(T<rat) rsLigne(c,T,[{s:'12',t:m0(35)},{s:'÷',t:m0(36)},{s:'5',t:m0(38)},{s:'=',t:m0(43)},{s:'2',t:m0(43),coul:JA},{s:'et un bout',t:m0(43),coul:JA}],528,570,52);
         else if(T<finR) rsLigne(c,T,[{s:'2 rouleaux',t:m1(1)},{s:'=',t:m1(3)},{s:'10 m',t:m1(3),coul:RO}],528,570,54);
         else rsLigne(c,T,[{s:'3 rouleaux',t:mr(19),coul:OK},{s:'✓',t:mr(19),coul:OK}],528,570,60); }
       else { if(T>=m3(3)) etiqCraie(c,'le tour est fermé ✓',528,480,56*alZ(T,m3(3)),OK);
