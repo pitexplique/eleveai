@@ -210,22 +210,25 @@ FILMS['motif-inventer']=function(outils){
   /* la miniature : cerceau, plot, plot, cerceau, plot, plot, puis la place vide ; rien ne donne la réponse */
   const cm=toileSvgPS(); [[130,230,'c'],[330,230,'p'],[500,230,'p'],[130,470,'c'],[330,470,'p'],[500,470,'p']].forEach(([x,y,k])=>k==='c'?cerceauPS(cm,x,y+RY,{}):plotPS(cm,x,y));
   cm.save(); cm.fillStyle='rgba(255,255,255,.4)'; cm.strokeStyle='#fff'; cm.lineWidth=7; cm.setLineDash([16,11]); cm.beginPath(); cm.ellipse(800,470,RX+20,RY+22,0,0,2*PI); cm.fill(); cm.stroke(); cm.restore();
-  miniShortGS(outils,q-.3,`Et après${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><clipPath id="cadrePS"><rect width="1000" height="560" rx="40"/></clipPath><g clip-path="url(#cadrePS)"><rect width="1000" height="560" fill="#86cc63"/><rect y="280" width="1000" height="280" fill="#7cc35a"/>${cm.svg()}<text x="800" y="420" text-anchor="middle" font-size="110" font-weight="900" fill="#c2255c" font-family="Segoe UI">?</text></g></svg>`);
+  miniShortGS(outils,q-.3,`Et après${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><clipPath id="cadrePS"><rect width="1000" height="560" rx="40"/></clipPath><g clip-path="url(#cadrePS)"><rect width="1000" height="560" fill="#86cc63"/><rect y="280" width="1000" height="280" fill="#7cc35a"/>${cm.svg()}<text x="800" y="508" text-anchor="middle" font-size="90" font-weight="900" fill="#c2255c" font-family="Segoe UI">?</text></g></svg>`);
 
   /* sa main GAUCHE (à gauche de l'écran) au pixel (px, py) : le calcul de mainVersGF, pour l'autre bras */
   function mainGauchePS(P,px,py,{sol,ech}){ const D=HAUTEUR/(ech*2*Math.tan(20*PI/180)), Y=(sol-HAUTEUR/2)/ech, tl=.9, mz=.5, co=Math.cos(scene.ry), si=Math.sin(scene.ry); let mx=-1, k=1; for(let i=0;i<3;i++){ k=(D-tl*(mz*co-mx*si))/D; mx=(((px-LARGEUR/2)/ech*k-scene.x)/tl-mz*si)/co; } P.mg.set(mx,(Y+(HAUTEUR/2-py)/ech*k)/tl,mz); P.cg.set(-.45+mx*.45,1.62,.2); }
+  /* une main libre, bras ouvert vers le bas, loin de la tête ; h = 'd' (droite, main ouverte) ou 'g' (gauche, le poing) */
+  function brasPS(P,T,h){ const b=Math.sin(T*3)*.04; if(h==='d'){ P.gesteD='ouverte'; P.md.set(BRAS.x,BRAS.y+b,BRAS.z); P.cd.set(BRAS.cx,BRAS.cy,.2); } else { P.mg.set(-BRAS.x,BRAS.y-b,BRAS.zg); P.cg.set(-BRAS.cx,BRAS.cy,BRAS.zg*.4); } }
+  const BRAS={x:1.3,y:1.72,z:0,zg:-.1,cx:.8,cy:1.55}, MARCHE={x:.45,y:.2};   /* en marchant : les mains un peu plus bas et plus écartées */
   return { clips,FIN,titre:'Mon parcours de sport',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,
     jouer:jouerGF(K,dessiner,{acc,qs:[[q,r,finR]],f,plein,
       geste:(P,T,g)=>{ if(window.MINI) return false; if(T>=f) return false;
-        if(T>=VERS[0]){ if(T<VERS[1]){ marcher((T-VERS[0])*1.1,P); return true; } g.ouvre(); return true; }
+        if(T>=VERS[0]){ if(T<VERS[1]){ marcher((T-VERS[0])*1.1,P); return true; } brasPS(P,T,'d'); brasPS(P,T,'g'); return true; }
         const o=ouTM(T), pl=plein(T); let fait=false;
-        if(o.marche!==null){ marcher(o.marche*1.25,P); fait=true; }
-        if(o.saut>0){ P.sautY=o.saut/(.9*pl.ech); P.gesteD='ouverte'; P.md.set(.95,2.7,.3); P.mg.set(-.95,2.7,.3); P.cd.set(.85,2.0,.1); P.cg.set(-.85,2.0,.1); P.pg.y=.12; P.pd.y=.12; return true; }
+        if(o.marche!==null){ marcher(o.marche*1.25,P); P.md.x+=MARCHE.x; P.md.y-=MARCHE.y; P.mg.x-=MARCHE.x; P.mg.y-=MARCHE.y; fait=true; }
+        if(o.saut>0){ P.sautY=o.saut/(.9*pl.ech); P.gesteD='ouverte'; P.md.set(1.45,1.85,-.15); P.mg.set(-1.35,1.95,-.3); P.cd.set(1.0,1.6,-.05); P.cg.set(-.95,1.7,-.1); P.pg.y=.12; P.pd.y=.12; return true; }
         const md=cibleMain(T,'d'), mg=cibleMain(T,'g');
-        /* pendant la question : les bras ouverts (jamais le poing au coin de la bouche) */
-        if(!md&&!mg){ if(!fait&&T>=q&&T<r){ g.ouvre(); return true; } return fait; }
-        if(md) mainVersGF(P,md[0],md[1],pl,'poing'); else if(!fait){ g.ouvre(); }
-        if(mg) mainGauchePS(P,mg[0],mg[1],pl);
+        /* les mains libres : bras ouverts, BAS et écartés (à 40 px au moins du visage, même au fond du terrain et tourné de côté) */
+        if(!md&&!mg){ if(!fait&&T>=A+1.4){ brasPS(P,T,'d'); brasPS(P,T,'g'); return true; } return fait; }   /* avant : le salut commun */
+        if(md) mainVersGF(P,md[0],md[1],pl,'poing'); else if(!fait) brasPS(P,T,'d');
+        if(mg) mainGauchePS(P,mg[0],mg[1],pl); else if(!fait) brasPS(P,T,'g');
         /* il se baisse quand une main descend vers le sol */
         const h=Math.max(...[md,mg].filter(Boolean).map(p=>o.y-p[1]).map(v=>-v)), bas=Math.min(...[md,mg].filter(Boolean).map(p=>o.y-p[1])), k=Math.max(0,Math.min(1,(213-bas)/116));
         void h; P.hanche-=.34*k; P.tx+=.42*k; P.tetX+=.12*k; P.regX=.3*k;
