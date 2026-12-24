@@ -103,13 +103,13 @@ FILMS['couleur-trier']=function(outils){
   const ATT=6, PRE=540, VSOUS=60, VDX=128, VDXM=22;   /* VDX : le poing tient le bout arrière de la voiture ; VDXM : en marchant, la voiture 22 px plus loin du poing (on voit le poing) */                                              /* le haut de l'objet tenu sous le poing ; la main au-dessus d'une caisse, avant de descendre */
 
   /* ---------- les trois cubes à ranger : F = par terre, S = dans la caisse ; tg = il le prend, tr = il le lâche ---------- */
-  const F1=[1055,702], F2=[1580,702], F3=[1800,702];   /* le 2e cube rouge, loin à droite : la queue ne le cache pas quand il se retourne */
+  const F1=[1055,702], F2=[1580,702], F3=[1740,702];   /* (24/12) 60 px plus à gauche avec le demi-tour */   /* le 2e cube rouge, loin à droite : la queue ne le cache pas quand il se retourne */
   const S1=[RX-2,662], S2=[BX1-2,662], S3=[RX+52,654];
   const up=(p,y)=>[p[0],y], h=p=>[p[0],p[1]-ATT], bas=p=>[p[0],p[1]-ATT-10];   /* bas : le cube lâché 10 px au-dessus de sa place */
   const tg1=ran-.33, tr1=ran+1.45, tg2=ran+4.25, tr2=ran+5.78, tg3=ran+7.95, tr3=ran+11.45;
   /* la marche : [début, fin, x départ, x arrivée, orientation] */
   const MARCHE=[[acc+9.35,ran-.75,XH,875,1.25],[ran+.3,ran+1.0,875,643,-1.25],[ran+1.72,ran+3.9,643,1420,1.25],[ran+4.65,ran+5.3,1420,1167,-1.25],
-    [ran+6.0,ran+7.05,1167,1640,1.25],[ran+8.55,ran+11.0,1640,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
+    [ran+6.0,ran+7.05,1167,1580,1.25],[ran+8.55,ran+11.0,1580,672,-1.25],[ran+11.9,ran+13.3,672,XH,-1.25],[r+2.5,r+5.4,XH,1240,.5]];
   /* la main : [début, fin, point de départ, point d'arrivée] (hors de ces moments, le geste de Ti Margo décide) */
   const L1=up(F1,620), L2=up(F2,620), L3=up(F3,610), H0=[366,570], HUP=[372,540], CH=[BX-VDX,615], CS_=[BX-VDX,641];   /* la voiture : le poing tient l'ARRIÈRE de la voiture, à mi-hauteur (VDX, VSOUS) */
   const SEG=[
@@ -189,7 +189,7 @@ FILMS['couleur-trier']=function(outils){
         const bosse=(a,b)=>douxE(entreE(T,a,a+.3))*(1-douxE(entreE(T,b-.35,b)));
         P.qEnroule=1.25+.4*Math.max(bosse(ran+4.0,ran+5.5),bosse(ran+6.5,ran+9.7)); if(T>=q) P.qSway=-1.8;
         else { const w=douxE(entreE(T,ran+7.4,ran+8.2))*(1-douxE(entreE(T,ran+9.4,ran+9.9))); if(w>0) P.qSway+=(-1.8-P.qSway)*w;
-          const w2=douxE(entreE(T,ran+8.1,ran+8.3))*(1-douxE(entreE(T,ran+8.6,ran+8.8))); if(w2>0){ P.qSway+=(0-P.qSway)*w2; P.qEnroule+=(1.9-P.qEnroule)*w2; } } };   /* (24/12) au demi-tour (ran+8,2-8,7) : queue droite et plus enroulée, la boucle ne sort plus par le bord droit */   /* (23/12) la boucle de la queue rentre vers lui avant le demi-tour au 2e cube rouge : elle reste dans l'image */   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
+          const w2=douxE(entreE(T,ran+8.1,ran+8.3))*(1-douxE(entreE(T,ran+8.6,ran+8.8))); if(w2>0) P.qEnroule+=(1.9-P.qEnroule)*w2; } };   /* (24/12) au demi-tour (ran+8,2-8,7) : demi-tour à 1580 (au lieu de 1640) et queue plus enroulée, la boucle ne sort plus par le bord droit */   /* (23/12) la boucle de la queue rentre vers lui avant le demi-tour au 2e cube rouge : elle reste dans l'image */   /* (23/12) enroulée dès l arrivée au 2e cube rouge : la boucle ne sort plus par le bord droit quand il se retourne */   /* la queue plus enroulée (plus petite), rentrée vers lui pendant la question : loin de la voiture et du cube du fond */
       queueL();
       if(va){ marcher(T,P); queueL();
         /* il porte : la main FIXE (pas de balancement), devant la poitrine, assez haut pour passer au-dessus des caisses, bien sous le museau */
