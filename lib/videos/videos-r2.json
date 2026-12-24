@@ -33765,5 +33765,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande_20&display=simple"
+ },
+ "margo-ps-couleur-trier": {
+  "fichier": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-paysage.mp4",
+  "poster": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-paysage-miniature.vignette.webp",
+  "titre": "Les caisses de couleur : les mêmes couleurs ensemble — Ti Margo — épisode 29 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_trier&display=simple"
+ },
+ "margo-ps-couleur-trier-short": {
+  "fichier": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-short.mp4",
+  "poster": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/29-ps-couleur-trier/eleveai-maths-margo-ps-couleur-trier-short-miniature.vignette.webp",
+  "titre": "Les deux bouquets : les mêmes couleurs ensemble — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_couleur_trier&display=simple"
  }
 }
