@@ -117,7 +117,7 @@ FILMS['couleur-trier']=function(outils){
     [ran+1.0,ran+1.12,up(S1,PRE),up(S1,PRE)],[ran+1.12,tr1,up(S1,PRE),bas(S1)],[tr1,ran+1.72,bas(S1),up(S1,PRE)],
     [ran+3.9,ran+4.2,h(F2),h(F2)],[ran+4.2,ran+4.6,h(F2),L2],[ran+4.6,ran+4.65,L2,L2],
     [ran+5.3,ran+5.42,up(S2,PRE),up(S2,PRE)],[ran+5.42,tr2,up(S2,PRE),bas(S2)],[tr2,ran+6.0,bas(S2),up(S2,PRE)],
-    [ran+7.05,ran+7.9,h(F3),h(F3)],[ran+7.9,ran+8.35,h(F3),L3],[ran+8.35,ran+8.55,L3,L3],
+    [ran+7.05,ran+7.9,h(F3),h(F3)],[ran+7.9,ran+8.35,h(F3),L3],[ran+8.35,ran+8.55,L3,[F3[0]-55,L3[1]]],   /* (24/12) la main glisse vers la poitrine pendant qu'il se retourne : plus de saut du cube au 1er pas */
     [ran+11.0,ran+11.1,up(S3,PRE),up(S3,PRE)],[ran+11.1,tr3,up(S3,PRE),bas(S3)],[tr3,ran+11.75,bas(S3),up(S3,PRE)],
     [q,tVoici-.1,H0,H0],[tVoici-.1,tVoici+.35,H0,HUP],[tVoici+.35,tJauneQ+.8,HUP,HUP],[tJauneQ+.8,tJauneQ+1.3,HUP,H0],[tJauneQ+1.3,r+2.1,H0,H0],
     [r+2.1,r+2.4,H0,HUP],[r+2.4,r+2.5,HUP,HUP],
@@ -196,7 +196,7 @@ FILMS['couleur-trier']=function(outils){
         if([[tg1,tr1],[tg2,tr2],[tg3,tr3],[q,trV]].some(([a,b])=>T>=a&&T<b)){ P.md.set(.4,2.3,.15); P.cd.set(.62,1.85,.05); P.gesteD='poing'; }
         if(T>=q&&T<trV&&va){ P.md.y=2.07; P.cd.set(.6,1.55,.08); }   /* le poing tient l'arrière de la voiture : toit à plus de 60 px sous le menton, poing visible au-dessus des caisses */
         return; }
-      if(window.MINI){ g.fier(); return; }
+      if(window.MINI){ g.fier(); P.qEnroule=1.75; return; }   /* (24/12) miniature : boucle de la queue plus petite, loin de la caisse rouge */
       if(T<acc+1.6) salutL(T-acc,1.6);
       else if(T<ran) (T>=tCubes0-.3&&T<tCaisse0+.9)||(T>=tCubes0b-.3&&T<tBleue0+.7)?g.montre():g.ouvre();
       else if(T<par) g.regarde();
