@@ -84,8 +84,8 @@ FILMS['solide-nommer']=function(outils){
 
   /* ---------- l'écureuil : (x, y) = ses pattes ; sens = 1 il regarde à droite ; pose 'assis' ou 'court' (à quatre pattes, le nez devant) ; a = l'angle ---------- */
   const ROUX='#d9622b', ROUXB='#7a2e0e', CLAIR='#ffe8cc';
-  function ecureuilSN(c,x,y,s,{sens=1,pose='assis',a=0,T=0,bas=false}={}){ c.save(); c.translate(x,y); c.lineJoin='round'; c.lineCap='round';
-    if(pose==='grimpe'){ /* accroché au tronc, qui est à sa droite (x > 0) ; bas = il descend, la tête en bas */ c.scale(s,bas?-s:s); const p=Math.sin(T*14)*4;
+  function ecureuilSN(c,x,y,s,{sens=1,pose='assis',a=0,T=0,bas=false,ex=1}={}){ c.save(); c.translate(x,y); c.lineJoin='round'; c.lineCap='round';
+    if(pose==='grimpe'){ /* accroché au tronc, qui est à sa droite (x > 0) ; bas = il descend, la tête en bas */ c.scale(s*ex,bas?-s:s); const p=Math.sin(T*14)*4;
       forme(c,ROUX,ROUXB,4,d=>{ d.moveTo(-40,30); d.bezierCurveTo(-70,70,-120,70,-118,20); d.bezierCurveTo(-116,-20,-90,-30,-82,-8); d.bezierCurveTo(-96,-4,-100,30,-84,40); d.bezierCurveTo(-70,48,-56,30,-46,10); d.closePath(); });
       for(const [v,dp] of [[-30,p],[34,-p]]) forme(c,ROUX,ROUXB,3,ell(-6,v+dp,10,8));
       forme(c,ROUX,ROUXB,4,ell(-30,4,27,50,.08)); forme(c,CLAIR,null,0,ell(-14,8,9,32,.08));
@@ -143,7 +143,7 @@ FILMS['solide-nommer']=function(outils){
   /* l'écureuil : où il est à l'instant T (null = caché dans l'arbre) */
   const saut=(A,B,u,h)=>[mel(A[0],B[0],u),mel(A[1],B[1],u)-h*Math.sin(PI*u)];
   const bez2=(A,C,B,v)=>[0,1].map(i=>(1-v)**2*A[i]+2*(1-v)*v*C[i]+v*v*B[i]), bez3=(A,C,D,B,v)=>[0,1].map(i=>(1-v)**3*A[i]+3*(1-v)**2*v*C[i]+3*(1-v)*v*v*D[i]+v**3*B[i]);
-  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+19,HAUTB+16], aB=.06;   /* sur le couvercle, à ≥ 30 px du bout de la bûche et des pastilles B et C */
+  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+15,HAUTB+16], aB=.06;   /* sur le couvercle, à ≥ 30 px du bout de la bûche et des pastilles B et C */
     /* 00 : il descend du feuillage à reculons (la tête en haut), puis saute sur la bûche */
     if(T<r){ const t0=tEcu0-.2, t1=t0+.7, t2=tAss0+.35; if(T<t0) return null;
       if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(80,TRONC[1],u),pose:'grimpe'}; }   /* il part de tout en haut, caché par le feuillage */
@@ -163,8 +163,10 @@ FILMS['solide-nommer']=function(outils){
     if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1,a:aB};   /* à peine penché en arrière : la tête loin du bout de la bûche */
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
-      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v*v,y:surB[1]-150*v,pose:'assis',sens:-1,a:aB*(1-v)}; }  /* en biais vers la droite : loin du bout de la bûche */
-      const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe'}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
+      /* (24/12) il se retourne en ~0,15 s autour de u = 0,3 (échelle horizontale 1 → 0 → -1) : assis tourné à gauche → grimpeur tourné vers le tronc, la pose change au passage par 0 ; sa queue reste loin du tronc */
+      const w=Math.min(1,Math.max(0,(u-.14)/.32)), k=Math.cos(PI*w);
+      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v*v,y:surB[1]-150*v,pose:'assis',sens:-k,a:aB*(1-v)}; }  /* en biais vers la droite : loin du bout de la bûche */
+      const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe',ex:-k}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
     if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],80,u),pose:'grimpe'}; }   /* il finit caché par le feuillage */
     return null; }
 
