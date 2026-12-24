@@ -143,7 +143,7 @@ FILMS['solide-nommer']=function(outils){
   /* l'écureuil : où il est à l'instant T (null = caché dans l'arbre) */
   const saut=(A,B,u,h)=>[mel(A[0],B[0],u),mel(A[1],B[1],u)-h*Math.sin(PI*u)];
   const bez2=(A,C,B,v)=>[0,1].map(i=>(1-v)**2*A[i]+2*(1-v)*v*C[i]+v*v*B[i]), bez3=(A,C,D,B,v)=>[0,1].map(i=>(1-v)**3*A[i]+3*(1-v)**2*v*C[i]+3*(1-v)*v*v*D[i]+v**3*B[i]);
-  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+27,HAUTB+12];   /* sur le couvercle, à ≥ 30 px du bout de la bûche et des pastilles B et C */
+  function ecu(T,lBu){ const surBu=[BU.x+40,hautBu(lBu)], surB=[XC[1]+19,HAUTB+16], aB=.06;   /* sur le couvercle, à ≥ 30 px du bout de la bûche et des pastilles B et C */
     /* 00 : il descend du feuillage à reculons (la tête en haut), puis saute sur la bûche */
     if(T<r){ const t0=tEcu0-.2, t1=t0+.7, t2=tAss0+.35; if(T<t0) return null;
       if(T<t1){ const u=passe(T,t0,t1); return {x:TRONC[0]+2,y:mel(80,TRONC[1],u),pose:'grimpe'}; }   /* il part de tout en haut, caché par le feuillage */
@@ -154,11 +154,11 @@ FILMS['solide-nommer']=function(outils){
     if(T<j0) return {x:surBu[0],y:surBu[1],pose:'assis',sens:1};
     if(T<j1){ const u=passe(T,j0,j1), M=[711,417];   /* trajet calculé (24/12) : il court sur la bûche, bondit au-dessus du bout (sous le feuillage), se retourne et descend assis sur la boîte ; tout le saut à ~30 px du bout, des feuilles, du tronc et des pastilles */
       if(u<.72){ const v=u/.72, [x,y]=bez2(surBu,[792,220],M,v); return {x,y,pose:'court',sens:1,a:-.7*Math.sin(PI*v)+.45*v}; }
-      const v=(u-.72)/.28, [x,y]=bez3(M,[676,432],[775,462],surB,v); return {x,y,pose:'assis',sens:-1,a:.1*(1-v)**2+.18*Math.sin(PI*v)}; }
-    if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1};
+      const v=(u-.72)/.28, [x,y]=bez3(M,[716,503],[772,469],surB,v); return {x,y,pose:'assis',sens:-1,a:aB-.22*(1-v)**2+.09*Math.sin(PI*v)}; }
+    if(T<h0) return {x:surB[0],y:surB[1],pose:'assis',sens:-1,a:aB};   /* à peine penché en arrière : la tête loin du bout de la bûche */
     if(T<h1){ const u=passe(T,h0,h1);
       /* il bondit d'abord tout droit, encore tourné vers la gauche (sa queue reste loin de la pastille B), puis file vers l'arbre */
-      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v,y:surB[1]-150*v,pose:'assis',sens:-1}; }  /* en biais vers la droite : loin du bout de la bûche */
+      if(u<.3){ const v=Math.sin(u/.3*PI/2); return {x:surB[0]+120*v,y:surB[1]-150*v,pose:'assis',sens:-1,a:aB*(1-v)}; }  /* en biais vers la droite : loin du bout de la bûche */
       const v=(u-.3)/.7, haut=[surB[0]+120,surB[1]-150], [x,y]=saut(haut,TRONC,v,20); return {x:x+2*v,y,pose:'grimpe'}; }  /* un bond vers le tronc, déjà en position de grimpeur : sa queue, courte, reste sous la bûche */
     if(T<g1){ const u=passe(T,g0,g1); return {x:TRONC[0]+2,y:mel(TRONC[1],80,u),pose:'grimpe'}; }   /* il finit caché par le feuillage */
     return null; }
@@ -181,7 +181,7 @@ FILMS['solide-nommer']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:f,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : la bûche, l'écureuil assis dessus, le grand arbre, et un « ? » */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-170); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.scale(.93,.93); c.translate(-2,-110); FORET(c); bucheSN(c); sacSN(c,SAC.x,SAC.y,false); ecureuilSN(c,BU.x+40,hautBu(0),SE); FEUILLES(c); c.restore(); demandeCT(c,150,110,66,1); }
   miniShortGS(outils,q-.3,`Quelle forme${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   /* gestes LOCAUX de Ti Margo (les gestes communs approchent la main du visage) : la main toujours à plus de 40 px de la tête
