@@ -181,7 +181,10 @@ FILMS['perimetre-comprendre']=function(outils){
         smBEscalier(c,x0,y0,x1,y1,s,n,u,{lw:12});
         smBChevre(c,x0+160,y1-55,1.3,1,T,true); smBChevre(c,x0+340,y1-150,1.3,-1,T+1.1,true);
         if(T>=kz(6)) etiqCraie(c,'un coin en escalier',330,110,52*zz(T,kz(6)),JA);
-        if(T>=kz(16)) etiqCraie(c,'vers l’extérieur ↗',800,110,46*zz(T,kz(16)),JA);
+        if(T>=kz(16)){ /* 24/12 (mère 6) : ancré par son bord gauche, à 30 px de « un coin en escalier » : il grossit vers la droite sans le recouvrir */
+          c.font='800 52px "Segoe UI"'; const g=330+(c.measureText('un coin en escalier').width+24)/2+30;
+          const tz=46*zz(T,kz(16)); c.font=`800 ${tz}px "Segoe UI"`;
+          etiqCraie(c,'vers l’extérieur ↗',g+(c.measureText('vers l’extérieur ↗').width+24)/2,110,tz,JA); }
         if(T>=kz(23)&&T<kz(24)) etiqCraie(c,'un rectangle !',530,640,52*zz(T,kz(23)),TOUR);
         if(T>=kz(27)) etiqCraie(c,'même périmètre que le grand rectangle',528,640,46*zz(T,kz(27)),OK);
         return; }

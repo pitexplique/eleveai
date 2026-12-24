@@ -91,7 +91,7 @@ FILMS['perimetre-probleme']=function(outils){
         smBMerle(c,X0+118,Y0+176,.9,1,T,true); smBMerle(c,X0+203,Y0+272,.8,-1,T+.7,true); } }
       else { const v=T>=m1(9)&&T<finR?lisse(borne01((T-m1(9))/2)):0;
         const mx=230+(X0-96-230)*v, my=420+(Y0+150-420)*v-Math.sin(v*Math.PI)*40; /* il s'arrête juste à gauche du trou, le bec contre le pointillé, sans toucher les plants */
-        smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+90,Y0+a+40,1.5,-1,T); }
+        smBMerle(c,mx,my,1.5,1,T,v>=1); smBMerle(c,X0+a+100,Y0+a+40,1.5,-1,T); } /* 24/12 (mère 6) : bec à ≥ 15 px du filet */
       /* le filet : 2 rouleaux = 10 m sur 12 (de « j'en prends 2 » à la réponse), puis 3 rouleaux : le tour fermé */
       const nb=T>=finR?3:pose?2:0;
       if(nb===2) filet(c,lisse(borne01((T-m0(44))/1))*10/12);
