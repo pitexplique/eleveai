@@ -176518,6 +176518,145 @@
       ]
     },
     {
+      "id": "margo-gs-contenance-ranger",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_contenance_ranger",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/63-gs-contenance-ranger/eleveai-maths-margo-gs-contenance-ranger-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/63-gs-contenance-ranger/eleveai-maths-margo-gs-contenance-ranger-paysage-miniature.png",
+      "titre": "Les bouteilles de la fermière : l'escalier du lait — Ti Margo — épisode 63 · Maths grande section",
+      "accroche": "Gisèle est fermière : elle trait les vaches, et elle verse le lait dans des bouteilles. Avec Ti Margo, on range les bouteilles, de la moins remplie à la plus remplie.\n\nDans cette vidéo :\n• avec des bouteilles pareilles, je regarde où monte le lait\n• je les range : ça monte un peu plus à chaque fois, comme un escalier\n• attention : un verre plus large peut contenir plus, même à la même hauteur\n\n⏸ 2 questions-pauses : l'enfant cherche l'escalier avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_contenance_ranger&display=simple\n\n🦎 Épisode 63 de Ti Margo d'EleveAI en grande section, série « Les contenances ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bouteilles de la fermière"
+        ],
+        [
+          "00:17",
+          "Où monte le lait ?"
+        ],
+        [
+          "00:32",
+          "Comme un escalier"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "contenance",
+        "ranger",
+        "le plus rempli",
+        "le moins rempli",
+        "fermière",
+        "lait",
+        "bouteilles",
+        "merle",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Gisèle a rangé quatre bouteilles dans chaque caisse. Dans quelle caisse sont-elles rangées de la moins remplie à la plus remplie ?",
+          "choix": [
+            "la caisse rouge",
+            "la caisse verte",
+            "la caisse bleue"
+          ],
+          "reponse": 2,
+          "explication": "Dans la caisse bleue, le lait monte un peu plus à chaque bouteille : un escalier qui monte. Dans la rouge, ça descend : c'est rangé à l'envers. Et dans la verte, ça monte, puis ça redescend."
+        },
+        {
+          "t": "01:31",
+          "question": "Trois verres qui ne sont pas pareils : un étroit, un très large, un moyen. Le lait monte aussi haut dans les trois. Où y a-t-il le plus de lait ?",
+          "choix": [
+            "le verre étroit",
+            "le verre très large",
+            "le verre moyen"
+          ],
+          "reponse": 1,
+          "explication": "Le lait monte aussi haut partout, mais le verre très large est le plus gros : il contient le plus de lait. Versé dans le verre étroit, il déborde !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-gs-contenance-ranger-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_contenance_ranger",
+      "type": "short",
+      "renvoie_vers": "margo-gs-contenance-ranger",
+      "fichier": "gs/maths/ti-margo/63-gs-contenance-ranger/eleveai-maths-margo-gs-contenance-ranger-short.mp4",
+      "miniature": "gs/maths/ti-margo/63-gs-contenance-ranger/eleveai-maths-margo-gs-contenance-ranger-short-miniature.png",
+      "titre": "L'eau de pluie du merle : le plus rempli — grande section #Shorts",
+      "accroche": "Au jardin, Ti Margo a posé trois pots pareils pour garder l'eau de pluie. Toc, toc, les gouttes tombent ! Un merle arrive : il a soif.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_contenance_ranger&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "contenance",
+        "ranger",
+        "le plus rempli",
+        "le moins rempli",
+        "fermière",
+        "lait",
+        "bouteilles",
+        "merle",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Le merle veut boire dans le pot le plus rempli. Lequel est-ce ?",
+          "choix": [
+            "le pot jaune",
+            "le pot rouge",
+            "le pot bleu"
+          ],
+          "reponse": 0,
+          "explication": "Dans le pot jaune, l'eau monte le plus haut : c'est le plus rempli. Le rouge l'est un peu moins, et le bleu encore moins."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "meteo-climat"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
