@@ -200,14 +200,14 @@ FILMS['bande-20']=function(outils){
     else if(T<tW1||T>=tW2){ const x=T<tW1?mel(LQ.x,XR,douxE((T-tW0)/(tW1-tW0))):mel(XR,LQ.x,douxE((T-tW2)/(tW3-tW2))); o={...base,x,pas:(T-tW0)*9.5}; }
     else { const k=T<tPrise?passe(T,tW1,tK1):1-passe(T,tPrise+.05,tDebout), Pm=corpsL({...base,x:XR,k}).P;
       /* la main droite (à droite de l'écran) : descend vers la plaque, la tient, la monte, la recolle, revient */
-      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], uc=cl01((T-tPrise)/(tDebout-tPrise)), cote=[mel(sol[0],XR+180,douxE(uc)),mel(sol[1],812,uc)];
+      const repos=Pm(62,-196+(-205+118*k+205)), sol=[SOL16[0]-60,SOL16[1]-4], uc=cl01((T-tPrise)/(tDebout-tPrise)), cote=[mel(sol[0],XR+192,douxE(uc)),mel(sol[1],812,uc)];
       const G=GQ[IV], colle=[G.px-10,G.py+G.ph/2+12];
       /* la plaque monte À DROITE de sa tête (bord à 40 px au moins du visage et du calot), puis glisse sur son support, au-dessus du calot */
-      const monte=[[tF1,XR+182,812-G.ph/2-12],[mel(tF1,tColle,.6),535,600],[tColle,G.px,G.py]], pc=piste(T,monte);
+      const monte=[[tF1,XR+194,812-G.ph/2-12],[mel(tF1,tColle,.6),535,600],[tColle,G.px,G.py]], pc=piste(T,monte);
       let hd;
       if(T<tPrise) hd=[mel(repos[0],sol[0],passe(T,tW1+.05,tK1)),mel(repos[1],sol[1],passe(T,tW1+.05,tK1))];
       else if(T<tDebout) hd=cote;
-      else if(T<tF1) hd=[XR+180,812];
+      else if(T<tF1) hd=[XR+192,812];
       else if(T<tColle) hd=[pc[0]-10,pc[1]+G.ph/2+12];
       else if(T<tLache) hd=colle;
       else { const u=passe(T,tLache,tLache+.4); hd=[mel(colle[0],repos[0],u),mel(colle[1],repos[1],u)]; }
