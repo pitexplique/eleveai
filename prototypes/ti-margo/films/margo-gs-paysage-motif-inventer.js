@@ -315,7 +315,7 @@ FILMS['motif-inventer']=function(outils){
   KP.slice(0,6).forEach((k,i)=>dessinIV(cm,k,105+i*158,378,62)); cm.save(); cm.translate(330,215); cm.scale(1.45,1.45); tamponIV(cm,'etoile',0,0); cm.restore(); cm.save(); cm.translate(670,215); cm.scale(1.45,1.45); tamponIV(cm,'coeur',0,0); cm.restore();
   miniPaysageGS(outils,s2+5,`Invente ta règle${NBSP}!<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><clipPath id="cadreIV"><rect width="1000" height="560" rx="36"/></clipPath><g clip-path="url(#cadreIV)"><rect width="1000" height="560" fill="#fbe3ec"/>${cm.svg()}</g></svg></div>`);
   const J=jouerGF(K,dessiner,{acc,qs:[[q1,r1,q2],[q2,r2,tFinQ]],f,plein,
-    geste:(P,T,g)=>{ if(window.MINI) return false; if(T>=f) return false; if(T>=ap){ g.pouce(); return true; }
+    geste:(P,T,g)=>{ if(window.MINI) return false; if(T>=f) return false; if(T>=ap){ g.fier(); return true; }
       if(T>=tFinQ){ if(T<TD1){ marcher((T-TD0)*1.05,P); P.md.set(.84,1.9,.25); P.mg.set(-.84,1.9,.25); return true; } g.fier(); P.tetY=-.2; return true; }
       if(T>=q1) return false;
       const pl=plein(T), mv=marcheTM(T); let pris=false;
