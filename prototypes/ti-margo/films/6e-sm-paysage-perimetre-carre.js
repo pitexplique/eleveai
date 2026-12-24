@@ -76,7 +76,7 @@ FILMS['perimetre-carre']=function(outils){
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('Le tour, c’est 4 côtés :',r(2),r(3),r(4),r(5),r(6),r(6)),ph('90 ÷ 4 = 22,5 cm.',r(7),r(8),r(10),r(11),r(11),r(12))]; } } ],
     dessiner(c,T,S){ S0=S;
       /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
-      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':''; outils.$('titre').style.transform=T<S.sit?'translateY(-12px)':''; /* 24/12 (mère 7) : carte de la garde à 13 px de la fenêtre */
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(9),'P'],[kf(10),'P ='],[kf(13),'P = 4 × c']],T,528,200,72,TOUR);
@@ -176,9 +176,9 @@ FILMS['perimetre-carre']=function(outils){
         if(T>=kf(16)) etiqCraie(c,'c',x1+40,(y0+y1)/2,48*zz(T,kf(16)),TOUR);
         if(T>=kf(18)) etiqCraie(c,'c',(x0+x1)/2,y1+34,48*zz(T,kf(18)),TOUR);
         if(T>=kf(20)) etiqCraie(c,'c',x0-40,(y0+y1)/2,48*zz(T,kf(20)),TOUR);
-        rsLigne(c,T,[{s:'c',t:kf(14)},{s:'+',t:kf(15)},{s:'c',t:kf(16)},{s:'+',t:kf(17)},{s:'c',t:kf(18)},{s:'+',t:kf(19)},{s:'c',t:kf(20)},{s:'=',t:kf(21)},{s:'4 × c',t:kf(22),coul:JA}],528,566,62);
-        if(T>=kf(24)){ const z=zz(T,kf(24)); c.font=`800 ${66*z}px "Segoe UI"`; const w=c.measureText('P = 4 × c').width+50; c.strokeStyle=OK; c.lineWidth=5; c.strokeRect(528-w/2,668-44*z,w,88*z);
-          rsLigne(c,T,[{s:'P',t:kf(24),coul:OK},{s:'=',t:kf(25),coul:OK},{s:'4 × c',t:kf(26),coul:OK}],528,668,64); }
+        rsLigne(c,T,[{s:'c',t:kf(14)},{s:'+',t:kf(15)},{s:'c',t:kf(16)},{s:'+',t:kf(17)},{s:'c',t:kf(18)},{s:'+',t:kf(19)},{s:'c',t:kf(20)},{s:'=',t:kf(21)},{s:'4 × c',t:kf(22),coul:JA}],528,550,62);
+        if(T>=kf(24)){ const z=zz(T,kf(24)); c.font=`800 ${66*z}px "Segoe UI"`; const w=c.measureText('P = 4 × c').width+50; c.strokeStyle=OK; c.lineWidth=5; c.strokeRect(528-w/2,645-44*z,w,88*z);
+          rsLigne(c,T,[{s:'P',t:kf(24),coul:OK},{s:'=',t:kf(25),coul:OK},{s:'4 × c',t:kf(26),coul:OK}],528,645,64); } /* 24/12 (mère 7) : cadre à ≥ 10 px du bas du tableau */
         return; }
       if(T>=S.sit-.35){ /* Antoine, menuisier : cadres, bacs à sable, cabanes à hérissons, tous carrés */
         const ks=i=>K('01-situation',i);

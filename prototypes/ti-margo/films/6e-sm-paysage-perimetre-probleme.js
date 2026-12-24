@@ -82,7 +82,7 @@ FILMS['perimetre-probleme']=function(outils){
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('62 ÷ 25 = 2,48 :',r(2),r(3),r(5),r(5),r(6),r(6)),ph('il faut 3 rouleaux.',r(16),r(17),r(22),r(23))]; } } ],
     dessiner(c,T,S){ S0=S;
       /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
-      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':''; outils.$('titre').style.transform=T<S.sit?'translateY(-12px)':''; /* 24/12 (mère 7) : carte de la garde à 13 px de la fenêtre */
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(8),'le périmètre'],[kf(13),'le périmètre : une étape']],T,528,190,56,TOUR);
@@ -151,7 +151,7 @@ FILMS['perimetre-probleme']=function(outils){
         if(T>=kp(29)&&T<kp(36)) etiqCraie(c,'il manque 7 m',260,y+195,40*zz(T,kp(29)),RO);
         if(T>=kp(32)&&T<kp(36)+.4){ const v=borne01((T-kp(32))/1.4); c.save(); c.globalAlpha=1-borne01((T-kp(36))/.4); smBLapin(c,x0+4*R+30+v*16,y+210-Math.abs(Math.sin(v*Math.PI*2))*14,.7,-1,T); c.restore(); } /* 24/12 (mère 6) : il s'efface en 0,4 s quand le trou se ferme */ /* oreilles à ≥ 10 px sous le pointillé du trou */
         if(T>=kp(36)) etiqCraie(c,'5 rouleaux ✓',860,520,54*zz(T,kp(36)),OK);
-        if(T>=kp(38)) etiqCraie(c,'j’arrondis au-dessus',860,610,48*zz(T,kp(38)),OK);
+        if(T>=kp(38)) etiqCraie(c,'j’arrondis au-dessus',840,610,48*zz(T,kp(38)),OK);
         return; }
       if(T>=S.q1){ /* question 1 : le potager 14 m × 9,5 m ; réponse : 2 × (14 + 9,5) = 47 m */
         const kq=i=>K('05-question',i), kr=i=>K('05b-reponse',i), x0=150, y0=130, w=14*kQ, h=9.5*kQ;

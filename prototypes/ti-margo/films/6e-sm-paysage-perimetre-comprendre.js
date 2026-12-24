@@ -90,7 +90,7 @@ FILMS['perimetre-comprendre']=function(outils){
         reponse:S=>{ S0=S; const r=i=>K('07b-reponse',i); return [ph('Je pousse les marches :',r(2),r(3),r(4),r(5),r(5)),ph('6 + 4 + 6 + 4 = 20 m.',r(12),r(13),r(14),r(15),r(16),r(17),r(18),r(19),r(19),r(20))]; } } ],
     dessiner(c,T,S){ S0=S;
       /* 24/12 (mère 6) : les cartes de la garde et de « Ce que tu as appris » décalées à droite (comme longueur-unites), la fenêtre du décor reste libre */
-      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':'';
+      outils.legende.style.transform=(T<S.sit||T>=S.ap)?'translateX(150px)':''; outils.$('titre').style.transform=T<S.sit?'translateY(-12px)':''; /* 24/12 (mère 7) : carte de la garde à 13 px de la fenêtre */
       if(T>=S.ap){ /* ce que tu as appris */
         const kf=i=>K('09-finale',i);
         alProg(c,[[kf(6),'✓ le périmètre'],[kf(11),'✓ le périmètre : la longueur du tour']],T,528,190,48,TOUR);
