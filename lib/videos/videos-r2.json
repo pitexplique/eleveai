@@ -33747,5 +33747,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_solide_empreinte&display=simple"
+ },
+ "margo-gs-bande-20": {
+  "fichier": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-paysage.mp4",
+  "poster": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-paysage-miniature.vignette.webp",
+  "titre": "Les sièges du cinéma : la bande jusqu'à 20 — Ti Margo — épisode 65 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande_20&display=simple"
+ },
+ "margo-gs-bande-20-short": {
+  "fichier": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-short.mp4",
+  "poster": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-short-miniature.vignette.webp",
+  "titre": "La course de kayak : le numéro perdu — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande_20&display=simple"
  }
 }

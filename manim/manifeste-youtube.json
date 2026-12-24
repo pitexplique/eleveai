@@ -176796,6 +176796,145 @@
       ]
     },
     {
+      "id": "margo-gs-bande-20",
+      "notionId": "rang",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_rang_bande_20",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-paysage-miniature.png",
+      "titre": "Les sièges du cinéma : la bande jusqu'à 20 — Ti Margo — épisode 65 · Maths grande section",
+      "accroche": "Lola est ouvreuse : elle aide chacun à trouver son siège. Sur chaque siège, il y a un numéro. Avec Ti Margo, on lit les nombres de onze à vingt.\n\nDans cette vidéo :\n• de onze à vingt, chaque nombre a sa place, et le suivant vient juste après\n• de onze à dix-neuf, ils commencent tous par le chiffre un\n• puis je lis le chiffre d'après : quatorze, c'est un, puis quatre\n\n⏸ 2 questions-pauses : l'enfant lit la rangée avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande_20&display=simple\n\n🦎 Épisode 65 de Ti Margo d'EleveAI en grande section, série « Les nombres jusqu'à 20 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sièges du cinéma"
+        ],
+        [
+          "00:17",
+          "De onze à vingt"
+        ],
+        [
+          "00:32",
+          "Le chiffre un, devant"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "bande numérique",
+        "nombres de 11 à 20",
+        "lire les nombres",
+        "ranger les nombres",
+        "ouvreuse de cinéma",
+        "cinéma",
+        "kayak",
+        "numéros",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Un numéro est tombé du siège, entre 15 et 17. Quel nombre va sur ce siège ?",
+          "choix": [
+            "6",
+            "16",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "Quinze, seize, dix-sept : le siège vide, c'est seize ! Six, c'est un seul chiffre : il manque le un devant. Et dix-huit vient après dix-sept."
+        },
+        {
+          "t": "01:33",
+          "question": "Le billet de Ti Margo dit : dix-neuf. Quel siège est le sien ? Le rouge porte 9, le bleu 20, le vert 19.",
+          "choix": [
+            "le siège rouge",
+            "le siège bleu",
+            "le siège vert"
+          ],
+          "reponse": 2,
+          "explication": "Dix-neuf s'écrit avec le chiffre un, puis le chiffre neuf : c'est le siège vert. Le siège rouge, c'est neuf, tout seul. Et le siège bleu, c'est vingt."
+        }
+      ],
+      "centres": [
+        "cinema-series",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-bande-20-short",
+      "notionId": "rang",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_rang_bande_20",
+      "type": "short",
+      "renvoie_vers": "margo-gs-bande-20",
+      "fichier": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-short.mp4",
+      "miniature": "gs/maths/ti-margo/65-gs-bande-20/eleveai-maths-margo-gs-bande-20-short-miniature.png",
+      "titre": "La course de kayak : le numéro perdu — grande section #Shorts",
+      "accroche": "C'est la course de kayak sur la rivière ! Les kayaks sont rangés dans l'ordre : quinze, seize, dix-sept. Oh ! Un kayak a perdu son numéro.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande_20&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "bande numérique",
+        "nombres de 11 à 20",
+        "lire les nombres",
+        "ranger les nombres",
+        "ouvreuse de cinéma",
+        "cinéma",
+        "kayak",
+        "numéros",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Le kayak sans numéro est entre 17 et 19. Quel est son numéro ?",
+          "choix": [
+            "18",
+            "8",
+            "20"
+          ],
+          "reponse": 0,
+          "explication": "Dix-sept, dix-huit, dix-neuf : il porte le dix-huit ! Huit, c'est un seul chiffre : il manque le un devant. Et vingt vient après dix-neuf."
+        }
+      ],
+      "centres": [
+        "sport",
+        "bateaux"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
