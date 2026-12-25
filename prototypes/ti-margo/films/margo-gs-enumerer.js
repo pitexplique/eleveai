@@ -90,7 +90,7 @@ FILMS['enumerer']=function(outils){
       K.pastilles(c,T,0,ANCRES,O); } }
 
   /* ---------- Ti Margo : les gestes du socle (corrigés le 23/12), debout sur le sable ---------- */
-  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:190,sol:1650,ech:150,ry:.14};
+  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:160,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   function jouer(P,T,cam){ const g=gestes(P,T), pl=plein(T), enQ=T>=q&&T<f; K.plein(true); K.nuit(T);
     for(const [a,b,L] of K.Qs) if(T>=a&&T<b+1) L.forEach((t,j)=>{ document.getElementById('c'+'ABC'[j]).style.display=T>=t?'':'none'; });

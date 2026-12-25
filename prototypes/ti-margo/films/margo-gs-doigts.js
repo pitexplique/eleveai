@@ -88,8 +88,8 @@ FILMS['doigts']=function(outils){
   /* ---------- le panneau des mains : x 80 → 1000, y 400 → 930 ; sa pointe descend vers Ti Margo (en bas à gauche) ---------- */
   const PAN={x:80,y:400,w:920,h:530}, MG=[350,860], MD=[730,860], KM=1.3;
   function panneauDC(c,T,enR){ const z=enR?1-passe(T,tSix2-.65,tSix2-.2):passe(T,tLeve-.3,tLeve+.1); if(z<=.01) return; c.save(); c.translate(540,665); c.scale(Math.min(1,z),Math.min(1,z)); c.translate(-540,-665);
-    forme(c,'#fff','#495057',6,d=>{ d.roundRect(PAN.x,PAN.y,PAN.w,PAN.h,36); }); forme(c,'#fff',null,0,d=>{ d.moveTo(200,PAN.y+PAN.h-4); d.lineTo(320,PAN.y+PAN.h-4); d.lineTo(290,1090); d.closePath(); });
-    c.strokeStyle='#495057'; c.lineWidth=6; c.lineJoin='round'; c.beginPath(); c.moveTo(200,PAN.y+PAN.h); c.lineTo(290,1090); c.lineTo(320,PAN.y+PAN.h); c.stroke();
+    forme(c,'#fff','#495057',6,d=>{ d.roundRect(PAN.x,PAN.y,PAN.w,PAN.h,36); }); forme(c,'#fff',null,0,d=>{ d.moveTo(200,PAN.y+PAN.h-4); d.lineTo(320,PAN.y+PAN.h-4); d.lineTo(260,1090); d.closePath(); });
+    c.strokeStyle='#495057'; c.lineWidth=6; c.lineJoin='round'; c.beginPath(); c.moveTo(200,PAN.y+PAN.h); c.lineTo(260,1090); c.lineTo(320,PAN.y+PAN.h); c.stroke();
     const uG=enR?1:passe(T,tMain-.2,tMain+.2), uD=enR?1:passe(T,tDoigt-.25,tDoigt+.15);
     const tous=enR?lumGF(T,tSixR-.1,tSixR+1.2):0;
     if(uG>.01) mainDC(c,...MG,1,N5,{k:KM*Math.min(1,zoom(T,tMain-.2,.3)),glow:enR?Math.max(lumGF(T,tCinqR-.1,tCinqR+1),tous):0});
@@ -112,7 +112,7 @@ FILMS['doigts']=function(outils){
       K.pastilles(c,T,0,ANCRES,O); } }
 
   /* ---------- Ti Margo : les gestes du socle ---------- */
-  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:190,sol:1650,ech:150,ry:.14};
+  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:160,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   function jouer(P,T,cam){ const g=gestes(P,T), pl=plein(T), enQ=T>=q&&T<f; K.plein(true); K.nuit(T);
     for(const [a,b,L] of K.Qs) if(T>=a&&T<b+1) L.forEach((t,j)=>{ document.getElementById('c'+'ABC'[j]).style.display=T>=t?'':'none'; });

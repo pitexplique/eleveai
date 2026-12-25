@@ -194,7 +194,7 @@ FILMS['voir']=function(outils){
 
   /* ---------- 01 → 03 : la boîte sur l'établi ; Albane l'ouvre par la poignée du couvercle ---------- */
   const AB={x:1330,y:1100,s:1.9}, BX={x:790,w:640,top:560}, H1=165;
-  const O2=[[-140,0],[140,0]], O3=[[0,-74],[-132,72],[132,72]], O4=[[-126,-74],[126,-74],[-126,72],[126,72]];
+  const O2=[[-140,0],[140,0]], O3=[[0,-74],[-132,72],[132,72]], O4=[[-126,-84],[126,-84],[-126,82],[126,82]];
   const locB=([px,py])=>[(px-AB.x)/AB.s,(py-AB.y)/AB.s];
   function ouvertureBoite(T,sc){ if(sc===1){ if(T<tRef1+1) return passe(T,tOuv1-.05,tOuv1+.4)*(1-passe(T,tRef1-.05,tRef1+.4)); return passe(T,tVu1-.35,tVu1+.1); }
     if(sc===2) return passe(T,tOuv2-.1,tOuv2+.35); return passe(T,s3-.2,s3+.25); }
@@ -208,15 +208,15 @@ FILMS['voir']=function(outils){
     if(sc===2){ oe=O3; const lu=Math.max(lumGF(T,tTrois2-.1,tTrois2+1.1),lumGF(T,tCoup2-.1,tTrois2b+1.2)); l=[lu,lu,lu]; cpt=Array(3).fill(passe(T,tTrois2-.08,tTrois2+.12)); tri=passe(T,tTri2-.1,tTri2+.3); }
     if(sc===3){ oe=O4; const lh=Math.max(lumGF(T,tDeuxH-.1,tDeuxH+1.1),lumGF(T,tD3a-.1,tD3a+.9)), lb=Math.max(lumGF(T,tDeuxB-.1,tDeuxB+1.1),lumGF(T,tD3b-.1,tD3b+.9)), lt=Math.max(lumGF(T,tQuat3-.1,tCar3+1),lumGF(T,tQuat3b-.1,tQuat3b+1.3));
       l=[0,1,2,3].map(i=>Math.max(lt,i<2?lh:lb)); cpt=Array(4).fill(passe(T,tQuat3-.08,tQuat3+.12)); }
-    boiteVO(c,BX,u,oe,{h:H1,l,cpt,tri});
+    boiteVO(c,BX,u,oe,{h:sc===3?140:H1,l,cpt,tri});
     const M=locB([px,py]); albaneVO(c,AB.x,AB.y,AB.s,T,{corps:false,bras:'g',coude:co,mg:[mel(REPOS[0],M[0],w),mel(REPOS[1],M[1],w)]});
     /* les chiffres : au-dessus du couvercle ouvert ; en 03, « deux » à gauche de chaque rangée */
     const yb=BX.top-HL-86;
     if(sc===1&&T>=tDeux1) bulleNbGS(c,BX.x,yb,2,{r:56,z:zoom(T,tDeux1,.3),lueur:lumGF(T,tDeux1b-.1,tDeux1b+1.3)});
     if(sc===2&&T>=tTrois2) bulleNbGS(c,BX.x,yb,3,{r:56,z:zoom(T,tTrois2,.3),lueur:lumGF(T,tTrois2b-.1,tTrois2b+1.2)});
     if(sc===3){ if(T>=tQuat3) bulleNbGS(c,BX.x,yb,4,{r:56,z:zoom(T,tQuat3,.3),lueur:lumGF(T,tQuat3b-.1,tQuat3b+1.3)});
-      if(T>=tDeuxH) bulleNbGS(c,BX.x-BX.w/2-78,cy-76,2,{r:44,z:zoom(T,tDeuxH,.3),lueur:lumGF(T,tD3a-.1,tD3a+.9)});
-      if(T>=tDeuxB) bulleNbGS(c,BX.x-BX.w/2-78,cy+74,2,{r:44,z:zoom(T,tDeuxB,.3),lueur:lumGF(T,tD3b-.1,tD3b+.9)}); } }
+      if(T>=tDeuxH) bulleNbGS(c,BX.x-BX.w/2-78,cy-84,2,{r:44,z:zoom(T,tDeuxH,.3),lueur:lumGF(T,tD3a-.1,tD3a+.9)});
+      if(T>=tDeuxB) bulleNbGS(c,BX.x-BX.w/2-78,cy+82,2,{r:44,z:zoom(T,tDeuxB,.3),lueur:lumGF(T,tD3b-.1,tD3b+.9)}); } }
 
   /* ---------- Q1 : le nid par terre, sous la paille ; Albane (à droite du nid) soulève la paille ---------- */
   const AN={x:1085,y:1062,s:1.7}, NID={x:600,y:880}, ON=[[0,-92],[-118,40],[118,40]], HN=132, LEVE=250;
@@ -254,11 +254,11 @@ FILMS['voir']=function(outils){
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
   /* la place d'un poussin à l'instant T : sortie (t0 → t1), retour (t2 → t3) ; null = dans le poulailler */
   function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx-8, Y=MAT.y+dy+78;
-    const t0=enR?tDeS-1.9+r*.3:tSort-.05+r*.36, t1=enR?tDeS-.55+r*.18:tRang+.45+r*.18, t2=enR?1e9:tVite-.2+(4-r)*.2, t3=enR?1e9:tVite+.65+(4-r)*.2;
+    const t0=enR?tDeS-2.3+r*.45:tSort-.15+r*.55, t1=t0+.9, t2=enR?1e9:tVite-.25+(4-r)*.45, t3=t2+.8;
     if(T<t0||T>t3) return null;
-    if(T<t1){ const u=douxE(entreE(T,t0,t1)); return {x:mel(PORTE.x,X,u),y:mel(PORTE.y,Y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.12))}; }
+    if(T<t1){ const u=douxE(entreE(T,t0,t1)); return {x:mel(PORTE.x,X,u),y:mel(PORTE.y,Y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }
     if(T<t2) return {x:X,y:Y,dir:1,pas:-1,alpha:1};
-    const u=douxE(entreE(T,t2,t3)); return {x:mel(X,PORTE.x,u),y:mel(Y,PORTE.y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.12,t3)}; }
+    const u=douxE(entreE(T,t2,t3)); return {x:mel(X,PORTE.x,u),y:mel(Y,PORTE.y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.35,t3)}; }
   function question2(c,T,enR){ FOND_Q2(c); matVO(c);
     albaneVO(c,AQ.x,AQ.y,AQ.s,T,{mg:[-60,-124],md:[66,-132],coude:coudeVO(AQ.x,AQ.y,AQ.s),tient:{'1':seauVO}});
     const lc=enR?Math.max(lumGF(T,tQuatS-.1,tCoinsS+1),lumGF(T,tCinqS-.1,tCinqS+1.2),lumGF(T,tQuatS2-.1,tMilS2+.8)):0, lm=enR?Math.max(lumGF(T,tUnS-.1,tMilS+1),lumGF(T,tCinqS-.1,tCinqS+1.2)):0;
@@ -271,7 +271,7 @@ FILMS['voir']=function(outils){
     ardoises(c,T,1,[5,6,4],cq2,enR); }
 
   /* ---------- 06 : trois boîtes ouvertes (2, 3, 4) sur l'établi, puis un grand dé (5) ; Ti Margo, pouce levé, à droite ---------- */
-  const BA=[{x:250,w:330,top:640},{x:650,w:330,top:640},{x:1050,w:330,top:640}], HA=104, OA=[[[-70,0],[70,0]],[[0,-56],[-74,52],[74,52]],[[-70,-56],[70,-56],[-70,52],[70,52]]];
+  const BA=[{x:250,w:330,top:640},{x:650,w:330,top:640},{x:1050,w:330,top:640}], HA=104, OA=[[[-70,0],[70,0]],[[0,-56],[-74,52],[74,52]],[[-70,-62],[70,-62],[-70,60],[70,60]]];
   const DE={x:650,y:YC,c:380}, PTS=[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]];
   function deVO(c,l,lm,cpt){ const {x,y,c:w}=DE, X0=x-w/2, Y0=y-w; forme(c,'rgba(60,30,10,.22)',null,0,ell(x+20,y+4,w*.62,12));
     forme(c,'#e9ecef','#495057',5,d=>{ d.moveTo(X0+18,Y0); d.lineTo(X0+58,Y0-40); d.lineTo(X0+w+40,Y0-40); d.lineTo(X0+w-18,Y0); d.closePath(); });
@@ -282,7 +282,7 @@ FILMS['voir']=function(outils){
   const TM5={x:1610,sol:1040,ech:165,ry:-.08};
   function appris(c,T){ FOND_T(c); ETABLI(c);
     const out=passe(T,tEtA-.2,tEtA+.3), inn=passe(T,tEtA,tEtA+.45), tA=[tDeuxA,tTroisA,tQuatA];
-    if(out<1){ c.save(); c.globalAlpha=1-out; BA.forEach((B,k)=>{ const lu=Math.max(lumGF(T,tA[k]-.1,tA[k]+1),lumGF(T,tCoupA-.1,tCoupA+1.1)); boiteVO(c,B,1,OA[k],{h:HA,l:Array(4).fill(lu)});
+    if(out<1){ c.save(); c.globalAlpha=1-out; BA.forEach((B,k)=>{ const lu=Math.max(lumGF(T,tA[k]-.1,tA[k]+1),lumGF(T,tCoupA-.1,tCoupA+1.1)); boiteVO(c,B,1,OA[k],{h:k===2?96:HA,l:Array(4).fill(lu)});
       if(T>=tA[k]) bulleNbGS(c,B.x,B.top-HL-92,k+2,{r:50,z:zoom(T,tA[k],.3)}); }); c.restore(); }
     if(inn>0){ c.save(); c.globalAlpha=inn; const l=lumGF(T,tQuatA2-.1,tCoinsA+1), lm=lumGF(T,tUnA-.1,tMilA+1.1); deVO(c,Math.max(l,lumGF(T,tCinqA-.1,tCinqA+1)),Math.max(lm,lumGF(T,tCinqA-.1,tCinqA+1)),0); c.restore();
       if(T>=tCinqA) bulleNbGS(c,DE.x-DE.c/2-110,DE.y-DE.c/2-20,5,{r:56,z:zoom(T,tCinqA,.3)}); } }
