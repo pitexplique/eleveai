@@ -52,7 +52,7 @@ function panierPleinCpm4(c,x,yBas,w,quoi,{lueur=0}={}){ const h=w*.62, yH=yBas-h
   if(quoi==='pommes'){ for(const [dx,dy] of [[-.3,0],[0,0],[.3,0],[-.15,-.2],[.15,-.2],[0,-.36]]) pommeE(c,x+dx*w,yH-w*.06+dy*w,w*.14); }
   else { c.strokeStyle='#e9c46a'; c.lineWidth=4; c.lineCap='round'; for(let k=0;k<22;k++){ const a=-.9+k*.085, dx=(k/21-.5)*w*.8; c.beginPath(); c.moveTo(x+dx,yH+6); c.lineTo(x+dx+Math.sin(a)*w*.22,yH-Math.cos(a)*w*.26); c.stroke(); } c.lineCap='butt'; }
   c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yH); c.lineTo(x+w/2,yH); c.lineTo(x+w*.42,yBas); c.lineTo(x-w*.42,yBas); c.closePath(); c.fill(); c.stroke();
-  c.strokeStyle='rgba(138,90,43,.6)'; c.lineWidth=2.5; for(let k=1;k<4;k++){ const y=yH+k*h/4; c.beginPath(); c.moveTo(x-w*.49,y); c.lineTo(x+w*.49,y); c.stroke(); }
+  c.strokeStyle='rgba(138,90,43,.6)'; c.lineWidth=2.5; for(let k=1;k<4;k++){ const y=yH+k*h/4; c.beginPath(); const dm=w*(.5-.08*k/4)-6; c.moveTo(x-dm,y); c.lineTo(x+dm,y); c.stroke(); } /* lattes coupées aux flancs */
   c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-w/2-4,yH-6,w+8,12,5); c.fill(); }
 /* Un pommier : le tronc (pied en yPied), la couronne ; branche = une branche à droite, à la hauteur yB (pour l'écureuil) */
 function pommierCpm4(c,x,yPied,s=1,{branche=null}={}){ c.fillStyle='#8a5a2b'; c.fillRect(x-16*s,yPied-230*s,32*s,230*s);
@@ -62,7 +62,7 @@ function pommierCpm4(c,x,yPied,s=1,{branche=null}={}){ c.fillStyle='#8a5a2b'; c.
 /* Le verger : le ciel, les prés, l'herbe ; arbres = les pommiers au fond, l'écureuil sur sa branche */
 function vergerCpm4(c,T,{arbres=false}={}){ c.fillStyle='#d0ebff'; c.fillRect(-170,-40,1396,800);
   c.fillStyle='#8ce99a'; c.fillRect(-170,560,1396,200); c.fillStyle='#69db7c'; c.fillRect(-170,690,1396,70);
-  if(arbres){ pommierCpm4(c,375,560,.7); pommierCpm4(c,960,560,1,{branche:330}); ecureuilE(c,1075,334,.42,'#e8590c',-1,T); } }
+  if(arbres){ pommierCpm4(c,375,560,.7); pommierCpm4(c,960,560,1,{branche:330}); ecureuilE(c,1100,334,.42,'#e8590c',-1,T); } }
 const plateauCpm4=(x,yBas,s,penche,sg)=>{ const ang=penche*.16, L=290*s; return [x+sg*Math.cos(ang)*L,yBas-330*s-sg*Math.sin(ang)*L+120*s]; };
 function flecheVCpm4(c,x,y,L,sens=1,coul='#e67700'){ const y2=y+sens*L; c.strokeStyle=coul; c.lineWidth=9; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y2-sens*18); c.stroke();
   c.fillStyle=coul; c.beginPath(); c.moveTo(x-20,y2-sens*26); c.lineTo(x+20,y2-sens*26); c.lineTo(x,y2+sens*4); c.closePath(); c.fill(); }
@@ -77,7 +77,7 @@ function balFilsCpm4(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=
   const bx=Math.cos(ang)*L, by=Math.sin(ang)*L, pl=[];
   [[-1,gauche],[1,droite]].forEach(([sg,f])=>{ const px=x+sg*bx, py=yAxe-sg*by, yP=py+fil*s; pl.push([px,py,yP,f]);
     c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-ecart*s,yP); c.moveTo(px,py); c.lineTo(px+ecart*s,yP); c.stroke();
-    c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,135*s,22*s,0,0,7); c.fill(); c.stroke(); });
+    c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,Math.max(135,ecart+8)*s,22*s,0,0,7); c.fill(); c.stroke(); });
   c.strokeStyle='#5c3d1e'; c.lineWidth=14*s; c.lineCap='round'; c.beginPath(); c.moveTo(x-bx,yAxe+by); c.lineTo(x+bx,yAxe-by); c.stroke(); c.lineCap='butt';
   c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yAxe,18*s,0,7); c.fill();
   for(const [px,py,yP,f] of pl){ c.fillStyle='#495057'; c.beginPath(); c.arc(px,py,7*s+2,0,7); c.fill(); if(f) f(c,px,yP); } }
@@ -111,21 +111,21 @@ FILMS['defi']=function(outils){
   const finTitre=tChloe0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', FONCE='#212529';
   const pose2=(T,t1,p1,t2,p2)=>T<t1?0:T<t2?p1*douxE(entreE(T,t1,t1+.6)):p1+(p2-p1)*douxE(entreE(T,t2,t2+.8));
-  const BX=600, BY=690, BS=1, PW=170;
+  const BX=600, BY=690, BS=1, PW=140; /* 25/12 (6e fille) : paniers 140, fils 300 / 140 : les fils passent hors des paniers */
 
   /* une pesée des méthodes : g à gauche, d à droite ; d est le plus lourd */
   function pesee(c,T,g,d,tG,tD,tPesee,txt,tDesc,tLourd){
     vergerCpm4(c,T); chloeCpm4(c,40,690,1.5);
     const p=pose2(T,tG,1,tD,-1), [dx,dy]=plateauCpm4(BX,BY,BS,p,1);
-    balFilsCpm4(c,BX,BY,BS,{penche:p,fil:300,ecart:135,gauche:T>=tG-.1?((c,x,y)=>panierCpm4(c,g,x,y,PW)):null,droite:T>=tD-.1?((c,x,y)=>panierCpm4(c,d,x,y,PW)):null});
+    balFilsCpm4(c,BX,BY,BS,{penche:p,fil:300,ecart:140,gauche:T>=tG-.1?((c,x,y)=>panierCpm4(c,g,x,y,PW)):null,droite:T>=tD-.1?((c,x,y)=>panierCpm4(c,d,x,y,PW)):null});
     if(T>=tPesee) etiquetteME(c,txt,BX,80,62,{z:zoom(T,tPesee,.45),coul:FONCE});
     if(T>=tDesc) flecheVCpm4(c,dx+48,dy-330,80,1,ORANGE); /* à côté du bout du fléau, pas dessus */
     if(T>=tLourd) etiquetteME(c,'plus lourd',dx,dy+112,52,{z:zoom(T,tLourd,.45),coul:ROSE}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux petites balances, le rang ; la taille ne dit pas la masse */
-      if(T>=tDeuxA-.2){ balFilsCpm4(c,230,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'rouge',x,y,80),droite:(c,x,y)=>panierCpm4(c,'bleu',x,y,80)});
-        balFilsCpm4(c,620,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'bleu',x,y,80),droite:(c,x,y)=>panierCpm4(c,'jaune',x,y,80)});
+      if(T>=tDeuxA-.2){ balFilsCpm4(c,225,420,.42,{fil:480,ecart:160,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'rouge',x,y,64),droite:(c,x,y)=>panierCpm4(c,'bleu',x,y,64)}); /* 25/12 (6e fille) : fils hors des paniers */
+        balFilsCpm4(c,630,420,.42,{fil:480,ecart:160,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'bleu',x,y,64),droite:(c,x,y)=>panierCpm4(c,'jaune',x,y,64)});
         etiquetteME(c,'2 pesées',985,330,46,{z:zoom(T,tDeuxA,.45),coul:ORANGE}); }
       if(T>=tRangeA){ panierCpm4(c,'jaune',170,640,110,T>=tLourdA?1:0); panierCpm4(c,'bleu',330,640,110); panierCpm4(c,'rouge',490,640,110); }
       if(T>=tTailleA) ecrire(c,'la taille ne dit',830,540,50*zoom(T,tTailleA,.4),'#8ce99a');
@@ -138,7 +138,7 @@ FILMS['defi']=function(outils){
         if(T>=tPailleQ2-.2) panierPleinCpm4(c,375,690,160,'paille');
         if(T>=tPareilQ2) rondNombreE(c,'?',270,130,54,{z:zoom(T,tPareilQ2,.5),coul:ORANGE}); }
       else { const p=douxE(entreE(T,r2+.2,r2+1));
-        balFilsCpm4(c,300,690,.45,{fil:440,ecart:135,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,100,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,100,'paille')}); /* fils longs : le crochet loin des pommes et de la paille */
+        balFilsCpm4(c,300,690,.45,{fil:500,ecart:175,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,80,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,80,'paille')}); /* 25/12 (6e fille) : caisses 80, fils 500 / 175 : les fils passent hors des pommes et de la paille */ /* fils longs : le crochet loin des pommes et de la paille */
         if(T>=tTaille2r) etiquetteME(c,'même taille',270,82,44,{z:zoom(T,tTaille2r,.45),coul:BLEU});
         if(T>=tMasse2r) etiquetteME(c,'pas même masse',270,186,44,{z:zoom(T,tMasse2r,.45),coul:ROSE});
         if(T>=tLourdes2r) etiquetteME(c,'plus lourd',150,674,28,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
@@ -150,7 +150,7 @@ FILMS['defi']=function(outils){
       if(!enR){ if(T>=tLegerQ1) rondNombreE(c,'?',280,200,54,{z:zoom(T,tLegerQ1,.5),coul:ORANGE}); }
       else { if(T>=tPerd1) etiquetteME(c,'perd',440,515,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
         if(T>=tPerdB1) etiquetteME(c,'perd',275,515,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
-        if(T>=tLeger1r) etiquetteME(c,'le plus léger',400,290,34,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
+        if(T>=tLeger1r) etiquetteME(c,'le plus léger',380,410,34,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : jaune, bleu, rouge ; le jaune est le plus lourd ; 2 pesées */
@@ -209,7 +209,7 @@ FILMS['defi']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
-      if(dansF) scene.x=-3.45; /* 25/12 : écran de fin, le poing de Ti Margo à plus de 10 px du bord gauche (le socle le met à -3,6) */
+      if(dansF) scene.x=-3.25; /* 25/12 : écran de fin, le poing de Ti Margo à plus de 10 px du bord gauche (le socle le met à -3,6) */
       /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
       if(SALLE?.bureau) SALLE.bureau.visible=gros&&!window.MINI; /* miniature : sans bureau ni plante (queue devant le bureau, pot sous le bandeau) */
       if(SALLE?.pot) SALLE.pot.visible=(gros||dansF)&&!window.MINI; /* la plante, cachée derrière le tableau, ne laissait voir que son pot */

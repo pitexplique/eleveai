@@ -119,7 +119,7 @@ FILMS['placer-aiguilles']=function(outils){
   function grosPlan(c,T,opt){ enclosCpd2(c); poteauCpd2(c,340,380,230,700); horlogeDO(c,340,380,230,opt); manonCpd2(c,800,690,.9,{dir:-1,montre:true}); } /* 25/12 : Manon plus près de l'horloge qu'elle montre */
   /* le décor des questions : l'horloge vide sur son poteau, Manon, deux manchots */
   function decorQ(c,T,opt,dort){ enclosCpd2(c); poteauCpd2(c,QX,QY,QR,540); horlogeDO(c,QX,QY,QR,opt);
-    manonCpd2(c,-3,690,.85); manchotCpd2(c,453,690,.42,{T,k:1,dort}); manchotCpd2(c,499,690,.42,{T,k:3,dir:-1,dort}); /* 25/12 : loin de la carte A/B/C */ }
+    manonCpd2(c,-3,690,.85); manchotCpd2(c,466,690,.42,{T,k:1,dort}); manchotCpd2(c,522,690,.42,{T,k:3,dir:-1,dort}); /* 25/12 : loin de la carte A/B/C ; 6e fille : loin des étiquettes, ailerons séparés */ }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur 4 heures */
@@ -212,7 +212,7 @@ FILMS['placer-aiguilles']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
-      if(dansF) scene.x=-3.45; /* 25/12 : écran de fin, le poing de Ti Margo à plus de 10 px du bord gauche (le socle le met à -3,6) */
+      if(dansF) scene.x=-3.25; /* 25/12 : écran de fin, le poing de Ti Margo à plus de 10 px du bord gauche (le socle le met à -3,6) */
       /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
       if(SALLE?.bureau) SALLE.bureau.visible=gros&&!window.MINI; /* miniature : sans bureau ni plante (queue devant le bureau, pot sous le bandeau) */
       if(SALLE?.pot) SALLE.pot.visible=(gros||dansF)&&!window.MINI; /* la plante, cachée derrière le tableau, ne laissait voir que son pot */
