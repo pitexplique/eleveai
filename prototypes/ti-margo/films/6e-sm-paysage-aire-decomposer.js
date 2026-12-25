@@ -126,14 +126,14 @@ FILMS['aire-decomposer']=function(outils){
         return; }
       if(T>=S.de){ /* le défi : mur de 8 m sur 2,5 m, deux fenêtres de 1,5 m sur 1 m */
         alBandeauDefi(c,T,S.de);
-        const kd=i=>K('08-defi',i), x0=230, y0=150, w=8*kD, h=2.5*kD, fw=1.5*kD, fh=1*kD;
+        const kd=i=>K('08-defi',i), x0=230, y0=132, w=8*kD, h=2.5*kD, fw=1.5*kD, fh=1*kD;
         sol(c,-60,200,520); smC14Fatou(c,100,520,.8,T,'bas');
         fondu(c,ap(T,kd(5),.5),()=>{ sol(c,x0-15,x0+w+15,y0+h); smC14Mur(c,x0,y0,w,h); });
         if(T>=kd(7)) etiqCraie(c,'8 m',x0+w/2,y0+h+45,40*zz(T,kd(7)),JA,SF);
         if(T>=kd(10)) etiqCraie(c,'2,5 m',x0+w+62,y0+h/2,38*zz(T,kd(10)),JA,SF);
         fondu(c,ap(T,kd(14),.5),()=>{ smC14Fenetre(c,x0+1.5*kD,y0+.6*kD,fw,fh); smC14Fenetre(c,x0+5*kD,y0+.6*kD,fw,fh); });
-        rsLigne(c,T,[{s:'2 fenêtres :',t:kd(13)},{s:'1,5 m',t:kd(16)},{s:'×',t:kd(18)},{s:'1 m',t:kd(19)}],640,512,40,JA);
-        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,574,40*zz(T,kd(22)),AL_BLANC);
+        rsLigne(c,T,[{s:'2 fenêtres :',t:kd(13)},{s:'1,5 m',t:kd(16)},{s:'×',t:kd(18)},{s:'1 m',t:kd(19)}],640,494,40,JA);
+        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,553,36*zz(T,kd(22)),AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : le pignon, rectangle 6 × 3 et toit = moitié d'un rectangle 6 × 2 */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=80, yw=230, w=6*kP, h=3*kP, ht=2*kP, enRep=T>=S.r2;
@@ -153,7 +153,7 @@ FILMS['aire-decomposer']=function(outils){
           return; }
         if(T>=kr(3)) fondu(c,ap(T,kr(3),.4),()=>contour(c,x0-6,yw+6,w+12,h-6,JA,5));
         if(T>=kr(9)) fondu(c,ap(T,kr(9),.4),()=>{ c.fillStyle='rgba(140,233,154,.35)'; c.beginPath(); c.moveTo(x0,yw); c.lineTo(x0+w/2,yw-ht); c.lineTo(x0+w,yw); c.closePath(); c.fill(); });
-        rsLigne(c,T,[{s:'rectangle :',t:kr(3)},{s:'6',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'18',t:kr(7),coul:JA}],256,460,32);
+        rsLigne(c,T,[{s:'rectangle :',t:kr(3)},{s:'6',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'18',t:kr(7),coul:JA}],256,456,32);
         rsLigne(c,T,[{s:'toit :',t:kr(9)},{s:'6',t:kr(10)},{s:'×',t:kr(11)},{s:'2',t:kr(12)},{s:'= 12,',t:kr(13)},{s:'÷ 2',t:kr(14)},{s:'= 6',t:kr(17),coul:JA}],256,516,32);
         rsLigne(c,T,[{s:'18',t:kr(20)},{s:'+',t:kr(21)},{s:'6',t:kr(22)},{s:'=',t:kr(23)},{s:'24 m²',t:kr(23),coul:OK}],256,574,36);
         if(T>=kr(26)) etiqCraie(c,'A : oublie ÷ 2 ✗',256,632,28*zz(T,kr(26)),RO,SF);

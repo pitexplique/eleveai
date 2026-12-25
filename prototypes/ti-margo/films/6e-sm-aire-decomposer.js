@@ -98,7 +98,7 @@ FILMS['aire-decomposer']=function(outils){
     if(alarme>0){ const p=.5+.5*Math.sin(T*6); c.save(); c.globalAlpha=alarme; c.strokeStyle=RO; c.lineWidth=5+2*p; c.beginPath(); c.roundRect(MX-9,MY-9,MW+18,MH+18,18); c.stroke(); c.restore(); }
         smC14Canard(c,MX+45,MY+70,50,1,T); smC14Canard(c,MX+65,MY+135,50,-1,T+1);
     for(const [x,y,d] of MOUTONS) smC14Mouton(c,x,y,1.25,d,T+x*.01);
-    if(coeurs>0){ c.save(); c.globalAlpha=coeurs; for(const [x,y,d] of MOUTONS) smC14Coeur(c,x+d*100,y-82,11); smC14Coeur(c,MX+82,MY+36,10); c.restore(); } };
+    if(coeurs>0){ c.save(); c.globalAlpha=coeurs; for(const [x,y,d] of MOUTONS) smC14Coeur(c,x+d*100,y-82,11); smC14Coeur(c,MX+82,MY+28,10); c.restore(); } };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : la cour de 12 × 5, le bac à fleurs de 2 × 2 */
