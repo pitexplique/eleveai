@@ -31,7 +31,7 @@ function horlogeDO(c,x,y,r,{h=null,m=0,nh=null,nm=null,z=1,nombres='tous',lueur=
     c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
     for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
       if(l>0){ c.fillStyle=`rgba(255,212,59,${.85*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
-      c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); } }
+      c.fillStyle='#212529'; c.fillText(String(n),px,py+r*.01); } }
   const aig=(nbre,l,lw,coul,lu,v)=>{ if(v<=0||nbre===null) return; const a=(nbre%12)/12*2*Math.PI, L=l*Math.min(1,v);
     if(lu>0){ c.save(); c.globalAlpha=.55*Math.min(1,lu); c.strokeStyle=DO_JAUNE; c.lineWidth=lw*2.6; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.sin(a)*L,-Math.cos(a)*L); c.stroke(); c.restore(); }
     c.strokeStyle=coul; c.lineWidth=lw; c.beginPath(); c.moveTo(-Math.sin(a)*lw*.8,Math.cos(a)*lw*.8); c.lineTo(Math.sin(a)*L,-Math.cos(a)*L); c.stroke(); };
@@ -47,7 +47,7 @@ function horlogeDO(c,x,y,r,{h=null,m=0,nh=null,nm=null,z=1,nombres='tous',lueur=
   /* un nombre qui brille : son CHIFFRE seul passe DEVANT les aiguilles ; son rond jaune reste DERRIÈRE (dessiné plus haut),
      sinon il cachait le bout de la grande aiguille (vue jusqu'à 0,57 r seulement) : correctif du 25/12 soir */
   if(nombres!=='aucun') for(const n in nb){ const l=Math.min(1,nb[n]||0); if(l<=.05) continue; const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72;
-    c.fillStyle='#c92a2a'; c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),px,py+r*.01); }
+    c.fillStyle='#212529'; c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),px,py+r*.01); }
   c.restore(); }
 /* La place du nombre n sur le cadran de horlogeDO(x, y, r) : pour l'entourer ou y poser une flèche */
 const placeNombreDO=(x,y,r,n)=>{ const t=(n%12)/12*2*Math.PI; return [x+Math.sin(t)*r*.72,y-Math.cos(t)*r*.72]; };
