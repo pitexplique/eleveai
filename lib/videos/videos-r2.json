@@ -33999,5 +33999,50 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=vision_espace&microId=vision_denombrer&display=simple"
+ },
+ "engel-test-pelotes-short": {
+  "fichier": "engel/01-pelotes/eleveai-maths-cp-engel-pelotes-short.mp4",
+  "poster": "engel/01-pelotes/eleveai-maths-cp-engel-pelotes-short-miniature.png",
+  "vignette": "engel/01-pelotes/eleveai-maths-cp-engel-pelotes-short-miniature.vignette.webp",
+  "titre": "Combien de pelotes ? Compte avec Engel ! — cp #Shorts",
+  "short": true,
+  "youtube": "FU5EtnfSKV4",
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=nombre_entier&microId=cp_entier_denombre&display=simple"
+ },
+ "margo-noel-bougie": {
+  "fichier": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-paysage.mp4",
+  "poster": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-paysage-miniature.png",
+  "vignette": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-paysage-miniature.vignette.webp",
+  "titre": "Une bougie en allume une autre : le Noël de Ti Margo 🦎",
+  "short": false,
+  "youtube": "c1_BsVqGb4M",
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&display=simple"
+ },
+ "margo-noel-bougie-short": {
+  "fichier": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-short.mp4",
+  "poster": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-short-miniature.png",
+  "vignette": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-short-miniature.vignette.webp",
+  "titre": "Une bougie peut-elle éclairer 1 000 fenêtres ? Ti Margo de Noël 🦎 #Shorts",
+  "short": true,
+  "youtube": "Qpr-GoL9AXY",
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&display=simple"
+ },
+ "terminale-equadiff-nenuphar-short-en": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-nenuphar-short-en.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-nenuphar-short-en.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-nenuphar-short-en.vignette.webp",
+  "titre": "A water lily doubles every day: when does it cover half the pond? 🪷 #Shorts",
+  "short": true,
+  "youtube": "8a-DsjsTCSQ",
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "terminale-equadiff-y-prime-ay-en": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-y-prime-ay-en.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-y-prime-ay-en.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/en/eleveai-maths-terminale-equadiff-y-prime-ay-en.vignette.webp",
+  "titre": "A computer virus spreading through a network? — Solving y′ = ay · Grade 12 Calculus",
+  "short": false,
+  "youtube": "hOaIGacFDKw",
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
  }
 }
