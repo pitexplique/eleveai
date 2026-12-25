@@ -52,7 +52,7 @@ function leonieAssiseCpd3(c,x,yBas,s=1,{dir=1,mange=false}={}){ c.save(); c.tran
   c.fillStyle=PEAU; c.beginPath(); c.arc(0,-230,32,0,7); c.fill();
   c.fillStyle='#212529'; for(const sx of [-1,1]){ c.beginPath(); c.ellipse(4+sx*11,-228,4,5,0,0,7); c.fill(); }
   c.strokeStyle='#c2255c'; c.lineWidth=3; c.beginPath(); c.arc(4,-217,9,.15*Math.PI,.85*Math.PI); c.stroke();
-  c.fillStyle='#3b2412'; c.beginPath(); c.ellipse(-24,-220,9,18,.2,0,7); c.fill();
+  c.fillStyle='#3b2412'; c.beginPath(); c.ellipse(-24,-220,9,18,.2,0,7); c.ellipse(32,-220,9,18,-.2,0,7); c.fill();
   c.fillStyle='#8d5524'; c.beginPath(); c.ellipse(0,-254,52,9,0,0,7); c.fill(); c.beginPath(); c.roundRect(-26,-286,52,34,[13,13,2,2]); c.fill();
   c.fillStyle='#5c3d1e'; c.fillRect(-26,-262,52,6);
   c.restore(); }
@@ -92,7 +92,9 @@ function cielCpd3(c,x0,y0,w,h,k,T=0){ const g=c.createLinearGradient(0,y0,0,y0+h
 function soleilCpd3(c,x,y,r){ c.strokeStyle='#fab005'; c.lineWidth=Math.max(3,r*.12); c.lineCap='round';
   for(let k=0;k<10;k++){ const a=k/10*2*Math.PI; c.beginPath(); c.moveTo(x+Math.cos(a)*r*1.25,y+Math.sin(a)*r*1.25); c.lineTo(x+Math.cos(a)*r*1.6,y+Math.sin(a)*r*1.6); c.stroke(); }
   c.lineCap='butt'; c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
-function luneCpd3(c,x,y,r,fond){ c.fillStyle='#fff3bf'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.fillStyle=fond; c.beginPath(); c.arc(x+r*.45,y-r*.2,r*.85,0,7); c.fill(); }
+function luneCpd3(c,x,y,r,fond){ /* un vrai croissant : le disque clair, privé du disque qui le creuse (rien n'est peint sur le ciel) */
+  c.save(); c.beginPath(); c.rect(x-2*r,y-2*r,4*r,4*r); c.arc(x+r*.45,y-r*.2,r*.85,0,7); c.clip('evenodd');
+  c.fillStyle='#fff3bf'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.restore(); }
 function etoilesCpd3(c,pts,T=0){ for(const [x,y,k] of pts){ c.fillStyle=`rgba(255,243,191,${.6+.4*Math.sin(T*3+k)})`; c.beginPath(); c.arc(x,y,3.5,0,7); c.fill(); } }
 /* Un sapin (h de haut) et un arbre feuillu (le tronc, puis la couronne de centre (x, cy) et de rayon r) */
 function sapinCpd3(c,x,yBas,h,coul='#2b8a3e'){ c.fillStyle='#7f4f24'; c.fillRect(x-h*.04,yBas-h*.14,h*.08,h*.14); c.fillStyle=coul;
@@ -127,7 +129,7 @@ function caseCpd3(c,cx,y0,w,h,k,{z=1,lueur=0,txt=null,taille=null,T=0}={}){ if(z
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc);
   c.restore();
   c.strokeStyle=lueur>.5?'#f08c00':'#495057'; c.lineWidth=lueur>.5?7:4; c.beginPath(); c.roundRect(x0,y0,w,h,18); c.stroke();
-  let t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; const tx=txt||MOMENTS_CPD3[k], mw=c.measureText(tx).width; if(mw>w-32){ t=Math.floor(t*(w-32)/mw); c.font=`800 ${t}px "Segoe UI"`; } c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
+  let t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; const tx=txt||MOMENTS_CPD3[k], mw=c.measureText(tx).width; if(mw>w-48){ t=Math.floor(t*(w-48)/mw); c.font=`800 ${t}px "Segoe UI"`; } c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
   c.fillText(txt||MOMENTS_CPD3[k],cx,y0+hc+(h-hc)/2+2);
   c.restore(); }
 /* Un panneau (ciel du moment k) avec son sol : pour comparer deux moments côte à côte */
@@ -190,7 +192,9 @@ FILMS['jour-semaine']=function(outils){
       /* la branche morte où la chouette est perchée, puis elle s'envole pour chasser */
       c.fillStyle='#4a3020'; c.beginPath(); c.roundRect(-20,258,170,12,6); c.fill();
       { const vole=T>=tChasseQ2-.3||enR, dv=vole?Math.min(1,(T-(tChasseQ2-.3))/.8):0;
-        chouetteCpd3(c,105,216-40*(enR?1:dv),.75,{vol:vole,ouvre:1,T}); }
+        /* elle chasse : elle tourne lentement au-dessus de la branche ; à la réponse (frise en haut), elle s'est reposée sur sa branche */
+        if(enR) chouetteCpd3(c,105,216,.75,{ouvre:1,T});
+        else chouetteCpd3(c,105+22*dv*Math.sin((T-tChasseQ2)*.9),216-40*dv+6*dv*Math.sin((T-tChasseQ2)*1.7),.75,{vol:vole,ouvre:1,T}); }
       if(!enR){ if(T>=tEstceQ2) rondNombreE(c,'?',375,250,44,{z:zoom(T,tEstceQ2,.5),coul:ORANGE}); }
       else { for(let k=0;k<4;k++) caseCpd3(c,PX[k],PY,PW,PH,k,{lueur:k===3?lu(T,tB2):0,taille:25,T});
         if(T>=tSoir2r) etiquetteME(c,'9'+NBSP+'heures du soir',370,285,34,{z:zoom(T,tSoir2r,.45),coul:BLEU}); }
@@ -201,8 +205,11 @@ FILMS['jour-semaine']=function(outils){
       if(!enR){ soleilCpd3(c,90,170,40); if(T>=tMidiQ1) etiquetteME(c,'midi',90,280,44,{z:zoom(T,tMidiQ1,.45),coul:FONCE}); }
       arbreCpd3(c,340,690,300,130);
       /* le sac de Léonie, posé à côté d'elle */
-      c.fillStyle='#c92a2a'; c.strokeStyle='#862e2e'; c.lineWidth=3; c.beginPath(); c.roundRect(48,620,58,70,14); c.fill(); c.stroke();
-      leonieAssiseCpd3(c,262,690,.8,{dir:-1,mange:enR&&T>=tMange1r});
+      c.fillStyle='#c92a2a'; c.strokeStyle='#862e2e'; c.lineWidth=3; c.beginPath(); c.roundRect(28,620,58,70,14); c.fill(); c.stroke();
+      if(enR&&T>=tMange1r){ /* le pique-nique est ouvert : le rabat levé, l'ouverture sombre */
+        c.fillStyle='#5c1a1a'; c.beginPath(); c.ellipse(57,624,24,7,0,0,7); c.fill();
+        c.save(); c.translate(86,622); c.rotate(-.55); c.fillStyle='#e03131'; c.strokeStyle='#862e2e'; c.beginPath(); c.roundRect(-4,-30,14,34,6); c.fill(); c.stroke(); c.restore(); }
+      leonieAssiseCpd3(c,262,690,.95,{dir:-1,mange:enR&&T>=tMange1r});
       if(!enR){ if(T>=tFaitQ1) rondNombreE(c,'?',90,400,46,{z:zoom(T,tFaitQ1,.5),coul:ORANGE}); }
       else for(let k=0;k<4;k++) caseCpd3(c,PX[k],PY,PW,PH,k,{lueur:k===1?lu(T,tMidi1r):0,taille:25,T});
       tab.maj(); return; }
@@ -235,14 +242,14 @@ FILMS['jour-semaine']=function(outils){
       const tt=[tMatin1,tMidi1,tAprem1,tSoir1], ta=[[['on se lève',tLeve1]],[['on déjeune',tDej1]],[['on goûte',tGoute1]],[['on dîne',tDine1],['on se couche',tCouche1]]];
       for(let k=0;k<4;k++){ if(T<tt[k]-.2) continue;
         caseCpd3(c,FX[k],FY,FW,FH,k,{z:zoom(T,tt[k],.45),lueur:lu(T,tt[k])*(T<(tt[k+1]||fin('01-moments'))?1:0),T});
-        ta[k].forEach(([s,t],j)=>{ if(T>=t) etiquetteME(c,s,FX[k],545+j*78,40,{z:zoom(T,t,.45),coul:FONCE}); }); }
+        ta[k].forEach(([s,t],j)=>{ if(T>=t) etiquetteME(c,s,FX[k],545+j*86,40,{z:zoom(T,t,.45),coul:FONCE}); }); }
       tab.maj(); return; }
 
     /* la forêt : la cabane, Léonie et ses jumelles, une biche qui passe entre les arbres */
     foretCpd3(c,1,T);
     sapinCpd3(c,400,520,300); sapinCpd3(c,525,515,260,'#2f9e44'); sapinCpd3(c,1140,520,320);
-    cabaneCpd3(c,760,560,300);
-    { const u=entreE(T,tForet0-.6,fin('00-accroche')+.8); bicheCpd3(c,1060-65*u,610,.85,{dir:-1,T}); }
+    cabaneCpd3(c,745,560,300);
+    { const u=entreE(T,tForet0-.6,fin('00-accroche')+.8); bicheCpd3(c,1080-60*u,610,.85,{dir:-1,T}) /* elle s'arrête loin du mur de la cabane */; }
     leonieCpd3(c,150,690,1.6,{montre:T>=tAnimal0});
     tab.maj();
   }
