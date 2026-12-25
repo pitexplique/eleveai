@@ -182,16 +182,16 @@ FILMS['estimer']=function(outils){
   /* la balance des méthodes : à gauche le plus léger (en haut) */
   function balanceDeux(c,T,g,d,t0,tG,tD,tLeger){ const p=-douxE(entreE(T,t0,t0+.8));
     const [gx,gy]=plateauCpm3(BX,BY,BS,p,-1), [dx,dy]=plateauCpm3(BX,BY,BS,p,1);
-    balFilsCpm3(c,BX,BY,BS,{penche:p,gauche:(c,x,y)=>dansPanierCpm3(c,g,x,y),droite:(c,x,y)=>dansPanierCpm3(c,d,x,y)});
+    balFilsCpm3(c,BX,BY,BS,{penche:p,fil:320,ecart:135,gauche:(c,x,y)=>dansPanierCpm3(c,g,x,y,.85),droite:(c,x,y)=>dansPanierCpm3(c,d,x,y,.85)}); /* fils plus longs, animaux un peu plus petits : chaque animal reste dans le triangle des fils */
     if(T>=tG) etiquetteME(c,g,gx,gy+120,50,{z:zoom(T,tG,.45),coul:BLEU});
     if(T>=tD) etiquetteME(c,d,dx,dy+120,50,{z:zoom(T,tD,.45),coul:ROSE});
-    if(T>=tLeger) etiquetteME(c,'plus léger',gx,120,56,{z:zoom(T,tLeger,.45),coul:BLEU});
+    if(T>=tLeger) etiquetteME(c,'plus léger',gx,62,56,{z:zoom(T,tLeger,.45),coul:BLEU});
     sofiaCpm3(c,40,690,1.5); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux balances, puis le rang des trois */
-      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:350,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62)});
-      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:350,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.62)});
+      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:430,ecart:135,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52)});
+      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:430,ecart:135,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.52)});
       if(T>=tRangeA){ hamsterCpm3(c,280,680,1); lapinCpm3(c,520,680,.8); chienCpm3(c,780,680,.8); }
       if(T>=tLegerA){ flecheHCpm3(c,265,815,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'plus léger',125,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
       if(T>=tLourdA) etiquetteME(c,'plus lourd',955,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
@@ -207,8 +207,8 @@ FILMS['estimer']=function(outils){
         if(T>=tSouris2r) sourisCpm3(c,105,690,.85,{lueur:T<tTortue2r?1:0});
         if(T>=tTortue2r) tortueCpm3(c,245,690,.75,{lueur:T<tPoney2r?1:0});
         if(T>=tPoney2r) poneyCpm3(c,415,690,.6,{lueur:1});
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',330,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
-        if(T>=tTrois2r) flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); }
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',375,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tTrois2r){ flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); etiquetteME(c,'plus léger',95,250,38,{z:zoom(T,tTrois2r,.45),coul:BLEU}); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois cartes, le chat, le lapin, le hamster */
