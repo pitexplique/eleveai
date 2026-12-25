@@ -38,12 +38,12 @@ function horlogeDO(c,x,y,r,{h=null,m=0,nh=null,nm=null,z=1,nombres='tous',lueur=
   aig(nh,r*.5,r*.1,DO_H,lueur.h||0,vis.h??1);
   aig(nm,r*.82,r*.05,DO_M,lueur.m||0,vis.m??1);
   c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill();
-  /* 25/12 : TOUS les nombres repassent DEVANT les aiguilles, avec un liseré couleur du cadran,
-     pour que la grande aiguille ne coupe plus le « 12 » (ni un autre nombre) */
+  /* 25/12 : TOUS les nombres repassent DEVANT les aiguilles, SANS liseré (un liseré masquait le bout de la grande aiguille,
+     qui paraissait alors à peine plus longue que la petite) : la grande aiguille garde ses 0,82 r et ne coupe plus le « 12 » */
   if(nombres!=='aucun'){ const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11];
     c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
     for(const n of nums){ if(Math.min(1,nb[n]||0)>.05) continue; const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72;
-      c.strokeStyle=fond; c.lineWidth=r*.07; c.strokeText(String(n),px,py+r*.01); c.fillStyle='#212529'; c.fillText(String(n),px,py+r*.01); } }
+      c.fillStyle='#212529'; c.fillText(String(n),px,py+r*.01); } }
   /* un nombre qui brille passe DEVANT les aiguilles (sinon la grande aiguille le cache) */
   if(nombres!=='aucun') for(const n in nb){ const l=Math.min(1,nb[n]||0); if(l<=.05) continue; const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72;
     c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill();
