@@ -35,6 +35,13 @@ function teteSamuelCpd4(c,x,y,r){ c.save(); c.translate(x,y); c.scale(r/34,r/34)
   c.strokeStyle='#5c2d0e'; c.lineWidth=3; c.beginPath(); c.arc(0,-272,10,.15*Math.PI,.85*Math.PI); c.stroke(); c.restore(); }
 /* Le bus avec Samuel au volant : son visage dans le pare-brise (à gauche, l'avant du bus) */
 function busSamCpd4(c,x,yBas,w){ busE(c,x,yBas,w); const h=w*.42, x0=x-w/2, y0=yBas-h, px=x0+10, pw=w*.13, py=y0+h*.3, ph=h*.36;
+  if(w<240){ /* petit bus (cartes) : le phare commun (rayon 9 fixe) mangerait la vitre ; on le recouvre et on en met un à sa taille */
+    c.save(); c.beginPath(); c.roundRect(x0,y0,w,h,[34,22,14,14]); c.clip();
+    c.fillStyle='#fcc419'; c.fillRect(x0,py+ph-2,pw+16,yBas-(py+ph)+2); c.fillStyle='#1c7ed6'; c.fillRect(x0,yBas-h*.3,pw+16,h*.1); c.restore();
+    c.fillStyle='#343a40'; c.beginPath(); c.arc(x0+w*.2,yBas,h*.16,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(x0+w*.2,yBas,h*.07,0,7); c.fill();
+    c.strokeStyle='#5c3d0a'; c.lineWidth=5; c.beginPath(); c.roundRect(x0,y0,w,h,[34,22,14,14]); c.stroke();
+    c.fillStyle='#a5d8ff'; c.strokeStyle='#5c3d0a'; c.lineWidth=3; c.beginPath(); c.roundRect(px,py,pw,ph,[16,6,6,6]); c.fill(); c.stroke();
+    const rp=Math.max(2.5,h*.06); c.fillStyle='#fff3bf'; c.beginPath(); c.arc(x0+5+rp,yBas-h*.13,rp,0,7); c.fill(); }
   c.save(); c.beginPath(); c.roundRect(px,py,pw,ph,[16,6,6,6]); c.clip();
   c.fillStyle='#74c0fc'; c.fillRect(px,py+ph*.78,pw,ph*.3);
   teteSamuelCpd4(c,px+pw/2,py+ph*.48,Math.min(pw,ph)*.4); c.restore(); }
@@ -99,7 +106,7 @@ function carteCpd4(c,cx,cy,w,h,k,{z=1,lueur=0}={}){ if(z<=0) return; const kk=Ma
   c.save(); c.beginPath(); c.roundRect(x0,y0,w,h,16); c.clip();
   cielCpd4(c,x0,y0,w,hc,k===0?0:k===1?1:2); c.fillStyle='#868e96'; c.fillRect(x0,y0+hc*.78,w,hc*.22);
   const s=Math.min(w/360,hc/108);
-  if(k===0){ soleilCpd4(c,x0+w*.2,y0+hc*.62,hc*.12); busSamCpd4(c,cx+w*.12,y0+hc*.9,w*.5); }
+  if(k===0){ soleilCpd4(c,x0+w*.14,y0+hc*.5,hc*.1); busSamCpd4(c,cx+w*.12,y0+hc*.9,w*.5); }
   else if(k===1){ soleilCpd4(c,x0+w*.13,y0+hc*.26,hc*.11);
     { const bx=cx+w*.3, bb=y0+hc*.78, rt=hc*.13; c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=2; c.beginPath(); c.roundRect(bx-rt*1.3,bb-rt*2.2,rt*2.6,rt*2.2,[rt*.6,rt*.6,0,0]); c.fill(); c.stroke(); teteSamuelCpd4(c,bx,bb-rt*3.1,rt); }
     c.fillStyle='#a0692e'; c.fillRect(cx-w*.32,y0+hc*.74,w*.52,hc*.06); c.fillRect(cx-w*.3,y0+hc*.8,w*.025,hc*.2); c.fillRect(cx+w*.155,y0+hc*.8,w*.025,hc*.2);
@@ -183,12 +190,12 @@ FILMS['ordonner']=function(outils){
       routeCpd4(c); const enR=T>=r1;
       pompeCpd4(c,380,445,190);
       busSamCpd4(c,330,640,380);
-      const parti=enR?douxE(entreE(T,tAbord1r,tAbord1r+2.5)):0;
-      c.save(); c.globalAlpha=Math.max(0,1-parti*1.6); for(let k=0;k<3;k++) canardCpd4(c,-50+k*72-parti*200,652,.62,{dir:-1,T,k:k*1.7}); c.restore();
-      if(T>=tNeufQ1) etiquetteME(c,'9'+NBSP+'heures',5,480,40,{z:zoom(T,tNeufQ1,.45),coul:FONCE,lueur:enR?lu(T,tNeuf1r):0});
+      const parti=enR?douxE(entreE(T,tAbord1r,tAbord1r+4)):0; /* les canards traversent lentement, puis s'effacent au bord */
+      c.save(); c.globalAlpha=Math.max(0,1-Math.max(0,parti-.35)*1.6); for(let k=0;k<3;k++) canardCpd4(c,-75+k*92-parti*170,652,.62,{dir:-1,T,k:k*1.7}); c.restore();
+      if(T>=tNeufQ1) etiquetteME(c,'9'+NBSP+'heures',22,480,40,{z:zoom(T,tNeufQ1,.45),coul:FONCE,lueur:enR?lu(T,tNeuf1r):0});
       if(T>=tOnzeQ1) etiquetteME(c,'11'+NBSP+'heures',380,190,40,{z:zoom(T,tOnzeQ1,.45),coul:FONCE,lueur:enR&&T>=tOnze1r?.35:0});
       if(!enR&&T>=tPremierQ1) rondNombreE(c,'?',140,300,44,{z:zoom(T,tPremierQ1,.5),coul:ORANGE});
-      if(enR&&T>=tNeuf1r) etiquetteME(c,'d\'abord',5,390,34,{z:zoom(T,tNeuf1r,.45),coul:BLEU});
+      if(enR&&T>=tNeuf1r) etiquetteME(c,'d\'abord',22,390,34,{z:zoom(T,tNeuf1r,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=su){ /* les heures se suivent comme les nombres : 7, 8, 9 */
