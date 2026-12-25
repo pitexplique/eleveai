@@ -1666,6 +1666,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * 24/12 (push n° 1 et n° 2) : les 20 premiers dessins animés Ti Margo de 6e
      * (« 16 micros », épisodes 01-11 : longueurs, entiers, périmètre, aire en carreaux),
      * paysage + short, remplacent au coach 6e les vidéos de CE2-CM2 sur ces micros.
+     * 25/12 : épisodes 12-16 (aires : convertir, carré, décomposer ; volume ; cubes),
+     * 10 dessins animés de plus au coach 6e ; CE1 masses : 5 paysages refaits en dessin animé.
      */
     id: "videos",
     titre: "Toutes les vidéos EleveAI",
