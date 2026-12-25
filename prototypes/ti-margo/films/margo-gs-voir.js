@@ -35,12 +35,15 @@ FILMS['voir']=function(outils){
     /* les deux élytres : chacune tourne autour de sa charnière, à l'avant */
     for(const g of [-1,1]){ c.save(); c.translate(g*2,-112); c.rotate(g*a*.62); c.translate(-g*2,112);
       const ch=d=>{ d.moveTo(g*2,-112); d.ellipse(0,28,142,152,0,-PI/2,PI/2,g<0); d.closePath(); };
-      forme(c,dessous?'#9c1f1f':'#f03e3e','#8f1111',5,ch);
-      if(!dessous){ c.save(); c.beginPath(); ch(c); c.clip(); forme(c,'rgba(255,255,255,.28)',null,0,ell(g*60,-60,34,22,g*.5)); c.restore();
+      /* 25/12 relecture 66 n°4 : dès qu'elles s'ouvrent, les élytres se lèvent et se voient par en dessous (rouge sombre, sans point) :
+         jamais un point à moitié caché par l'autre élytre */
+      const lev=dessous?1:Math.min(1,Math.max(0,(a-.05)/.3)), mixC=(u,v)=>Math.round(u+(v-u)*lev);
+      forme(c,lev>=1?'#9c1f1f':`rgb(${mixC(240,156)},${mixC(62,31)},${mixC(62,31)})`,'#8f1111',5,ch);
+      if(lev<1){ c.save(); c.globalAlpha*=1-lev; c.save(); c.beginPath(); ch(c); c.clip(); forme(c,'rgba(255,255,255,.28)',null,0,ell(g*60,-60,34,22,g*.5)); c.restore();
         PTS.forEach(([px,py],i)=>{ if(Math.sign(px)!==g) return; const li=l[i]||0, ci=cpt[i]||0;
           if(li>.01){ c.save(); const G=c.createRadialGradient(px,py,0,px,py,62); G.addColorStop(0,`rgba(255,236,120,${.95*Math.min(1,li)})`); G.addColorStop(1,'rgba(255,200,40,0)'); c.fillStyle=G; c.beginPath(); c.arc(px,py,62,0,7); c.fill(); c.restore(); }
           if(ci>.01){ c.save(); c.globalAlpha*=Math.min(1,ci); forme(c,null,'#e8590c',11,ell(px,py,42)); forme(c,null,'#ffd43b',5,ell(px,py,42)); c.restore(); }
-          forme(c,'#101214',null,0,ell(px,py,31)); }); }
+          forme(c,'#101214',null,0,ell(px,py,31)); }); c.restore(); }
       c.restore(); }
     /* le corselet et la tête : noirs, deux taches blanches, de grands yeux, deux antennes */
     forme(c,'#212529','#101214',4,ell(0,-118,96,44)); for(const g of [-1,1]) forme(c,'#fff',null,0,ell(g*58,-122,20,16));
@@ -70,9 +73,11 @@ FILMS['voir']=function(outils){
   /* ---------- la coccinelle à l'instant T : où elle est, ses élytres, ses ailes ---------- */
   function coccinelle(T){ const fini=T>=f;
     if(fini) return {x:POSE.x,y:POSE.y,a:0,vol:false};
-    if(T<q){ /* elle arrive (0,6 → 2,0), referme ses élytres ; à « ouvre », elle les ouvre ; à « s'envoler », elle part en haut à droite */
-      if(T<2.0){ const u=douxE(entreE(T,.6,2.0)); return {x:mel(DROITE[0],POSE.x,u),y:mel(DROITE[1],POSE.y,u)-30*Math.sin(u*PI*2)*(1-u),a:1-passe(T,1.8,2.35),vol:u<1,rot:-.9*(1-u)}; }
-      const a=Math.max(1-passe(T,1.8,2.35),passe(T,tOuv0-.05,tOuv0+.45)); if(T<tEnv0) return {x:POSE.x,y:POSE.y,a,vol:a>.5};
+    if(T<q){ /* elle arrive (0,6 → 2,0), élytres levées (aucun point visible) ; elle les referme juste avant « points » (coup d'œil d'environ 3 s) ;
+         à « ouvre », elle les rouvre ; à « s'envoler », elle part en haut à droite */
+      const ferme=1-passe(T,tPts0-.5,tPts0-.05);
+      if(T<2.0){ const u=douxE(entreE(T,.6,2.0)); return {x:mel(DROITE[0],POSE.x,u),y:mel(DROITE[1],POSE.y,u)-30*Math.sin(u*PI*2)*(1-u),a:ferme,vol:u<1,rot:-.9*(1-u)}; }
+      const a=Math.max(ferme,passe(T,tOuv0-.05,tOuv0+.45)); if(T<tEnv0) return {x:POSE.x,y:POSE.y,a,vol:T<2.3||T>=tOuv0};
       const u=douxE(entreE(T,tEnv0,tEnv0+1.3)); return {x:mel(POSE.x,DEP[0],u)+30*Math.sin(u*PI*3),y:mel(POSE.y,DEP[1],u),a:1,vol:true,rot:.5*u}; }
     /* la réponse : elle revient par la droite, sous les ardoises, à « Bzzz », se pose à « revoilà » */
     if(T>=r&&T>=tBzzz-.1){ const u=douxE(entreE(T,tBzzz-.1,tRev+.1)); return {x:mel(DROITE[0],POSE.x,u),y:mel(DROITE[1],POSE.y,u)-26*Math.sin(u*PI*2)*(1-u),a:1-passe(T,tRev+.05,tRev+.55),vol:u<1,rot:-.9*(1-u)}; }
@@ -105,7 +110,7 @@ FILMS['voir']=function(outils){
     const C=coccinelle(T);
     if(C){ const l0=!enQ?lumGF(T,tPts0-.1,tDos0+.9):0; coccinelleVC(c,C.x,C.y,POSE.s,{a:C.a,bat:C.vol?T*40:0,l:[l0,l0,l0,l0],rot:C.rot||0}); }
     /* la réponse : le nuage de pensée, la coccinelle dedans ; les deux du haut, puis les deux du bas */
-    if(enR&&!fini){ const z=zoom(T,r+.35,.35)*(1-passe(T,tBzzz-.15,tBzzz+.3)); if(z>0){ c.save(); c.translate(NU.x-60,NU.y+250); c.scale(Math.min(1,z),Math.min(1,z)); c.translate(-(NU.x-60),-(NU.y+250)); nuageVC(c,1);
+    if(enR&&!fini){ const z=zoom(T,r+.35,.35)*(1-passe(T,tBzzz-.15,tBzzz+.3)); if(z>0){ c.save(); c.translate(NU.x-60,NU.y+250); c.scale(.92*Math.min(1,z),.92*Math.min(1,z)); /* .92 : le haut du nuage à ~60 px de la pastille B (relecture 66 n°4) */ c.translate(-(NU.x-60),-(NU.y+250)); nuageVC(c,1);
         const lt=Math.max(lumGF(T,tQuatR-.1,tCarR+1),lumGF(T,tCoupR-.1,tCoupR+1)), lh=lumGF(T,tDeuxH-.1,tDeuxH+1), lb=lumGF(T,tDeuxB-.1,tDeuxB+1), ct=passe(T,tQuatR-.08,tQuatR+.12);
         coccinelleVC(c,NU.x-30,NU.y+20,NU.s,{l:[Math.max(lt,lh),Math.max(lt,lh),Math.max(lt,lb),Math.max(lt,lb)],cpt:[ct,ct,ct,ct]});
         if(T>=tQuatR) bulleNbGS(c,NU.x-290,NU.y-130,4,{r:50,z:Math.min(z,zoom(T,tQuatR,.3)),lueur:lt});
