@@ -112,7 +112,7 @@ function dansPanierCpm3(c,qui,x,yBas,k=1,lueur=0){
   if(qui==='chien'){ if(lueur>0) lueurCP(c,x,yBas-100*k,140*k,lueur); chienCpm3(c,x-12*k,yBas-34*k,.82*k); panierCpm3(c,x,yBas,220*k,90*k); } }
 /* Une carte dessinée : (x, y) = le centre ; w × h ; l'animal posé sur le bas de la carte, son nom dessous */
 function carteAnimalCpm3(c,x,y,w,h,dessin,{lueur=0,z=1}={}){ if(z<=0) return; c.save(); c.translate(x,y); const k=Math.min(1.12,z); c.scale(k,k);
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*lueur})`; c.beginPath(); c.roundRect(-w/2-14,-h/2-14,w+28,h+28,24); c.fill(); }
+  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*lueur})`; c.beginPath(); c.roundRect(-w/2-7,-h/2-7,w+14,h+14,22); c.fill(); }
   c.fillStyle='#ffffff'; c.strokeStyle=lueur>0?'#e67700':'#495057'; c.lineWidth=lueur>0?7:4; c.beginPath(); c.roundRect(-w/2,-h/2,w,h,18); c.fill(); c.stroke();
   dessin(c,0,h/2-18); c.restore(); }
 /* Une flèche horizontale « du plus léger au plus lourd » : de x1 à x2 en y */
@@ -136,14 +136,14 @@ const plateauCpm3=(x,yBas,s,penche,sg)=>{ const ang=penche*.16, L=290*s; return 
 
 /* La balance à 2 plateaux à FILS LONGS (même dessin que balanceCal, mêmes plateaux au même endroit) : le fléau monte de (fil − 120)·s,
    pour passer AU-DESSUS des objets posés au lieu de les traverser ; les fils pendent du bout du fléau jusqu'au plateau */
-function balFilsCpm3(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=250}={}){
+function balFilsCpm3(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=250,ecart=132}={}){
   const H=(330+fil-120)*s, L=290*s, ang=penche*.16, yAxe=yBas-H;
   if(lueur>0) lueurCP(c,x,yAxe+40*s,360*s,lueur);
   c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-110*s,yBas-26*s,220*s,26*s,10*s); c.fill();
   c.fillStyle='#a0522d'; c.fillRect(x-12*s,yAxe,24*s,H-20*s);
   const bx=Math.cos(ang)*L, by=Math.sin(ang)*L, pl=[];
   [[-1,gauche],[1,droite]].forEach(([sg,f])=>{ const px=x+sg*bx, py=yAxe-sg*by, yP=py+fil*s; pl.push([px,py,yP,f]);
-    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-110*s,yP); c.moveTo(px,py); c.lineTo(px+110*s,yP); c.stroke();
+    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-ecart*s,yP); c.moveTo(px,py); c.lineTo(px+ecart*s,yP); c.stroke();
     c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,135*s,22*s,0,0,7); c.fill(); c.stroke(); });
   c.strokeStyle='#5c3d1e'; c.lineWidth=14*s; c.lineCap='round'; c.beginPath(); c.moveTo(x-bx,yAxe+by); c.lineTo(x+bx,yAxe-by); c.stroke(); c.lineCap='butt';
   c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yAxe,18*s,0,7); c.fill();
@@ -190,11 +190,11 @@ FILMS['estimer']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux balances, puis le rang des trois */
-      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62)});
-      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.62)});
+      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:350,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62)});
+      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:350,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.62)});
       if(T>=tRangeA){ hamsterCpm3(c,280,680,1); lapinCpm3(c,520,680,.8); chienCpm3(c,780,680,.8); }
-      if(T>=tLegerA){ flecheHCpm3(c,220,860,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'léger',115,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
-      if(T>=tLourdA) etiquetteME(c,'lourd',975,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
+      if(T>=tLegerA){ flecheHCpm3(c,265,815,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'plus léger',125,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
+      if(T>=tLourdA) etiquetteME(c,'plus lourd',955,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : dans la cour, sans balance ; PAS dans l'ordre d'un choix (tortue, poney, souris) */
@@ -214,8 +214,8 @@ FILMS['estimer']=function(outils){
     if(T>=q1){ /* question 1 : trois cartes, le chat, le lapin, le hamster */
       cabinetCpm3(c,T); sofiaCpm3(c,-25,690,.85); const enR=T>=r1;
       const lu=enR&&T>=tA1?1:0;
-      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-8,y,.5),{lueur:lu,z:zoom(T,tChatQ1,.45)});
-      if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x-4,y,.72),{z:zoom(T,tLapQ1,.45)});
+      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-4,y,.44),{lueur:lu,z:zoom(T,tChatQ1,.45)});
+      if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x,y,.64),{z:zoom(T,tLapQ1,.45)});
       if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.95),{z:zoom(T,tHamQ1,.45)});
       if(!enR){ if(T>=tTroisQ1) rondNombreE(c,'?',272,250,54,{z:zoom(T,tTroisQ1,.5),coul:ORANGE}); }
       else { if(T>=tBat1) etiquetteME(c,'bat',218,345,42,{z:zoom(T,tBat1,.45),coul:ORANGE});
