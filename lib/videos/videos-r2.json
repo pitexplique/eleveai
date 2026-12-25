@@ -34080,5 +34080,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_doigts&display=simple"
+ },
+ "margo-gs-voir": {
+  "fichier": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-paysage.mp4",
+  "poster": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-paysage-miniature.vignette.webp",
+  "titre": "Les œufs d'Albane : voir d'un coup d'œil — Ti Margo — épisode 66 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_voir&display=simple"
+ },
+ "margo-gs-voir-short": {
+  "fichier": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-short.mp4",
+  "poster": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-short-miniature.vignette.webp",
+  "titre": "La coccinelle s'envole : combien de points ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_voir&display=simple"
  }
 }

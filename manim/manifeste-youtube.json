@@ -177495,6 +177495,149 @@
       ]
     },
     {
+      "id": "margo-gs-voir",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_voir",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-paysage-miniature.png",
+      "titre": "Les œufs d'Albane : voir d'un coup d'œil — Ti Margo — épisode 66 · Maths grande section",
+      "accroche": "Albane est éleveuse de poules : chaque matin, elle ramasse les œufs. Avec Ti Margo, on voit combien il y en a d'un coup d'œil, sans compter !\n\nDans cette vidéo :\n• deux, trois, quatre : je les vois d'un coup d'œil, sans compter\n• quatre en carré, c'est deux et deux\n• cinq, comme sur le dé : quatre aux coins, et un au milieu\n\n⏸ 2 questions-pauses : l'enfant montre la réponse avec ses doigts, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_voir&display=simple\n\n🦎 Épisode 66 de Ti Margo d'EleveAI en grande section, série « Voir et compter jusqu'à 10 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les œufs d'Albane"
+        ],
+        [
+          "00:15",
+          "Deux, ça se voit tout de suite"
+        ],
+        [
+          "00:29",
+          "Trois, en triangle"
+        ],
+        [
+          "00:36",
+          "Quatre, en carré"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coup d'œil",
+        "voir sans compter",
+        "dé",
+        "compter jusqu'à 5",
+        "éleveuse de poules",
+        "œufs",
+        "poussins",
+        "coccinelle",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Albane soulève la paille du nid, juste un instant. Combien d'œufs as-tu vus ?",
+          "choix": [
+            "2",
+            "4",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "Trois œufs, en triangle : je les ai vus d'un coup. Deux, il en manque un. Quatre, il y en a un de trop."
+        },
+        {
+          "t": "01:27",
+          "question": "Les poussins sortent du poulailler, et se rangent comme les points d'un dé. Combien de poussins ?",
+          "choix": [
+            "5",
+            "6",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "Comme sur le dé : quatre aux coins, et un au milieu. Cinq poussins ! Quatre, c'est sans celui du milieu. Six, c'est un de trop."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-gs-voir-short",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_voir",
+      "type": "short",
+      "renvoie_vers": "margo-gs-voir",
+      "fichier": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-short.mp4",
+      "miniature": "gs/maths/ti-margo/66-gs-voir/eleveai-maths-margo-gs-voir-short-miniature.png",
+      "titre": "La coccinelle s'envole : combien de points ? — grande section #Shorts",
+      "accroche": "Regarde ma coccinelle ! Elle a des points noirs sur le dos. Oh, elle ouvre ses ailes : elle va s'envoler !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_voir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "coup d'œil",
+        "voir sans compter",
+        "dé",
+        "compter jusqu'à 5",
+        "éleveuse de poules",
+        "œufs",
+        "poussins",
+        "coccinelle",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Elle est partie ! Combien de points avait-elle sur le dos ?",
+          "choix": [
+            "5",
+            "4",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "Quatre points, en carré : deux en haut, et deux en bas. Je les ai vus d'un coup d'œil. Bzzz, la revoilà !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
