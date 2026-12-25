@@ -27,7 +27,8 @@ FILMS['doigts']=function(outils){
      F = [pouce, index, majeur, annulaire, auriculaire] (0 plié, 1 levé) ; des bouts de doigts ronds, comme ceux d'un margouillat ---------- */
   const PW=104, PH=100, OFF=[36,12,-12,-36], ANG=[.24,.08,-.08,-.24], LEN=[92,102,94,74];
   function baseDC(wx,wy,inner,i,k){ if(i===0) return [wx+inner*PW*.4*k, wy-PH*.36*k]; return [wx+inner*OFF[i-1]*k, wy-PH*k+18*k]; }
-  function boutDC(wx,wy,inner,i,f,k){ const [bx,by]=baseDC(wx,wy,inner,i,k); if(i===0){ const a=inner*(1.05-.2*f), L=66*k*(.4+.6*f); return [bx+Math.sin(a)*L,by-Math.cos(a)*L]; }
+  function boutDC(wx,wy,inner,i,f,k){ const [bx,by]=baseDC(wx,wy,inner,i,k); if(i===0){ const a=inner*.85, L=66*k; const rx=bx+Math.sin(a)*L, ry=by-Math.cos(a)*L, px=wx-inner*PW*.1*k, py=wy-PH*.3*k;   /* pouce plié = couché DEVANT la paume, jamais un moignon sur le côté */
+      return [px+(rx-px)*f, py+(ry-py)*f]; }
     const a=inner*ANG[i-1], L=LEN[i-1]*k*(.26+.74*f); return [bx+Math.sin(a)*L,by-Math.cos(a)*L]; }
   /* la main : la paume d'abord (son contour), puis chaque doigt avec son propre contour (de l'auriculaire au pouce), puis le dedans de la paume par-dessus les bases :
      les doigts restent bien séparés */
@@ -37,9 +38,10 @@ FILMS['doigts']=function(outils){
     if(glow>.01) lueurDC(c,wx,wy-PH*k*.9,PH*k*1.9,glow);
     segs.forEach(([,,x,y],i)=>{ lueurDC(c,x,y,40*k,l[i]||0);  });
     forme(c,null,bord,8*k,paume);
-    for(const i of [4,3,2,1,0]){ const [x0,y0,x1,y1,w]=segs[i]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke();
+    for(const i of [4,3,2,1,0]){ if(i===0&&F[0]<.5) continue; const [x0,y0,x1,y1,w]=segs[i]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke();
       if(i&&F[i]>.5) forme(c,clair,null,0,ell(x1,y1+4*k,W*.26,W*.3)); }
     forme(c,peau,null,0,paume); forme(c,clair,null,0,ell(wx-inner*6*k,wy-PH*k*.42,PW*k*.3,PH*k*.27));
+    if(F[0]<.5){ const [x0,y0,x1,y1,w]=segs[0]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke(); }
     segs.forEach(([,,x,y],i)=>{ if(i&&F[i]<.35){ c.strokeStyle=bord; c.lineWidth=3*k; c.beginPath(); c.moveTo(x-9*k,y+2*k); c.lineTo(x+9*k,y+2*k); c.stroke(); } });
     segs.forEach(([,,x,y],i)=>{ const u=cpt[i]||0; if(u>.01){ c.save(); c.globalAlpha*=Math.min(1,u); c.lineWidth=8*k; c.strokeStyle='#e8590c'; c.beginPath(); c.arc(x,y,26*k,0,7); c.stroke(); c.lineWidth=4*k; c.strokeStyle='#ffd43b'; c.stroke(); c.restore(); } });
     c.restore(); }

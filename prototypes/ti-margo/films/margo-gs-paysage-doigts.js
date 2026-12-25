@@ -34,7 +34,8 @@ FILMS['doigts']=function(outils){
      F = [pouce, index, majeur, annulaire, auriculaire], 0 = plié, 1 = levé ; k = la taille ; l, lr = halos d'or ou rouges au bout des doigts ; cpt = anneaux ---------- */
   const PW=104, PH=100, OFF=[36,12,-12,-36], ANG=[.24,.08,-.08,-.24], LEN=[92,102,94,74];
   function baseBK(wx,wy,inner,i,k){ if(i===0) return [wx+inner*PW*.4*k, wy-PH*.36*k]; return [wx+inner*OFF[i-1]*k, wy-PH*k+18*k]; }
-  function boutBK(wx,wy,inner,i,f,k){ const [bx,by]=baseBK(wx,wy,inner,i,k); if(i===0){ const a=inner*(1.05-.2*f), L=66*k*(.4+.6*f); return [bx+Math.sin(a)*L,by-Math.cos(a)*L]; }
+  function boutBK(wx,wy,inner,i,f,k){ const [bx,by]=baseBK(wx,wy,inner,i,k); if(i===0){ const a=inner*.85, L=66*k; const rx=bx+Math.sin(a)*L, ry=by-Math.cos(a)*L, px=wx-inner*PW*.1*k, py=wy-PH*.3*k;   /* pouce plié = couché DEVANT la paume, jamais un moignon sur le côté */
+      return [px+(rx-px)*f, py+(ry-py)*f]; }
     const a=inner*ANG[i-1], L=LEN[i-1]*k*(.26+.74*f); return [bx+Math.sin(a)*L,by-Math.cos(a)*L]; }
   /* la main : la paume d'abord (son contour), puis chaque doigt avec son propre contour (de l'auriculaire au pouce), puis le dedans de la paume par-dessus les bases :
      les doigts restent bien séparés */
@@ -44,12 +45,13 @@ FILMS['doigts']=function(outils){
     if(glow>.01) lueurBK(c,wx,wy-PH*k*.9,PH*k*1.9,glow);
     segs.forEach(([,,x,y],i)=>{ lueurBK(c,x,y,40*k,l[i]||0); lueurBK(c,x,y,44*k,lr[i]||0,ROUGE); });
     forme(c,null,bord,8*k,paume);
-    for(const i of [4,3,2,1,0]){ const [x0,y0,x1,y1,w]=segs[i]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke();
+    for(const i of [4,3,2,1,0]){ if(i===0&&F[0]<.5) continue; const [x0,y0,x1,y1,w]=segs[i]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke();
       if(i&&F[i]>.5) forme(c,clair,null,0,ell(x1,y1+4*k,W*.26,W*.3)); }
     forme(c,peau,null,0,paume); forme(c,clair,null,0,ell(wx-inner*6*k,wy-PH*k*.42,PW*k*.3,PH*k*.27));
+    if(F[0]<.5){ const [x0,y0,x1,y1,w]=segs[0]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke(); }
     segs.forEach(([,,x,y],i)=>{ if(i&&F[i]<.35){ c.strokeStyle=bord; c.lineWidth=3*k; c.beginPath(); c.moveTo(x-9*k,y+2*k); c.lineTo(x+9*k,y+2*k); c.stroke(); } });
     /* le doigt qui MANQUE (« il manque un doigt ») : il se plie, et un cercle rouge en pointillés, net, marque sa place vide */
-    manque.forEach((u,i)=>{ if(!(u>.01)) return; const [x,y]=boutBK(wx,wy,inner,i,1,k); c.save(); c.globalAlpha*=Math.min(1,u); c.beginPath(); c.arc(x,y,19*k,0,7); c.fillStyle='rgba(255,255,255,.92)'; c.fill(); c.setLineDash([8*k,6*k]); c.lineWidth=5*k; c.strokeStyle='#e03131'; c.stroke(); c.restore(); });
+    manque.forEach((u,i)=>{ if(!(u>.01)) return; const [x,y]=boutBK(wx,wy,inner,i,1,k); c.save(); c.globalAlpha*=Math.min(1,u); c.beginPath(); c.arc(x,y,19*k,0,7); c.fillStyle='#fff'; c.fill(); c.setLineDash([8*k,6*k]); c.lineWidth=5*k; c.strokeStyle='#e03131'; c.stroke(); c.restore(); });
     segs.forEach(([,,x,y],i)=>{ const u=cpt[i]||0; if(u>.01){ c.save(); c.globalAlpha*=Math.min(1,u); c.lineWidth=8*k; c.strokeStyle='#e8590c'; c.beginPath(); c.arc(x,y,26*k,0,7); c.stroke(); c.lineWidth=4*k; c.strokeStyle='#ffd43b'; c.stroke(); c.restore(); } });
     c.restore(); }
   const N0=[0,0,0,0,0], N5=[1,1,1,1,1], T3a=[0,1,1,1,0], T3b=[1,1,1,0,0], U1=[0,1,0,0,0];
@@ -97,7 +99,7 @@ FILMS['doigts']=function(outils){
   /* ---------- la piscine : le mur carrelé, trois grandes fenêtres, une bouée ; l'eau et ses lignes d'eau ; la plage carrelée ---------- */
   const EAU=520, BORD=880;
   const PISCINE=decorGF(c=>{ c.fillStyle='#e3fafc'; c.fillRect(0,0,1920,EAU); c.strokeStyle='rgba(21,170,191,.25)'; c.lineWidth=3; for(let x=0;x<1920;x+=60){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,EAU); c.stroke(); } for(let y=0;y<EAU;y+=60){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
-    for(const x of [140,760,1380]){ forme(c,'#a5d8ff','#868e96',8,boite(x,60,420,260,10)); const g=c.createLinearGradient(0,60,0,320); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(x+4,64,412,252); c.fillStyle='#fff'; for(const [dx,dy,r] of [[120,140,30],[160,128,40],[205,142,30]]){ c.beginPath(); c.arc(x+dx,dy,r,0,7); c.fill(); } c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(x+210,60); c.lineTo(x+210,320); c.stroke(); }
+    for(const [x,w] of [[140,420],[760,350],[1380,420]]){ forme(c,'#a5d8ff','#868e96',8,boite(x,60,w,260,10)); const g=c.createLinearGradient(0,60,0,320); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(x+4,64,w-8,252); c.fillStyle='#fff'; for(const [dx,dy,r] of [[120,140,30],[160,128,40],[205,142,30]]){ c.beginPath(); c.arc(x+dx,dy,r,0,7); c.fill(); } c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(x+w/2,60); c.lineTo(x+w/2,320); c.stroke(); }   /* la fenêtre du milieu, plus étroite : le cercle du doigt qui manque (« sept ») reste à plus de 40 px de son cadre */
     /* la bouée rouge et blanche, accrochée au mur à droite */
     c.save(); c.translate(1840,420); for(let i=0;i<8;i++){ c.beginPath(); c.arc(0,0,48,i*PI/4,(i+1)*PI/4); c.arc(0,0,24,(i+1)*PI/4,i*PI/4,true); c.closePath(); c.fillStyle=i%2?'#fff':'#e03131'; c.fill(); } forme(c,null,'#8f1111',3,ell(0,0,48)); forme(c,null,'#8f1111',3,ell(0,0,24)); c.restore();
     forme(c,'#0c8599','#0b7285',0,boite(0,EAU-14,1920,14,0));
@@ -166,11 +168,11 @@ FILMS['doigts']=function(outils){
     ardoises(c,T,1,[9,5,10],cq2,enR); }
 
   /* ---------- 06 : un tableau blanc sur la plage, avec des mains dessinées ; Ti Margo, pouce levé, à droite ---------- */
-  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=.95, GR=[{x:700,y:400,d:180,F:[T3a,T3b]},{x:390,y:790,d:118,F:[N5,U1]},{x:970,y:790,d:118,F:[N5,N5]}];   /* en haut : 3 de deux façons ; en bas : 5+1 et 5+5 */
+  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=1.3, GR=[{x:700,y:420,d:180,F:[T3a,T3b]},{x:360,y:860,d:145,F:[N5,U1]},{x:1040,y:860,d:145,F:[N5,N5]}];   /* en haut : 3 de deux façons ; en bas : 5+1 et 5+5 */
   function manchetteBK(c,x,y,k){ forme(c,'#e03131','#8f1111',3,boite(x-PW*k*.42,y-4,PW*k*.84,34*k,8)); }
   function appris(c,T){ PISCINE(c);
-    /* le tableau, sur deux pieds */ for(const x of [180,1220]) forme(c,'#868e96','#495057',4,boite(x-12,820,24,200,6));
-    forme(c,'#fff','#495057',8,boite(110,150,1180,690,18));
+    /* le tableau, sur deux pieds */ for(const x of [160,1240]) forme(c,'#868e96','#495057',4,boite(x-12,900,24,124,6));
+    forme(c,'#fff','#495057',8,boite(60,100,1280,820,18));
     const ap0=[tMontrerA,tCinqA,tDeuxA], ap1=[tMontrerA+.35,tMainsA,tDeuxA+.35];
     GR.forEach((G,j)=>{ [0,1].forEach(h=>{ const t=ap1[j]&&h?ap1[j]:ap0[j]; if(T<t) return; const k=KT*Math.min(1,zoom(T,t,.3)), x=G.x+(h?G.d:-G.d);
       const gl=j===0?lumGF(T,tFaconsA-.1,tFaconsA+1.2):j===1?(h?lumGF(T,tContA-.1,tContA+1.1):lumGF(T,tCinqA-.1,tCinqA+1.1)):lumGF(T,tDixA-.1,tDixA+1.3);
