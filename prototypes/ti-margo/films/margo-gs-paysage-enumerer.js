@@ -161,7 +161,7 @@ FILMS['enumerer']=function(outils){
     tulipesEN(c,X5,YT5,R5,COL5,{l:tUn1.map(t=>Math.max(lm,tous,lumGF(T,t-.08,t+.8))),cpt:tUn1.map(t=>passe(T,t-.08,t+.12)),et:tUn1.map(t=>T<t?0:zoom(T,t,.3))});
     /* « une petite étiquette » : la première se montre, posée à côté de la mousse */
     /* 25/12 relecture 67 n°2 : posée À PLAT sur le comptoir, à gauche de la mousse (elle ne flotte plus, ne touche plus la mousse) */
-    if(T>=tEtiq1-.1&&T<tUn1[0]) etiquetteEN(c,40,YC-60,Math.min(1,zoom(T,tEtiq1-.1,.3)));
+    /* 25/12 relecture 67 n°4 : plus d'étiquette seule dans le coin ; chaque étiquette apparaît directement sur sa tulipe, au mot « un » */
     let n=0; tN1.forEach((t,k)=>{ if(T>=t) n=k+1; }); if(n) bulleNbGS(c,740,250,n,{r:62,z:zoom(T,tN1[n-1],.3),lueur:tous}); }
 
   /* ---------- 02 : sept roses en rond sur un chevalet ; une flèche tourne dans un seul sens et s'arrête au ruban ---------- */
