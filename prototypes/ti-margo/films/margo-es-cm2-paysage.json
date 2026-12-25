@@ -1,0 +1,22 @@
+{
+  "format": "paysage",
+  "voix": "margo-es-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-es-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-es/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-es-cm2-{ep}-paysage",
+  "episodes": {
+    "entier-lire": "147",
+    "entier-comparer": "148",
+    "entier-decomposer": "149",
+    "entier-arrondir": "150",
+    "entier-multiple": "151",
+    "entier-defi": "152",
+    "decimal-droite": "153",
+    "solide-reconnaitre": "154",
+    "solide-sommets": "155",
+    "solide-faces": "156",
+    "solide-patron": "157",
+    "solide-patron-construire": "158",
+    "solide-defi": "159"
+  }
+}

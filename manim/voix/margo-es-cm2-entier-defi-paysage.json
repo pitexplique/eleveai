@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léo est serrurier : il répare les serrures, fabrique des clés et ouvre les portes bloquées.",
+  "01-defi": "C'est le grand défi des nombres ! Pour ouvrir ce cadenas, Léo doit former un code avec les chiffres trois, huit, zéro et cinq.",
+  "02-grand": "Le plus grand nombre : je range les chiffres du plus grand au plus petit. Huit, cinq, trois, zéro : huit mille cinq cent trente.",
+  "03-petit": "Le plus petit nombre de quatre chiffres ? Le zéro ne peut pas être devant, sinon il n'y a plus que trois chiffres ! Je mets le plus petit des autres devant : trois mille cinquante-huit.",
+  "04-question": "Question ! Un autre cadenas : le code est le plus grand nombre pair avec deux, neuf, six et un. A : neuf mille six cent douze. B : neuf mille six cent vingt et un. C : neuf mille deux cent seize. Mets pause, et choisis !",
+  "04b-reponse": "2 » ; sous B « impair » ; sous C « pair, mais plus petit » ; le choix A s'éclaire. | Réponse A ! Un nombre pair finit par deux ou par six. Je garde le deux pour la fin, et je range les autres du plus grand au plus petit : neuf, six, un. B est le plus grand, mais il est impair. Et C est pair, mais plus petit.",
+  "05-question": "Question ! Le plus petit nombre de quatre chiffres avec zéro, sept, zéro et quatre ? A : quatre mille soixante-dix. B : quatre mille sept . C : sept mille quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le quatre devant, puis les deux zéros, puis le sept : quatre mille sept . A met le sept trop tôt. Et C commence par le plus grand chiffre.",
+  "06-appris": "Le plus grand nombre : je range les chiffres du plus grand au plus petit. Jamais de zéro devant. Et un nombre pair finit par zéro, deux, quatre, six ou huit !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

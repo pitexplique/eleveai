@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Kylian est chaudronnier : il découpe et plie des plaques de métal pour fabriquer des cuves et des boîtes.",
+  "01-tole": "Pour une boîte en cube, Kylian trace six carrés sur sa tôle : une colonne de quatre carrés, et un carré de chaque côté du deuxième.",
+  "02-plier": "Il plie : les faces se referment, sans trou, sans deux faces l'une sur l'autre. C'est un patron de cube !",
+  "03-verifier": "Pour vérifier un patron de cube : six carrés, et quand je plie en pensée, jamais deux carrés au même endroit.",
+  "04-question": "Question ! Lequel n'est pas un patron de cube ? A : la croix. B : deux rangées de trois carrés, collées l'une contre l'autre. C : une rangée de quatre carrés, un carré au-dessus du premier, et un en dessous du dernier. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Deux rangées de trois : en pliant, deux faces se retrouvent l'une sur l'autre, et il reste deux trous. A et C, eux, se referment bien : attention au mot « pas » !",
+  "05-question": "Question ! Sur la croix, quel carré se retrouve en face du deuxième carré de la colonne, quand on plie ? A : le carré tout en bas. B : le carré de gauche. C : le carré du haut. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans une colonne, deux carrés séparés par un autre se retrouvent face à face : le deuxième et le quatrième. B et C touchent le deuxième carré : ce sont ses voisins.",
+  "06-appris": "Un patron de cube a six carrés. Je le plie en pensée : pas deux carrés au même endroit, pas de trou. Et dans une ligne, deux carrés séparés par un autre se font face !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nina est arboricultrice : elle soigne les arbres fruitiers et récolte leurs fruits.",
+  "01-2-5-10": "Nina met ses pommes en sachets. Par deux, sans reste ? Le nombre finit par zéro, deux, quatre, six ou huit. Par cinq ? Il finit par zéro ou cinq. Par dix ? Il finit par zéro.",
+  "02-3": "Par trois, c'est une autre astuce : j'ajoute les chiffres. Quatre cent soixante et onze : quatre plus sept plus un, douze. Douze est dans la table de trois : quatre cent soixante et onze est un multiple de trois !",
+  "03-9": "Pour neuf, pareil : quatre cent quatre-vingt-six, quatre plus huit plus six, dix-huit. Dix-huit est dans la table de neuf : c'est un multiple de neuf.",
+  "04-question": "Question ! Quel nombre de pommes se range en sachets de cinq, sans reste ? A : deux mille trois cent cinquante-deux. B : deux mille cinq cent cinquante-trois. C : deux mille trois cent quarante-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Il finit par cinq : c'est un multiple de cinq. A finit par deux : multiple de deux, pas de cinq. Et B a bien des cinq, mais pas à la fin.",
+  "05-question": "Question ! Nina a mille cinquante-trois pommes. Peut-elle les ranger en barquettes de trois, sans reste ? A : oui, un plus zéro plus cinq plus trois, neuf. B : non, il finit par trois. C : non, il est impair. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La somme des chiffres fait neuf, et neuf est dans la table de trois. B regarde le dernier chiffre, comme pour cinq : pour trois, ça ne marche pas . Et C confond trois et deux.",
+  "06-appris": "Pour deux, cinq et dix, je regarde le dernier chiffre. Pour trois et neuf, j'ajoute tous les chiffres. Si la somme est dans la table, c'est un multiple !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

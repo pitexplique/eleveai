@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Félix est imprimeur : avec ses machines, il imprime des affiches, des livres et des journaux.",
+  "01-paquets": "Félix range ses affiches : des cartons de mille, des paquets de cent, des liasses de dix, et des affiches seules. Douze mille quatre cent cinq affiches : douze cartons, quatre paquets, zéro liasse, et cinq affiches.",
+  "02-ecrire": "Je décompose : dix mille, plus deux mille, plus quatre cents, plus cinq. Zéro liasse : je n'écris rien pour les dizaines.",
+  "03-place": "Chaque chiffre vaut selon sa place. Le quatre est dans la colonne des centaines : il vaut quatre cents.",
+  "04-question": "Question ! Félix doit imprimer trente mille sept cent huit affiches. Quelle est la bonne décomposition ? A : trois mille plus sept cents plus huit. B : trente mille plus soixante-dix plus huit. C : trente mille plus sept cents plus huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le trois vaut trente mille, le sept vaut sept cents, et le huit, huit. A fait du trois un trois mille. Et B met le sept aux dizaines.",
+  "05-question": "Question ! Dans cinquante-huit mille deux cent soixante, que vaut le chiffre huit ? A : huit. B : huit mille. C : huit cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le huit est aux unités de mille : il vaut huit mille. A oublie sa place. Et C le met aux centaines.",
+  "06-appris": "Chaque chiffre vaut selon sa place. Je décompose en ajoutant la valeur de chaque chiffre. Et un zéro, c'est une place vide : rien à ajouter !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

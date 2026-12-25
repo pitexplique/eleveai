@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Tom est guide de montagne : il emmène les randonneurs jusqu'aux sommets, en toute sécurité.",
+  "01-sommet": "Le sommet est à trois mille sept cent vingt-quatre mètres. Tom veut l'arrondir à la centaine près.",
+  "02-droite": "Sur la droite, entre trois mille sept cents et trois mille huit cents. Le milieu, c'est trois mille sept cent cinquante. Trois mille sept cent vingt-quatre est avant le milieu : plus près de trois mille sept cents.",
+  "03-regle": "La règle : je regarde le chiffre juste à droite des centaines. Deux, c'est moins que cinq : je reste à trois mille sept cents. Cinq ou plus : je monte.",
+  "04-question": "Question ! Le refuge est à deux mille quatre cent soixante-huit mètres. Arrondi à la centaine près ? A : deux mille cinq cents. B : deux mille quatre cents. C : deux mille quatre cent soixante-dix. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le chiffre des dizaines est six : je monte, deux mille cinq cents. B coupe la fin au lieu d'arrondir. Et C arrondit à la dizaine.",
+  "05-question": "Question ! Le col est à mille neuf cent cinquante mètres. Arrondi au millier près ? A : mille. B : deux mille. C : mille neuf cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Au millier près, je regarde les centaines : neuf, je monte à deux mille. A coupe la fin. Et C arrondit à la centaine.",
+  "06-appris": "Je cherche les deux nombres ronds autour. Je regarde le chiffre juste à droite. Moins de cinq, je reste ; cinq ou plus, je monte. Arrondir, ce n'est pas couper !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

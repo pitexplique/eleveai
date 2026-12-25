@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathis est charpentier : il assemble les grandes poutres en bois qui tiennent les toits des maisons.",
+  "01-mots": "Pour une cabane en cube, Mathis assemble des poutres. Une face, c'est une surface plate. Une arête, c'est là où deux faces se touchent : une poutre. Un sommet, c'est un coin.",
+  "02-cube": "Le cube a six faces, douze arêtes et huit sommets.",
+  "03-compter": "Pour ne pas me tromper, je compte par étages : quatre poutres en haut, quatre en bas, et quatre qui montent. Douze !",
+  "04-question": "Question ! Mathis construit un abri en forme de pavé droit. Combien de poutres, c'est-à-dire d'arêtes, lui faut-il ? A : six. B : douze. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre en haut, quatre en bas, quatre qui montent : douze arêtes, comme le cube. A compte les faces. Et C compte les sommets.",
+  "05-question": "Question ! Pour le toit d'un petit kiosque, une pyramide à base triangulaire. Combien de sommets ? A : quatre. B : trois. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois sommets en bas, plus la pointe : quatre sommets. B oublie la pointe. Et C compte les arêtes.",
+  "06-appris": "Une face est plate. Une arête, c'est là où deux faces se touchent. Un sommet, c'est un coin. Et pour compter sans me tromper, je compte par étages !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elsa est potière : avec de l'argile, elle fabrique des pots, des bols et des vases, puis les cuit dans un four.",
+  "01-etagere": "Sur son étagère : un pot en forme de cylindre, un entonnoir en forme de cône, une boule, une boîte en pavé, un cube, et une pyramide.",
+  "02-faces": "Pour reconnaître un solide, je regarde ses faces : plates ou courbes. Le cylindre a deux disques plats, face à face, et une face courbe : il roule.",
+  "03-cone": "Le cône a un seul disque et une pointe. La boule, elle, n'a aucune face plate.",
+  "04-question": "Question ! Elsa fabrique une boîte à 6 faces, toutes des carrés pareils. Quel solide est-ce ? A : un cube. B : un pavé. C : une pyramide. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six carrés pareils : c'est un cube. B, le pavé, a des faces rectangles. Et C, la pyramide, a des triangles et une pointe.",
+  "05-question": "Question ! Un objet roule, il a un seul disque plat, et une pointe. Quel solide est-ce ? A : un cylindre. B : une boule. C : un cône. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un disque et une pointe : c'est un cône, comme l'entonnoir. A, le cylindre, a deux disques. Et B, la boule, n'en a aucun.",
+  "06-appris": "Je regarde si les faces sont plates ou courbes. Le cylindre a deux disques, le cône un disque et une pointe, la boule aucun. Et le cube a six carrés, le pavé des rectangles !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

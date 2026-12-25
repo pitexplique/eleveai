@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Iris est maquettiste : elle fabrique des maquettes en carton des maisons que les architectes vont construire.",
+  "01-patron": "Pour fabriquer une boîte, Iris découpe un patron : c'est le solide déplié à plat. On le découpe, on le plie, on colle.",
+  "02-cube": "Le patron d'un cube, c'est six carrés. Cette croix en est un : je plie, et j'ai un cube !",
+  "03-une-fois": "Chaque face du solide est une fois dans le patron : ni plus, ni moins.",
+  "04-question": "Question ! Iris veut le patron d'une boîte en pavé droit, avec couvercle. Combien de rectangles faut-il dessiner ? A : six. B : quatre. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un pavé a six faces : six rectangles, pareils deux par deux. B oublie le dessus et le dessous. Et C oublie le couvercle.",
+  "05-question": "Question ! Pour une tour de château, Iris fabrique un cylindre. Quel est son patron ? A : deux rectangles. B : un disque et un rectangle. C : deux disques et un rectangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! La face courbe se déroule en rectangle, et il y a deux disques, en haut et en bas. A oublie que les disques sont ronds. Et B oublie un des deux disques.",
+  "06-appris": "Un patron, c'est le solide déplié à plat. Chaque face y est une fois, ni plus, ni moins. Et le cylindre se déplie en deux disques et un rectangle !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
