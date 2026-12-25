@@ -107,7 +107,7 @@ FILMS['placer-aiguilles']=function(outils){
   /* une aiguille qui pousse depuis le centre, en .6 s */
   const pousse=(T,t)=>T>=t?douxE(Math.min(1,(T-t)/.6)):0;
   /* l'horloge des questions : (300, 190), r 120 */
-  const QX=300, QY=190, QR=120;
+  const QX=300, QY=200, QR=145;
 
   /* les cinq manchots de l'accroche : trois debout sur la rive, deux dans le bassin */
   function manchots(c,T){ manchotCpd2(c,710,488,.75,{T,k:0}); manchotCpd2(c,1080,486,.7,{T,k:2,dir:-1}); manchotCpd2(c,1000,492,.62,{T,k:4,dir:-1});
@@ -116,7 +116,7 @@ FILMS['placer-aiguilles']=function(outils){
   function grosPlan(c,T,opt){ enclosCpd2(c); poteauCpd2(c,340,380,230,700); horlogeDO(c,340,380,230,opt); manonCpd2(c,940,690,.9,{dir:-1,montre:true}); }
   /* le décor des questions : l'horloge vide sur son poteau, Manon, deux manchots */
   function decorQ(c,T,opt,dort){ enclosCpd2(c); poteauCpd2(c,QX,QY,QR,560); horlogeDO(c,QX,QY,QR,opt);
-    manonCpd2(c,-15,690,.85); manchotCpd2(c,458,690,.45,{T,k:1,dort}); manchotCpd2(c,508,690,.45,{T,k:3,dir:-1,dort}); }
+    manonCpd2(c,-15,690,.85); manchotCpd2(c,442,690,.45,{T,k:1,dort}); manchotCpd2(c,492,690,.45,{T,k:3,dir:-1,dort}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur 4 heures */
@@ -132,26 +132,26 @@ FILMS['placer-aiguilles']=function(outils){
       const enR=T>=r2;
       decorQ(c,T,{h:11,vis:enR?{h:pousse(T,tA2+.3),m:pousse(T,tGrande2r)}:{h:0,m:0},
         lueur:enR?{m:lu(T,tDouze2r),h:lu(T,tPetite2r)}:{},nb:enR?{12:lu(T,tDouze2r),11:lu(T,tOnze2r)}:{}},true);
-      if(T>=tSiesteQ2) etiquetteME(c,'la sieste\u00a0: 11'+NBSP+'heures',250,400,40,{z:zoom(T,tSiesteQ2,.45),coul:FONCE});
+      if(T>=tSiesteQ2) etiquetteME(c,'la sieste\u00a0: 11'+NBSP+'heures',250,410,40,{z:zoom(T,tSiesteQ2,.45),coul:FONCE});
       if(!enR){ if(T>=tGrandeQ2) rondNombreE(c,'?',80,190,50,{z:zoom(T,tGrandeQ2,.5),coul:ORANGE}); }
-      else { if(T>=tDouze2r) etiquetteME(c,'la grande\u00a0: sur le 12',250,496,34,{z:zoom(T,tDouze2r,.45),coul:ROUGE});
-        if(T>=tPetite2r) etiquetteME(c,'la petite\u00a0: sur le 11',250,590,34,{z:zoom(T,tPetite2r,.45),coul:BLEU}); }
+      else { if(T>=tDouze2r) etiquetteME(c,'la grande\u00a0: sur le 12',250,512,34,{z:zoom(T,tDouze2r,.45),coul:ROUGE});
+        if(T>=tPetite2r) etiquetteME(c,'la petite\u00a0: sur le 11',250,608,34,{z:zoom(T,tPetite2r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le bain à 10 heures ; où va la petite ? */
       const enR=T>=r1;
       decorQ(c,T,{h:10,vis:enR?{h:pousse(T,tVa1r),m:pousse(T,tDix1r+.7)}:{h:0,m:0},
         lueur:enR?{h:lu(T,tVa1r)}:{},nb:enR?{10:lu(T,tDix1r)}:{}},false);
-      if(T>=tBainQ1) etiquetteME(c,'le bain\u00a0: 10'+NBSP+'heures',250,400,40,{z:zoom(T,tBainQ1,.45),coul:FONCE});
+      if(T>=tBainQ1) etiquetteME(c,'le bain\u00a0: 10'+NBSP+'heures',250,410,40,{z:zoom(T,tBainQ1,.45),coul:FONCE});
       if(!enR){ if(T>=tPetiteQ1) rondNombreE(c,'?',80,190,50,{z:zoom(T,tPetiteQ1,.5),coul:ORANGE}); }
-      else if(T>=tDix1r) etiquetteME(c,'la petite\u00a0: sur le 10',250,496,34,{z:zoom(T,tDix1r,.45),coul:BLEU});
+      else if(T>=tDix1r) etiquetteME(c,'la petite\u00a0: sur le 10',250,512,34,{z:zoom(T,tDix1r,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=ve){ /* je vérifie : la petite sur le 4, la grande sur le 12 */
       grosPlan(c,T,{h:4,lueur:{h:lu(T,tPetite3)*(T<tGrande3?1:.35),m:lu(T,tGrande3)},nb:{4:lu(T,tQuatre3),12:lu(T,tDouze3)}});
       if(T>=tQuatre3) etiquetteME(c,'la petite\u00a0: sur le 4',870,120,46,{z:zoom(T,tQuatre3,.45),coul:BLEU});
       if(T>=tDouze3) etiquetteME(c,'la grande\u00a0: sur le 12',870,225,46,{z:zoom(T,tDouze3,.45),coul:ROUGE});
-      if(T>=tMontre3) etiquetteME(c,'4'+NBSP+'heures',870,335,66,{z:zoom(T,tMontre3,.45),coul:FONCE,lueur:1});
+      if(T>=tMontre3) etiquetteME(c,'4'+NBSP+'heures',870,300,66,{z:zoom(T,tMontre3,.45),coul:FONCE,lueur:1});
       tab.maj(); return; }
 
     if(T>=gr){ /* ensuite la grande : 4 heures pile, elle va sur le 12 */
