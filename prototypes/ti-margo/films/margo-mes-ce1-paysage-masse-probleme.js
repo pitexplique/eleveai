@@ -229,9 +229,9 @@ FILMS['masse-probleme']=function(outils){
     /* la garde : « Panier plein : 1 kilogramme. Vide : 300 grammes. Combien pèsent les poissons ? » */
     garde:{ t0:S=>S.K('00-garde',7)-.2, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
       panierMx04(g,115,290,150,85,{plein:true}); poissonMx04(g,98,186,84,'#74c0fc','#e7f5ff',-1); poissonMx04(g,134,178,78,'#faa2c1','#fff0f6',1);
-      if(T>=k(9)) etiquetteME(g,'plein\u00a0: '+kg(1),115,110,30,{z:zoom(T,k(9),.45),coul:BLEU_MX04});
+      if(T>=k(9)) etiquetteME(g,'plein\u00a0: '+kg(1),100,110,28,{z:zoom(T,k(9),.45),coul:BLEU_MX04});
       if(T>=k(11)-.2) panierMx04(g,310,290,150,85,{plein:false});
-      if(T>=k(12)) etiquetteME(g,'vide\u00a0: '+gr(300),310,110,30,{z:zoom(T,k(12),.45),coul:ORANGE_MX04});
+      if(T>=k(12)) etiquetteME(g,'vide\u00a0: '+gr(300),330,110,28,{z:zoom(T,k(12),.45),coul:ORANGE_MX04});
       if(T>=k(18)-.2){ poissonMx04(g,470,262,110,'#74c0fc','#e7f5ff',1); poissonMx04(g,476,224,100,'#faa2c1','#fff0f6',-1); }
       if(T>=k(18)) rondNombreE(g,'?',472,110,38,{z:zoom(T,k(18),.5),coul:ORANGE_MX04}); } },
     questions:[

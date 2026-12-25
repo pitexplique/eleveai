@@ -216,7 +216,7 @@ FILMS['masse-relation']=function(outils){
       if(T>=k(17)) etiquetteME(g,'= '+kg(1)+'\u00a0?',420,220,40,{z:zoom(T,k(17),.45),coul:BLEU_MX02}); } },
     questions:[
       { bonne:0, iMets:23, choix:[[`non, c'est ${G1000}`,11,12],['oui',16,17],[`non, c'est ${gr(10)}`,18,19]],
-        phrase:S=>[S.ph('04-question',[1,2,3,4,6,7],`Un élève écrit\u00a0: 1${NB}kg = ${gr(100)}.`),S.ph('04-question',[9,10],'A-t-il raison\u00a0?')],
+        phrase:S=>[S.ph('04-question',[1,2,3,4,6,7],`Un élève écrit\u00a0: 1${NB}kg${NB}=${NB}${gr(100)}.`),S.ph('04-question',[9,10],'A-t-il raison\u00a0?')],
         reponse:S=>[S.ph('04b-reponse',[2,4,5],`1${NB}kg, c'est ${G1000}.`),S.ph('04b-reponse',[7,8],'Pas 100\u00a0!')] },
       { bonne:2, iMets:18, choix:[['10',12,13],['5',14,15],['2',16,17]],
         phrase:S=>[S.ph('06-question',[1,2,3,4,5,8,9,10],`Combien de paquets de ${gr(500)} pour faire 1${NB}kg\u00a0?`)],
@@ -307,7 +307,7 @@ FILMS['masse-relation']=function(outils){
         epicerieMx02(c,T,{deco:false,comptoir:false}); const q=i=>K('04-question',i);
         vendeurMx02(c,10,700,1.1,{T});
         if(T>=q(3)-.2) cahierMx02(c,290,200,330,190);
-        ligneMx02(c,[[`1${NB}kg = `,q(4)],['100',q(7)],['\u00a0g',q(7)]],310,205,48,T,'#1864ab');
+        ligneMx02(c,[[`1${NB}kg = `,q(4)],['100',q(7)],['\u00a0g',q(7)]],300,205,42,T,'#1864ab');
         if(T>=q(10)) rondNombreE(c,'?',290,390,54,{z:zoom(T,q(10),.5),coul:ORANGE_MX02});
         return; }
 

@@ -211,7 +211,7 @@ FILMS['masse-defi']=function(outils){
       if(T>=k(18)-.2) poidsMx05(g,460,290,1); } },
     questions:[
       { bonne:0, iMets:24, choix:[['les deux',15,16],['Kevin seulement',18,19],['Léa seulement',21,22]],
-        phrase:S=>[S.ph('04-question',[1,2,3,4,5,6],`Le même sac\u00a0: Léa écrit 1${NB}kg,`),S.ph('04-question',[8,9,10],`Kevin écrit ${G1000}.`),S.ph('04-question',[12,13,14],'Qui a raison\u00a0?')],
+        phrase:S=>[S.ph('04-question',[1,2,3,4,5,6],`Le même sac\u00a0: Léa écrit${NB}1${NB}kg,`),S.ph('04-question',[8,9,10],`Kevin écrit ${G1000}.`),S.ph('04-question',[12,13,14],'Qui a raison\u00a0?')],
         reponse:S=>[S.ph('04b-reponse',[2,4,5],`1${NB}kg, c'est ${G1000}\u00a0:`),S.ph('04b-reponse',[7,8,9,10],'les deux ont raison.')] },
       { bonne:2, iMets:25, choix:[['les cailloux',16,17],['les plumes',19,20],["c'est pareil",22,23]],
         phrase:S=>[S.ph('06-question',[1,2,3,4,5,6],"Qu'est-ce qui est le plus lourd\u00a0:"),S.ph('06-question',[7,9,10],`1${NB}kg de plumes,`),S.ph('06-question',[11,12,14,15],`ou 1${NB}kg de cailloux\u00a0?`)],
@@ -231,7 +231,7 @@ FILMS['masse-defi']=function(outils){
         chapiteauMx05(c,T,{deco:false}); bandeauMx05(c,T,S.co,'Correction',{fond:'#0b3d1e',coul:'#8ce99a'});
         const k=i=>K('07b-correction',i);
         ligneMx05(c,[['5 quilles\u00a0: ',k(2)],[kg(1),k(4),BLEU_MX05]],450,165,54,T);
-        ligneMx05(c,[['2 balles\u00a0: ',k(7)],['500 + ',k(9)],['500',k(12)],[' = '+kg(1),k(14),BLEU_MX05]],450,250,54,T);
+        ligneMx05(c,[['2 balles\u00a0: ',k(7)],[gr(500)+' + ',k(9)],[gr(500),k(12)],[' = '+G1000+' = '+kg(1),k(14),BLEU_MX05]],470,250,44,T);
         ligneMx05(c,[['2',k(16)-.1,ROSE_MX05],[' + ',k(16)],['1',k(18)-.1,BLEU_MX05],[' + ',k(18)],['1',k(20),BLEU_MX05],[' = ',k(23)],[kg(4),k(24),VERT_MX05]],450,350,72,T);
         valiseMx05(c,300,690,290,160,{lueur:T>=k(23)?1:0});
         if(T>=k(24)) etiquetteME(c,kg(4),660,560,66,{z:zoom(T,k(24),.45),coul:VERT_MX05,lueur:1});
@@ -274,7 +274,7 @@ FILMS['masse-defi']=function(outils){
         for(let i=0;i<5;i++) quilleMx05(c,235+i*66,690,150);
         etiquetteME(c,G1000,364,470,48,{coul:BLEU_MX05});
         if(T>=k(2)-.2) for(let i=0;i<3;i++) if(T>=k(2)-.2+.15*i) balleMx05(c,700+i*95,654,36,COULB[i]);
-        if(T>=k(5)) etiquetteME(c,'3 × '+gr(100),795,560,48,{z:zoom(T,k(5),.45),coul:ORANGE_MX05});
+        if(T>=k(5)) etiquetteME(c,'3 balles de '+gr(100),795,560,44,{z:zoom(T,k(5),.45),coul:ORANGE_MX05});
         if(T>=k(2)) ecrire(c,'+',590,625,70*zoom(T,k(2),.4),FONCE_MX05);
         perroquetMx05(c,1090,688,330,T);
         jongleuseMx05(c,20,700,1.1,{T});
