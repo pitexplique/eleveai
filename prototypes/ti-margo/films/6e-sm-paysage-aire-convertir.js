@@ -77,6 +77,7 @@ FILMS['aire-convertir']=function(outils){
   alVerifier(kH,[[300,100,'hectare 100 m'],[315,105,'foot 105 m'],[204,68,'foot 68 m'],[157.5,52.5,'demi-terrain 52,5 m']],'baptiste hectare');
   alVerifier(kC,[[420,300,'champ 300 m'],[140,100,'champ 100 m']],'baptiste champ 3 ha');
   alVerifier(kD,[[400,200,'pré 200 m'],[240,120,'pré 120 m'],[400/3,200/3,'parcelle 66,7 m'],[120,60,'parcelle 60 m']],'baptiste pré (défi)');
+  alVerifier(kD,[[200*kD/3,200/3,'petit pré 66,7 m'],[120,60,'petit pré 60 m']],'baptiste vache du défi');
   alVerifier(kE,[[500,200,'pré 200 m'],[300,120,'pré 120 m'],[500/3,200/3,'parcelle 66,7 m'],[150,60,'parcelle 60 m']],'baptiste pré (correction)');
   if(Math.round(200*120)!==24000||Math.round(200/3*60)!==4000) throw new Error('pré : mauvaise aire');
   const UNITES=['km²','hm²','dam²','m²','dm²','cm²','mm²'];
@@ -110,7 +111,7 @@ FILMS['aire-convertir']=function(outils){
         if(T>=kc(14)) fondu(c,ap(T,kc(14),.5),()=>{ c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.setLineDash([12,9]); c.beginPath();
           for(const k of [1,2]){ c.moveTo(x0+w*k/3,y0); c.lineTo(x0+w*k/3,y0+h); } c.moveTo(x0,y0+h/2); c.lineTo(x0+w,y0+h/2); c.stroke(); c.setLineDash([]); });
         for(let k=0;k<6;k++){ const tk=kc(18)+.15*k; /* les 6 vaches arrivent avec « 6 vaches », pas avant */ if(T<tk) continue; const i=k%3, j=Math.floor(k/3);
-          fondu(c,ap(T,tk,.35),()=>smC12Vache(c,x0+w*(i+.5)/3+4,y0+h*(j+1)/2-24,.22,T+k,k%2?-1:1)); }
+          fondu(c,ap(T,tk,.35),()=>smC12Vache(c,x0+w*(i+.5)/3+4,y0+h*(j+1)/2-26,.2,T+k,k%2?-1:1)); }
         if(T>=kc(20)){ fondu(c,ap(T,kc(20),.3),()=>{ c.fillStyle='#f8f9fa'; c.beginPath(); c.moveTo(130,y0+h+14); c.lineTo(112,y0+h+42); c.lineTo(156,y0+h+42); c.closePath(); c.fill(); });
           etiqCraie(c,'Meuh !',190,y0+h+76,50*zz(T,kc(20)),'#343a40','#f8f9fa'); }
         rsLigne(c,T,[{s:'2,4 ha',t:kc(1)},{s:'=',t:kc(3)},{s:'2,4',t:kc(4)},{s:'×',t:kc(5)},{s:'10'+N+'000',t:kc(6)}],815,200,44);
@@ -124,7 +125,7 @@ FILMS['aire-convertir']=function(outils){
         sol(c,-40,210,520); smC12Baptiste(c,110,520,.8,T,T>=kd(4)&&T<kd(16)?'montre':'bas');
         fondu(c,ap(T,kd(5),.5),()=>smC12Pre(c,x0,y0,w,h));
         if(T>=kd(9)) etiqCraie(c,'pré : 2,4 ha',x0+w/2,440,46*zz(T,kd(9)),JA);
-        fondu(c,ap(T,kd(12),.5),()=>{ smC12Pre(c,745,250,320,90); smC12Vache(c,905,315,.4,T,1); });
+        fondu(c,ap(T,kd(12),.5),()=>{ smC12Pre(c,839,220,200*kD/3,60*kD); smC12Vache(c,908,326,.2,T,1); /* 25/12 (relecture C) : le petit pré = UNE parcelle de 4 000 m² (66,7 m × 60 m) à la même échelle que le pré */ });
         if(T>=kd(16)) etiqCraie(c,'1 vache : 4'+N+'000 m²',905,440,38*zz(T,kd(16)),AL_BLANC);
         if(T>=kd(23)) etiqCraie(c,'combien de vaches ?',528,530,46*zz(T,kd(23)),AL_BLANC);
         return; }

@@ -126,7 +126,7 @@ FILMS['aire-convertir']=function(outils){
     ...suiteDe(f,60,60,[a4('À toi : le tapis de mon chien'),a4('mesure 2 mètres carrés.')],[a4('Combien de décimètres carrés ?')],[a4('Réponds en commentaire !')]));
 
   const mini=ardoiseMini([['poster : 1 m²'],['autocollants : 1 cm²','#ffd43b']],296,226);
-  poserMiniature(outils,acc+1,'Mon poster de 1 m²\u00a0:<br>100 autocollants\u00a0?'+PARI,mini);
+  poserMiniature(outils,acc+1,'Poster de 1 m²\u00a0:<br>100 autocollants\u00a0?'+PARI,mini);
   alSansVide(groupes);
   V.rendre();
   return { clips,FIN,titre:'Les autocollants du poster',ceinture:1,finTitre,groupes,finClip:'05-abonne',
