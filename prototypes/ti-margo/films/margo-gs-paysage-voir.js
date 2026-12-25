@@ -219,13 +219,14 @@ FILMS['voir']=function(outils){
       if(T>=tDeuxB) bulleNbGS(c,BX.x-BX.w/2-78,cy+84,2,{r:44,z:zoom(T,tDeuxB,.3),lueur:lumGF(T,tD3b-.1,tD3b+.9)}); } }
 
   /* ---------- Q1 : le nid par terre, sous la paille ; Albane (à droite du nid) soulève la paille ---------- */
-  const AN={x:1085,y:1062,s:1.7}, NID={x:600,y:880}, ON=[[0,-92],[-118,40],[118,40]], HN=132, LEVE=250;
+  const AN={x:1030,y:1062,s:1.7}, NID={x:600,y:880}, ON=[[0,-84],[-118,40],[118,40]], HN=132, LEVE=.78;   /* 25/12 relecture 66 n°7 : la paille BASCULE comme un couvercle, son bord gauche reste posé au sol ; Albane soulève le bord droit (LEVE = angle en radians) */
+  const PIV=[-300,40], tourneN=([x,y],a)=>{ const X=x-PIV[0], Y=y-PIV[1]; return [NID.x+PIV[0]+X*Math.cos(a)+Y*Math.sin(a), NID.y+PIV[1]-X*Math.sin(a)+Y*Math.cos(a)]; };
   const locN=([px,py])=>[(px-AN.x)/AN.s,(py-AN.y)/AN.s];
   /* la paille se lève à « juste un instant », reste levée environ 2,5 s, retombe à « Regarde bien » ; la main l'attrape dès « soulève » */
   function leveePaille(T,enR){ if(enR) return passe(T,tTroisR-.55,tTroisR-.05); return passe(T,tJuste-.45,tJuste-.05)*(1-passe(T,tBienQ-.05,tBienQ+.3)); }
   function mainPaille(T,enR){ if(enR) return passe(T,tTroisR-1.1,tTroisR-.6); return passe(T,tSoul,tSoul+.6)*(1-passe(T,tBienQ+.4,tBienQ+.9)); }
   /* la botte de paille qui couvre le nid ; dy = de combien elle est levée */
-  function pailleVO(c,dy){ c.save(); c.translate(NID.x,NID.y-dy);
+  function pailleVO(c,a){ c.save(); c.translate(NID.x+PIV[0],NID.y+PIV[1]); c.rotate(-a); c.translate(-PIV[0],-PIV[1]);
     const ch=d=>{ d.moveTo(-300,40); d.quadraticCurveTo(-310,-150,-150,-190); d.quadraticCurveTo(0,-230,150,-190); d.quadraticCurveTo(310,-150,300,40); d.quadraticCurveTo(0,70,-300,40); d.closePath(); };
     forme(c,'#f2cc5c','#a8801e',5,ch); c.save(); c.beginPath(); ch(c); c.clip(); c.lineCap='round';
     for(let k=0;k<60;k++){ const x=-290+(k*61)%580, y=-200+(k*37)%250, a=-.6+(k%7)*.2; c.strokeStyle=k%3?'rgba(168,128,30,.7)':'rgba(255,240,170,.9)'; c.lineWidth=k%3?3:4; c.beginPath(); c.moveTo(x,y); c.lineTo(x+46*Math.cos(a),y+46*Math.sin(a)); c.stroke(); } c.restore();
@@ -234,31 +235,34 @@ FILMS['voir']=function(outils){
   function nidVO(c){ forme(c,'rgba(40,90,30,.25)',null,0,ell(NID.x,NID.y+70,330,40)); forme(c,'#c99a3c','#8a6414',5,ell(NID.x,NID.y,320,140)); forme(c,'#e7c46a','#a8801e',3,ell(NID.x,NID.y-6,270,108));
     c.strokeStyle='rgba(138,100,20,.6)'; c.lineWidth=3; for(let k=0;k<40;k++){ const a=k*2*PI/40, x=NID.x+Math.cos(a)*292, y=NID.y+Math.sin(a)*124; c.beginPath(); c.moveTo(x,y); c.lineTo(x+18*Math.cos(a+1.2),y+12*Math.sin(a+1.2)); c.stroke(); } }
   function question1(c,T,enR){ FOND_Q1(c);
-    const v=leveePaille(T,enR), dy=v*LEVE, co=coudeVO(AN.x,AN.y,AN.s);
+    const v=leveePaille(T,enR), ang=v*LEVE, co=coudeVO(AN.x,AN.y,AN.s);
     albaneVO(c,AN.x,AN.y,AN.s,T,{bras:'d',coude:co,md:[62,-150]});
     nidVO(c);
     if(v>.01||enR){ const lu=enR?Math.max(lumGF(T,tTroisR-.1,tTriR+1.2),lumGF(T,tCoupR-.1,tCoupR+1.2)):0, tri=enR?passe(T,tTriR-.1,tTriR+.3):0;
       ON.forEach(([dx,dy2])=>lueurVO(c,NID.x+dx,NID.y+dy2,HN*.62,HN*.66,lu));
       if(tri>.01){ c.save(); c.globalAlpha*=tri; c.lineJoin='round'; c.beginPath(); ON.forEach(([dx,dy2],i)=>i?c.lineTo(NID.x+dx,NID.y+dy2):c.moveTo(NID.x+dx,NID.y+dy2)); c.closePath(); c.strokeStyle='#e8590c'; c.lineWidth=16; c.stroke(); c.strokeStyle='#ffd43b'; c.lineWidth=9; c.stroke(); c.restore(); }
       ON.forEach(([dx,dy2])=>oeufVO(c,NID.x+dx,NID.y+dy2,HN,{cpt:enR?passe(T,tTroisR-.08,tTroisR+.12):0})); }
-    pailleVO(c,dy);
+    pailleVO(c,ang);
     /* sa main gauche tient la paille (côté droit de la botte, à mi-hauteur), le bras vient de l'épaule, loin du visage */
-    const w=mainPaille(T,enR), M=locN([NID.x+290,NID.y-70-dy]); albaneVO(c,AN.x,AN.y,AN.s,T,{corps:false,bras:'g',coude:co,mg:[mel(-62,M[0],w),mel(-150,M[1],w)]});
+    const w=mainPaille(T,enR), M=locN(tourneN([mel(290,295,v),mel(-60,20,v)],ang));   /* la main tient le bord droit de la paille, qui bascule */ albaneVO(c,AN.x,AN.y,AN.s,T,{corps:false,bras:'g',coude:co,mg:[mel(-62,M[0],w),mel(-150,M[1],w)]});
     if(enR&&T>=tTroisR) bulleNbGS(c,230,700,3,{r:52,z:zoom(T,tTroisR,.3),lueur:lumGF(T,tCoupR-.1,tCoupR+1.2)});
     ardoises(c,T,0,[2,4,3],cq1,enR); }
 
   /* ---------- Q2 : le paillasson carré ; les poussins sortent du poulailler, se rangent comme sur un dé, puis rentrent ---------- */
-  const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-165,-165],[165,-165],[0,0],[-165,165],[165,165]], SP=1.45;
+  const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-148,-150],[148,-150],[0,0],[-148,150],[148,150]]   /* 25/12 relecture 66 n°7 : rentrés de 17 px, anneaux et becs dans le panneau */, SP=1.45;
   const ORDRE=[3,0,2,4,1];   /* qui sort en premier : le plus LOIN de la porte d abord (personne ne passe sur un poussin déjà assis) */
   function matVO(c,l=0){ const {x,y,c:w}=MAT; forme(c,'rgba(40,90,30,.25)',null,0,ell(x,y+w/2+10,w*.56,22)); forme(c,'#e9c46a','#a8801e',6,boite(x-w/2,y-w/2,w,w,40)); forme(c,'#f4d98a','#c9a23e',3,boite(x-w/2+22,y-w/2+22,w-44,w-44,26));
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
   /* la place d'un poussin à l'instant T : sortie (t0 → t1), retour (t2 → t3) ; null = dans le poulailler */
+  /* 25/12 relecture 66 n°7 : le poussin longe d'abord le sol, au pied du poulailler (jamais devant son mur), puis monte vers sa place ; u = 0 à la porte, 1 à la place */
+  const PIEDQ2=[880,PORTE.y];
+  function trajetQ2(u,X,Y){ const k=.4; if(u<k){ const w=douxE(u/k); return [mel(PORTE.x,PIEDQ2[0],w),PORTE.y]; } const w=douxE((u-k)/(1-k)); return [mel(PIEDQ2[0],X,w),mel(PIEDQ2[1],Y,w)]; }
   function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx-8, Y=MAT.y+dy+78;
     const t0=enR?tDeS-2.3+r*.45:tSort-.15+r*.55, t1=t0+.9, t2=enR?1e9:tVite-.25+(4-r)*.45, t3=t2+.8;
     if(T<t0||T>t3) return null;
-    if(T<t1){ const u=douxE(entreE(T,t0,t1)); return {x:mel(PORTE.x,X,u),y:mel(PORTE.y,Y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }
+    if(T<t1){ const u=entreE(T,t0,t1), [x,y]=trajetQ2(u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }
     if(T<t2) return {x:X,y:Y,dir:1,pas:-1,alpha:1};
-    const u=douxE(entreE(T,t2,t3)); return {x:mel(X,PORTE.x,u),y:mel(Y,PORTE.y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.35,t3)}; }
+    const u=entreE(T,t2,t3), [x,y]=trajetQ2(1-u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.35,t3)}; }
   function question2(c,T,enR){ FOND_Q2(c); matVO(c);
     albaneVO(c,AQ.x,AQ.y,AQ.s,T,{mg:[-60,-124],md:[66,-132],coude:coudeVO(AQ.x,AQ.y,AQ.s),tient:{'1':seauVO}});
     const lc=enR?Math.max(lumGF(T,tQuatS-.1,tCoinsS+1),lumGF(T,tCinqS-.1,tCinqS+1.2),lumGF(T,tQuatS2-.1,tMilS2+.8)):0, lm=enR?Math.max(lumGF(T,tUnS-.1,tMilS+1),lumGF(T,tCinqS-.1,tCinqS+1.2)):0;
