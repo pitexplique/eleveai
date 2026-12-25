@@ -182,7 +182,7 @@ FILMS['lexique']=function(outils){
       else { /* le seau, à deux mains, et elle force */
         herissonCpm(c,-18,690,.75,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
         etiquetteME(c,'léger',165,330,48,{coul:BLEU});
-        linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+40,104)});
+        linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+44,128)});
         if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
       if(enR&&T>=tGros2r){ ecrire(c,'gros ne veut pas',220,90,54*zoom(T,tGros2r,.4),ROSE); }
       if(enR&&T>=tLourd2r){ ecrire(c,'dire lourd\u00a0!',220,160,54*zoom(T,tLourd2r,.4),ROSE); }
@@ -221,7 +221,7 @@ FILMS['lexique']=function(outils){
     if(T>=lo){ /* la citrouille, à deux mains : elle plie les genoux, elle force */
       potagerCpm(c,T);
       const fl=T>=tPorte1?douxE(entreE(T,tPorte1,tPorte1+.6)):0;
-      linaCpm(c,420,690,1.9,{pose:'deux',flechi:fl,devant:(c,cx,cy)=>citrouilleCpm(c,cx,cy+12,48)});
+      linaCpm(c,420,690,1.9,{pose:'deux',flechi:fl,devant:(c,cx,cy)=>citrouilleCpm(c,cx,cy+12,57)});
       if(T>=tForce1){ c.strokeStyle=ORANGE; c.lineWidth=6; c.lineCap='round'; for(const sg of [-1,1]) for(const k of [0,1,2]){ c.beginPath(); c.moveTo(420+sg*(125+k*24),300+k*26); c.lineTo(420+sg*(147+k*24),310+k*26); c.stroke(); } c.lineCap='butt'; }
       if(T>=tLourd1) etiquetteME(c,'lourd',880,330,80,{z:zoom(T,tLourd1,.45),coul:ROSE});
       tab.maj(); return; }
@@ -229,7 +229,7 @@ FILMS['lexique']=function(outils){
     /* le potager de Lina : les rangs, la brouette vide, deux poules qui picorent */
     potagerCpm(c,T);
     if(T>=tBrouette0-.3) brouetteCpm(c,610,690,1.1);
-    pouleCpm(c,850,690,.68,T,1,0); pouleCpm(c,1100,690,.62,T,-1,1); /* têtes écartées */
+    pouleCpm(c,850,690,.68,T,1,0); pouleCpm(c,1075,690,.62,T,-1,1); /* têtes écartées */
     linaCpm(c,150,690,1.9);
     if(T>=tLourd0) etiquetteME(c,'lourd\u00a0?',560,180,62,{z:zoom(T,tLourd0,.45),coul:ROSE});
     if(T>=tLeger0) etiquetteME(c,'léger\u00a0?',880,180,62,{z:zoom(T,tLeger0,.45),coul:BLEU});
