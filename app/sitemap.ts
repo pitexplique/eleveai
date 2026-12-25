@@ -1407,7 +1407,9 @@ const VIDEOS_UNE: VideoSitemap[] = (UNE_COURANTE?.diapos ?? [])
 // 08/12/2026 : les matrices reçoivent les vidéos du 22/11 au 08/12 (796 renvois) ;
 // à avancer à chaque mise à jour des matrices, pour que Google repasse.
 // 12/12/2026 : nouvelles adresses /pays/<pays>/<classe>.
-const LASTMOD_PAYS = new Date("2026-12-12");
+// 25/12/2026 (Frédéric : « le sitemap doit prendre en compte ») : préscolaire de 4 pays relié le 22/12,
+// et l'accueil annonce les pays (bloc « Ti Margo s'adapte à chaque pays », liens vers /pays/<pays>).
+const LASTMOD_PAYS = new Date("2026-12-25");
 
 /* ⭐ 27/10/2026 — Frédéric : « rajouter cartes-mentales maths dans sitemaps ».
    Le hub, puis une adresse par notion du coach (lib/videos/bilans-notions.json,

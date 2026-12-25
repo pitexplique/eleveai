@@ -24,6 +24,7 @@ import PastilleCyclone from "@/components/accueil/PastilleCyclone";
 import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
+import TiMargoPays from "@/components/accueil/TiMargoPays";
 import { BilanDimanche, EspaceProfNuit, OffresNuit, TroisEtapes } from "@/components/accueil/BlocsNuit";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
@@ -174,6 +175,11 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
             <EncartsFamilleProf />
           </section>
         )}
+        {/* 3 bis. TI MARGO DANS TON PAYS (25/12, Frédéric : « faire paraître sur la page d'accueil que
+            Ti Margo s'est adapté à plusieurs pays ») : un drapeau par pays, vers /pays/<pays>. */}
+        <section className="mt-14" aria-label="Ti Margo dans ton pays">
+          <TiMargoPays />
+        </section>
         {/* 4. CHOISIS TA CLASSE */}
         <section id="classes" className="mt-14 scroll-mt-24">
           <ChoisisTaClasse />
