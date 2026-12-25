@@ -106,7 +106,7 @@ FILMS['fraction-dessiner']=function(outils){
       ['A','B','C'].forEach((L,i)=>e(lettre('01-question',L),L,X[i],552,46,'#212529',{fond:'#fff'}));
       if(!rep){ F([[mq('trois'),[3,4],BLEU],[mq('bleu'),` en bleu${NBSP}?`]],528,80,46,{lueur:1}); tab.maj(); return; }
       F([[mr('Quatre'),'3 bandes sur 4 pareilles = '],[mr('quarts'),[3,4],VERT]],528,80,44,{lueur:T>=mr('quarts')?1:0,maxW:1000});
-      e(lettre('01b-reponse','A'),'✗ A : pas pareilles',X[0],636,34,ROUGE,{maxW:330});
+      e(lettre('01b-reponse','A'),'✗ A : pas pareilles',X[0]+26,636,34,ROUGE,{maxW:330});
       F([[lettre('01b-reponse','C'),'✗ C : ',ROUGE],[lettre('01b-reponse','C'),[1,4],ROUGE]],X[2],638,30,{maxW:330});
       tab.maj(); return; }
     /* à toi : une voile en 6 bandes pareilles */

@@ -156,7 +156,7 @@ FILMS['fraction-comparer']=function(outils){
       [phraseE(`Coupé en 3${NBSP}: de plus grosses parts.`,[p1('coupé'),p1('en'),p1('trois'),p1('de'),p1('plus'),p1('grosses'),p1('parts')]),phraseE(`1 tiers > 1 cinquième`,[p1('un',2),p1('tiers'),p1('plus',2),p1("qu'un",2),p1('cinquième')])]),
     question('05-question','05b-reponse','A',[phraseE('Une seule est plus grande que 1.',[n2('Une'),n2('seule'),n2('est'),n2('plus'),n2('grande'),n2('que'),n2('un')]),phraseE(`Laquelle${NBSP}?`,[n2('Laquelle')])],
       [frFR122P(9,8),frFR122P(8,9),frFR122P(1,8)],
-      [phraseE(`8 huitièmes = 1, + 1${NBSP}huitième${NBSP}:`,[p2('Huit'),p2('huitièmes'),p2('font'),p2('un'),p2('plus'),p2('un',2)]),phraseE(`neuf huitièmes > 1${NBSP}!`,[p2('neuf'),p2('huitièmes',2),p2('plus',2),p2('un',3)])])
+      [phraseE('8 huitièmes = 1,',[p2('Huit'),p2('huitièmes'),p2('font'),p2('un')]),phraseE(`+ 1${NBSP}huitième${NBSP}:`,[p2('plus'),p2('un',2)]),phraseE(`neuf huitièmes > 1${NBSP}!`,[p2('neuf'),p2('huitièmes',2),p2('plus',2),p2('un',3)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Comparer<br>des fractions');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
