@@ -180,13 +180,13 @@ FILMS['jour-semaine']=function(outils){
       const enR=T>=r2; foretCpd3(c,3,T);
       sapinCpd3(c,0,690,330,'#1f4d36');
       luneCpd3(c,475,200,32,'#132c52');
-      c.fillStyle='#5c3d1e'; c.fillRect(331,520,18,175); c.fillRect(310,684,60,10);
-      horlogeDO(c,340,430,95,{h:9});
+      c.fillStyle='#5c3d1e'; c.fillRect(366,520,18,175); c.fillRect(345,684,60,10);
+      horlogeDO(c,375,430,95,{h:9}); /* l'horloge loin de Léonie */
       leonieCpd3(c,172,690,.75);
       chouetteCpd3(c,105,220,.75,{vol:T>=tChasseQ2-.3||enR,ouvre:1,T});
-      if(!enR){ if(T>=tEstceQ2) rondNombreE(c,'?',340,250,44,{z:zoom(T,tEstceQ2,.5),coul:ORANGE}); }
+      if(!enR){ if(T>=tEstceQ2) rondNombreE(c,'?',375,250,44,{z:zoom(T,tEstceQ2,.5),coul:ORANGE}); }
       else { for(let k=0;k<4;k++) caseCpd3(c,PX[k],PY,PW,PH,k,{lueur:k===3?lu(T,tB2):0,taille:25,T});
-        if(T>=tSoir2r) etiquetteME(c,'9'+NBSP+'heures du soir',335,285,34,{z:zoom(T,tSoir2r,.45),coul:BLEU}); }
+        if(T>=tSoir2r) etiquetteME(c,'9'+NBSP+'heures du soir',370,285,34,{z:zoom(T,tSoir2r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : midi, Léonie s'assoit sous un arbre ; que fait-elle ? */
@@ -270,6 +270,7 @@ FILMS['jour-semaine']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(!gros&&!dansF) scene.x=-3.2; /* la queue de Ti Margo loin du montant du tableau */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpd3R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 

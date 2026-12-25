@@ -111,10 +111,10 @@ FILMS['lire-heure']=function(outils){
 
     if(T>=q2){ /* question 2 : le dernier train part (vers la gauche) ; grande sur le 12, petite sur le 6 */
       gareCpd1(c,{soir:true}); const enR=T>=r2;
-      if(!enR){ const u=douxE(entreE(T,tPartQ2,tPartQ2+2.2)); if(u<1) trainCpd1(c,270-760*u,555,380,'#7048e8','#3b1f9e'); }
+      if(!enR){ const u=douxE(entreE(T,tPartQ2,tPartQ2+2.2)); if(u<1) trainCpd1(c,360+560*u,555,300,'#7048e8','#3b1f9e'); } /* part vers la droite, derrière la carte */
       tigeCpd1(c,QX,QY,QR);
       horlogeDO(c,QX,QY,QR,{h:6,lueur:enR?{h:lu(T,tPetite2r),m:lu(T,tGrande2r)}:{},nb:enR?{6:lu(T,tSix2)}:{}});
-      mehdiCpd1(c,-25,690,.85);
+      mehdiCpd1(c,50,690,1.02);
       if(!enR){ if(T>=tEstilQ2) rondNombreE(c,'?',80,175,50,{z:zoom(T,tEstilQ2,.5),coul:ORANGE}); }
       else { if(T>=tSixH2) etiquetteME(c,'6'+NBSP+'heures',QX,372,54,{z:zoom(T,tSixH2,.45),coul:BLEU});
         if(T>=tPile2r) etiquetteME(c,'heure pile',QX,492,48,{z:zoom(T,tPile2r,.45),coul:ROUGE}); }
@@ -122,10 +122,10 @@ FILMS['lire-heure']=function(outils){
 
     if(T>=q1){ /* question 1 : le train rouge arrive ; petite sur le 9, grande sur le 12 */
       gareCpd1(c); const enR=T>=r1;
-      const u=douxE(entreE(T,tArriveQ1-.3,tArriveQ1+1.9)); if(T>=tArriveQ1-.3) trainCpd1(c,-520+790*u,555,380,ROUGE,'#8f1d1d');
+      const u=douxE(entreE(T,tArriveQ1-.3,tArriveQ1+1.9)); if(T>=tArriveQ1-.3){ const xt=920-560*u; c.save(); c.translate(2*xt,0); c.scale(-1,1); trainCpd1(c,xt,555,300,ROUGE,'#8f1d1d'); c.restore(); } /* arrive de la droite, cabine devant */
       tigeCpd1(c,QX,QY,QR);
       horlogeDO(c,QX,QY,QR,{h:9,lueur:enR?{h:lu(T,tA1)}:{},nb:enR?{9:lu(T,tNeuf1)}:{}});
-      mehdiCpd1(c,-25,690,.85);
+      mehdiCpd1(c,50,690,1.02);
       if(!enR){ if(T>=tEstilQ1) rondNombreE(c,'?',80,175,50,{z:zoom(T,tEstilQ1,.5),coul:ORANGE}); }
       else if(T>=tNeufH1) etiquetteME(c,'9'+NBSP+'heures',QX,365,50,{z:zoom(T,tNeufH1,.45),coul:BLEU});
       tab.maj(); return; }
@@ -139,7 +139,7 @@ FILMS['lire-heure']=function(outils){
 
     if(T>=li){ /* le train bleu part ; la petite sur le 3, la grande sur le 12 : 3 heures pile */
       gareCpd1(c);
-      const u=douxE(entreE(T,tPart2,tPart2+2.4)); if(u<1) trainCpd1(c,560+900*u,555,760,BLEU,'#0b4c8c');
+      const u=douxE(entreE(T,tPart2,tPart2+2.4)); if(u<1) trainCpd1(c,640+900*u,555,760,BLEU,'#0b4c8c');
       tigeCpd1(c,780,148,118);
       horlogeDO(c,780,148,118,{h:3,lueur:{h:lu(T,tPetite2),m:lu(T,tGrande2)},nb:{3:lu(T,tTrois2),12:lu(T,tDouze2)}});
       mehdiCpd1(c,150,690,1.6);
@@ -196,6 +196,7 @@ FILMS['lire-heure']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(!gros&&!dansF) scene.x=-3.2; /* la queue de Ti Margo loin du montant du tableau */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpd1R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 

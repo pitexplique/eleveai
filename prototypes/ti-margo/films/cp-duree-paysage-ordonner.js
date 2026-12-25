@@ -173,10 +173,10 @@ FILMS['ordonner']=function(outils){
       if(!enR){ const ordre=[1,2,0];
         ordre.forEach((k,i)=>carteCpd4(c,215,140+i*185,360,160,k,{z:zoom(T,q2+.3+i*.35,.45)}));
         if(T>=tA_Q2) rondNombreE(c,'?',460,325,40,{z:zoom(T,tA_Q2,.5),coul:ORANGE}); }
-      else { const RX=[-5,180,365], tt=[tPart2r,tDej2r,tRam2r];
+      else { const RX=[22,197,372] /* la 1re carte loin du bord du tableau */, tt=[tPart2r,tDej2r,tRam2r];
         if(T<tPart2r-.15){ c.save(); c.globalAlpha=.45; [1,2,0].forEach((k,i)=>carteCpd4(c,215,140+i*185,360,160,k)); c.restore(); }
-        for(let i=0;i<3;i++) if(T>=tt[i]-.15) carteCpd4(c,RX[i],330,170,170,i,{z:zoom(T,tt[i],.45),lueur:lu(T,tt[i])*(T<(tt[i+1]||tAvance2r)?1:0)});
-        if(T>=tAvance2r){ flecheCpd4(c,-80,450,470,ROSE,7,lu(T,tAvance2r)); etiquetteME(c,'du matin vers le soir',185,545,38,{z:zoom(T,tAvance2r,.45),coul:ROSE}); } }
+        for(let i=0;i<3;i++) if(T>=tt[i]-.15) carteCpd4(c,RX[i],330,160,165,i,{z:zoom(T,tt[i],.45),lueur:lu(T,tt[i])*(T<(tt[i+1]||tAvance2r)?1:0)});
+        if(T>=tAvance2r){ flecheCpd4(c,-50,450,470,ROSE,7,lu(T,tAvance2r)); etiquetteME(c,'du matin vers le soir',185,545,38,{z:zoom(T,tAvance2r,.45),coul:ROSE}); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les canards à 9 heures, le plein à 11 heures */
@@ -259,6 +259,7 @@ FILMS['ordonner']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(!gros&&!dansF) scene.x=-3.2; /* la queue de Ti Margo loin du montant du tableau */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpd4R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 
