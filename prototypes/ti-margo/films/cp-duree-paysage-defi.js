@@ -117,7 +117,8 @@ FILMS['defi']=function(outils){
       horlogeDO(c,QX,175,110,{h:12,vis:enR?{h:lu(T,tDouze1r,.6),m:lu(T,tDouze1r+.4,.6)}:{h:0,m:0},nb:enR?{12:lu(T,tDouze1r)}:{}});
       if(T>=tMidiQ1) etiquetteME(c,'midi',QX,350,44,{z:zoom(T,tMidiQ1,.45),coul:FONCE});
       if(!enR&&T>=tAiguillesQ1) rondNombreE(c,'?',80,175,44,{z:zoom(T,tAiguillesQ1,.5),coul:ORANGE});
-      const PX=[70,240,410], OPT=[{nh:0,nm:6},{nh:0,nm:0},{nh:6,nm:6}], TL=[tAq1,tBq1,tCq1];
+      victorCpd5(c,-25,690,.85);
+      const PX=[118,278,438], OPT=[{nh:0,nm:6},{nh:0,nm:0},{nh:6,nm:6}], TL=[tAq1,tBq1,tCq1];
       for(let i=0;i<3;i++){ if(T<TL[i]-.1) continue; const z=zoom(T,TL[i],.45);
         if(enR&&i===1) lueurCP(c,PX[i],540,88,lu(T,tB1));
         horlogeDO(c,PX[i],540,62,{h:null,...OPT[i],z,coque:'#1f3a93'});

@@ -62,7 +62,7 @@ function pommierCpm4(c,x,yPied,s=1,{branche=null}={}){ c.fillStyle='#8a5a2b'; c.
 /* Le verger : le ciel, les prés, l'herbe ; arbres = les pommiers au fond, l'écureuil sur sa branche */
 function vergerCpm4(c,T,{arbres=false}={}){ c.fillStyle='#d0ebff'; c.fillRect(-170,-40,1396,800);
   c.fillStyle='#8ce99a'; c.fillRect(-170,560,1396,200); c.fillStyle='#69db7c'; c.fillRect(-170,690,1396,70);
-  if(arbres){ pommierCpm4(c,470,560,1); pommierCpm4(c,960,560,1,{branche:330}); ecureuilE(c,1075,334,.42,'#e8590c',-1,T); } }
+  if(arbres){ pommierCpm4(c,375,560,.7); pommierCpm4(c,960,560,1,{branche:330}); ecureuilE(c,1075,334,.42,'#e8590c',-1,T); } }
 const plateauCpm4=(x,yBas,s,penche,sg)=>{ const ang=penche*.16, L=290*s; return [x+sg*Math.cos(ang)*L,yBas-330*s-sg*Math.sin(ang)*L+120*s]; };
 function flecheVCpm4(c,x,y,L,sens=1,coul='#e67700'){ const y2=y+sens*L; c.strokeStyle=coul; c.lineWidth=9; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y2-sens*18); c.stroke();
   c.fillStyle=coul; c.beginPath(); c.moveTo(x-20,y2-sens*26); c.lineTo(x+20,y2-sens*26); c.lineTo(x,y2+sens*4); c.closePath(); c.fill(); }
@@ -167,14 +167,14 @@ FILMS['defi']=function(outils){
 
     /* le verger : les pommiers, l'écureuil, la balance sur une caisse, les trois paniers */
     vergerCpm4(c,T,{arbres:true});
-    c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(470,580,180,110,6); c.fill(); c.stroke();
-    balFilsCpm4(c,560,580,.42,{penche:0});
+    c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(510,580,180,110,6); c.fill(); c.stroke();
+    balFilsCpm4(c,600,580,.42,{penche:0});
     chloeCpm4(c,150,690,1.8);
-    if(T>=tRouge0) etiquetteME(c,'3 paniers',850,80,56,{z:zoom(T,tRouge0,.45),coul:FONCE});
-    if(T>=tRouge0-.1) panierCpm4(c,'rouge',770,690,120);
-    if(T>=tBleu0-.1) panierCpm4(c,'bleu',915,690,120);
-    if(T>=tJaune0-.1) panierCpm4(c,'jaune',1060,690,120);
-    if(T>=tLourd0) rondNombreE(c,'?',915,470,54,{z:zoom(T,tLourd0,.5),coul:ORANGE});
+    if(T>=tRouge0) etiquetteME(c,'3 paniers',870,80,56,{z:zoom(T,tRouge0,.45),coul:FONCE});
+    if(T>=tRouge0-.1) panierCpm4(c,'rouge',805,690,120);
+    if(T>=tBleu0-.1) panierCpm4(c,'bleu',940,690,120);
+    if(T>=tJaune0-.1) panierCpm4(c,'jaune',1075,690,120);
+    if(T>=tLourd0) rondNombreE(c,'?',940,470,54,{z:zoom(T,tLourd0,.5),coul:ORANGE});
     tab.maj();
   }
 
