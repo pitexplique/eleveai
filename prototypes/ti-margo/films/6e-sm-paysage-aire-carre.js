@@ -33,6 +33,15 @@ function smC13Tissu(c,x,y,u,n=0,a=1,coul=null){ if(a<=0) return; c.save(); c.glo
 function smC13Patch(c,x0,y0,u,nc,nr,T=0,quand=null,dec=0){ for(let j=0;j<nr;j++) for(let i=0;i<nc;i++){ const k=j*nc+i, t=quand?quand(k):null;
   if(t!=null&&T<t) continue; smC13Tissu(c,x0+i*u,y0+j*u,u,(i+2*j+dec)%8+((i+j)%2?8:0),t!=null?alAp(T,t,.3):1); } }
 /* Un chat roux endormi, roulé en boule, couché sur yBas ; la tête à gauche (dir 1) ; T le fait respirer */
+/* Le chat en fondu SANS transparence pièce par pièce (sinon la queue et les pattes se voient à travers le corps) :
+   on le dessine sur une toile à part, puis on la pose avec l'opacité voulue (comme smC13PoneyFondu du short) */
+let smC13ToileChat=null;
+function smC13ChatFondu(c,al,...args){ if(al<=0) return; if(al>=1){ smC13Chat(c,...args); return; }
+  const W=c.canvas.width, H=c.canvas.height; if(!smC13ToileChat) smC13ToileChat=document.createElement('canvas');
+  if(smC13ToileChat.width!==W||smC13ToileChat.height!==H){ smC13ToileChat.width=W; smC13ToileChat.height=H; }
+  const o=smC13ToileChat.getContext('2d'); o.setTransform(1,0,0,1,0,0); o.clearRect(0,0,W,H); o.setTransform(c.getTransform()); smC13Chat(o,...args);
+  c.save(); c.setTransform(1,0,0,1,0,0); c.globalAlpha*=al; c.drawImage(smC13ToileChat,0,0); c.restore(); }
+
 function smC13Chat(c,x,yBas,s=1,T=0,dir=1){ c.save(); c.translate(x,yBas); c.scale(s*dir,s); c.lineJoin='round'; c.lineCap='round';
   const G='#f59f00', B='#7c4a03', b=1+.03*Math.sin(T*2);
   c.strokeStyle=B; c.lineWidth=17; c.beginPath(); c.moveTo(62,-16); c.quadraticCurveTo(44,4,-26,-6); c.stroke(); c.strokeStyle=G; c.lineWidth=10; c.stroke();
@@ -74,7 +83,7 @@ FILMS['aire-carre']=function(outils){
 
   { const css=document.createElement('style'); css.textContent='body #carte .q{font-size:38px!important;}'; document.head.append(css); }
   const film=filmAlgebreP(outils,{ DUR, titre:'L’aire du carré', ceinture:3,
-    mini:'Une couverture<br>de 2,5\u00a0m\u00a0:<br>quelle aire\u00a0?', tMini:S=>S.e2+3,
+    mini:'Une couverture<br>carrée de 2,5\u00a0m\u00a0:<br>quelle aire\u00a0?', tMini:S=>S.e2+3,
     questions:[
       { choix:['10'+N+'m²','5'+N+'m²','6,25'+N+'m²'], bonne:2, lettres:[1,1,1],
         phrase:S=>{ S0=S; const d=S.d('05-question'); d('Question !'); return [d('Une couverture carrée'),d('mesure 2,5 m de côté.'),d('Quelle est son aire ?')]; },
@@ -102,7 +111,7 @@ FILMS['aire-carre']=function(outils){
         rsLigne(c,T,[{s:'120',t:kc(9)},{s:'÷',t:kc(10)},{s:'20',t:kc(12)},{s:'=',t:kc(13)},{s:'6 carrés',t:kc(13),coul:JA}],770,210,54);
         rsLigne(c,T,[{s:'6',t:kc(15)},{s:'×',t:kc(17)},{s:'6',t:kc(18)},{s:'=',t:kc(19)},{s:'36 carrés',t:kc(19),coul:JA}],770,320,54);
         rsLigne(c,T,[{s:'1,2',t:kc(22)},{s:'×',t:kc(23)},{s:'1,2',t:kc(24)},{s:'=',t:kc(25)},{s:'1,44 m²',t:kc(25),coul:OK}],770,440,60);
-        if(T>=kc(30)){ const al=ap(T,kc(30),.5); c.save(); c.globalAlpha=al; smC13Chat(c,x0+a-86,y0+a-14,.78,T); c.restore(); }
+        if(T>=kc(30)){ const al=ap(T,kc(30),.5); smC13ChatFondu(c,al,x0+a-86,y0+a-14,.78,T); }
         return; }
       if(T>=S.de){ /* le défi : la couverture de 1,2 m, épinglée au mur de travail ; des carrés de 20 cm */
         alBandeauDefi(c,T,S.de);
@@ -174,14 +183,14 @@ FILMS['aire-carre']=function(outils){
         /* le chat dort en bas, sur un coupon de tissu */
         { const al=ap(T,S.e3,.5); c.save(); c.globalAlpha=al; c.fillStyle='#8a5a2b'; c.fillRect(-90,690,1230,14);
           [['#ffa94d',0],['#74c0fc',1],['#f783ac',2]].forEach(([co,k])=>{ c.fillStyle=co; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=2; c.beginPath(); c.roundRect(810+k*6,668-k*16,200-k*12,18,6); c.fill(); c.stroke(); });
-          smC13Chat(c,915,636,.8,T,-1); c.restore(); smC13Zzz(c,985,545,T,al); }
+          c.restore(); smC13ChatFondu(c,al,915,636,.8,T,-1); smC13Zzz(c,985,545,T,al); }
         return; }
       if(T>=S.e2){ /* avec une virgule : le coussin de 0,5 m ; 0,5 × 0,5 = 0,25 m² ; un quart de mètre carré */
         const kd=i=>K('03-decimal',i), s=.5*kCo, A1=kCo, x0=130, y0=200;
         if(T>=kd(2)) etiqCraie(c,'avec une virgule',528,70,50*zz(T,kd(2)),AL_BLANC);
         if(T>=kd(21)){ const al=ap(T,kd(21),.5); c.save(); c.globalAlpha=al; c.strokeStyle='rgba(248,249,250,.85)'; c.lineWidth=4; c.setLineDash([12,9]); c.strokeRect(x0,y0,A1,A1);
           c.beginPath(); c.moveTo(x0+s,y0+s); c.lineTo(x0+s,y0+A1); c.moveTo(x0+s,y0+s); c.lineTo(x0+A1,y0+s); c.stroke(); c.restore(); }
-        if(T>=kd(24)) etiqCraie(c,'1 m²',x0+s+s/2,y0+s+s/2,46*zz(T,kd(24)),AL_BLANC,SF);
+        if(T>=kd(24)) etiqCraie(c,'1'+N+'m²',x0+A1/2,y0+A1+40,46*zz(T,kd(24)),AL_BLANC,SF);
         if(T>=kd(6)){ const al=ap(T,kd(6),.5); c.save(); c.globalAlpha=al; c.save(); c.beginPath(); c.roundRect(x0,y0,s,s,16); c.clip(); smC13Patch(c,x0,y0,s/3,3,3,T,null,5); c.restore();
           c.strokeStyle='#e64980'; c.lineWidth=6; c.beginPath(); c.roundRect(x0+3,y0+3,s-6,s-6,14); c.stroke();
           c.fillStyle='#fff0f6'; c.strokeStyle='#a61e4d'; c.lineWidth=3; c.beginPath(); c.arc(x0+s/2,y0+s/2,10,0,7); c.fill(); c.stroke(); c.restore(); }
@@ -211,7 +220,7 @@ FILMS['aire-carre']=function(outils){
           rsBois(c,xa-14,yT-14,xb-xa+28,16,{coul:'#b07a45',veines:false}); c.restore(); }
         smC13Patch(c,xa,yT+2,u,8,3,T,k=>ks(10)+(ks(15)-ks(10))*k/24);
         if(T>=ks(13)) etiqCraie(c,'des carrés de tissu',680,170,44*zz(T,ks(13)),AL_BLANC);
-        if(T>=ks(18)){ const al=ap(T,ks(18),.5); c.save(); c.globalAlpha=al; smC13Chat(c,800,yT-12,1,T); c.restore(); }
+        if(T>=ks(18)){ const al=ap(T,ks(18),.5); smC13ChatFondu(c,al,800,yT-12,1,T); }
         if(T>=ks(19)) smC13Zzz(c,680,290,T,ap(T,ks(19),.5));
         return; }
     } });
