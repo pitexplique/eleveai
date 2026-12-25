@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léonie est semencière : elle récolte les graines des fleurs et des légumes, et elle les vend en sachets. Un sachet de tournesols coûte trois euros.",
+  "01-doubler": "Un sachet, trois euros. Deux sachets, six euros. Trois sachets, neuf euros.",
+  "02-proportion": "Deux fois plus de sachets, deux fois plus cher : c'est toujours trois euros le sachet. Le prix est proportionnel au nombre de sachets.",
+  "03-pas": "Et la taille d'un tournesol ? À un mois, vingt centimètres ; à deux mois, soixante-dix. Deux fois plus de temps, mais pas deux fois plus haut : ce n'est pas proportionnel.",
+  "04-question": "Question ! Quelle étiquette montre un prix proportionnel ? A : un sachet de radis à deux euros, quatre sachets à huit euros. B : un sac de terreau à cinq euros, trois sacs à douze euros. C : deux sachets de carottes à six euros, quatre sachets à dix euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quatre fois plus de sachets, quatre fois plus cher : quatre fois deux, huit. Pour B, trois sacs devraient coûter quinze euros, pas douze. Et pour C, deux fois plus de sachets devraient coûter douze euros, pas dix.",
+  "05-question": "Question ! Quelle situation est proportionnelle ? A : l'âge d'un arbre et sa hauteur. B : l'heure de la journée et la chaleur dehors. C : le nombre de sachets, et leur poids, à dix grammes le sachet. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Dix grammes par sachet : deux sachets, vingt grammes ; trois sachets, trente grammes. Un arbre ne grandit pas de la même façon chaque année. Et la chaleur monte, puis redescend le soir.",
+  "06-appris": "C'est proportionnel quand deux fois plus d'un côté donne deux fois plus de l'autre : toujours le même prix pour un. Sinon, ce n'est pas proportionnel.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

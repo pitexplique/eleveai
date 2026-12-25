@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé est coutelière : elle fabrique des couteaux, de la lame jusqu'au manche. Pour fixer le manche de deux couteaux, il lui faut six rivets.",
+  "01-plus": "Une commande arrive : trois fois plus de couteaux. Deux fois trois : six couteaux.",
+  "02-calcul": "Trois fois plus de couteaux, il faut trois fois plus de rivets : six fois trois, dix-huit rivets.",
+  "03-sens": "C'est comme si elle refaisait trois fois son travail : trois groupes de deux couteaux, trois fois six rivets.",
+  "04-question": "Question ! Le bois d'un manche coûte quatre euros. Pour cinq fois plus de manches, combien coûte le bois ? A : neuf euros. B : quatre euros. C : vingt euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq fois plus de manches, cinq fois plus cher : quatre fois cinq, vingt euros. A ajoute cinq au lieu de multiplier, et B donne le prix d'un seul manche.",
+  "05-question": "Question ! Pour trois couteaux, Salomé travaille deux heures. Combien d'heures pour six couteaux ? A : cinq heures. B : quatre heures. C : douze heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six couteaux, c'est deux fois plus que trois : deux fois plus de travail, deux fois deux heures, quatre heures. A ajoute trois heures. Et C multiplie par six au lieu de deux.",
+  "06-appris": "Je cherche combien de fois plus j'en veux. Puis je multiplie l'autre nombre par autant : deux couteaux, six rivets ; trois fois plus de couteaux, dix-huit rivets.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

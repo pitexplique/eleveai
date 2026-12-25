@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Antoine est guide de haute montagne : il emmène les gens sur les sommets, en sécurité. Au refuge, il fait un jeu avec un dé à six faces.",
+  "01-de": "Les faces : un, deux, trois, quatre, cinq, six. Les nombres pairs : deux, quatre, six. Les impairs : un, trois, cinq.",
+  "02-autant": "Trois faces paires, trois faces impaires : autant de chances d'avoir un nombre pair qu'un nombre impair.",
+  "03-roue": "Avec une roue, je compte les parts : cinq parts bleues, trois blanches. Le bleu a plus de chances.",
+  "04-question": "Question ! Antoine lance le dé. Qu'est-ce qui a le plus de chances ? A : un nombre plus grand que quatre. B : un nombre plus petit que cinq. C : un six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Plus petit que cinq : un, deux, trois, quatre, quatre faces. Plus grand que quatre : cinq et six, deux faces seulement. Et un six : une seule face.",
+  "05-question": "Question ! Dans son sac, Antoine a deux mousquetons rouges, deux verts et un bleu. Il en prend un au hasard. Quelle couleur a le moins de chances ? A : rouge. B : vert. C : bleu. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un seul mousqueton bleu, contre deux rouges et deux verts : le bleu a le moins de chances. Rouge et vert ont autant de chances l'un que l'autre.",
+  "06-appris": "Avec un dé, je compte les faces qui conviennent. Avec une roue, les parts. Avec un sac, les objets. Le plus grand nombre a le plus de chances.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

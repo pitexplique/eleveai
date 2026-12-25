@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Zélie est souffleuse de verre : elle façonne le verre brûlant, pour faire des vases et des billes. Dans un sac, elle met six billes : trois rouges, deux bleues et une verte.",
+  "01-compter": "Trois rouges, deux bleues, une verte. Et aucune jaune.",
+  "02-evenements": "Tirer une jaune ? Impossible. Une rouge ? Possible, et c'est elle qui a le plus de chances. Une verte ? Possible, mais c'est elle qui a le moins de chances.",
+  "03-certain": "Et tirer une bille de verre ? C'est certain : elles sont toutes en verre !",
+  "04-question": "Question ! Quel tirage est impossible ? A : une bille rouge. B : une bille bleue ou verte. C : une bille orange. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Il n'y a aucune bille orange : c'est impossible. Des rouges, il y en a trois. Et des bleues ou des vertes, trois aussi : c'est possible.",
+  "05-question": "Question ! Zélie ajoute deux billes vertes dans le sac. Quelle couleur a maintenant autant de chances que le rouge ? A : le vert. B : le bleu. C : aucune. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Une verte plus deux vertes : trois vertes, autant que de rouges. Le bleu n'en a que deux. Et C oublie les deux billes ajoutées.",
+  "06-appris": "Je compte chaque couleur. Aucune : c'est impossible. Toutes : c'est certain. Et la plus nombreuse a le plus de chances.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,20 @@
+{
+  "voix": "margo-pp-cm1-{ep}-short",
+  "sons": "public/sons/margo-pp-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-pp/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-pp-cm1-{ep}-short",
+  "episodes": {
+    "proportion-reconnaitre": "122",
+    "proportion-fois-plus": "123",
+    "proportion-fois-moins": "124",
+    "proportion-tableau": "125",
+    "proportion-coefficient": "126",
+    "proportion-probleme": "127",
+    "proportion-defi": "128",
+    "hasard-vocabulaire": "129",
+    "hasard-situation": "130",
+    "hasard-comparer": "131",
+    "hasard-de-roue-sac": "132",
+    "hasard-defi": "133"
+  }
+}

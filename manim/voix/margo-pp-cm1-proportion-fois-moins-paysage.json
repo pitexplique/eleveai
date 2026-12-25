@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hector est tuyauteur : il assemble les tuyaux qui transportent l'eau chaude dans les grands bâtiments. Huit mètres de tuyau lui coûtent vingt-quatre euros.",
+  "01-moins": "Aujourd'hui, il lui faut deux fois moins de tuyau : huit divisé par deux, quatre mètres.",
+  "02-calcul": "Deux fois moins de tuyau, deux fois moins cher : vingt-quatre divisé par deux, douze euros.",
+  "03-sens": "Je coupe le tuyau en deux morceaux pareils : chacun coûte la moitié du prix.",
+  "04-question": "Question ! Douze raccords coûtent trente-six euros. Combien coûtent trois fois moins de raccords ? A : trente-trois euros. B : douze euros. C : cent huit euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois fois moins de raccords : douze divisé par trois, quatre raccords. Trois fois moins cher : trente-six divisé par trois, douze euros. A enlève trois, et C multiplie au lieu de diviser.",
+  "05-question": "Question ! Pour poser dix mètres de tuyau, Hector met cinquante minutes. Combien de temps pour cinq mètres ? A : vingt-cinq minutes. B : quarante-cinq minutes. C : dix minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinq mètres, c'est deux fois moins que dix : cinquante divisé par deux, vingt-cinq minutes. B enlève cinq minutes, et C divise par cinq au lieu de deux.",
+  "06-appris": "Je cherche combien de fois moins j'en veux. Puis je divise l'autre nombre par autant : huit mètres, vingt-quatre euros ; quatre mètres, douze euros.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Margaux est herboriste : elle connaît les plantes, et elle prépare des tisanes. Dans son panier, elle met cinq sachets de menthe et deux sachets de tilleul.",
+  "01-hasard": "Un client en prend un, au hasard.",
+  "02-comparer": "Il y a plus de sachets de menthe que de tilleul : il a plus de chances de tirer de la menthe.",
+  "03-autant": "Et avec trois sachets de verveine et trois de camomille ? Autant de chances pour les deux.",
+  "04-question": "Question ! Dans ce panier : quatre sachets de menthe, sept de tilleul, un de verveine. Quelle tisane a le plus de chances de sortir ? A : le tilleul. B : la menthe. C : la verveine. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Sept sachets de tilleul : c'est le plus grand nombre, donc le plus de chances. La menthe n'en a que quatre. Et la verveine, un seul : c'est elle qui a le moins de chances.",
+  "05-question": "Question ! Le panier jaune : trois menthes et un tilleul. Le panier vert : trois menthes et cinq tilleuls. Dans quel panier a-t-on le plus de chances de tirer une menthe ? A : le panier vert. B : le panier jaune. C : autant dans les deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Dans le panier jaune, la menthe est la plus nombreuse : trois contre un. Dans le vert, c'est le tilleul qui gagne : cinq contre trois. C ne regarde que les trois menthes, et oublie les autres sachets !",
+  "06-appris": "Je compte chaque sorte. La plus nombreuse a le plus de chances de sortir. Et s'il y en a autant, il y a autant de chances.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

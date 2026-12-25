@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fernand est rémouleur : il aiguise les couteaux, les ciseaux et les outils, sur une grande meule. Pour quatre couteaux, il demande douze euros.",
+  "01-un": "Combien pour un seul couteau ? Douze divisé par quatre : trois euros.",
+  "02-sept": "Une dame apporte sept couteaux. Sept fois trois : vingt et un euros.",
+  "03-methode": "D'abord, je cherche le prix d'un seul. Ensuite, je multiplie par le nombre que je veux.",
+  "04-question": "Question ! Pour trois paires de ciseaux, Fernand demande quinze euros. Combien pour cinq paires ? A : dix-sept euros. B : vingt-cinq euros. C : quinze euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Une paire : quinze divisé par trois, cinq euros. Cinq paires : cinq fois cinq, vingt-cinq euros. A ajoute deux euros, et C recopie le prix de trois paires.",
+  "05-question": "Question ! Fernand aiguise six outils en trente minutes. Combien de temps pour dix outils ? A : trente-quatre minutes. B : trois cents minutes. C : cinquante minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un outil : trente divisé par six, cinq minutes. Dix outils : dix fois cinq, cinquante minutes. A ajoute quatre minutes, et B multiplie trente par dix.",
+  "06-appris": "Pour un problème de proportionnalité, je cherche d'abord la valeur pour un : douze divisé par quatre, trois. Puis je multiplie : sept fois trois, vingt et un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

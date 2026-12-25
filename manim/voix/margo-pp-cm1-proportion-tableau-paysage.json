@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Basile est chevrier : il élève des chèvres, et il fait du fromage avec leur lait. Chaque chèvre lui donne trois litres de lait par jour.",
+  "01-tableau": "Il range ses calculs dans un tableau : une chèvre, deux, quatre, cinq. En dessous, les litres de lait : trois pour une chèvre.",
+  "02-remplir": "Deux chèvres, deux fois trois, six litres. Quatre chèvres, douze litres. Pour passer du haut au bas, je multiplie toujours par trois.",
+  "03-autre": "Cinq chèvres : cinq fois trois, quinze litres. Je peux aussi ajouter deux colonnes : une chèvre plus quatre chèvres, trois litres plus douze litres, quinze litres.",
+  "04-question": "Question ! Deux chèvres donnent six litres. Combien de litres pour six chèvres ? A : dix-huit. B : dix. C : douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six chèvres, c'est trois fois plus que deux : trois fois six, dix-huit litres. B ajoute quatre, comme en haut : dans un tableau de proportionnalité, on n'ajoute pas l'écart. Et C ne compte que deux fois plus.",
+  "05-question": "Question ! Avec trois litres de lait, Basile fait un fromage ; avec neuf litres, trois fromages. Combien de fromages avec quinze litres ? A : neuf. B : cinq. C : quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quinze litres, c'est cinq fois trois litres : cinq fromages. A ajoute six, comme en haut. Et C recopie quinze : il faut trois litres par fromage !",
+  "06-appris": "Dans un tableau de proportionnalité, je multiplie toujours par le même nombre, ici trois. Je peux aussi partir d'une colonne : deux fois plus, trois fois plus. Mais je n'ajoute jamais l'écart du haut.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

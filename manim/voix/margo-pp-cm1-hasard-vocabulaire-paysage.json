@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard est accessoiriste : il fabrique et range tous les objets d'une pièce de théâtre. Dans sa malle, il y a quatre chapeaux, tous des chapeaux de pirate.",
+  "01-certain": "Il en tire un, les yeux fermés. Un chapeau de pirate ? C'est certain : il n'y a que ça !",
+  "02-impossible": "Un chapeau de roi ? C'est impossible : il n'y en a aucun dans la malle.",
+  "03-possible": "Dans une autre malle : deux épées en bois et trois masques. Tirer une épée ? C'est possible, mais pas sûr.",
+  "04-question": "Question ! Dans une boîte, cinq perruques, toutes bleues. Gaspard en tire une au hasard. Une perruque bleue, c'est… A : impossible. B : certain. C : possible, mais pas sûr. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Il n'y a que des perruques bleues : c'est certain. A dit impossible, alors qu'il y en a cinq. Et C hésite, alors qu'aucune autre couleur n'est dans la boîte.",
+  "05-question": "Question ! Dans la malle aux deux épées et aux trois masques, Gaspard cherche une couronne, au hasard. Tirer une couronne, c'est… A : impossible. B : possible. C : certain. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Il n'y a aucune couronne : c'est impossible. Pour que ce soit possible, il faudrait au moins une couronne. Et pour que ce soit certain, il ne faudrait que des couronnes !",
+  "06-appris": "Certain : on est sûr que ça arrive. Impossible : ça ne peut pas arriver. Possible : ça peut arriver, ou pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

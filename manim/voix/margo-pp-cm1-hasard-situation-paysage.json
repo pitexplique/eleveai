@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mélodie est recycleuse : elle répare les objets cassés pour leur donner une deuxième vie. Aujourd'hui, c'est la fête : chacun fait tourner une roue pour gagner un objet réparé.",
+  "01-hasard": "Avant que la roue s'arrête, on ne peut pas savoir sur quelle couleur elle tombera : rouge, bleu, vert ou jaune. C'est le hasard.",
+  "02-pas-hasard": "Mais après neuf heures, vient dix heures : ça, on le sait d'avance. Ce n'est pas le hasard.",
+  "03-exemples": "Lancer un dé, tourner une roue, lancer une pièce, tirer dans un sac : ce sont des situations de hasard.",
+  "04-question": "Question ! Quelle situation est une situation de hasard ? A : le soleil se lève demain matin. B : Mélodie compte ses dix doigts. C : Mélodie tire un ticket dans un chapeau, sans regarder. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Plusieurs tickets peuvent sortir du chapeau : on ne sait pas lequel avant. Le soleil se lèvera, on le sait. Et Mélodie trouvera toujours dix doigts !",
+  "05-question": "Question ! Mélodie lance un dé à six faces, numérotées de un à six. Avant le lancer, combien de résultats peuvent sortir ? A : un. B : six. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un, deux, trois, quatre, cinq ou six : six résultats peuvent sortir. A croit qu'un seul est possible, et C ne compte que les trois faces qu'on voit sur le dessin.",
+  "06-appris": "Avec le hasard, plusieurs résultats sont possibles, et on ne sait pas lequel avant : un dé, une roue, une pièce, un tirage. Si on le sait d'avance, ce n'est pas le hasard.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

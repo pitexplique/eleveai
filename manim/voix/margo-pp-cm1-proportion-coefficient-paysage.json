@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence est barista : elle prépare les cafés et les chocolats chauds avec une grande machine. Pour chaque tasse de chocolat, elle verse cinq cuillères de cacao.",
+  "01-tableau": "Une tasse, cinq cuillères. Deux tasses, dix. Trois tasses, quinze. Quatre tasses, vingt.",
+  "02-coef": "À chaque fois, je multiplie le nombre de tasses par cinq. Ce nombre, cinq, s'appelle le coefficient de proportionnalité.",
+  "03-utiliser": "Avec lui, je calcule tout de suite : sept tasses, sept fois cinq, trente-cinq cuillères.",
+  "04-question": "Question ! Trois tasses, six morceaux de sucre ; quatre tasses, huit ; six tasses, douze. Quel est le coefficient ? A : trois. B : six. C : deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois fois deux, six ; quatre fois deux, huit ; six fois deux, douze. Le coefficient est deux. A ajoute trois : ça ne marche que pour la première colonne. Et B prend un nombre du tableau.",
+  "05-question": "Question ! Avec chaque tasse, Clémence sert quatre biscuits : le coefficient est quatre. Combien de biscuits pour neuf tasses ? A : trente-six. B : treize. C : trente-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Neuf fois quatre, trente-six biscuits. B ajoute quatre au lieu de multiplier, et C compte huit tasses au lieu de neuf.",
+  "06-appris": "Le coefficient, c'est le nombre par lequel je multiplie la ligne du haut pour avoir celle du bas. Une tasse, cinq cuillères : le coefficient est cinq. Et sept tasses, trente-cinq cuillères.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
