@@ -38,7 +38,7 @@ FILMS['voir']=function(outils){
   /* ---------- un œuf : (x, y) = son centre, h = sa hauteur ; cpt = anneau d'or (il a été vu) ---------- */
   function oeufVO(c,x,y,h,{cpt=0}={}){ const w=h*.76; c.save(); c.translate(x,y);
     const chemin=d=>{ d.moveTo(0,-h/2); d.bezierCurveTo(w*.62,-h/2,w*.56,h/2,0,h/2); d.bezierCurveTo(-w*.56,h/2,-w*.62,-h/2,0,-h/2); d.closePath(); };
-    if(cpt>.01){ c.save(); c.globalAlpha*=Math.min(1,cpt); c.scale(1.16,1.12); forme(c,null,'#e8590c',12,chemin); forme(c,null,'#ffd43b',6,chemin); c.restore(); }
+    if(cpt>.01){ c.save(); c.globalAlpha*=Math.min(1,cpt); c.scale(1.1,1.08); forme(c,null,'#e8590c',12,chemin); forme(c,null,'#ffd43b',6,chemin); c.restore(); }
     forme(c,'#fbe9d0','#a8794c',4.5,chemin); forme(c,'rgba(255,255,255,.75)',null,0,ell(-w*.17,-h*.2,w*.12,h*.15,-.35)); forme(c,'rgba(168,121,76,.16)',null,0,ell(w*.12,h*.2,w*.22,h*.18,.3)); c.restore(); }
 
   /* ---------- la boîte à couvercle, posée sur l'établi : B = {x, w, top} (le bas = YC) ; u = 0 fermée → 1 ouverte ----------
@@ -194,7 +194,7 @@ FILMS['voir']=function(outils){
 
   /* ---------- 01 → 03 : la boîte sur l'établi ; Albane l'ouvre par la poignée du couvercle ---------- */
   const AB={x:1330,y:1100,s:1.9}, BX={x:790,w:640,top:560}, H1=165;
-  const O2=[[-140,0],[140,0]], O3=[[0,-74],[-132,72],[132,72]], O4=[[-126,-84],[126,-84],[-126,82],[126,82]];
+  const O2=[[-140,0],[140,0]], O3=[[0,-72],[-132,84],[132,84]], O4=[[-126,-70],[126,-70],[-126,84],[126,84]];   /* œufs du haut à ≥ 8 px sous le rebord, anneau compris */
   const locB=([px,py])=>[(px-AB.x)/AB.s,(py-AB.y)/AB.s];
   function ouvertureBoite(T,sc){ if(sc===1){ if(T<tRef1+1) return passe(T,tOuv1-.05,tOuv1+.4)*(1-passe(T,tRef1-.05,tRef1+.4)); return passe(T,tVu1-.35,tVu1+.1); }
     if(sc===2) return passe(T,tOuv2-.1,tOuv2+.35); return passe(T,s3-.2,s3+.25); }
@@ -208,15 +208,15 @@ FILMS['voir']=function(outils){
     if(sc===2){ oe=O3; const lu=Math.max(lumGF(T,tTrois2-.1,tTrois2+1.1),lumGF(T,tCoup2-.1,tTrois2b+1.2)); l=[lu,lu,lu]; cpt=Array(3).fill(passe(T,tTrois2-.08,tTrois2+.12)); tri=passe(T,tTri2-.1,tTri2+.3); }
     if(sc===3){ oe=O4; const lh=Math.max(lumGF(T,tDeuxH-.1,tDeuxH+1.1),lumGF(T,tD3a-.1,tD3a+.9)), lb=Math.max(lumGF(T,tDeuxB-.1,tDeuxB+1.1),lumGF(T,tD3b-.1,tD3b+.9)), lt=Math.max(lumGF(T,tQuat3-.1,tCar3+1),lumGF(T,tQuat3b-.1,tQuat3b+1.3));
       l=[0,1,2,3].map(i=>Math.max(lt,i<2?lh:lb)); cpt=Array(4).fill(passe(T,tQuat3-.08,tQuat3+.12)); }
-    boiteVO(c,BX,u,oe,{h:sc===3?140:H1,l,cpt,tri});
+    boiteVO(c,BX,u,oe,{h:sc===3?130:sc===2?132:H1,l,cpt,tri});
     const M=locB([px,py]); albaneVO(c,AB.x,AB.y,AB.s,T,{corps:false,bras:'g',coude:co,mg:[mel(REPOS[0],M[0],w),mel(REPOS[1],M[1],w)]});
     /* les chiffres : au-dessus du couvercle ouvert ; en 03, « deux » à gauche de chaque rangée */
     const yb=BX.top-HL-86;
     if(sc===1&&T>=tDeux1) bulleNbGS(c,BX.x,yb,2,{r:56,z:zoom(T,tDeux1,.3),lueur:lumGF(T,tDeux1b-.1,tDeux1b+1.3)});
     if(sc===2&&T>=tTrois2) bulleNbGS(c,BX.x,yb,3,{r:56,z:zoom(T,tTrois2,.3),lueur:lumGF(T,tTrois2b-.1,tTrois2b+1.2)});
     if(sc===3){ if(T>=tQuat3) bulleNbGS(c,BX.x,yb,4,{r:56,z:zoom(T,tQuat3,.3),lueur:lumGF(T,tQuat3b-.1,tQuat3b+1.3)});
-      if(T>=tDeuxH) bulleNbGS(c,BX.x-BX.w/2-78,cy-84,2,{r:44,z:zoom(T,tDeuxH,.3),lueur:lumGF(T,tD3a-.1,tD3a+.9)});
-      if(T>=tDeuxB) bulleNbGS(c,BX.x-BX.w/2-78,cy+82,2,{r:44,z:zoom(T,tDeuxB,.3),lueur:lumGF(T,tD3b-.1,tD3b+.9)}); } }
+      if(T>=tDeuxH) bulleNbGS(c,BX.x-BX.w/2-78,cy-70,2,{r:44,z:zoom(T,tDeuxH,.3),lueur:lumGF(T,tD3a-.1,tD3a+.9)});
+      if(T>=tDeuxB) bulleNbGS(c,BX.x-BX.w/2-78,cy+84,2,{r:44,z:zoom(T,tDeuxB,.3),lueur:lumGF(T,tD3b-.1,tD3b+.9)}); } }
 
   /* ---------- Q1 : le nid par terre, sous la paille ; Albane (à droite du nid) soulève la paille ---------- */
   const AN={x:1085,y:1062,s:1.7}, NID={x:600,y:880}, ON=[[0,-92],[-118,40],[118,40]], HN=132, LEVE=250;

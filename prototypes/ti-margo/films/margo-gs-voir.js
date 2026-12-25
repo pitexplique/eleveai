@@ -66,7 +66,11 @@ FILMS['voir']=function(outils){
     for(const [x,y] of [[300,30],[700,34],[1000,40]]) forme(c,'#69db7c','#2b8a3e',3,ell(x,y-18,34,18,-.3));
     /* la tige et la grande feuille */ c.lineCap='round'; c.strokeStyle='#2b8a3e'; c.lineWidth=22; c.beginPath(); c.moveTo(330,SOLC+6); c.quadraticCurveTo(300,840,262,700); c.stroke(); c.strokeStyle='#51cf66'; c.lineWidth=12; c.stroke();
     const {x,y,rx,ry,a}=FEUILLE; c.save(); c.translate(x,y); c.rotate(a); forme(c,'#51cf66','#2b8a3e',6,d=>{ d.moveTo(-rx,0); d.quadraticCurveTo(-rx*.4,-ry*1.25,rx,0); d.quadraticCurveTo(-rx*.4,ry*1.25,-rx,0); d.closePath(); });
-    c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.beginPath(); c.moveTo(-rx+10,0); c.lineTo(rx-20,0); c.stroke(); c.lineWidth=3.5; for(let k=1;k<6;k++){ const u=-rx+k*rx*.32; for(const g of [-1,1]){ c.beginPath(); c.moveTo(u,0); c.quadraticCurveTo(u+40,g*ry*.35,u+90,g*ry*.62); c.stroke(); } }
+    /* nervures : rentrées dans la feuille (bout à 70 % de sa demi-hauteur locale) et clippées par son contour */
+    const gvDemi=X=>{ let lo=0,hi=1; for(let i=0;i<30;i++){ const t=(lo+hi)/2, xt=-rx*(1-t)*(1-t)-0.8*rx*t*(1-t)+rx*t*t; if(xt<X) lo=t; else hi=t; } const t=(lo+hi)/2; return 2.5*ry*t*(1-t); };
+    c.save(); c.beginPath(); c.moveTo(-rx,0); c.quadraticCurveTo(-rx*.4,-ry*1.25,rx,0); c.quadraticCurveTo(-rx*.4,ry*1.25,-rx,0); c.closePath(); c.clip();
+    c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.beginPath(); c.moveTo(-rx+10,0); c.lineTo(rx-20,0); c.stroke(); c.lineWidth=3.5; for(let k=1;k<6;k++){ const u=-rx+k*rx*.32, L=Math.min(90,(rx-30-u)*.75), he=gvDemi(u+L)*.7; for(const g of [-1,1]){ c.beginPath(); c.moveTo(u,0); c.quadraticCurveTo(u+L*.45,g*he*.55,u+L,g*he); c.stroke(); } }
+    c.restore();
     forme(c,'rgba(255,255,255,.18)',null,0,ell(-rx*.2,-ry*.4,rx*.45,ry*.18,-.1)); c.restore(); },true);
   const POSE={x:580,y:652,s:1}, DEP=[1250,-260], DROITE=[1360,520];
 
