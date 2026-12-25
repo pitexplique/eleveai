@@ -275,6 +275,7 @@ FILMS['lexique']=function(outils){
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
       /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
       if(SALLE?.bureau) SALLE.bureau.visible=gros||!!window.MINI;
+      if(SALLE?.pot) SALLE.pot.visible=gros||dansF||!!window.MINI; /* la plante, cachée derrière le tableau, ne laissait voir que son pot */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpmLexQ2',T>=q2&&T<ap); document.documentElement.classList.toggle('cpmLexR2',T>=r2&&T<ap);
 

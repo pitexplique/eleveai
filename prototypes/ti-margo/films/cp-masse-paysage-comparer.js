@@ -114,7 +114,7 @@ FILMS['comparer']=function(outils){
   outils.panneau.style.display='none'; cssCartes();
   /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
   { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:44px!important;min-height:74px;white-space:nowrap;} #carte .q{font-size:39px!important;line-height:1.04;} html.cpm2R #carte .q{font-size:38px!important;line-height:1.02;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:44px!important;min-height:70px;white-space:nowrap;} #carte .q{font-size:39px!important;line-height:1.12;margin-bottom:22px!important;} html.cpm2R #carte .q{font-size:38px!important;line-height:1.1;margin-bottom:22px!important;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); } /* « Ce que tu as appris » centré sur le tableau */
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tKarim0=m0('Karim'), tComptoir0=m0('comptoir'), tBal0=m0('balance'), tDeux0=m0('deux'), tComp0=m0('compare'), tDeuxB0=m0('deux',2);
@@ -176,7 +176,7 @@ FILMS['comparer']=function(outils){
       fournilCpm2(c,T); comptoirCpm2(c,170,1110,BY); karimCpm2(c,40,690,1.5);
       balFilsCpm2(c,BX,BY,BS,{penche:0,gauche:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null,droite:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null});
       if(T>=tNiv3){ const [,yy]=plateauCpm2(BX,BY,BS,0,-1); c.strokeStyle=BLEU; c.lineWidth=6; c.setLineDash([16,12]); c.beginPath(); c.moveTo(200,yy+44); c.lineTo(200+800*entreE(T,tNiv3,tNiv3+.5),yy+44); c.stroke(); c.setLineDash([]); }
-      if(T>=tMasse3) etiquetteME(c,'même masse',BX,90,66,{z:zoom(T,tMasse3,.45),coul:BLEU,lueur:1});
+      if(T>=tMasse3) etiquetteME(c,'même masse',BX,76,60,{z:zoom(T,tMasse3,.45),coul:BLEU}); /* 25/12 : plus haut, sans halo : il ne touche plus le fléau */
       tab.maj(); return; }
 
     if(T>=ba){ /* 01 et 02 : le gros pain à gauche, le croissant à droite ; le plateau du pain descend */
@@ -235,6 +235,7 @@ FILMS['comparer']=function(outils){
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
       /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
       if(SALLE?.bureau) SALLE.bureau.visible=gros||!!window.MINI;
+      if(SALLE?.pot) SALLE.pot.visible=gros||dansF||!!window.MINI; /* la plante, cachée derrière le tableau, ne laissait voir que son pot */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpm2R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 
