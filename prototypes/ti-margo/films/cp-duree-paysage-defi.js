@@ -43,7 +43,7 @@ function phareCpd5(c,x,yBas,T,{horloge=true}={}){ const hB=440, wB=200, wH=130, 
   /* la galerie, la rambarde, la lanterne */
   c.fillStyle='#343a40'; c.fillRect(x-wH/2-26,yH-12,wH+52,14);
   c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.moveTo(x-wH/2-26,yH-48); c.lineTo(x+wH/2+26,yH-48); for(let k=0;k<=6;k++){ const xx=x-wH/2-26+k*(wH+52)/6; c.moveTo(xx,yH-48); c.lineTo(xx,yH-12); } c.stroke();
-  const a=.55+.35*Math.sin(T*2.4); c.fillStyle=`rgba(255,224,102,${a*.6})`; c.beginPath(); c.arc(x,yH-80,50,0,7); c.fill();
+  const a=.55+.35*Math.sin(T*2.4); c.fillStyle=`rgba(255,224,102,${a*.6})`; c.beginPath(); c.arc(x,yH-80,40,0,7); c.fill(); /* 25/12 (6e fille) : halo 40, loin des queues des mouettes */
   c.fillStyle='#ffe066'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(x-34,yH-110,68,58,6); c.fill(); c.stroke();
   c.fillStyle='#e03131'; c.beginPath(); c.moveTo(x-46,yH-110); c.lineTo(x,yH-150); c.lineTo(x+46,yH-110); c.closePath(); c.fill();
   c.fillStyle='#5c3d1e'; c.beginPath(); c.roundRect(x-26,yBas-90,52,90,[24,24,0,0]); c.fill();
