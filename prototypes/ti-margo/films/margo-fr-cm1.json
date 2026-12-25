@@ -1,0 +1,17 @@
+{
+  "voix": "margo-fr-cm1-{ep}-short",
+  "sons": "public/sons/margo-fr-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-fr/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-fr-cm1-{ep}-short",
+  "episodes": {
+    "fractions-lire": "112",
+    "fractions-representer": "113",
+    "fractions-unite": "114",
+    "fractions-plus-que-un": "115",
+    "fractions-droite": "116",
+    "fractions-comparer": "117",
+    "fractions-equivalentes": "118",
+    "fractions-decimales": "119",
+    "fractions-defi": "120"
+  }
+}

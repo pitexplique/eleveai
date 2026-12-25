@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marius est pisteur secouriste : il prépare les pistes de ski et veille sur les skieurs. Il plante des jalons le long d'une piste d'un kilomètre.",
+  "01-droite": "Sur son plan, la piste est une droite. De zéro à un kilomètre, il y a cinq espaces pareils.",
+  "02-pas": "Cinq espaces : ce sont des cinquièmes. Un cinquième, deux cinquièmes, trois cinquièmes, quatre cinquièmes… et cinq cinquièmes, égale un.",
+  "03-placer": "Le jalon rouge est au troisième trait, après trois espaces : à trois cinquièmes de kilomètre.",
+  "04-question": "Question ! Sur cette piste, il y a quatre espaces pareils entre zéro et un kilomètre. Où est le chamois ? A : trois cinquièmes. B : quatre tiers. C : trois quarts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre espaces : ce sont des quarts. Le chamois est au troisième trait : trois quarts. A compte les cinq traits au lieu des quatre espaces. Et B met tout à l'envers : quatre tiers, ce serait plus loin qu'un kilomètre !",
+  "05-question": "Question ! Marius plante un jalon jaune à deux cinquièmes de kilomètre. À quel point ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je pars de zéro, et j'avance de deux espaces : deux cinquièmes. A est à cinq cinquièmes, au bout du kilomètre. Et C a compté depuis le bout de la piste !",
+  "06-appris": "Entre zéro et un, je compte les espaces : c'est le dénominateur. Puis je pars de zéro, et j'avance d'autant d'espaces que le numérateur.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

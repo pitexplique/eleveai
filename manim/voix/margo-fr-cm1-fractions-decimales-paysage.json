@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Aminata est caféicultrice : elle cultive le café. Les grains de café poussent dans des petits fruits rouges : les cerises.",
+  "01-dixiemes": "Sur dix cerises, sept sont mûres : sept dixièmes.",
+  "02-centiemes": "Sur un plateau de cent cerises, trente-cinq sont mûres : trente-cinq centièmes.",
+  "03-decimale": "Une fraction décimale a, en bas, dix, cent ou mille : sept dixièmes, trente-cinq centièmes, un millième. Trois quarts n'en est pas une.",
+  "04-question": "Question ! Aminata colle trois étiquettes sur ses sacs. Laquelle porte une fraction décimale ? A : trois cinquièmes. B : dix tiers. C : neuf centièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Neuf centièmes : en bas, cent . Trois cinquièmes a cinq en bas. Et dix tiers a bien un dix… mais en haut ! On regarde le bas.",
+  "05-question": "Question ! Sur un plateau de cent cerises, quarante-huit sont mûres. Quelle fraction des cerises est mûre ? A : quarante-huit centièmes. B : quarante-huit dixièmes. C : cinquante-deux centièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cent cerises en tout, en bas ; quarante-huit mûres, en haut : quarante-huit centièmes. B se trompe de dénominateur : il y a cent cerises, pas dix. Et C compte les cinquante-deux vertes.",
+  "06-appris": "Une fraction décimale a dix, cent ou mille en bas. Sept dixièmes, trente-cinq centièmes : ce sont des fractions décimales.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

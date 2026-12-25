@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gwen est charpentière de marine : elle construit des bateaux en bois. Elle coupe ses longues planches en quatre morceaux pareils : des quarts de planche.",
+  "01-compter": "Elle pose un quart, deux quarts, trois quarts, quatre quarts : quatre quarts égale une planche entière.",
+  "02-plus": "Elle continue : cinq quarts, six quarts, sept quarts. Sept quarts, c'est une planche entière plus trois quarts : plus d'une planche !",
+  "03-regle": "Sept est plus grand que quatre : sept quarts est plus grand que un. Quatre quarts égale un. Et trois est plus petit que quatre : trois quarts est plus petit que un.",
+  "04-question": "Question ! Trois clients commandent du bois. Quelle commande fait plus d'une planche ? A : deux tiers. B : cinq tiers. C : trois tiers. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq est plus grand que trois : cinq tiers, c'est plus d'une planche. Deux tiers, c'est moins d'une planche. Et trois tiers, c'est juste une planche, pas plus.",
+  "05-question": "Question ! Pour le pont du bateau, Gwen a besoin de neuf quarts de planche. Qu'est-ce que ça fait ? A : deux planches et un quart. B : neuf planches et quatre. C : une planche et un quart. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre quarts, une planche. Encore quatre quarts, deux planches. Et il reste un quart : deux planches et un quart. B prend des quarts pour des planches entières, et C ne compte que cinq quarts.",
+  "06-appris": "Quatre quarts égale un. Quand le numérateur est plus grand que le dénominateur, la fraction est plus grande que un. Et neuf quarts, c'est deux, plus un quart.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

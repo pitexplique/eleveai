@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est nougatier : il fait du nougat avec du miel, des amandes et du sucre. Ce matin, il coupe une barre de nougat en six morceaux pareils.",
+  "01-parts": "Six morceaux, tous pareils. Il en emballe cinq dans du papier doré : un, deux, trois, quatre, cinq.",
+  "02-ecrire": "Il a emballé cinq sixièmes de la barre. En bas, le dénominateur : six, tous les morceaux. En haut, le numérateur : cinq, les morceaux emballés.",
+  "03-lire": "On lit : cinq sixièmes. Attention, trois noms sont spéciaux : un demi, un tiers, un quart.",
+  "04-question": "Question ! Bastien coupe une barre aux pistaches en huit morceaux pareils, et il en emballe trois. Quelle fraction de la barre a-t-il emballée ? A : huit tiers. B : trois huitièmes. C : trois cinquièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit morceaux en tout, en bas ; trois emballés, en haut : trois huitièmes. A met les nombres à l'envers. Et C compte en bas les cinq morceaux pas emballés : en bas, on compte tous les morceaux !",
+  "05-question": "Question ! Sur son ardoise, le numérateur est quatre, et le dénominateur est cinq. Comment se lit cette fraction ? A : cinq quarts. B : quatre et cinq. C : quatre cinquièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je lis le numérateur, quatre, puis le nom des parts : cinquièmes. Quatre cinquièmes ! A commence par le bas. Et B dit deux nombres, sans le nom des parts.",
+  "06-appris": "En bas, le dénominateur compte toutes les parts pareilles. En haut, le numérateur compte les parts que je prends. Et je lis le haut, puis le nom des parts : cinq sixièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

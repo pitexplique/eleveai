@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Joachim conduit une moissonneuse-batteuse : il récolte le blé. Son champ est partagé en huit bandes pareilles.",
+  "01-matin": "Le matin, il moissonne trois huitièmes du champ.",
+  "02-apres-midi": "L'après-midi, deux huitièmes de plus. Trois huitièmes plus deux huitièmes : cinq huitièmes. J'ajoute les huitièmes, et le dénominateur ne change pas.",
+  "03-reste": "Il reste huit huitièmes moins cinq huitièmes : trois huitièmes du champ.",
+  "04-question": "Question ! Dans un autre champ de six bandes, il moissonne deux sixièmes lundi, et trois sixièmes mardi. Combien en tout ? A : cinq sixièmes. B : cinq douzièmes. C : six sixièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux sixièmes plus trois sixièmes : cinq sixièmes. B ajoute aussi les dénominateurs : non, les parts restent des sixièmes ! Et C oublie la bande encore debout.",
+  "05-question": "Question ! Dans ce champ de six bandes, il a moissonné cinq sixièmes. Quelle fraction reste-t-il ? A : cinq sixièmes. B : un sixième. C : un cinquième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six sixièmes moins cinq sixièmes : il reste un sixième. A, c'est ce qui est déjà moissonné. Et C se trompe de dénominateur : le champ a six bandes. Le lièvre a encore un coin pour se cacher !",
+  "06-appris": "Pour ajouter des huitièmes, j'ajoute les numérateurs : le dénominateur ne change pas . Le tout, c'est huit huitièmes, égale un. Et ce qui reste, c'est le tout moins ce qui est fait.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

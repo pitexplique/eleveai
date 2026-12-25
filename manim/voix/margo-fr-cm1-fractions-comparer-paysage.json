@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Anatole est facteur d'orgues : il fabrique des orgues, ces grands instruments faits de tuyaux. Plus un tuyau est long, plus son son est grave.",
+  "01-meme-den": "Il coupe deux tuyaux dans deux barres pareilles : trois huitièmes de barre, et cinq huitièmes.",
+  "02-comparer": "Ce sont des huitièmes tous les deux : je compare les numérateurs. Trois est plus petit que cinq, donc trois huitièmes est plus petit que cinq huitièmes.",
+  "03-meme-num": "Et un demi, un quart ? Couper en deux donne de plus grandes parts que couper en quatre : un demi est plus grand qu'un quart.",
+  "04-question": "Question ! Un tuyau mesure sept dixièmes de barre, un autre quatre dixièmes. Lequel est le plus long ? A : sept dixièmes. B : quatre dixièmes. C : ils sont pareils. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Des dixièmes des deux côtés : sept est plus grand que quatre. Sept dixièmes, c'est le plus long, et le son le plus grave. B choisit le plus court. Et C croit qu'avec le même dénominateur, c'est pareil.",
+  "05-question": "Question ! Un tuyau mesure un tiers de barre, un autre un cinquième. Lequel est le plus long ? A : un cinquième. B : ils sont pareils. C : un tiers. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Une barre coupée en trois donne de plus grandes parts qu'une barre coupée en cinq : un tiers est plus grand qu'un cinquième. A croit que cinq, c'est plus : mais plus on coupe, plus les parts sont petites ! Et B les croit pareils.",
+  "06-appris": "Avec le même dénominateur, je compare les numérateurs : trois huitièmes est plus petit que cinq huitièmes. Avec un en haut, plus on coupe, plus la part est petite : un demi est plus grand qu'un quart.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
