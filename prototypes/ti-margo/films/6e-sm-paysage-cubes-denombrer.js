@@ -179,7 +179,7 @@ FILMS['cubes-denombrer']=function(outils){
         alBandeauDefi(c,T,S.de);
         const kd=i=>K('08-defi',i), o={e:80,ox:80,oy:572};
         c.fillStyle='#8a5a2b'; c.fillRect(-120,572,640,12);
-        smC16Olivier(c,-62,572,.6,T,'bas');
+        smC16Olivier(c,-45,572,.6,T,'bas');
         const u=[ap(T,kd(16),.5),ap(T,kd(21),.5),ap(T,kd(25),.5),ap(T,kd(29),.5)];
         fondu(c,ap(T,kd(5),.5),q=>smC16Cubes(q,PYR4,o,{coul:parEtage(u)}));
         rsLigne(c,T,[{s:'4',t:kd(9)},{s:'étages',t:kd(10)}],800,160,46,JA);
@@ -198,10 +198,10 @@ FILMS['cubes-denombrer']=function(outils){
         fondu(c,ap(T,kq(13),.5),q=>smC16Cubes(q,L[2],o,{coul:parEtage()}));
         const [cx,cy]=smC16Dessus(o,[1,2,1]);
         fondu(c,ap(T,kq(19),.5),q=>{ smC16Chat(q,cx+3,cy,.48,T,1); smC16Zzz(q,cx+40,cy-52,T,1,.8); });
-        if(!enRep){ smC16Olivier(c,-50,700,.62,T,'bas');
+        if(!enRep){ smC16Olivier(c,-45,700,.62,T,'bas');
           if(T>=kq(7)) etiqCraie(c,'9 au sol',270,460,38*zz(T,kq(7)),E0,SF);
           if(T>=kq(11)) etiqCraie(c,'4 au 1er étage',270,520,38*zz(T,kq(11)),E1,SF);
-          if(T>=kq(16)) etiqCraie(c,'1 en haut',270,580,38*zz(T,kq(16)),E2,SF);
+          if(T>=kq(16)) etiqCraie(c,'1 en haut',270,586,38*zz(T,kq(16)),E2,SF);
           if(T>=kq(23)) etiqCraie(c,'combien de caisses ?',270,645,36*zz(T,kq(23)),AL_BLANC,SF);
           return; }
         rsLigne(c,T,[{s:'9',t:kr(5),coul:E0},{s:'+',t:kr(6)},{s:'4',t:kr(7),coul:E1},{s:'+',t:kr(8)},{s:'1',t:kr(9),coul:E2},{s:'=',t:kr(10)},{s:'14 caisses',t:kr(10),coul:OK}],260,475,38);
@@ -229,17 +229,17 @@ FILMS['cubes-denombrer']=function(outils){
         if(T>=kq(7)) etiqCraie(c,'5',250,425,36*zz(T,kq(7)),JA,SF);
         if(T>=kq(10)) etiqCraie(c,'2',72,128,36*zz(T,kq(10)),JA,SF);
         if(T>=kq(14)) etiqCraie(c,'3',55,284,36*zz(T,kq(14)),JA,SF);
-        if(!enRep){ smC16Olivier(c,-50,700,.62,T,'bas');
-          if(T>=kq(9)) etiqCraie(c,'5 de long, 2 de large',280,490,36*zz(T,kq(9)),AL_BLANC,SF);
+        if(!enRep){ smC16Olivier(c,-45,700,.62,T,'bas');
+          if(T>=kq(12)) etiqCraie(c,'5 de long, 2 de large',280,490,36*zz(T,kq(12)),AL_BLANC,SF);
           if(T>=kq(15)) etiqCraie(c,'3 étages',280,555,38*zz(T,kq(15)),JA,SF);
           if(T>=kq(20)) etiqCraie(c,'combien en tout ?',280,625,38*zz(T,kq(20)),AL_BLANC,SF);
           return; }
         /* A : les 8 caisses cachées, oubliées (elles paraissent en pointillé, de « ne compte » à « B ») */
         if(T>=kr(18)&&T<kr(25)){ const a=ap(T,kr(18),.5)*(T<kr(24)?1:1-ap(T,kr(24),.4)); for(const p of BCACHE) smC16Fantome(c,p,o,RO,a); }
-        rsLigne(c,T,[{s:'un étage :',t:kr(2)},{s:'5',t:kr(4)},{s:'×',t:kr(5)},{s:'2',t:kr(6)},{s:'=',t:kr(7)},{s:'10',t:kr(7),coul:E0}],270,492,36);
+        rsLigne(c,T,[{s:'un étage :',t:kr(2)},{s:'5',t:kr(4)},{s:'×',t:kr(5)},{s:'2',t:kr(6)},{s:'=',t:kr(7)},{s:'10',t:kr(7),coul:E0}],270,488,36);
         rsLigne(c,T,[{s:'3',t:kr(11)},{s:'×',t:kr(12)},{s:'10',t:kr(13)},{s:'=',t:kr(14)},{s:'30 caisses',t:kr(14),coul:OK}],270,552,40);
-        if(T>=kr(18)) etiqCraie(c,'A : celles qu’on voit ✗',270,612,32*zz(T,kr(18)),RO,SF);
-        if(T>=kr(25)) etiqCraie(c,'B : oublie le dessus ✗',270,664,32*zz(T,kr(25)),RO,SF);
+        if(T>=kr(18)) etiqCraie(c,'A : celles qu’on voit ✗',270,620,32*zz(T,kr(18)),RO,SF);
+        if(T>=kr(25)) etiqCraie(c,'B : oublie le dessus ✗',270,678,32*zz(T,kr(25)),RO,SF);
         return; }
       if(T>=S.e3){ /* les caisses du dessous portent celles du dessus : sous la caisse du haut, deux caisses cachées */
         const ka=i=>K('04-caches',i), o={e:90,ox:120,oy:640};
@@ -249,7 +249,7 @@ FILMS['cubes-denombrer']=function(outils){
         if(T>=ka(14)) etiqCraie(c,'en haut',375,300,40*zz(T,ka(14)),JA,SF);
         smC16Fantome(c,[0,1,1],o,OK,ap(T,ka(20),.4)); smC16Fantome(c,[0,0,1],o,OK,ap(T,ka(21),.4));
         if(T>=ka(4)) etiqCraie(c,'le dessous porte',790,170,42*zz(T,ka(4)),AL_BLANC,SF);
-        if(T>=ka(7)) etiqCraie(c,'le dessus',790,235,42*zz(T,ka(7)),AL_BLANC,SF);
+        if(T>=ka(7)) etiqCraie(c,'le dessus',790,242,42*zz(T,ka(7)),AL_BLANC,SF);
         alProg(c,[[ka(12),'une caisse en haut']],T,790,335,40,JA);
         alProg(c,[[ka(18),'forcément'],[ka(20),'forcément des caisses'],[ka(22),'forcément des caisses sous elle']],T,790,425,34,OK);
         if(T>=ka(28)) etiqCraie(c,'on ne les voit pas !',790,505,38*zz(T,ka(28)),AL_BLANC,SF);
@@ -280,7 +280,7 @@ FILMS['cubes-denombrer']=function(outils){
         if(T>=kf(21)) etiqCraie(c,'ça ne marche pas ✗',800,592,42*zz(T,kf(21)),RO,SF);
         return; }
       if(T>=S.sit-.35){ /* Olivier, cariste : son chariot élévateur, les caisses empilées, l'entrepôt, le chat tout en haut */
-        const ks=i=>K('01-situation',i), yB=690, o={e:90,ox:720,oy:yB};
+        const ks=i=>K('01-situation',i), yB=690, o={e:90,ox:735,oy:yB};
         c.fillStyle='#8a5a2b'; c.fillRect(-90,yB,1150,12);
         fondu(c,ap(T,ks(17),.6)*.55,q=>smC16Rayon(q,700,1040,120,yB));
         smC16Olivier(c,40,yB,1.2,T,T>=ks(7)&&T<ks(19)?'montre':'bas');

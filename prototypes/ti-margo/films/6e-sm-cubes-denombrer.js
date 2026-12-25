@@ -56,8 +56,8 @@ function smC16Cubes(c,pos,o,{coul='#f76707',trait='#5c2a00',lw=4,motif='boite'}=
       c.strokeStyle='rgba(166,120,0,.55)'; c.lineWidth=2.5; c.lineCap='round';
       for(let k=0;k<9;k++){ const a=Math.abs(Math.sin(k*12.9898+x*3+y*7+z*5)*43758.5)%1, b=Math.abs(Math.sin(k*78.233+x*5+y*3+z*7)*12345.6)%1;
         const px=X0+(.12+.76*a)*e, py=Y0-(.12+.76*b)*e; c.beginPath(); c.moveTo(px-.06*e,py+.02*e); c.lineTo(px+.06*e,py-.02*e); c.stroke(); }
-      c.strokeStyle='#c92a2a'; c.lineWidth=Math.max(3,e*.04);
-      for(const v of [.3,.7]){ c.beginPath(); c.moveTo(...Q(v,0,0)); c.lineTo(...Q(v,1,0)); c.lineTo(...Q(v,1,1)); c.stroke(); } }
+      c.strokeStyle='rgba(201,42,42,.7)'; c.lineWidth=Math.max(2.5,e*.03);
+      for(const v of [.5]){ c.beginPath(); c.moveTo(...Q(v,0,0)); c.lineTo(...Q(v,1,0)); c.lineTo(...Q(v,1,1)); c.stroke(); } }
     c.restore(); } }
 function smC16Fantome(c,p,o,coul,al=1){ if(al<=0) return; const [x,y,z]=p, Q=(a,b,d)=>smC16P(o,x+a,y+b,z+d);
   c.save(); c.globalAlpha*=Math.min(1,al); c.save(); c.globalAlpha*=.35; c.fillStyle=coul; smC16Poly(c,[Q(0,0,0),Q(1,0,0),Q(1,0,1),Q(1,1,1),Q(0,1,1),Q(0,1,0)]); c.fill(); c.restore();
@@ -127,7 +127,7 @@ FILMS['cubes-denombrer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : les bottes de foin des chevaux, 3 sur 3, sur 2 étages */
       sol(c,60,1040);
-      fondu(c,alAp(T,com,.5),o=>smC16Cubes(o,FOIN,OF,{coul:'#f2c94c',trait:'#8a6d00',motif:'foin'}));
+      fondu(c,alAp(T,com,.5),o=>smC16Cubes(o,FOIN,OF,{coul:'#f2c94c',trait:'#6b5200',lw:5,motif:'foin'}));
       fondu(c,alAp(T,m4(10),.5),o=>{ smC16Cheval(o,705,560,.7,T); smC16Cheval(o,945,560,.55,T+1.3,'#e9ecef','#868e96'); });
       if(T>=m4(7)) etiqCraie(c,'bottes de foin',313,200,40*alZ(T,m4(7)),JA,SF);
       if(T>=m4(13)) etiqCraie(c,'3 sur 3',800,110,46*alZ(T,m4(13)),JA,SF);
