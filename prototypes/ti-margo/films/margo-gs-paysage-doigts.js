@@ -162,17 +162,17 @@ FILMS['doigts']=function(outils){
     ardoises(c,T,1,[9,5,10],cq2,enR); }
 
   /* ---------- 06 : un tableau blanc sur la plage, avec des mains dessinées ; Ti Margo, pouce levé, à droite ---------- */
-  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=.92, GR=[{x:310,F:[T3a,T3b]},{x:700,F:[N5,U1]},{x:1090,F:[N5,N5]}], YW=770;
+  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=.95, GR=[{x:700,y:400,d:180,F:[T3a,T3b]},{x:390,y:790,d:118,F:[N5,U1]},{x:970,y:790,d:118,F:[N5,N5]}];   /* en haut : 3 de deux façons ; en bas : 5+1 et 5+5 */
   function manchetteBK(c,x,y,k){ forme(c,'#e03131','#8f1111',3,boite(x-PW*k*.42,y-4,PW*k*.84,34*k,8)); }
   function appris(c,T){ PISCINE(c);
     /* le tableau, sur deux pieds */ for(const x of [180,1220]) forme(c,'#868e96','#495057',4,boite(x-12,820,24,200,6));
     forme(c,'#fff','#495057',8,boite(110,150,1180,690,18));
     const ap0=[tMontrerA,tCinqA,tDeuxA], ap1=[tMontrerA+.35,tMainsA,tDeuxA+.35];
-    GR.forEach((G,j)=>{ [0,1].forEach(h=>{ const t=ap1[j]&&h?ap1[j]:ap0[j]; if(T<t) return; const k=KT*Math.min(1,zoom(T,t,.3)), x=G.x+(h?112:-112);
+    GR.forEach((G,j)=>{ [0,1].forEach(h=>{ const t=ap1[j]&&h?ap1[j]:ap0[j]; if(T<t) return; const k=KT*Math.min(1,zoom(T,t,.3)), x=G.x+(h?G.d:-G.d);
       const gl=j===0?lumGF(T,tFaconsA-.1,tFaconsA+1.2):j===1?(h?lumGF(T,tContA-.1,tContA+1.1):lumGF(T,tCinqA-.1,tCinqA+1.1)):lumGF(T,tDixA-.1,tDixA+1.3);
-      manchetteBK(c,x,YW,k); mainBK(c,x,YW,h?-1:1,G.F[h],{k,glow:gl}); }); });
-    if(T>=tCinqA) bulleNbGS(c,GR[1].x-112,YW-hautMain(KT)-62,5,{r:44,z:zoom(T,tCinqA,.3)});
-    if(T>=tDixA) bulleNbGS(c,GR[2].x,YW-hautMain(KT)-80,10,{r:54,z:zoom(T,tDixA,.3),lueur:lumGF(T,tDixA-.1,tDixA+1.3)}); }
+      manchetteBK(c,x,G.y,k); mainBK(c,x,G.y,h?-1:1,G.F[h],{k,glow:gl}); }); });
+    if(T>=tCinqA) bulleNbGS(c,GR[1].x-GR[1].d,GR[1].y-hautMain(KT)-84,5,{r:40,z:zoom(T,tCinqA,.3)});
+    if(T>=tDixA) bulleNbGS(c,GR[2].x,GR[2].y-hautMain(KT)-92,10,{r:50,z:zoom(T,tDixA,.3),lueur:lumGF(T,tDixA-.1,tDixA+1.3)}); }
 
   /* ---------- Ti Margo ---------- */
   const TM={salle:{x:330,sol:1066,ech:172,ry:.2},cache:{x:-1500,sol:1000,ech:184,ry:0}};

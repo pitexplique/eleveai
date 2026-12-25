@@ -95,7 +95,7 @@ FILMS['enumerer']=function(outils){
     const note=E=>{ let n=g*E[0]<20?300:0; for(const [A,B] of [[S,E],[E,H]]) for(let k=0;k<=10;k++){ const [x,y]=P([mel(A[0],B[0],k/10),mel(A[1],B[1],k/10)]); if(Math.hypot(x-V[0],y-V[1])<rV) n+=1000; } return n-E[1]*.01; };
     return Es.slice().sort((p,q)=>note(p)-note(q))[0]; };
   /* un petit bouquet tenu par la main (les fleurs en bas, loin du visage) ; un rouleau de ruban */
-  const bouquetEN=l=>(c,hx,hy)=>{ c.save(); c.translate(hx,hy); if(l>.01) lueurEN(c,0,-70,90,90,l);
+  const bouquetEN=l=>(c,hx,hy)=>{ c.save(); c.translate(hx,hy); if(l>.01) lueurEN(c,-20,-70,70,70,l);
     for(const [a,co] of [[-.5,'rose'],[0,'rouge'],[.5,'jaune']]){ const ex=Math.sin(a)*52, ey=-56-Math.cos(a)*30; tigeEN(c,0,0,ex,ey,{feuille:0,ep:7}); tulipeEN(c,ex,ey-14,26,co); }
     forme(c,'#e64980','#a61e5a',2.5,d=>{ d.moveTo(-14,-6); d.lineTo(14,-6); d.lineTo(10,14); d.lineTo(-10,14); d.closePath(); }); c.restore(); };
   const rubanEN=(c,hx,hy)=>{ c.save(); c.translate(hx,hy+26); forme(c,'#e64980','#a61e5a',3.5,ell(0,0,26)); forme(c,'#fff','#a61e5a',2.5,ell(0,0,9)); c.restore(); };
@@ -105,6 +105,10 @@ FILMS['enumerer']=function(outils){
     c.strokeStyle='rgba(166,30,90,.12)'; c.lineWidth=3; for(let x=60;x<1920;x+=120){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,YC); c.stroke(); }
     forme(c,'#d0ebff','#adb5bd',8,boite(1380,140,420,300,10)); c.strokeStyle='#adb5bd'; c.lineWidth=6; c.beginPath(); c.moveTo(1590,140); c.lineTo(1590,440); c.moveTo(1380,290); c.lineTo(1800,290); c.stroke();
     for(const [x0,x1,y] of [[1360,1820,560]]){ forme(c,'#c8924f','#6b4420',4,boite(x0,y,x1-x0,18,4)); for(let x=x0+60;x<x1;x+=140){ forme(c,'#e8590c','#a84300',3,d=>{ d.moveTo(x-34,y); d.lineTo(x+34,y); d.lineTo(x+26,y-56); d.lineTo(x-26,y-56); d.closePath(); }); for(const a of [-.5,0,.5]) forme(c,'#40c057','#1b6e2d',3,ell(x+Math.sin(a)*24,y-90+Math.abs(a)*20,14,34,a)); } } },true);
+  const MURA=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,YC); g.addColorStop(0,'#fff0f6'); g.addColorStop(1,'#fcc2d7'); c.fillStyle=g; c.fillRect(0,0,1920,YC);
+    c.strokeStyle='rgba(166,30,90,.12)'; c.lineWidth=3; for(let x=60;x<1920;x+=120){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,YC); c.stroke(); }
+    forme(c,'#d0ebff','#adb5bd',8,boite(1380,140,420,300,10)); c.strokeStyle='#adb5bd'; c.lineWidth=6; c.beginPath(); c.moveTo(1590,140); c.lineTo(1590,440); c.moveTo(1380,290); c.lineTo(1800,290); c.stroke();
+  },true);   /* le mur SANS l'étagère (« Ce que tu as appris » : Ti Margo devant) */
   const COMPTOIR=decorGF(c=>{ forme(c,'#c8924f','#6b4420',5,boite(-10,YC,1940,30,6)); const g=c.createLinearGradient(0,YC+30,0,1080); g.addColorStop(0,'#a0673a'); g.addColorStop(1,'#7a4a24'); c.fillStyle=g; c.fillRect(0,YC+30,1920,1080-YC-30);
     c.fillStyle='#5c3317'; c.fillRect(0,YC+30,1920,8); c.strokeStyle='rgba(60,30,10,.35)'; c.lineWidth=4; for(let x=0;x<1920;x+=160){ c.beginPath(); c.moveTo(x,YC+38); c.lineTo(x,1080); c.stroke(); } },true);
   function poutre(c){ forme(c,'#8b5a2b','#5c3317',5,boite(-20,22,1960,30,8)); }
@@ -134,14 +138,14 @@ FILMS['enumerer']=function(outils){
   function tulipesEN(c,xs,yT,r,cols,{l=[],cpt=[],et=[],et2=[],rouge=[]}={}){ const yM=YC-MOUSSE_H+8;
     xs.forEach((x,i)=>{ lueurEN(c,x,yT,r*1.45,r*1.45,l[i]||0); lueurEN(c,x,yT,r*1.45,r*1.45,rouge[i]||0,ROUGE); });
     xs.forEach((x,i)=>{ tigeEN(c,x,yM,x,yT+r*.6,{feuille:i%2?1:-1}); anneauEN(c,x,yT,r*1.12,cpt[i]||0); tulipeEN(c,x,yT,r,cols[i]); });
-    xs.forEach((x,i)=>{ const yE=yT+r*1.25; etiquetteEN(c,x+4,yE,et[i]||0); etiquetteEN(c,x+4,yE+46,et2[i]||0,{rouge:1}); }); }
+    xs.forEach((x,i)=>{ const yE=yT+r*1.25; etiquetteEN(c,x+4,yE,et[i]||0); etiquetteEN(c,x+4,yE+58,et2[i]||0,{rouge:1}); }); }
 
   /* ---------- 00 et la fin : Ti Margo à gauche ; Léa derrière son comptoir, un bouquet à la main ; deux vases ---------- */
   const AA={x:1460,y:1100,s:1.85};
   function vaseEN(c,x,coul,yb=YC){ forme(c,'rgba(60,30,10,.2)',null,0,ell(x,yb+4,80,10)); forme(c,coul,'#495057',4,d=>{ d.moveTo(x-60,yb); d.quadraticCurveTo(x-86,yb-90,x-44,yb-150); d.lineTo(x+44,yb-150); d.quadraticCurveTo(x+86,yb-90,x+60,yb); d.closePath(); }); forme(c,'rgba(255,255,255,.3)',null,0,ell(x-36,yb-90,10,34,.1)); }
   function accroche(c,T,fin=false){ MUR(c);
     const lb=fin?0:lumGF(T,tBouq0-.1,tBouq0+1.2), coucou=fin?0:lumGF(T,tLea0-.15,tLea0+1.5,.4,.4);
-    leaEN(c,AA.x,AA.y,AA.s,T,{mg:[-112,-196],md:[78,-150],coucou,coude:coudeEN(AA.x,AA.y,AA.s),tient:{'-1':bouquetEN(lb)}});
+    leaEN(c,AA.x,AA.y,AA.s,T,{mg:[-140,-178],md:[78,-150],coucou,coude:coudeEN(AA.x,AA.y,AA.s),tient:{'-1':bouquetEN(lb)}});
     COMPTOIR(c);
     /* un vase de roses et un vase de tulipes sur le comptoir */
     for(const [x,co,fl] of [[760,'#74c0fc','rose'],[1080,'#ffd8a8','tulipe']]){ const tetes=[[-70,-290],[0,-330],[70,-290]];
@@ -191,10 +195,10 @@ FILMS['enumerer']=function(outils){
       c.strokeStyle='#e8590c'; c.lineWidth=12; c.setLineDash([22,16]); c.beginPath(); for(let k=0;k<=20;k++){ const v=u*k/20, x=mel(xa,xb,v), y=y0-Math.sin(v*PI)*150; k?c.lineTo(x,y):c.moveTo(x,y); } c.stroke(); c.setLineDash([]);
       const da=Math.atan2(-Math.cos(u*PI)*150*PI,(xb-xa)); c.translate(xe,ye); c.rotate(da+PI*0); forme(c,'#e8590c','#fff',3,d=>{ d.moveTo(18,0); d.lineTo(-16,-18); d.lineTo(-16,18); d.closePath(); }); c.restore(); } }
     /* « deux fois » : la bulle rouge 2, à côté des deux étiquettes */
-    if(p2&&T>=tDeux3) bulleNbGS(c,X3[1]+150,YT3+R5*1.25+44,2,{r:40,z:zoom(T,tDeux3,.3),coul:'#e03131'}); }
+    if(p2&&T>=tDeux3) bulleNbGS(c,X3[1],YT3-R5-62,2,{r:40,z:zoom(T,tDeux3,.3),coul:'#e03131'}); }
 
   /* ---------- Q1 : six marguerites en désordre dans le vase ; Léa pose les étiquettes ---------- */
-  const AQ={x:1130,y:1100,s:1.8}, VA={x:600,yb:YC,w:270,h:130}, M6=[[330,700],[430,515],[610,470],[620,690],[800,545],[870,730]], RM=64;
+  const AQ={x:1130,y:1100,s:1.8}, VA={x:600,yb:YC,w:270,h:130}, M6=[[330,700],[430,515],[610,470],[620,690],[800,545],[830,735]], RM=64;
   /* l'ordre où on compte : de gauche à droite (c'est celui de M6) */
   function vaseQ(c){ const {x,yb,w,h}=VA; forme(c,'rgba(60,30,10,.2)',null,0,ell(x,yb+4,w*.56,12)); forme(c,'#4dabf7','#1864ab',5,d=>{ d.moveTo(x-w*.38,yb); d.quadraticCurveTo(x-w*.62,yb-h*.5,x-w*.5,yb-h); d.lineTo(x+w*.5,yb-h); d.quadraticCurveTo(x+w*.62,yb-h*.5,x+w*.38,yb); d.closePath(); });
     forme(c,'#74c0fc','#1864ab',4,ell(x,yb-h,w*.5,16)); forme(c,'rgba(255,255,255,.35)',null,0,ell(x-w*.32,yb-h*.5,12,34,.15)); }
@@ -222,7 +226,7 @@ FILMS['enumerer']=function(outils){
     const a0=angleEN(0,8)+.3, Ri=CO.R-104;
     let l=[], cpt=[], lr=[], a1=a0, al=0;
     if(!enR){ l[0]=lumGF(T,tBleueQ-.1,tBleueQ+1.3); const u=passe(T,tTourneQ-.05,tTourneQ+.6); a1=a0+1.3*u; al=1-passe(T,tTourneQ+1.1,tTourneQ+1.5); }
-    else { l[0]=lumGF(T,tBleueS-.1,tBleueS+1.4); const u=passe(T,tTourneS,tElle+.1); a1=mel(a0,a0+2*PI*7/8-.05,u); al=1;
+    else { l[0]=lumGF(T,tBleueS-.1,tBleueS+1.4); cpt[0]=passe(T,tBleueS-.08,tBleueS+.12); const u=passe(T,tTourneS,tElle+.1); a1=mel(a0,a0+2*PI*7/8-.05,u); al=1;
       for(let k=1;k<8;k++){ const ak=angleEN(k,8); if(T>=tTourneS&&a1>=ak-.05){ cpt[k]=1; l[k]=Math.max(l[k]||0,.0); } }
       const tous=lumGF(T,tHuit-.1,tHuit+1.3); for(let k=0;k<8;k++) l[k]=Math.max(l[k]||0,tous);
       lr[0]=lumGF(T,tRecompte-.1,tFin2+.6); lr[3]=lumGF(T,tSaute-.1,tSaute+1.1); al=1-passe(T,tHuit+1.2,tHuit+1.6); }
@@ -233,7 +237,7 @@ FILMS['enumerer']=function(outils){
 
   /* ---------- 06 : quatre tulipes étiquetées ; un rond de six roses (ruban) et la flèche ; Ti Margo, pouce levé, à droite ---------- */
   const TM5={x:1610,sol:1040,ech:165,ry:-.08}, X4=[170,330,490,650], RA={x:1030,y:590,R:200,r:54,n:6};
-  function appris(c,T){ MUR(c); COMPTOIR(c); mousseEN(c,80,740);
+  function appris(c,T){ MURA(c); COMPTOIR(c); mousseEN(c,80,740);
     const tous=lumGF(T,tChaqueA-.1,tFoisA+1), lt=lumGF(T,tMarque-.1,tCompteA+1);
     tulipesEN(c,X4,560,58,['rouge','jaune','rose','orange'],{l:X4.map(()=>Math.max(tous,lt)),et:X4.map((_,i)=>T<tMarque+i*.3?0:zoom(T,tMarque+i*.3,.3))});
     chevaletEN(c,RA.x,RA.y+RA.R-20);
@@ -260,7 +264,7 @@ FILMS['enumerer']=function(outils){
     question({qc:'05-question',rc:'05b-reponse',bonne:1,finR:qs[1][2],choix:[9,8,7].map((n,i)=>[ardoiseSvgEN(n),cq2[i]])})];
   /* la miniature : les cinq tulipes dans la mousse, et un « ? » (aucune réponse des questions) */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-20,-200); c.scale(.7,.7); MUR(c); COMPTOIR(c); mousseEN(c,170,1310);
-    tulipesEN(c,X5,YT5,R5,COL5,{et:[1,1,0,0,0]}); c.restore(); demandeCT(c,930,66,52,1); }
+    tulipesEN(c,X5,YT5,R5,COL5,{et:[1,1,0,0,0]}); c.restore(); demandeCT(c,70,70,52,1); }
   miniPaysageGS(outils,s1+.5,`Sans en oublier${NBSP}!<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Les fleurs de Léa',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,s3,q1,r1,q2,r2,ap,f],question:questions[0],questions,jouer };
 };

@@ -58,8 +58,8 @@ FILMS['enumerer']=function(outils){
 
   /* ---------- les sept étoiles, collées au rocher (l'ordre où on compte : en haut de gauche à droite, puis en bas) ; et leurs cailloux ---------- */
   const ET=[[200,600,'orange',.1],[430,560,'rouge',-.2],[670,580,'violet',.3],[890,640,'orange',-.1],[310,820,'violet',.2],[570,800,'orange',-.3],[820,860,'rouge',0]], RE=80;
-  const CA=[[200,712],[430,678],[670,698],[890,758],[428,832],[688,812],[938,872]];
-  const BUL=[540,400], CRABE={x:900,y:530,s:1.05}, DEPC=1200;
+  const CA=ET.map(([x,y])=>[x+4,y+6]);   /* le caillou posé AU CENTRE de son étoile : à qui il appartient se voit */
+  const BUL=[545,468], CRABE={x:815,y:530,s:1.05}, DEPC=1200;
 
   /* ---------- les ardoises (pendues à la poutre) ---------- */
   const AW=240, AH=140, XS=[190,540,890], YS=150;
@@ -80,8 +80,8 @@ FILMS['enumerer']=function(outils){
     ET.forEach(([x,y],i)=>lueurET(c,x,y,RE*1.5,Math.max(l0,tous,enR&&!fini?lumGF(T,tN[i]-.08,tN[i]+.8):0)));
     /* les cailloux : posés pendant « je pose un petit caillou… que je compte », un toutes les 0,4 s ; ils s'allument à « un caillou pour chaque étoile » */
     const lc=enR&&!fini?lumGF(T,tCaillouR-.1,tEtoileR+1):0;
-    if(enQ&&!fini) CA.forEach(([x,y],i)=>{ const t=tPose+.25+i*.42; lueurET(c,x,y,70,lc); caillouET(c,x,y,1.55*(enR?1:T<t?0:zoom(T,t,.3))); });
     ET.forEach(([x,y,co,a],i)=>etoileET(c,x,y,RE,co,a,enR&&!fini?passe(T,tN[i]-.08,tN[i]+.12):0));
+    if(enQ&&!fini) CA.forEach /* posés SUR les étoiles : dessinés après elles */(([x,y],i)=>{ const t=tPose+.25+i*.42; lueurET(c,x,y,40,lc); caillouET(c,x,y,1.05*(enR?1:T<t?0:zoom(T,t,.3))); });
     if(enR&&!fini){ let n=0; tN.forEach((t,k)=>{ if(T>=t) n=k+1; }); if(n) bulleNbGS(c,...BUL,n,{r:50,z:zoom(T,tN[n-1],.3),lueur:tous});
       /* le petit crabe : il arrive à « crabe » sur le haut du rocher, lève la pince à « bonjour » */
       if(T>=tCrabe-1.1){ const u=passe(T,tCrabe-1.1,tCrabe+.2); crabeET(c,mel(DEPC,CRABE.x,u),CRABE.y,CRABE.s,{pas:u<1?T*2.4:-1,pince:lumGF(T,tBonjour-.2,1e9,.3)}); } }

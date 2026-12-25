@@ -249,7 +249,7 @@ FILMS['voir']=function(outils){
 
   /* ---------- Q2 : le paillasson carré ; les poussins sortent du poulailler, se rangent comme sur un dé, puis rentrent ---------- */
   const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-165,-165],[165,-165],[0,0],[-165,165],[165,165]], SP=1.45;
-  const ORDRE=[1,4,2,0,3];   /* qui sort en premier (le plus près de la porte d'abord) */
+  const ORDRE=[3,0,2,4,1];   /* qui sort en premier : le plus LOIN de la porte d abord (personne ne passe sur un poussin déjà assis) */
   function matVO(c,l=0){ const {x,y,c:w}=MAT; forme(c,'rgba(40,90,30,.25)',null,0,ell(x,y+w/2+10,w*.56,22)); forme(c,'#e9c46a','#a8801e',6,boite(x-w/2,y-w/2,w,w,40)); forme(c,'#f4d98a','#c9a23e',3,boite(x-w/2+22,y-w/2+22,w-44,w-44,26));
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
   /* la place d'un poussin à l'instant T : sortie (t0 → t1), retour (t2 → t3) ; null = dans le poulailler */

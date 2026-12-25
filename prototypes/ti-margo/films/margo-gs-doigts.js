@@ -48,7 +48,7 @@ FILMS['doigts']=function(outils){
   /* ---------- un escargot qui grimpe (vu de côté, la tête vers le haut et la droite) : (x, y) = le milieu du pied ; t = l'onde de son pied ---------- */
   function escargotDC(c,x,y,s,t=0,a=-.75){ c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
     const o=3*Math.sin(t*3);
-    /* la trace brillante derrière lui */ c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=10; c.beginPath(); c.moveTo(-70,16); c.lineTo(-160,16); c.stroke();
+    /* la trace brillante derrière lui */ c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=10; c.beginPath(); c.moveTo(-70,16); c.lineTo(-118,16); c.stroke();
     forme(c,'#d9b38c','#7a5230',4,d=>{ d.moveTo(-72,16); d.quadraticCurveTo(-30,8+o,30,10); d.quadraticCurveTo(62,6,74,-16); d.quadraticCurveTo(84,-34,70,-40); d.quadraticCurveTo(54,-40,50,-22); d.lineTo(40,0); d.lineTo(-60,0); d.quadraticCurveTo(-80,6,-72,16); d.closePath(); });
     for(const [dx,dy,ex,ey] of [[64,-38,72,-78],[56,-36,50,-72]]){ c.strokeStyle='#7a5230'; c.lineWidth=5; c.beginPath(); c.moveTo(dx,dy); c.lineTo(ex,ey); c.stroke(); forme(c,'#3d2414',null,0,ell(ex,ey,6)); }
     forme(c,'#3d2414',null,0,ell(76,-26,2.5));
@@ -94,7 +94,7 @@ FILMS['doigts']=function(outils){
     const tous=enR?lumGF(T,tSixR-.1,tSixR+1.2):0;
     if(uG>.01) mainDC(c,...MG,1,N5,{k:KM*Math.min(1,zoom(T,tMain-.2,.3)),glow:enR?Math.max(lumGF(T,tCinqR-.1,tCinqR+1),tous):0});
     if(uD>.01) mainDC(c,...MD,-1,U1,{k:KM*Math.min(1,zoom(T,tDoigt-.25,.3)),l:[0,enR?Math.max(lumGF(T,tUnR-.08,tUnR+.9),tous):0],cpt:[0,enR?passe(T,tUnR-.08,tUnR+.12):0]});
-    if(enR&&T>=tCinqR) bulleNbGS(c,MG[0],MG[1]-(PH+LEN[1])*KM-56,5,{r:44,z:zoom(T,tCinqR,.3)});
+    if(enR&&T>=tCinqR) bulleNbGS(c,MG[0],MG[1]-(PH+LEN[1])*KM-82,5,{r:44,z:zoom(T,tCinqR,.3)});
     if(enR&&T>=tSixR) bulleNbGS(c,MD[0]+150,PAN.y+86,6,{r:54,z:zoom(T,tSixR,.3),lueur:tous});
     c.restore(); }
 
