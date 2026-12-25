@@ -249,7 +249,7 @@ FILMS['voir']=function(outils){
     ardoises(c,T,0,[2,4,3],cq1,enR); }
 
   /* ---------- Q2 : le paillasson carré ; les poussins sortent du poulailler, se rangent comme sur un dé, puis rentrent ---------- */
-  const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-148,-150],[148,-150],[0,0],[-148,150],[148,150]]   /* 25/12 relecture 66 n°7 : rentrés de 17 px, anneaux et becs dans le panneau */, SP=1.45;
+  const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-138,-140],[138,-140],[0,2],[-138,146],[138,146]]   /* 25/12 relecture 66 n°7 : rentrés de 17 px, anneaux et becs dans le panneau */, SP=1.45;
   const ORDRE=[3,0,2,1,4];   /* 25/12 relecture 66 n°8 : en haut à droite AVANT en bas à droite, sinon il lui passe dessus */   /* qui sort en premier : le plus LOIN de la porte d abord (personne ne passe sur un poussin déjà assis) */
   function matVO(c,l=0){ const {x,y,c:w}=MAT; forme(c,'rgba(40,90,30,.25)',null,0,ell(x,y+w/2+10,w*.56,22)); forme(c,'#e9c46a','#a8801e',6,boite(x-w/2,y-w/2,w,w,40)); forme(c,'#f4d98a','#c9a23e',3,boite(x-w/2+22,y-w/2+22,w-44,w-44,26));
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
@@ -263,7 +263,7 @@ FILMS['voir']=function(outils){
     const w=douxE((u-.5)/.5); return [mel(PIEDQ2[0],X,w),mel(PIEDQ2[1],Y,w),mel(KP,1,w)]; }
   /* ce que cache le poulailler : son mur (hors de l'ouverture de la porte) */
   function clipPouleQ2(c){ c.beginPath(); c.rect(0,0,957,1080); c.rect(1243,0,677,1080); c.rect(0,947,1920,133); c.rect(986,800,104,160); c.clip(); }
-  function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx-8, Y=MAT.y+dy+78;
+  function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx+4, Y=MAT.y+dy+78;   /* 25/12 relecture 66 n°9 : colonnes resserrées et décalées à droite : becs de gauche et anneaux de droite DANS le panneau */
     const t0=enR?tDeS-2.3+r*.45:tSort-.15+r*.55, t1=t0+.9, t2=enR?1e9:tVite-.25+(4-r)*.45, t3=t2+.8;
     if(T<t0||T>t3) return null;
     if(T<t1){ const u=entreE(T,t0,t1), [x,y,k]=trajetQ2(u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10*k,k,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }

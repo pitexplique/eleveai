@@ -72,7 +72,7 @@ FILMS['voir']=function(outils){
     c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.beginPath(); c.moveTo(-rx+10,0); c.lineTo(rx-20,0); c.stroke(); c.lineWidth=3.5; for(let k=1;k<6;k++){ const u=-rx+k*rx*.32, L=Math.min(90,(rx-30-u)*.75), he=gvDemi(u+L)*.7; for(const g of [-1,1]){ c.beginPath(); c.moveTo(u,0); c.quadraticCurveTo(u+L*.45,g*he*.55,u+L,g*he); c.stroke(); } }
     c.restore();
     forme(c,'rgba(255,255,255,.18)',null,0,ell(-rx*.2,-ry*.4,rx*.45,ry*.18,-.1)); c.restore(); },true);
-  const POSE={x:580,y:652,s:1}, DEP=[1250,-260], DROITE=[1360,520];
+  const POSE={x:580,y:652,s:1}, DEP=[1330,300] /* 25/12 relecture 66 n°9 : elle s'envole par le bord DROIT, sous la branche des ardoises (jamais devant elle) */, DROITE=[1360,520];
 
   /* ---------- la coccinelle à l'instant T : où elle est, ses élytres, ses ailes ---------- */
   function coccinelle(T){ const fini=T>=f;
