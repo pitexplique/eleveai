@@ -245,32 +245,40 @@ FILMS['voir']=function(outils){
     pailleVO(c,ang);
     /* sa main gauche tient la paille (côté droit de la botte, à mi-hauteur), le bras vient de l'épaule, loin du visage */
     const w=mainPaille(T,enR), M=locN(tourneN([mel(290,295,v),mel(-60,20,v)],ang));   /* la main tient le bord droit de la paille, qui bascule */ albaneVO(c,AN.x,AN.y,AN.s,T,{corps:false,bras:'g',coude:co,mg:[mel(-62,M[0],w),mel(-150,M[1],w)]});
-    if(enR&&T>=tTroisR) bulleNbGS(c,230,700,3,{r:52,z:zoom(T,tTroisR,.3),lueur:lumGF(T,tCoupR-.1,tCoupR+1.2)});
+    if(enR&&T>=tTroisR) bulleNbGS(c,130,560,3,{r:52,z:zoom(T,tTroisR,.3),lueur:lumGF(T,tCoupR-.1,tCoupR+1.2)});
     ardoises(c,T,0,[2,4,3],cq1,enR); }
 
   /* ---------- Q2 : le paillasson carré ; les poussins sortent du poulailler, se rangent comme sur un dé, puis rentrent ---------- */
   const AQ={x:192,y:1062,s:1.62}, MAT={x:640,y:790,c:520}, PLACES=[[-148,-150],[148,-150],[0,0],[-148,150],[148,150]]   /* 25/12 relecture 66 n°7 : rentrés de 17 px, anneaux et becs dans le panneau */, SP=1.45;
-  const ORDRE=[3,0,2,4,1];   /* qui sort en premier : le plus LOIN de la porte d abord (personne ne passe sur un poussin déjà assis) */
+  const ORDRE=[3,0,2,1,4];   /* 25/12 relecture 66 n°8 : en haut à droite AVANT en bas à droite, sinon il lui passe dessus */   /* qui sort en premier : le plus LOIN de la porte d abord (personne ne passe sur un poussin déjà assis) */
   function matVO(c,l=0){ const {x,y,c:w}=MAT; forme(c,'rgba(40,90,30,.25)',null,0,ell(x,y+w/2+10,w*.56,22)); forme(c,'#e9c46a','#a8801e',6,boite(x-w/2,y-w/2,w,w,40)); forme(c,'#f4d98a','#c9a23e',3,boite(x-w/2+22,y-w/2+22,w-44,w-44,26));
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
   /* la place d'un poussin à l'instant T : sortie (t0 → t1), retour (t2 → t3) ; null = dans le poulailler */
   /* 25/12 relecture 66 n°7 : le poussin longe d'abord le sol, au pied du poulailler (jamais devant son mur), puis monte vers sa place ; u = 0 à la porte, 1 à la place */
-  const PIEDQ2=[880,PORTE.y];
-  function trajetQ2(u,X,Y){ const k=.4; if(u<k){ const w=douxE(u/k); return [mel(PORTE.x,PIEDQ2[0],w),PORTE.y]; } const w=douxE((u-k)/(1-k)); return [mel(PIEDQ2[0],X,w),mel(PIEDQ2[1],Y,w)]; }
+  /* 25/12 relecture 66 n°8 : il sort PETIT (0,68) par la porte, sur le seuil ; descend la rampe vers l'avant ; longe le sol plus bas que le mur ; grandit en allant vers sa place.
+     Renvoie [x, y, k] (k = échelle) */
+  const SEUILQ2=[1038,950], AVANTQ2=[1038,1062], PIEDQ2=[870,1062], KP=.68;
+  function trajetQ2(u,X,Y){ if(u<.22){ const w=douxE(u/.22); return [SEUILQ2[0],mel(SEUILQ2[1],AVANTQ2[1],w),KP]; }
+    if(u<.5){ const w=douxE((u-.22)/.28); return [mel(AVANTQ2[0],PIEDQ2[0],w),AVANTQ2[1],KP]; }
+    const w=douxE((u-.5)/.5); return [mel(PIEDQ2[0],X,w),mel(PIEDQ2[1],Y,w),mel(KP,1,w)]; }
+  /* ce que cache le poulailler : son mur (hors de l'ouverture de la porte) */
+  function clipPouleQ2(c){ c.beginPath(); c.rect(0,0,957,1080); c.rect(1243,0,677,1080); c.rect(0,947,1920,133); c.rect(986,800,104,160); c.clip(); }
   function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx-8, Y=MAT.y+dy+78;
     const t0=enR?tDeS-2.3+r*.45:tSort-.15+r*.55, t1=t0+.9, t2=enR?1e9:tVite-.25+(4-r)*.45, t3=t2+.8;
     if(T<t0||T>t3) return null;
-    if(T<t1){ const u=entreE(T,t0,t1), [x,y]=trajetQ2(u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }
+    if(T<t1){ const u=entreE(T,t0,t1), [x,y,k]=trajetQ2(u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10*k,k,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.3))}; }
     if(T<t2) return {x:X,y:Y,dir:1,pas:-1,alpha:1};
-    const u=entreE(T,t2,t3), [x,y]=trajetQ2(1-u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.35,t3)}; }
+    const u=entreE(T,t2,t3), [x,y,k]=trajetQ2(1-u,X,Y); return {x,y:y-Math.abs(Math.sin(u*PI*4))*10*k,k,dir:-1,pas:(T-t2)*3,alpha:1-entreE(T,t3-.35,t3)}; }
   function question2(c,T,enR){ FOND_Q2(c); matVO(c);
     albaneVO(c,AQ.x,AQ.y,AQ.s,T,{mg:[-60,-124],md:[66,-132],coude:coudeVO(AQ.x,AQ.y,AQ.s),tient:{'1':seauVO}});
     const lc=enR?Math.max(lumGF(T,tQuatS-.1,tCoinsS+1),lumGF(T,tCinqS-.1,tCinqS+1.2),lumGF(T,tQuatS2-.1,tMilS2+.8)):0, lm=enR?Math.max(lumGF(T,tUnS-.1,tMilS+1),lumGF(T,tCinqS-.1,tCinqS+1.2)):0;
     const P=[0,1,2,3,4].map(i=>poussinQ2(T,i,enR));
     /* pendant « quatre, c'est sans celui du milieu », celui du milieu pâlit */
     const sans=enR?passe(T,tQuatS2-.1,tQuatS2+.3)*(1-passe(T,tSixS-.3,tSixS)):0;
-    P.forEach((p,i)=>{ if(p) lueurVO(c,p.x,p.y-58*SP,96,88,i===2?lm:lc); });
-    P.map((p,i)=>[p,i]).filter(([p])=>p).sort((a,b)=>a[0].y-b[0].y).forEach(([p,i])=>poussinVO(c,p.x,p.y,SP,{dir:p.dir,pas:p.pas,alpha:p.alpha*(i===2?1-.65*sans:1),cpt:enR?passe(T,(i===2?tUnS:tQuatS)-.08,(i===2?tUnS:tQuatS)+.12):0}));
+    c.save(); clipPouleQ2(c);
+    P.forEach((p,i)=>{ if(p) lueurVO(c,p.x,p.y-58*SP*(p.k||1),96*(p.k||1),88*(p.k||1),i===2?lm:lc); });
+    P.map((p,i)=>[p,i]).filter(([p])=>p).sort((a,b)=>a[0].y-b[0].y).forEach(([p,i])=>poussinVO(c,p.x,p.y,SP*(p.k||1),{dir:p.dir,pas:p.pas,alpha:p.alpha*(i===2?1-.65*sans:1),cpt:enR?passe(T,(i===2?tUnS:tQuatS)-.08,(i===2?tUnS:tQuatS)+.12):0}));
+    c.restore();
     if(enR&&T>=tQuatS){ const n=T>=tCinqS?5:4; bulleNbGS(c,MAT.x,MAT.y-MAT.c/2-80,n,{r:54,z:zoom(T,n===5?tCinqS:tQuatS,.3),lueur:lumGF(T,tCinqS-.1,tCinqS+1.2)}); }
     ardoises(c,T,1,[5,6,4],cq2,enR); }
 
