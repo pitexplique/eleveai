@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sarah est parfumeuse : elle mélange des fleurs, des fruits et des épices pour créer des parfums.",
+  "01-dixiemes": "Son flacon d'un litre est coupé en dix parts pareilles. Elle le remplit jusqu'à la troisième : trois dixièmes de litre.",
+  "02-centiemes": "Si je coupe le litre en cent petites parts, chaque part est un centième. Sept petites parts : sept centièmes.",
+  "03-decimale": "Quand le nombre du bas est dix, cent ou mille, c'est une fraction décimale. Trois dixièmes s'écrit zéro virgule trois. Sept centièmes, zéro virgule zéro sept.",
+  "04-question": "Question ! Une seule de ces fractions est une fraction décimale. Laquelle ? A : quarante-cinq centièmes. B : quatre cinquièmes. C : dix tiers. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! En bas, cent : c'est une fraction décimale. B a cinq en bas. Et C a bien un dix, mais en haut : en bas, il y a trois.",
+  "05-question": "Question ! Sarah verse trois dixièmes de litre. Combien de centièmes de litre ? A : trois centièmes. B : treize centièmes. C : trente centièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Chaque dixième contient dix centièmes : trois dixièmes, c'est trente centièmes. A, c'est dix fois moins. Et B ajoute dix au lieu de multiplier.",
+  "06-appris": "Dix, cent ou mille en bas : c'est une fraction décimale. Un dixième, c'est dix centièmes. Et elle s'écrit aussi avec une virgule : trois dixièmes, zéro virgule trois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

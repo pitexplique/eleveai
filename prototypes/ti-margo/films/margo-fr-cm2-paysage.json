@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-fr-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-fr-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-fr/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-fr-cm2-{ep}-paysage",
+  "episodes": {
+    "fraction-lire": "119",
+    "fraction-dessiner": "120",
+    "fraction-droite": "121",
+    "fraction-comparer": "122",
+    "fraction-egale": "123",
+    "fraction-decimale": "124",
+    "fraction-defi": "125",
+    "fraction-mixte": "126",
+    "fraction-regrouper": "127"
+  }
+}

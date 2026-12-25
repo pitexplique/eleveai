@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léa est garde forestière : elle surveille la forêt, soigne les arbres et entretient les sentiers.",
+  "01-droite": "Ce sentier va du départ, zéro, jusqu'à la cabane, à un kilomètre. Je le dessine comme une droite graduée.",
+  "02-quarts": "Léa plante trois panneaux : le sentier est coupé en quatre parts pareilles. Le premier panneau est à un quart, puis deux quarts, puis trois quarts.",
+  "03-compter": "Pour placer trois quarts, je pars de zéro et je compte trois parts. Je compte les parts, pas les traits !",
+  "04-question": "Question ! Un autre sentier est coupé en cinq parts pareilles. Un banc est au deuxième trait. À quelle fraction du sentier ? A : deux cinquièmes. B : deux quarts. C : cinq demis. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Du départ au banc, deux parts, sur cinq en tout : deux cinquièmes. B compte les quatre traits au lieu des cinq parts. Et C met les nombres à l'envers.",
+  "05-question": "Question ! Le sentier continue jusqu'à deux kilomètres, coupé en tiers. Où est le point quatre tiers ? A : avant un. B : juste après un, au premier trait. C : à quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois tiers, c'est un. Encore un tiers : je suis juste après un, au premier trait. A oublie de dépasser un. Et C confond avec le nombre quatre.",
+  "06-appris": "Entre zéro et un, je coupe en autant de parts pareilles que le nombre du bas. Je compte les parts depuis zéro. Et trois tiers, quatre quarts, c'est un !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Julien est pâtissier : il fait des gâteaux, des tartes et des éclairs.",
+  "01-couper": "Julien coupe le premier gâteau en deux, le deuxième en quatre, le troisième en huit. Il sert un demi, deux quarts, et quatre huitièmes.",
+  "02-pareil": "Regarde : c'est toujours la même quantité de gâteau ! Un demi, deux quarts et quatre huitièmes sont des fractions égales.",
+  "03-fois": "Le truc : je multiplie le nombre du haut et le nombre du bas par le même nombre. Un fois deux, deux ; deux fois deux, quatre : deux quarts !",
+  "04-question": "Question ! Julien sert trois quarts d'un gâteau. Quelle fraction est égale à trois quarts ? A : trois huitièmes. B : quatre cinquièmes. C : six huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois fois deux, six ; quatre fois deux, huit : six huitièmes. A ne multiplie que le nombre du bas. Et B ajoute un en haut et en bas : ça ne marche pas.",
+  "05-question": "Question ! Un tiers de gâteau, c'est combien de sixièmes ? A : trois sixièmes. B : deux sixièmes. C : un sixième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Pour passer de trois parts à six, je coupe chaque part en deux : un fois deux, deux sixièmes. A, trois sixièmes, c'est la moitié du gâteau. Et C donne une part deux fois trop petite.",
+  "06-appris": "Des fractions égales, c'est la même quantité écrite autrement. Pour en trouver une, je multiplie le haut et le bas par le même nombre. Un demi, deux quarts, quatre huitièmes : pareil !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

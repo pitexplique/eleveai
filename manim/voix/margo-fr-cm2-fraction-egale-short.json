@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Voici deux coureurs du marathon. Lequel est devant ?",
+  "01-question": "Question ! Le coureur a fait deux quarts de la course. La coureuse, quatre huitièmes. Qui est devant ? A : ils sont au même endroit. B : la coureuse, car quatre est plus grand que deux. C : le coureur, car les quarts sont plus grands. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Deux quarts et quatre huitièmes, c'est la moitié de la course : ils sont côte à côte ! B regarde seulement le quatre. C oublie qu'il y a plus de huitièmes.",
+  "02-commentaire": "À toi : la moitié de la course, c'est combien de dixièmes ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadia est agricultrice : elle élève des vaches, cultive du maïs, et surveille ses réserves d'eau.",
+  "01-meme-bas": "Deux citernes pareilles, coupées en huitièmes. L'une est remplie à trois huitièmes, l'autre à cinq huitièmes. Mêmes parts : la plus pleine a le plus de parts. Cinq huitièmes est plus grand !",
+  "02-meme-haut": "Et un demi, ou un sixième ? Plus je coupe en parts, plus chaque part est petite. Un demi est plus grand qu'un sixième !",
+  "03-un": "Huit huitièmes, c'est la citerne pleine : un. Sept huitièmes : il manque une part, c'est moins que un.",
+  "04-question": "Question ! Nadia donne un tiers d'un sac de grain aux poules, et un cinquième d'un sac pareil aux canards. Qui en a le plus ? A : les canards, car cinq est plus grand que trois. B : les poules. C : autant. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Un sac coupé en trois donne de plus grosses parts qu'un sac coupé en cinq : un tiers est plus grand qu'un cinquième. A se fait piéger par le cinq. Et C oublie la taille des parts.",
+  "05-question": "Question ! Une seule de ces fractions est plus grande que un. Laquelle ? A : neuf huitièmes. B : huit neuvièmes. C : un huitième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Huit huitièmes font un, plus un huitième : neuf huitièmes, c'est plus que un ! B a huit parts sur neuf : moins que un. Et C, un seul huitième, c'est tout petit.",
+  "06-appris": "Même nombre en bas : la plus grande a le plus grand nombre en haut. Même nombre en haut : plus il y a de parts, plus elles sont petites. Et si le haut est plus grand que le bas, c'est plus que un !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

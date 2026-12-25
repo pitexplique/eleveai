@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mélanie est électricienne : elle installe les prises, les lampes et les câbles des maisons.",
+  "01-quarts": "Une bobine de câble, c'est un. Mélanie coupe son câble en quarts de bobine. Pour une maison, il lui faut neuf quarts.",
+  "02-regrouper": "Quatre quarts font une bobine. Avec neuf quarts, je fais deux bobines entières, car deux fois quatre, huit. Il reste un quart : deux et un quart !",
+  "03-division": "Le calcul : neuf divisé par quatre, deux, et il reste un. Deux bobines entières, et un quart.",
+  "04-question": "Question ! Mélanie a utilisé sept tiers de bobine. Combien de bobines entières, et quel morceau ? A : une bobine et quatre tiers. B : trois bobines et un tiers. C : deux bobines et un tiers. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois tiers font une bobine. Sept divisé par trois, deux, reste un : deux bobines et un tiers. A garde quatre tiers, c'est plus qu'une bobine ! Et B prend le nombre du bas pour les bobines.",
+  "05-question": "Question ! Et onze cinquièmes de bobine ? A : deux bobines et un cinquième. B : une bobine et un cinquième. C : deux bobines et un onzième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinq cinquièmes font un. Onze divisé par cinq, deux, reste un : deux et un cinquième. B oublie une bobine. Et C se trompe de parts : ce sont des cinquièmes.",
+  "06-appris": "Quatre quarts, trois tiers, cinq cinquièmes : c'est un. Je divise le haut par le bas : le quotient donne les unités entières, et le reste, le morceau qui reste.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

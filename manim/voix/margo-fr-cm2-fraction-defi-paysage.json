@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est peintre en bâtiment : il prépare les murs, mélange les couleurs et repeint les maisons.",
+  "01-defi": "Aujourd'hui, c'est le grand défi des fractions ! Karim a deux murs pareils à peindre.",
+  "02-murs": "Sur le premier mur, coupé en quatre bandes, il a peint trois quarts. Sur le deuxième, coupé en huit, cinq huitièmes. Quel mur est le plus avancé ?",
+  "03-astuce": "Astuce : je coupe chaque quart en deux. Trois quarts, c'est six huitièmes. Six huitièmes, c'est plus que cinq huitièmes : le premier mur est le plus avancé !",
+  "04-question": "Question ! Karim a peint deux tiers d'un mur. Sa collègue, quatre sixièmes d'un mur pareil. Qui a peint le plus ? A : Karim. B : autant. C : la collègue, car quatre est plus grand que deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Deux tiers : je coupe chaque tiers en deux, quatre sixièmes. Ils ont peint autant ! C se fait piéger par le quatre. Et A oublie de comparer avec les mêmes parts.",
+  "05-question": "Question ! Il reste un quart d'un pot de bleu, et trois huitièmes d'un pot pareil de blanc. Quel pot contient le plus de peinture ? A : le bleu, car les quarts sont plus gros. B : autant. C : le blanc. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un quart, c'est deux huitièmes. Trois huitièmes, c'est plus : le pot de blanc gagne. A a raison, un quart est plus gros qu'un huitième, mais il n'y en a qu'un. Et B oublie de transformer.",
+  "06-appris": "Pour comparer deux fractions, je cherche le même nombre en bas. Si ce n'est pas le cas, je recoupe les parts : trois quarts, c'est six huitièmes. Ensuite, je compare les nombres du haut !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

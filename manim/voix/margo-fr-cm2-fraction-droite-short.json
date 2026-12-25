@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Cette grenouille veut traverser la mare, de nénuphar en nénuphar !",
+  "01-question": "Question ! La mare est coupée en quatre parts pareilles. La grenouille part de zéro et fait trois sauts d'une part. Où arrive-t-elle ? A : un tiers. B : trois tiers. C : trois quarts. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Trois sauts d'une part, sur quatre parts en tout : trois quarts. A et B parlent de tiers, mais la mare est coupée en quarts.",
+  "02-commentaire": "À toi : combien de sauts lui faut-il encore pour atteindre l'autre bord, à un ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paul est menuisier : il fabrique des tables, des portes et des étagères en bois.",
+  "01-tiers": "Pour une étagère, Paul a besoin de deux planches entières, et de deux tiers de planche.",
+  "02-couper": "Combien de tiers en tout ? Chaque planche entière fait trois tiers : deux planches, six tiers. Plus deux tiers : huit tiers !",
+  "03-calcul": "Le calcul : deux fois trois, six ; plus deux, huit. Huit tiers.",
+  "04-question": "Question ! Paul a trois planches et un quart de planche. Combien de quarts en tout ? A : treize quarts. B : quatre quarts. C : sept quarts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Une planche, quatre quarts. Trois planches, douze quarts. Plus un : treize quarts ! B ajoute trois et un. Et C ajoute trois et quatre.",
+  "05-question": "Question ! Une planche et trois cinquièmes de planche : combien de cinquièmes ? A : quatre cinquièmes. B : huit cinquièmes. C : trois cinquièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Une planche, cinq cinquièmes. Plus trois : huit cinquièmes. A ajoute un et trois. Et C oublie la planche entière.",
+  "06-appris": "Une unité, c'est trois tiers, quatre quarts, cinq cinquièmes. Je multiplie les unités par le nombre du bas, et j'ajoute le haut. Le nombre du bas, lui, ne change pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
