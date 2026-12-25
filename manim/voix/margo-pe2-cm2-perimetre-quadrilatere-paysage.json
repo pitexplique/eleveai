@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rania est encadreuse : elle fabrique des cadres pour les tableaux, les photos et les dessins.",
+  "01-tableau": "Ce tableau est un rectangle : cinquante centimètres de long, trente centimètres de large. Combien de baguette pour en faire le tour ?",
+  "02-rectangle": "Un rectangle a deux longueurs et deux largeurs. Une longueur plus une largeur : quatre-vingts. C'est la moitié du tour ! Fois deux : cent soixante centimètres.",
+  "03-carre": "Un carré a quatre côtés égaux. Pour un carré de vingt centimètres : quatre fois vingt, quatre-vingts centimètres.",
+  "04-question": "Question ! Rania encadre un dessin carré de vingt-cinq centimètres de côté. Combien de centimètres de baguette ? A : cinquante centimètres. B : six cent vingt-cinq centimètres. C : cent centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre côtés de vingt-cinq : cent centimètres. A ne compte que deux côtés. Et B multiplie vingt-cinq par vingt-cinq : ce n'est pas le tour.",
+  "05-question": "Question ! Un miroir a quatre côtés : quarante, vingt-cinq, trente, et vingt-cinq centimètres. Combien de baguette tout autour ? A : quatre-vingt-quinze centimètres. B : cent vingt centimètres. C : soixante-cinq centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Ce n'est pas un rectangle : j'ajoute les quatre côtés. Quarante, plus vingt-cinq, plus trente, plus vingt-cinq : cent vingt centimètres. A oublie un côté. Et C n'en ajoute que deux, comme un demi-tour.",
+  "06-appris": "Pour un rectangle : longueur plus largeur, puis fois deux. Pour un carré : quatre fois le côté. Et pour les autres quadrilatères, j'ajoute les quatre côtés !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

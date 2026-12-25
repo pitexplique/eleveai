@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Firmin est ébéniste : il fabrique de beaux meubles en bois, des tables, des bureaux et des armoires.",
+  "01-plateau": "Il doit vernir ce bureau en L . Pour son aire, je le coupe en deux rectangles : huit décimètres sur trois, et quatre décimètres sur trois.",
+  "02-ajouter": "Le premier : huit fois trois, vingt-quatre décimètres carrés. Le second : quatre fois trois, douze. J'ajoute : trente-six décimètres carrés de vernis.",
+  "03-methode": "Une figure composée se découpe en figures que je connais. Je calcule l'aire de chaque morceau, puis j'ajoute.",
+  "04-question": "Question ! Une étagère en L est faite de deux rectangles : cinq décimètres sur deux, et trois décimètres sur deux. Quelle est son aire ? A : douze décimètres carrés. B : trente décimètres carrés. C : seize décimètres carrés. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq fois deux, dix. Trois fois deux, six. Dix plus six : seize décimètres carrés. A ajoute toutes les longueurs. Et B multiplie tout ensemble.",
+  "05-question": "Question ! Une table est faite d'un rectangle de six décimètres sur quatre, et, au bout, d'un triangle rectangle dont les côtés de l'angle droit mesurent quatre et trois décimètres. Quelle est son aire ? A : trente décimètres carrés. B : trente-six décimètres carrés. C : vingt-quatre décimètres carrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le rectangle : six fois quatre, vingt-quatre. Le triangle : quatre fois trois, douze, divisé par deux, six. Vingt-quatre plus six : trente décimètres carrés. B oublie de diviser le triangle par deux. Et C oublie le triangle.",
+  "06-appris": "Pour l'aire d'une figure composée, je la découpe en rectangles et en triangles. Je calcule l'aire de chaque morceau, puis j'ajoute tous les morceaux !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gilles est poseur de clôtures : il entoure les jardins, les prés et les terrains de sport.",
+  "01-jardin": "Le jardin est un rectangle : douze mètres de long, et huit mètres de large. Combien de mètres de clôture faut-il, pour en faire le tour ?",
+  "02-tour": "Je marche tout autour, et j'ajoute chaque côté : douze, plus huit, plus douze, plus huit. Quarante mètres !",
+  "03-mot": "La longueur du tour, c'est le périmètre. Il ne compte que le bord : pas l'herbe à l'intérieur.",
+  "04-question": "Question ! Gilles entoure un potager de six mètres sur deux mètres. Combien de mètres de clôture ? A : douze mètres. B : seize mètres. C : huit mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six, plus deux, plus six, plus deux : seize mètres. A multiplie six par deux : ce n'est pas un tour. Et C ajoute seulement deux côtés : la moitié du tour.",
+  "05-question": "Question ! Le périmètre du potager, qu'est-ce que c'est ? A : la place à l'intérieur, pour planter. B : son plus long côté. C : la longueur de son tour. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le périmètre, c'est la longueur du tour : là où Gilles pose sa clôture. A parle de la place à l'intérieur : ça, c'est l'aire. Et B ne prend qu'un seul côté.",
+  "06-appris": "Le périmètre, c'est la longueur du tour d'une figure. Pour le trouver, j'ajoute tous ses côtés. Et ce qu'il y a à l'intérieur ne compte pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

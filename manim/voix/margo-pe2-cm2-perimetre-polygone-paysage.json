@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bertrand est ferronnier : il chauffe et tord le fer pour faire des grilles, des portails et des rambardes.",
+  "01-kiosque": "Il pose une rambarde autour du kiosque. Le kiosque a six côtés égaux, de trois mètres chacun.",
+  "02-calcul": "J'ajoute les six côtés : trois, plus trois… dix-huit mètres. Plus vite : six fois trois, dix-huit mètres !",
+  "03-polygone": "Une figure fermée à côtés droits, c'est un polygone. Pour son périmètre, je compte bien ses côtés, et je les ajoute tous.",
+  "04-question": "Question ! Une fontaine a cinq côtés égaux, de quatre mètres chacun. Combien de mètres de grille ? A : seize mètres. B : vingt mètres. C : neuf mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq côtés de quatre mètres : cinq fois quatre, vingt mètres. A ne compte que quatre côtés, comme un carré. Et C ajoute cinq et quatre, au lieu de multiplier.",
+  "05-question": "Question ! Le balcon a la forme d'un L, avec six côtés : huit, deux, cinq, trois, trois et cinq mètres. Combien de mètres de rambarde tout autour ? A : vingt-six mètres. B : quarante mètres. C : vingt et un mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Huit, plus deux, plus cinq, plus trois, plus trois, plus cinq : vingt-six mètres. B multiplie huit par cinq : c'est une aire, pas un tour. Et C oublie un côté de cinq mètres.",
+  "06-appris": "Pour le périmètre d'un polygone, je compte ses côtés, puis je les ajoute tous. Et si les côtés sont égaux : nombre de côtés fois la longueur d'un côté !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

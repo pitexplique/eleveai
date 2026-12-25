@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Odile est horticultrice : elle fait pousser des fleurs, et elle compose des massifs dans les parcs.",
+  "01-massif": "Son massif est un triangle. Ses côtés mesurent quatre mètres, cinq mètres, et six mètres. Elle veut une bordure de briques tout autour.",
+  "02-calcul": "Un triangle a trois côtés : j'ajoute les trois. Quatre, plus cinq, plus six : quinze mètres de bordure.",
+  "03-unite": "Attention aux unités ! Si un côté est en centimètres, je convertis d'abord : cent cinquante centimètres, un virgule cinq mètre. Deux, plus deux, plus un virgule cinq : cinq virgule cinq mètres.",
+  "04-question": "Question ! Un massif a trois côtés égaux, de trois mètres chacun. Combien de mètres de bordure ? A : neuf mètres. B : trois mètres. C : six mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois, plus trois, plus trois : neuf mètres. C'est aussi trois fois trois. B ne compte qu'un côté. Et C en oublie un.",
+  "05-question": "Question ! Odile a posé douze mètres de bordure autour d'un triangle. Deux côtés mesurent cinq mètres et quatre mètres. Combien mesure le troisième ? A : sept mètres. B : neuf mètres. C : trois mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Les deux côtés connus : cinq plus quatre, neuf. Douze moins neuf : trois mètres. Je vérifie : cinq, plus quatre, plus trois, douze. A enlève un seul côté. Et B ajoute les deux côtés, sans les enlever du tour.",
+  "06-appris": "Pour le périmètre d'un triangle, j'ajoute ses trois côtés. S'ils sont égaux, c'est trois fois le côté. Et je mets toujours tout dans la même unité d'abord !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

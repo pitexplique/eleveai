@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Amélie est bergère : elle garde ses moutons, les mène aux prés, et elle les protège la nuit.",
+  "01-defi": "C'est le grand défi du périmètre ! Amélie a quarante mètres de grillage. Elle fait un enclos rectangle de douze mètres de long, et elle veut utiliser tout le grillage. Quelle largeur ?",
+  "02-moitie": "Le tour d'un rectangle, c'est deux fois une longueur plus une largeur. Donc une longueur plus une largeur : quarante divisé par deux, vingt mètres.",
+  "03-largeur": "Vingt moins douze : huit mètres de large. Je vérifie : douze, plus huit, plus douze, plus huit, quarante. Tout le grillage !",
+  "04-question": "Question ! Avec trente mètres de grillage, Amélie fait un enclos rectangle de dix mètres de long. Quelle largeur ? A : quinze mètres. B : vingt mètres. C : cinq mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente divisé par deux, quinze : une longueur plus une largeur. Quinze moins dix : cinq mètres. A s'arrête à la moitié du tour. Et B enlève une seule longueur au tour entier.",
+  "05-question": "Question ! Pour ses agneaux, Amélie fait un enclos carré de six mètres de côté, collé contre le mur de la bergerie. Le mur fait un côté. Combien de mètres de grillage ? A : dix-huit mètres. B : vingt-quatre mètres. C : douze mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le mur fait déjà un côté : il reste trois côtés de six mètres. Trois fois six : dix-huit mètres. B met du grillage contre le mur aussi. Et C oublie un côté.",
+  "06-appris": "La moitié du tour d'un rectangle, c'est une longueur plus une largeur. Pour retrouver un côté, je soustrais. Et un mur fait déjà un côté : je ne le compte pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

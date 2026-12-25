@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Coralie est installatrice de panneaux solaires : elle pose sur les toits des panneaux qui font de l'électricité avec le soleil.",
+  "01-defi": "C'est le grand défi des aires ! Le toit mesure huit mètres sur cinq. Chaque panneau couvre deux mètres carrés. Combien de panneaux peut-elle poser ?",
+  "02-aire": "D'abord, l'aire du toit : huit fois cinq, quarante mètres carrés.",
+  "03-panneaux": "Chaque panneau prend deux mètres carrés : quarante divisé par deux, vingt panneaux.",
+  "04-question": "Question ! Un toit de six mètres sur quatre, des panneaux de deux mètres carrés. Combien de panneaux ? A : vingt. B : douze. C : vingt-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six fois quatre : vingt-quatre mètres carrés. Divisé par deux : douze panneaux. A calcule le tour du toit, vingt mètres. Et C s'arrête à l'aire, sans diviser par deux.",
+  "05-question": "Question ! Deux toits ont le même tour, vingt-quatre mètres : un carré de six mètres de côté, et un rectangle de neuf mètres sur trois. Lequel peut porter le plus de panneaux ? A : le carré. B : le rectangle. C : les deux, pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le carré : six fois six, trente-six mètres carrés. Le rectangle : neuf fois trois, vingt-sept . Le carré a plus de place. B se fie au côté le plus long. Et C croit qu'un même tour donne la même aire : c'est faux !",
+  "06-appris": "Pour un défi d'aires, je calcule d'abord l'aire. Je divise par l'aire d'un objet pour savoir combien en poser. Et attention : deux figures au même périmètre n'ont pas toujours la même aire !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

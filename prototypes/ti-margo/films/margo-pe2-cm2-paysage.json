@@ -1,0 +1,21 @@
+{
+  "format": "paysage",
+  "voix": "margo-pe2-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-pe2-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-pe2/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pe2-cm2-{ep}-paysage",
+  "episodes": {
+    "perimetre-comprendre": "172",
+    "perimetre-triangle": "173",
+    "perimetre-quadrilatere": "174",
+    "perimetre-polygone": "175",
+    "perimetre-defi": "176",
+    "aire-comprendre": "177",
+    "aire-unites": "178",
+    "aire-convertir-unites": "179",
+    "aire-carre-rectangle": "180",
+    "aire-triangle-rectangle": "181",
+    "aire-composer": "182",
+    "aire-defi": "183"
+  }
+}

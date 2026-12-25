@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Samuel est parqueteur : il pose les parquets en bois, et il les ponce pour qu'ils brillent.",
+  "01-chambre": "Il parquette une chambre de quatre mètres de long et trois mètres de large. Combien de mètres carrés de parquet ?",
+  "02-rangees": "Je la découpe en carrés de un mètre de côté : trois rangées de quatre. Quatre fois trois : douze mètres carrés.",
+  "03-formule": "L'aire d'un rectangle : longueur fois largeur. Et pour un carré, côté fois côté. Le résultat est en mètres carrés.",
+  "04-question": "Question ! Samuel parquette un salon carré de cinq mètres de côté. Quelle est son aire ? A : vingt-cinq mètres carrés. B : dix mètres carrés. C : vingt mètres carrés. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinq rangées de cinq : vingt-cinq mètres carrés. B ajoute cinq et cinq. Et C calcule le tour du salon, vingt mètres : c'est le périmètre.",
+  "05-question": "Question ! Un couloir mesure six mètres de long et un virgule cinq mètre de large. Quelle est son aire ? A : sept virgule cinq mètres carrés. B : neuf mètres carrés. C : six virgule cinq mètres carrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six fois un, six. Six fois une moitié, trois. Six plus trois : neuf mètres carrés. A ajoute au lieu de multiplier. Et C multiplie le un, mais oublie de multiplier la moitié.",
+  "06-appris": "L'aire d'un rectangle, c'est longueur fois largeur ; celle d'un carré, côté fois côté. Les deux côtés dans la même unité, et le résultat en unité carrée !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

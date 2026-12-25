@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucien est mosaïste : il assemble des milliers de petits carreaux pour faire des images.",
+  "01-mosaique": "Sa mosaïque fait cinq rangées de six carreaux. Quelle place couvre-t-elle ?",
+  "02-compter": "Je compte par rangées : six, douze, dix-huit, vingt-quatre, trente. Cinq fois six : trente carreaux.",
+  "03-mot": "La place que couvre une surface, c'est son aire. On la mesure en comptant les carreaux qui la couvrent. Le périmètre, lui, c'est seulement le tour.",
+  "04-question": "Question ! Une mosaïque fait quatre rangées de sept carreaux. Quelle est son aire ? A : vingt-huit carreaux. B : onze carreaux. C : vingt-deux carreaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quatre rangées de sept : vingt-huit carreaux. B ajoute quatre et sept . Et C compte les côtés de carreaux tout autour : c'est le périmètre, pas l'aire.",
+  "05-question": "Question ! Le poisson a douze carreaux entiers et quatre demi-carreaux. Le soleil, plus haut, a treize carreaux entiers. Lequel a la plus grande aire ? A : le soleil. B : le poisson. C : les deux, pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux demi-carreaux font un carreau : quatre demis, deux carreaux. Douze plus deux : quatorze. Quatorze, c'est plus que treize. A oublie les demi-carreaux. Et C compte les quatre demis comme un seul carreau.",
+  "06-appris": "L'aire, c'est la place à l'intérieur d'une figure. Je compte les carreaux qui la couvrent : rangées fois carreaux par rangée. Et deux demi-carreaux font un carreau entier !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
