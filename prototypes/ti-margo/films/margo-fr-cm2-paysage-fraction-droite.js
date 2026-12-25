@@ -171,10 +171,10 @@ FILMS['fraction-droite']=function(outils){
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','A',[phraseE('5 parts pareilles, un banc au 2e trait.',[n1('cinq'),n1('parts'),n1('pareilles'),n1('Un',2),n1('banc'),n1('au'),n1('deuxième'),n1('trait')]),phraseE(`À quelle fraction${NBSP}?`,[n1('quelle'),n1('quelle'),n1('fraction')])],
+    question('04-question','04b-reponse','A',[phraseE(`5 parts pareilles, un${NBSP}banc au 2e trait.`,[n1('cinq'),n1('parts'),n1('pareilles'),n1('Un',2),n1('au'),n1('deuxième'),n1('trait')]),phraseE(`À quelle fraction${NBSP}?`,[n1('quelle'),n1('quelle'),n1('fraction')])],
       [frFR121P(2,5),frFR121P(2,4),frFR121P(5,2)],
       [phraseE(`2 parts sur 5${NBSP}:`,[p1('deux'),p1('parts'),p1('sur'),p1('cinq')]),phraseE('deux cinquièmes',[p1('deux',2),p1('cinquièmes')])]),
-    question('05-question','05b-reponse','B',[phraseE('Jusqu\'à 2, coupé en tiers.',[n2("jusqu'à"),n2('deux'),n2('coupé'),n2('en'),n2('tiers')]),phraseE(`Où est 4 tiers${NBSP}?`,[n2('Où'),n2('est'),n2('quatre'),n2('tiers',2)])],
+    question('05-question','05b-reponse','B',[phraseE(`Jusqu'à 2, coupé en${NBSP}tiers.`,[n2("jusqu'à"),n2('deux'),n2('coupé'),n2('en')]),phraseE(`Où est 4 tiers${NBSP}?`,[n2('Où'),n2('est'),n2('quatre'),n2('tiers',2)])],
       ['avant 1','juste après 1, au premier trait','sur 4'],
       [phraseE(`3 tiers = 1.`,[p2('Trois'),p2('tiers'),p2("c'est"),p2('un')]),phraseE('Encore 1 tiers :'.replace(' :',NBSP+':'),[p2('Encore'),p2('un',2),p2('tiers',2)]),phraseE('juste après 1',[p2('juste'),p2('après'),p2('un',3)])])
   ];

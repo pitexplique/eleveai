@@ -127,8 +127,8 @@ FILMS['fraction-egale']=function(outils){
       pisteFR123(c,X0,Y1,L,H,4,2*k,'#74c0fc',{lueur:rep&&T>=mr('moitié')?1:0}); pisteFR123(c,X0,Y2,L,H,8,4*k,'#faa2c1',{lueur:rep&&T>=mr('moitié')?1:0});
       const xr=X0+L/2*k; coureurFR123(c,xr,Y1-H/2-8,1.1,T,{n:'12',court:k>0&&k<1}); coureurFR123(c,xr,Y2-H/2-8,1.1,T,{fille:1,maillot:'#e64980',n:'27',court:k>0&&k<1});
       arriveeFR123(c,X0+L+30,Y1-H/2); arriveeFR123(c,X0+L+30,Y2-H/2);
-      F([[mq('quarts'),[2,4],BLEU]],105,Y1+16,38); F([[mq('huitièmes'),[4,8],ROSE]],105,Y2+16,38);
-      e(mq('course'),['le','coureur'],105,Y1-90,30,BLEU,{maxW:160}); e(mq('coureuse'),['la','coureuse'],105,Y2-90,30,ROSE,{maxW:160});
+      F([[mq('quarts'),[2,4],BLEU]],105,300,38); F([[mq('huitièmes'),[4,8],ROSE]],105,Y2-30,38);
+      e(mq('course'),['le','coureur'],105,190,30,BLEU,{maxW:160}); e(mq('coureuse'),['la','coureuse'],105,Y2-140,30,ROSE,{maxW:160});
       if(!rep){ e(mq('Qui'),`qui est devant${NBSP}?`,560,70,46,ROSE,{lueur:1}); tab.maj(); return; }
       F([[mr('Deux'),[2,4],BLEU],[mr('huitièmes'),' = '],[mr('huitièmes'),[4,8],ROSE],[mr('moitié'),' = '],[mr('moitié'),[1,2],VERT]],560,70,40,{lueur:T>=mr('moitié')?1:0});
       e(lettre('01b-reponse','B'),'✗ B : seulement le 4',430,668,28,ROUGE,{maxW:320}); e(lettre('01b-reponse','C'),'✗ C : plus de huitièmes',800,668,28,ROUGE,{maxW:340});

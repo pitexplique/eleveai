@@ -125,7 +125,7 @@ FILMS['fraction-lire']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('Regarde')-.08, tA=lettre('01b-reponse','A'), tRepC=mc('Réponds');
   /* 3 zèbres au point d'eau (tête vers l'eau), 4 dans l'herbe (2 au fond, 2 devant) */
-  const BOIT=[[100,575,.8,1],[280,575,.8,1],[455,570,.8,1]], BROUTE=[[700,515,.62,1],[900,515,.62,-1],[680,690,.8,1],[930,690,.8,-1]];
+  const BOIT=[[100,575,.8,1],[280,575,.8,1],[455,570,.8,1]], BROUTE=[[700,515,.62,1],[900,515,.62,-1],[698,690,.8,1],[930,690,.8,-1]];
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR119(c,T,t,txt,x,y,taille,coul,o); savaneFR119(c,T);
     const enR=T>=r&&T<com, enC=T>=com;
     const lb=enR?Math.min(1,(T-mr('Trois'))/.4):0, lr=enC?Math.min(1,(T-com-.2)/.4):0;

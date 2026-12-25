@@ -129,7 +129,7 @@ FILMS['fraction-comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR122P(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR122P(c,T,parts,x,y,taille,o);
     if(T>=ap){ ardoise(c); /* ce que tu as appris */
       liFR122P(c,T,mA('Même'),[['1. même nombre en bas : je compare le haut  '],[[5,8]],[' > '],[[3,8]]],-60,180,46,CR);
-      liFR122P(c,T,mA('Même',2),[['2. même nombre en haut : plus de parts, plus petites  '],[[1,2]],[' > '],[[1,6]]],-60,330,46,CR);
+      liFR122P(c,T,mA('Même',2),[['2. même haut : plus de parts, plus petites  '],[[1,2]],[' > '],[[1,6]]],-60,330,46,CR);
       liFR122P(c,T,mA('Et'),[['3. haut plus grand que bas : plus que 1  '],[[9,8]],[' > 1']],-60,480,46,CRAIE.jaune);
     } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : plus grand que 1 ? */
       if(!rep){ e(n2('un'),`plus grand que 1${NBSP}?`,195,100,50,ROSE,{lueur:1,maxW:600}); citerneFR122P(c,195,600,170,360,8,8); e(n2('un'),'1 = la citerne pleine',195,650,30,BLEU,{maxW:560}); }
@@ -143,8 +143,8 @@ FILMS['fraction-comparer']=function(outils){
         F([[n1('tiers'),[1,3],ORANGE],[n1('poules'),' : poules']],60,430,42,{maxW:280}); F([[n1('cinquième'),[1,5],BLEU],[n1('canards'),' : canards']],330,430,42,{maxW:280});
         e(n1('Qui'),`qui en a le plus${NBSP}?`,195,610,46,ROSE,{lueur:1,maxW:600}); e(n1('pareil'),'2 sacs pareils',195,80,44,VERT,{maxW:600}); }
       else { const L=480, x0=-45, k=pr(T,p1('Un'),.6);
-        F([[p1('trois'),[1,3],ORANGE],[p1('trois'),' de sac']],195,76,36); bandeFR122P(c,x0,180,L,80,3,k>0?1:0,'#ffa94d',{lueur:T>=p1('tiers')?1:0});
-        F([[p1('cinq'),[1,5],BLEU],[p1('cinq'),' de sac']],195,282,36); bandeFR122P(c,x0,388,L,80,5,T>=p1('cinq')?1:0,'#74c0fc');
+        F([[p1('trois'),[1,3],ORANGE],[p1('trois'),' de sac']],195,68,32); bandeFR122P(c,x0,182,L,80,3,k>0?1:0,'#ffa94d',{lueur:T>=p1('tiers')?1:0});
+        F([[p1('cinq'),[1,5],BLEU],[p1('cinq'),' de sac']],195,290,32); bandeFR122P(c,x0,392,L,80,5,T>=p1('cinq')?1:0,'#74c0fc');
         F([[p1('tiers'),[1,3],ORANGE],[p1('plus',2),' > '],[p1('cinquième'),[1,5],BLEU]],195,502,36,{lueur:T>=p1('cinquième')?1:0});
         e(lettre('04b-reponse','A'),'✗ A : piégé par le 5',195,598,30,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),'✗ C : parts pas pareilles',195,660,30,ROUGE,{maxW:560}); }
     } else if(T>=l3){ clair(c); /* 8/8 = 1 ; 7/8 < 1 */

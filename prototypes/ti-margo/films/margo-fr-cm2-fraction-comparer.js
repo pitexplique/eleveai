@@ -125,7 +125,7 @@ FILMS['fraction-comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR122(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR122(c,T,parts,x,y,taille,o); foretFR122(c);
     if(T<com){ const rep=T>=r, lg=rep?Math.min(1,Math.max(0,(T-mr('Un'))/.4)):0;
       rayonFR122(c,XG,YR,W,H,rep?4:1,{lu:i=>i===0?lg:0,bord:BLEU}); rayonFR122(c,XD,YR,W,H,rep?2:1,{lu:i=>i===0?lg:0,bord:VERT});
-      oursonFR122(c,XG-70,690,1,{tache:rep}); oursonFR122(c,XD+70,690,1,{tache:rep});
+      oursonFR122(c,XG-70,690,1); oursonFR122(c,XD+70,690,1);
       if(T<q){ e(m0('rayons'),'2 rayons de miel pareils',528,90,48,ORANGE); tab.maj(); return; }
       F([[mq('quart'),[1,4],BLEU],[mq('rayon'),' du rayon']],XG,110,46); F([[mq('demi'),[1,2],VERT],[mq('sien'),' du rayon']],XD,110,46);
       if(!rep){ e(mq('Qui'),`qui mange le plus${NBSP}?`,528,440,40,ROSE,{lueur:1,maxW:400}); tab.maj(); return; }
