@@ -163,7 +163,7 @@ FILMS['estimer']=function(outils){
   outils.panneau.style.display='none'; cssCartes();
   /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
   { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:50px!important;min-height:84px;} #carte .q{font-size:44px!important;line-height:1.06;} html.cpm3Q2 #carte .choix{font-size:38px!important;white-space:nowrap;} html.cpm3R #carte .q{font-size:42px!important;line-height:1.04;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:50px!important;min-height:84px;} #carte .q{font-size:44px!important;line-height:1.06;margin-bottom:22px!important;} html.cpm3Q2 #carte .choix{font-size:35px!important;white-space:nowrap;} html.cpm3R #carte .q{font-size:42px!important;line-height:1.04;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tSofia0=m0('Sofia'), tHam0=m0('hamster'), tLap0=m0('lapin'), tChien0=m0('chien'), tLeger0=m0('léger'), tLourd0=m0('lourd');
@@ -185,7 +185,7 @@ FILMS['estimer']=function(outils){
     balFilsCpm3(c,BX,BY,BS,{penche:p,fil:320,ecart:135,gauche:(c,x,y)=>dansPanierCpm3(c,g,x,y,.85),droite:(c,x,y)=>dansPanierCpm3(c,d,x,y,.85)}); /* fils plus longs, animaux un peu plus petits : chaque animal reste dans le triangle des fils */
     if(T>=tG) etiquetteME(c,g,gx,gy+120,50,{z:zoom(T,tG,.45),coul:BLEU});
     if(T>=tD) etiquetteME(c,d,dx,dy+120,50,{z:zoom(T,tD,.45),coul:ROSE});
-    if(T>=tLeger) etiquetteME(c,'plus léger',gx,62,56,{z:zoom(T,tLeger,.45),coul:BLEU});
+    if(T>=tLeger) etiquetteME(c,'plus léger',gx-200,62,56,{z:zoom(T,tLeger,.45),coul:BLEU});
     sofiaCpm3(c,40,690,1.5); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -193,20 +193,20 @@ FILMS['estimer']=function(outils){
       if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:470,ecart:160,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52)});
       if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:470,ecart:160,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.52)});
       if(T>=tRangeA){ hamsterCpm3(c,280,680,1); lapinCpm3(c,520,680,.8); chienCpm3(c,780,680,.8); }
-      if(T>=tLegerA){ flecheHCpm3(c,265,815,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'plus léger',125,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
+      if(T>=tLegerA){ flecheHCpm3(c,265,790,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'plus léger',125,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
       if(T>=tLourdA) etiquetteME(c,'plus lourd',955,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : dans la cour, sans balance ; PAS dans l'ordre d'un choix (tortue, poney, souris) */
       courCpm3(c); sofiaCpm3(c,-35,690,.8); const enR=T>=r2;
-      if(!enR){ if(T>=tTortueQ2-.2) tortueCpm3(c,82,690,.75);
-        if(T>=tPoneyQ2-.2) poneyCpm3(c,262,690,.6);
-        if(T>=tSourisQ2-.2) sourisCpm3(c,418,690,.85,{dir:-1});
+      if(!enR){ if(T>=tTortueQ2-.2) tortueCpm3(c,82,690,.62); /* 25/12 : la souris nettement plus petite, le poney nettement plus grand */
+        if(T>=tPoneyQ2-.2) poneyCpm3(c,285,690,.8);
+        if(T>=tSourisQ2-.2) sourisCpm3(c,470,690,.5,{dir:-1});
         if(T>=tLourdQ2) rondNombreE(c,'?',230,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else { /* ils se rangent : la souris, la tortue, le poney */
-        if(T>=tSouris2r) sourisCpm3(c,105,690,.85,{lueur:T<tTortue2r?1:0});
-        if(T>=tTortue2r) tortueCpm3(c,245,690,.75,{lueur:T<tPoney2r?1:0});
-        if(T>=tPoney2r) poneyCpm3(c,415,690,.6,{lueur:1});
+        if(T>=tSouris2r) sourisCpm3(c,88,690,.5,{lueur:T<tTortue2r?1:0});
+        if(T>=tTortue2r) tortueCpm3(c,196,690,.62,{lueur:T<tPoney2r?1:0});
+        if(T>=tPoney2r) poneyCpm3(c,397,690,.8,{lueur:1});
         if(T>=tLourd2r) etiquetteME(c,'le plus lourd',375,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
         if(T>=tTrois2r){ flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); etiquetteME(c,'plus léger',95,250,38,{z:zoom(T,tTrois2r,.45),coul:BLEU}); } }
       tab.maj(); return; }
@@ -214,9 +214,9 @@ FILMS['estimer']=function(outils){
     if(T>=q1){ /* question 1 : trois cartes, le chat, le lapin, le hamster */
       cabinetCpm3(c,T); sofiaCpm3(c,-25,690,.85); const enR=T>=r1;
       const lu=enR&&T>=tA1?1:0;
-      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-4,y,.44),{lueur:lu,z:zoom(T,tChatQ1,.45)});
+      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-4,y,.5),{lueur:lu,z:zoom(T,tChatQ1,.45)});
       if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x,y,.64),{z:zoom(T,tLapQ1,.45)});
-      if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.95),{z:zoom(T,tHamQ1,.45)});
+      if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.55),{z:zoom(T,tHamQ1,.45)});
       if(!enR){ if(T>=tTroisQ1) rondNombreE(c,'?',272,250,54,{z:zoom(T,tTroisQ1,.5),coul:ORANGE}); }
       else { if(T>=tBat1) etiquetteME(c,'bat',218,345,42,{z:zoom(T,tBat1,.45),coul:ORANGE});
         if(T>=tBatB1) etiquetteME(c,'bat',362,345,42,{z:zoom(T,tBatB1,.45),coul:ORANGE});
