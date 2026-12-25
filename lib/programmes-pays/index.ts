@@ -1,6 +1,7 @@
 // Tous les programmes de pays déjà mis en correspondance (voir ./types.ts).
 import { BENIN_3E, BENIN_4E, BENIN_5E, BENIN_6E } from "./benin-college";
 import { CAMEROUN_3E, CAMEROUN_4E, CAMEROUN_5E, CAMEROUN_6E } from "./cameroun-college";
+import { DJIBOUTI_6E, DJIBOUTI_7E, DJIBOUTI_8E, DJIBOUTI_9E } from "./djibouti-college";
 import { RD_CONGO_7E, RD_CONGO_8E } from "./rd-congo-college";
 import { BELGIQUE_P1, BELGIQUE_P2, BELGIQUE_P3, BELGIQUE_P4, BELGIQUE_P5, BELGIQUE_P6 } from "./belgique-primaire";
 import { BELGIQUE_S6 } from "./belgique-humanites";
@@ -148,6 +149,12 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   // PAS dans PAYS (pays.ts) : ni sélecteur, ni page /pays, ni sitemap tant que Frédéric ne l'a pas décidé.
   RD_CONGO_7E,
   RD_CONGO_8E,
+  // Djibouti (25/12/2026) : enseignement moyen, 6e à 9e année, curriculum du MENFOP / CRIPEN.
+  // PAS dans PAYS (pays.ts) : ni sélecteur, ni page /pays, ni sitemap tant que Frédéric ne l'a pas décidé.
+  DJIBOUTI_6E,
+  DJIBOUTI_7E,
+  DJIBOUTI_8E,
+  DJIBOUTI_9E,
 ];
 
 export type { ProgrammePays, ContenuPays, Couverture, RenvoiMicro } from "./types";

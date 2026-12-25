@@ -137,6 +137,8 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   cameroun: [{ titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) }],
   // RD Congo (25/12/2026) : 7e-8e années de l'éducation de base, rd-congo-college.ts. Absent de PAYS : pas proposé.
   "rd-congo": [{ titre: "Éducation de base (cycle terminal)", classes: ["7e", "8e"].map((c) => ({ cle: c, court: c })) }],
+  // Djibouti (25/12/2026) : enseignement moyen, djibouti-college.ts. Absent de PAYS : pas proposé.
+  djibouti: [{ titre: "Enseignement moyen", classes: ["6e", "7e", "8e", "9e"].map((c) => ({ cle: `${c}-annee`, court: `${c} année` })) }],
   madagascar: [],
 };
 
