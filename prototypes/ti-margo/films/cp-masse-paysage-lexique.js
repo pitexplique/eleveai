@@ -16,7 +16,7 @@
 function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droite=null,devant=null,dhG=0,dhD=0}={}){
   c.save(); c.translate(x,yBas); c.scale(s,s);
   const PEAU='#c68642', JEAN='#3b5bdb', JEAN_F='#2541b2', CHEMISE='#c92a2a';
-  const oy=40*flechi, kx=34*flechi;
+  const oy=40*flechi, kx=46*flechi;
   /* les jambes (le jean de la salopette), les genoux qui s'écartent quand elle plie */
   c.lineCap='round'; c.lineJoin='round'; c.strokeStyle=JEAN; c.lineWidth=28;
   for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*16,-132+oy); c.lineTo(sg*(17+kx),-92+oy*.5); c.lineTo(sg*17,-60); c.stroke(); }
@@ -169,18 +169,18 @@ FILMS['lexique']=function(outils){
     if(T>=q2){ /* question 2 : le gros sac de feuilles, le petit seau de cailloux */
       potagerCpm(c,T,{rangs:false}); const enR=T>=r2;
       if(!enR){
-        if(T>=tSacQ2-.2){ herissonCpm(c,-12,690,1,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
+        if(T>=tSacQ2-.2){ herissonCpm(c,5,690,.8,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
         if(T>=tSeauQ2-.2) seauCaillouxCpm(c,322,690,110);
         linaCpm(c,452,690,.95);
         if(T>=tLourdQ2) rondNombreE(c,'?',220,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else if(T<tCail2r-.15){ /* elle soulève le sac d'une seule main */
-        herissonCpm(c,-12,690,1,{dir:-1,T});
+        herissonCpm(c,5,690,.8,{dir:-1,T});
         const lev=douxE(entreE(T,r2+.2,r2+.9));
-        linaCpm(c,300,690,1.05,{pose:'pend',lev,gauche:(c,xm,ym)=>sacFeuillesCpm(c,xm-20,ym+214,181,214)});
+        linaCpm(c,300,690,1.05,{pose:'pend',lev,gauche:(c,xm,ym)=>sacFeuillesCpm(c,xm-40,ym+214,181,214)});
         seauCaillouxCpm(c,430,690,100,{lueur:T>=tA2?1:0});
         if(T>=tRien2r) etiquetteME(c,'léger',130,190,48,{z:zoom(T,tRien2r,.45),coul:BLEU}); }
       else { /* le seau, à deux mains, et elle force */
-        herissonCpm(c,-12,690,1,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
+        herissonCpm(c,5,690,.8,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
         etiquetteME(c,'léger',165,330,48,{coul:BLEU});
         linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+40,104)});
         if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
@@ -191,15 +191,15 @@ FILMS['lexique']=function(outils){
     if(T>=q1){ /* question 1 : la grosse citrouille et la fraise, chacune sur sa caisse */
       potagerCpm(c,T,{rangs:false}); const enR=T>=r1;
       if(!enR){
-        if(T>=tCitQ1-.2){ caisseCpm(c,110,690,180,110); citrouilleCpm(c,110,580,88); }
+        if(T>=tCitQ1-.2){ caisseCpm(c,110,690,180,110); citrouilleCpm(c,110,580,70); }
         if(T>=tFraiseQ1-.2){ caisseCpm(c,300,690,120,110); fraiseCraie(c,300,544,32); }
         linaCpm(c,452,690,.95);
         if(T>=tLegereQ1) rondNombreE(c,'?',200,110,54,{z:zoom(T,tLegereQ1,.5),coul:ORANGE}); }
       else { /* Lina soupèse : la main de la fraise monte */
         const u=douxE(entreE(T,r1+.3,r1+1.1));
-        citrouilleCpm(c,70,690,52);
+        citrouilleCpm(c,62,690,70);
         linaCpm(c,230,690,1.4,{pose:'une',u:.6+.4*u,droite:(c,x,y)=>fraiseCraie(c,x,y-26,20,1,T>=tC1?1:0)});
-        if(T>=tLegere1r) etiquetteME(c,'légère',405,505,48,{z:zoom(T,tLegere1r,.45),coul:BLEU}); }
+        if(T>=tLegere1r) etiquetteME(c,'légère',418,505,48,{z:zoom(T,tLegere1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=so){ /* je soupèse : la pomme de terre et le radis ; la main qui descend tient le plus lourd */
@@ -221,8 +221,8 @@ FILMS['lexique']=function(outils){
     if(T>=lo){ /* la citrouille, à deux mains : elle plie les genoux, elle force */
       potagerCpm(c,T);
       const fl=T>=tPorte1?douxE(entreE(T,tPorte1,tPorte1+.6)):0;
-      linaCpm(c,420,690,1.9,{pose:'deux',flechi:fl,devant:(c,cx,cy)=>citrouilleCpm(c,cx,cy+44,54)});
-      if(T>=tForce1){ c.strokeStyle=ORANGE; c.lineWidth=6; c.lineCap='round'; for(const sg of [-1,1]) for(const k of [0,1,2]){ c.beginPath(); c.moveTo(420+sg*(185+k*22),430+k*26); c.lineTo(420+sg*(205+k*22),440+k*26); c.stroke(); } c.lineCap='butt'; }
+      linaCpm(c,420,690,1.9,{pose:'deux',flechi:fl,devant:(c,cx,cy)=>citrouilleCpm(c,cx,cy+12,48)});
+      if(T>=tForce1){ c.strokeStyle=ORANGE; c.lineWidth=6; c.lineCap='round'; for(const sg of [-1,1]) for(const k of [0,1,2]){ c.beginPath(); c.moveTo(420+sg*(125+k*24),300+k*26); c.lineTo(420+sg*(147+k*24),310+k*26); c.stroke(); } c.lineCap='butt'; }
       if(T>=tLourd1) etiquetteME(c,'lourd',880,330,80,{z:zoom(T,tLourd1,.45),coul:ROSE});
       tab.maj(); return; }
 

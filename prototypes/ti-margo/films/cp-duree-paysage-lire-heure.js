@@ -21,7 +21,7 @@ function mehdiCpd1(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s);
   c.fillStyle='#fcc419'; for(const dy of [-190,-160,-130]){ c.beginPath(); c.arc(-24,dy,4,0,7); c.fill(); }
   /* le sifflet sur la poitrine, au bout de son cordon (loin du visage) */
   c.strokeStyle='#fcc419'; c.lineWidth=3; c.beginPath(); c.moveTo(-20,-248); c.quadraticCurveTo(14,-210,22,-176); c.stroke();
-  c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=2.5; c.beginPath(); c.roundRect(14,-176,30,16,7); c.fill(); c.stroke();
+  c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=2.5; c.beginPath(); c.roundRect(24,-178,30,11,4); c.fill(); c.stroke(); c.beginPath(); c.arc(24,-166,12,0,7); c.fill(); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.arc(24,-166,4,0,7); c.fill(); c.fillRect(42,-176,5,4);
   c.fillStyle=PEAU; c.beginPath(); c.arc(0,-286,35,0,7); c.fill();
   c.fillStyle='#212529'; for(const sx of [-1,1]){ c.beginPath(); c.ellipse(sx*12,-284,4,5,0,0,7); c.fill(); }
   c.strokeStyle='#5c2d0e'; c.lineWidth=3; c.beginPath(); c.arc(0,-272,10,.15*Math.PI,.85*Math.PI); c.stroke();
@@ -30,6 +30,20 @@ function mehdiCpd1(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s);
   c.fillStyle='#fcc419'; c.fillRect(-38,-316,76,8);
   c.fillStyle='#0f1f5c'; c.beginPath(); c.ellipse(16,-306,34,8,0,0,7); c.fill();
   c.fillStyle=PEAU; c.beginPath(); c.arc(hg[0],hg[1],12,0,7); c.arc(hd[0],hd[1],12,0,7); c.fill();
+  c.restore(); }
+/* Un pigeon qui marche sur le quai (local tourné vers la droite) : corps gris-bleu, cou à reflets verts et violets, pattes orange */
+function pigeonCpd1(c,x,yBas,s=1,{dir=1,T=0,k=0}={}){ c.save(); c.translate(x,yBas); c.scale(s*dir,s); const b=Math.sin(T*5+k)*3;
+  c.lineJoin='round'; c.strokeStyle='#495057'; c.lineWidth=2.5;
+  c.strokeStyle='#e8590c'; c.lineWidth=4; for(const dx of [-8,8]){ c.beginPath(); c.moveTo(dx,-18); c.lineTo(dx,0); c.lineTo(dx+9,1); c.stroke(); }
+  c.strokeStyle='#495057'; c.lineWidth=2.5;
+  c.fillStyle='#868e96'; c.beginPath(); c.moveTo(-34,-34); c.lineTo(-58,-30); c.lineTo(-52,-44); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle='#a5b4c4'; c.beginPath(); c.ellipse(-4,-34,34,19,-.1,0,7); c.fill(); c.stroke();
+  c.fillStyle='#868e96'; c.beginPath(); c.ellipse(-12,-38,20,10,-.2,0,7); c.fill();
+  const g=c.createLinearGradient(14,-62,30,-34); g.addColorStop(0,'#5c940d'); g.addColorStop(.6,'#9c36b5'); g.addColorStop(1,'#a5b4c4');
+  c.fillStyle=g; c.beginPath(); c.ellipse(22,-46+b*.3,11,15,.3,0,7); c.fill();
+  c.fillStyle='#a5b4c4'; c.beginPath(); c.arc(30,-62+b,11,0,7); c.fill(); c.stroke();
+  c.fillStyle='#212529'; c.beginPath(); c.arc(34,-64+b,2.6,0,7); c.fill();
+  c.fillStyle='#f1f3f5'; c.beginPath(); c.moveTo(40,-63+b); c.lineTo(50,-60+b); c.lineTo(40,-58+b); c.closePath(); c.fill();
   c.restore(); }
 /* Un train vu de côté, la cabine à droite : (x, yBas) = le bas de la caisse au milieu ; w ; coul */
 function trainCpd1(c,x,yBas,w,coul,bord){ const h=w*.36, x0=x-w/2, y0=yBas-h;
@@ -126,11 +140,11 @@ FILMS['lire-heure']=function(outils){
     if(T>=li){ /* le train bleu part ; la petite sur le 3, la grande sur le 12 : 3 heures pile */
       gareCpd1(c);
       const u=douxE(entreE(T,tPart2,tPart2+2.4)); if(u<1) trainCpd1(c,560+900*u,555,760,BLEU,'#0b4c8c');
-      tigeCpd1(c,780,190,150);
-      horlogeDO(c,780,190,150,{h:3,lueur:{h:lu(T,tPetite2),m:lu(T,tGrande2)},nb:{3:lu(T,tTrois2),12:lu(T,tDouze2)}});
+      tigeCpd1(c,780,148,118);
+      horlogeDO(c,780,148,118,{h:3,lueur:{h:lu(T,tPetite2),m:lu(T,tGrande2)},nb:{3:lu(T,tTrois2),12:lu(T,tDouze2)}});
       mehdiCpd1(c,150,690,1.6);
-      if(T>=tTroisH2) etiquetteME(c,'3'+NBSP+'heures',410,170,72,{z:zoom(T,tTroisH2,.45),coul:BLEU});
-      if(T>=tPile2) etiquetteME(c,'pile',410,290,60,{z:zoom(T,tPile2,.45),coul:ROUGE});
+      if(T>=tTroisH2) etiquetteME(c,'3'+NBSP+'heures',455,130,72,{z:zoom(T,tTroisH2,.45),coul:BLEU});
+      if(T>=tPile2) etiquetteME(c,'pile',455,255,60,{z:zoom(T,tPile2,.45),coul:ROUGE});
       tab.maj(); return; }
 
     if(T>=ai){ /* l'horloge en gros : 2 aiguilles ; la petite, courte, donne l'heure ; la grande est longue */
@@ -145,8 +159,8 @@ FILMS['lire-heure']=function(outils){
     /* le quai : la grande horloge sous l'auvent, Mehdi, deux pigeons, un train à quai */
     gareCpd1(c);
     trainCpd1(c,720,555,720,'#2f9e44','#1b5e20');
-    if(T>=tHorloge0-.2){ tigeCpd1(c,700,150,105); horlogeDO(c,700,150,105,{h:3,z:zoom(T,tHorloge0,.45)}); }
-    oiseauE(c,820,650,30,{coul:'#868e96',T,k:0,dir:1}); oiseauE(c,960,655,28,{coul:'#adb5bd',T,k:1.7,dir:-1});
+    if(T>=tHorloge0-.2){ tigeCpd1(c,700,138,98); horlogeDO(c,700,138,98,{h:3,z:zoom(T,tHorloge0,.45)}); }
+    pigeonCpd1(c,820,652,1.05,{T,k:0,dir:1}); pigeonCpd1(c,965,656,1,{T,k:1.7,dir:-1});
     mehdiCpd1(c,150,690,1.8);
     tab.maj();
   }
