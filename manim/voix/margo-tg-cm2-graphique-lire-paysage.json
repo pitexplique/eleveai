@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Amira est météorologue : elle mesure la pluie, le vent, et prévoit le temps qu'il va faire.",
+  "01-diagramme": "Amira dessine un diagramme en barres : une barre par mois. Plus la barre est haute, plus il y a eu de jours de pluie.",
+  "02-axe": "Attention à l'axe : il monte de deux en deux. Zéro, deux, quatre, six, huit, dix, douze.",
+  "03-lire": "Pour lire une barre, je pars du haut de la barre, et je vais tout droit jusqu'à l'axe. Janvier : douze jours de pluie.",
+  "04-question": "Question ! La barre de mars s'arrête au milieu, entre huit et dix. Combien de jours de pluie en mars ? A : neuf. B : dix. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Au milieu entre huit et dix, c'est neuf. B prend le trait au-dessus. Et C, le trait en dessous.",
+  "05-question": "Question ! Janvier : douze jours. Février : huit. Mars : neuf. Avril : six. Quel mois a eu le moins de jours de pluie ? A : janvier. B : février. C : avril. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le moins, c'est la barre la plus basse : avril, six jours. A choisit la barre la plus haute. Et B oublie que six est plus petit que huit.",
+  "06-appris": "Je lis d'abord les titres, et de combien en combien monte l'axe. Je vais tout droit du haut de la barre jusqu'à l'axe. Et si la barre s'arrête entre deux traits, je cherche le milieu !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

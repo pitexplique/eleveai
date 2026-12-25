@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nathan est moniteur de ski : il apprend aux enfants à glisser, tourner et freiner.",
+  "01-courbe": "Nathan compte les skieurs sur sa piste, toutes les deux heures. À neuf heures, vingt. À onze heures, soixante. À treize heures, trente. À quinze heures, soixante-dix. À dix-sept heures, dix.",
+  "02-monte": "Quand la ligne monte, il y a plus de skieurs. Quand elle descend, il y en a moins.",
+  "03-max": "Le point le plus haut : quinze heures, soixante-dix skieurs. C'est le moment où la piste est la plus pleine !",
+  "04-question": "Question ! Entre quelles heures le nombre de skieurs baisse-t-il le plus ? A : entre onze heures et treize heures. B : entre quinze heures et dix-sept heures. C : entre treize heures et quinze heures. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! De soixante-dix à dix, soixante skieurs de moins : la plus grosse baisse. A baisse aussi, mais de trente seulement. Et C se trompe de sens : entre treize et quinze heures, ça monte.",
+  "05-question": "Question ! Combien de skieurs de plus à quinze heures qu'à neuf heures ? A : soixante-dix. B : quatre-vingt-dix. C : cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Soixante-dix moins vingt, cinquante skieurs de plus. A lit seulement le point de quinze heures. Et B ajoute.",
+  "06-appris": "Quand la ligne monte, ça augmente ; quand elle descend, ça baisse. Le point le plus haut, c'est le maximum. Et pour savoir de combien, je soustrais les deux nombres !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

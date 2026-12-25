@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rose est poissonnière : elle achète le poisson aux pêcheurs, le prépare et le vend.",
+  "01-defi": "C'est le grand défi des graphiques ! Rose a dessiné ses ventes de poisson, en kilos. L'axe monte de dix en dix.",
+  "02-lire": "Lundi : vingt kilos. Mardi : au milieu entre trente et quarante, trente-cinq. Mercredi : au milieu entre dix et vingt, quinze. Jeudi : trente.",
+  "03-astuce": "Pour un défi, je lis toutes les barres, j'écris les nombres, et seulement après, je calcule.",
+  "04-question": "Question ! Combien de kilos de plus Rose a-t-elle vendus mardi que mercredi ? A : cinquante kilos. B : quinze kilos. C : vingt kilos. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-cinq moins quinze, vingt kilos de plus. A ajoute. Et B lit seulement mercredi.",
+  "05-question": "Question ! Rose voulait vendre cent kilos sur les quatre jours. A-t-elle réussi ? A : oui, juste cent kilos. B : non, quatre-vingt-cinq kilos. C : non, quatre-vingt-quinze kilos. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Vingt plus trente-cinq, cinquante-cinq. Plus quinze, soixante-dix. Plus trente, cent kilos : bravo Rose ! B oublie mercredi. Et C lit trente pour mardi, le trait en dessous.",
+  "06-appris": "Pour un défi avec un graphique, je lis toutes les barres et j'écris les nombres. Ensuite je calcule. Et je relis la question avant de répondre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

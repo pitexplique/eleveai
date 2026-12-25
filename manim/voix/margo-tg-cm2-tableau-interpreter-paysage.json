@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucas est apiculteur : il s'occupe des abeilles et récolte leur miel.",
+  "01-tableau": "Lucas note le miel de ses trois ruches, en kilos. Ruche un : huit en juin, douze en juillet. Ruche deux : quinze, puis neuf. Ruche trois : six, puis sept.",
+  "02-parler": "Interpréter, c'est faire parler le tableau. Quelle ruche a donné le plus en juin ? La ruche deux, avec quinze kilos.",
+  "03-total": "Et sur les deux mois ? Ruche un : huit plus douze, vingt. Ruche deux : quinze plus neuf, vingt-quatre. Ruche trois : six plus sept, treize.",
+  "04-question": "Question ! Quelle ruche a donné moins de miel en juillet qu'en juin ? A : la ruche trois, c'est la plus petite. B : la ruche un. C : la ruche deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Ruche deux : quinze, puis neuf : ça baisse. A confond donner peu et baisser : six, puis sept, ça monte. Et B : huit, puis douze, ça monte aussi.",
+  "05-question": "Question ! De combien de kilos la ruche un a-t-elle augmenté, de juin à juillet ? A : quatre kilos. B : vingt kilos. C : douze kilos. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Douze moins huit, quatre kilos de plus. B donne le total des deux mois. Et C lit seulement juillet.",
+  "06-appris": "Pour faire parler un tableau, je compare les nombres. Pour savoir si ça monte ou si ça baisse, je les lis dans l'ordre. Et pour savoir de combien, je soustrais !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

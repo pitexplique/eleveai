@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est maraîcher : il fait pousser des légumes et les vend au marché.",
+  "01-tableau": "Bastien a vendu trente kilos de carottes, quinze kilos de salades, et quarante-cinq kilos de tomates. Sur le diagramme, l'axe monte de dix en dix.",
+  "02-verifier": "Je vérifie les barres déjà dessinées : carottes, au trait trente. Salades, quinze, au milieu entre dix et vingt.",
+  "03-dessiner": "Il manque les tomates : quarante-cinq. Je pars de zéro, et je monte jusqu'au milieu, entre quarante et cinquante. Toutes les barres ont la même largeur.",
+  "04-question": "Question ! Bastien vend aussi trente-cinq kilos de poireaux. Où s'arrête la barre des poireaux ? A : au trait trente. B : au trait quarante. C : au milieu, entre trente et quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-cinq est juste au milieu, entre trente et quarante. A et B arrondissent : la barre serait fausse.",
+  "05-question": "Question ! Sur un autre diagramme, l'axe monte de cinq en cinq. La barre des haricots arrive au quatrième trait. Quel nombre écrire dans le tableau ? A : quatre kilos. B : vingt kilos. C : quinze kilos. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! De cinq en cinq : cinq, dix, quinze, vingt. A compte les traits au lieu de lire l'axe. Et C compte le zéro comme premier trait.",
+  "06-appris": "Je regarde d'abord de combien en combien monte l'axe. Chaque barre part de zéro, avec la même largeur. Et un nombre entre deux traits, je le place au bon endroit, par exemple au milieu !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chloé est boulangère : la nuit, elle pétrit la pâte et cuit le pain dans son grand four.",
+  "01-tableau": "Chloé note ses ventes dans un tableau : une ligne par produit, une colonne par jour. Baguettes : cent vingt, quatre-vingt-quinze, cent dix. Croissants : soixante, quarante-cinq, quatre-vingts. Pains aux raisins : vingt-cinq, trente, vingt.",
+  "02-croiser": "Combien de croissants mardi ? Je suis la ligne des croissants, puis la colonne de mardi. Là où elles se croisent : quarante-cinq croissants.",
+  "03-titres": "Je lis toujours les titres d'abord : ce que racontent les lignes, et ce que racontent les colonnes.",
+  "04-question": "Question ! Combien de pains aux raisins Chloé a-t-elle vendus mercredi ? A : quatre-vingts. B : vingt. C : trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Ligne des pains aux raisins, colonne de mercredi : vingt. A lit la ligne des croissants. Et C lit la colonne de mardi.",
+  "05-question": "Question ! Baguettes : cent vingt lundi, quatre-vingt-quinze mardi, cent dix mercredi. Quel jour Chloé en a-t-elle vendu le plus ? A : mercredi. B : mardi. C : lundi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cent vingt, c'est le plus grand : lundi. A se trompe : cent dix est plus petit que cent vingt. Et B choisit le jour où elle en a vendu le moins.",
+  "06-appris": "Je lis d'abord les titres. Je suis la bonne ligne, puis la bonne colonne. Et la réponse est dans la case où elles se croisent !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

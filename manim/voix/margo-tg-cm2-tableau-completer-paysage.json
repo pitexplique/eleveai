@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théo est bibliothécaire : il prête les livres, les range, et conseille les lecteurs.",
+  "01-tableau": "Théo note les livres prêtés cette semaine. Bandes dessinées : dix-huit aux filles, vingt-deux aux garçons. Total : quarante.",
+  "02-total": "Romans : quatorze aux filles, neuf aux garçons. Pour le total, j'ajoute : quatorze plus neuf, vingt-trois.",
+  "03-manque": "Documentaires : sept aux filles, et quinze en tout. Il manque les garçons : quand je connais le total, j'enlève. Quinze moins sept, huit.",
+  "04-question": "Question ! Contes : vingt-six aux filles, dix-sept aux garçons. Quel nombre écrire dans la case du total ? A : quarante-trois. B : neuf. C : trente-trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six plus sept, treize : je pose trois et je retiens un. Deux plus un plus un, quatre : quarante-trois. B soustrait au lieu d'ajouter. Et C oublie la retenue.",
+  "05-question": "Question ! Magazines : douze aux filles, et trente en tout. Combien aux garçons ? A : quarante-deux. B : dix-huit. C : trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trente moins douze, dix-huit. Je vérifie : douze plus dix-huit, trente. A ajoute, alors que le total est déjà connu. Et C recopie le total.",
+  "06-appris": "Il manque le total : j'ajoute. Je connais le total, il manque une partie : j'enlève. Et je vérifie toujours en ajoutant !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
