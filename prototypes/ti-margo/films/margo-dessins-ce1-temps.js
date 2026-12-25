@@ -44,9 +44,9 @@ function horlogeDO(c,x,y,r,{h=null,m=0,nh=null,nm=null,z=1,nombres='tous',lueur=
     c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
     for(const n of nums){ if(Math.min(1,nb[n]||0)>.05) continue; const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72;
       c.fillStyle='#212529'; c.fillText(String(n),px,py+r*.01); } }
-  /* un nombre qui brille passe DEVANT les aiguilles (sinon la grande aiguille le cache) */
+  /* un nombre qui brille : son CHIFFRE seul passe DEVANT les aiguilles ; son rond jaune reste DERRIÈRE (dessiné plus haut),
+     sinon il cachait le bout de la grande aiguille (vue jusqu'à 0,57 r seulement) : correctif du 25/12 soir */
   if(nombres!=='aucun') for(const n in nb){ const l=Math.min(1,nb[n]||0); if(l<=.05) continue; const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72;
-    c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill();
     c.fillStyle='#c92a2a'; c.font=`800 ${Math.round(r*(nombres==='quarts'?.26:.2))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),px,py+r*.01); }
   c.restore(); }
 /* La place du nombre n sur le cadran de horlogeDO(x, y, r) : pour l'entourer ou y poser une flèche */
