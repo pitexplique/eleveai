@@ -156,7 +156,7 @@ FILMS['comparer']=function(outils){
       if(T>=tMonteQ2) flecheVCpm2(c,gx,gy-60,80,-1,BLEU);
       if(!enR){ if(T>=tLourdQ2) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else { if(T>=tDesc2r) flecheVCpm2(c,dx,dy-170,60,1,ROSE);
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',372,190,32,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',372,190,40,{z:zoom(T,tLourd2r,.45),coul:ROSE});
         if(T>=tMonte2r) ecrire(c,'monte :',100,110,40*zoom(T,tMonte2r,.4),BLEU);
         if(T>=tLeger2r) ecrire(c,'plus léger',100,175,40*zoom(T,tLeger2r,.4),BLEU); }
       tab.maj(); return; }
@@ -169,7 +169,7 @@ FILMS['comparer']=function(outils){
       balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tBrioQ1-.1?((c,x,y)=>briocheCpm2(c,x,y,112)):null,droite:T>=tFarQ1-.1?((c,x,y)=>sacFarineCpm2(c,x,y,110,106)):null});
       if(T>=tDescQ1) flecheVCpm2(c,dx,dy-190,60,1,ORANGE);
       if(!enR){ if(T>=tLourdQ1) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ1,.5),coul:ORANGE}); }
-      else if(T>=tLourd1r) etiquetteME(c,'le plus lourd',372,190,32,{z:zoom(T,tLourd1r,.45),coul:ROSE});
+      else if(T>=tLourd1r) etiquetteME(c,'le plus lourd',372,190,40,{z:zoom(T,tLourd1r,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=pa){ /* deux baguettes pareilles : les plateaux restent au même niveau */
@@ -195,7 +195,7 @@ FILMS['comparer']=function(outils){
     /* le fournil de Karim : les pains sur les étagères, la fenêtre et les moineaux, la balance sur le comptoir */
     fournilCpm2(c,T,{fenetre:true,etageres:true});
     comptoirCpm2(c,330,1130,560);
-    if(T>=tBal0-.2) balFilsCpm2(c,720,560,.7,{penche:0});
+    if(T>=tBal0-.2) balFilsCpm2(c,720,560,.7,{penche:0,fil:120});
     karimCpm2(c,150,690,1.7,{montre:douxE(entreE(T,tComptoir0,tComptoir0+.6))});
     ligneCpm2(c,[['une balance',tBal0,FONCE],['à 2 plateaux',tDeux0,FONCE]],720,630,50,T);
     ligneCpm2(c,[['on compare',tComp0,ROSE],['2 masses',tDeuxB0,ROSE]],545,42,44,T);

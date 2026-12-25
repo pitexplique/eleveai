@@ -169,18 +169,18 @@ FILMS['lexique']=function(outils){
     if(T>=q2){ /* question 2 : le gros sac de feuilles, le petit seau de cailloux */
       potagerCpm(c,T,{rangs:false}); const enR=T>=r2;
       if(!enR){
-        if(T>=tSacQ2-.2){ herissonCpm(c,-25,690,1.05,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
+        if(T>=tSacQ2-.2){ herissonCpm(c,-12,690,1,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
         if(T>=tSeauQ2-.2) seauCaillouxCpm(c,322,690,110);
         linaCpm(c,452,690,.95);
         if(T>=tLourdQ2) rondNombreE(c,'?',220,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else if(T<tCail2r-.15){ /* elle soulève le sac d'une seule main */
-        herissonCpm(c,-25,690,1.05,{dir:-1,T});
+        herissonCpm(c,-12,690,1,{dir:-1,T});
         const lev=douxE(entreE(T,r2+.2,r2+.9));
         linaCpm(c,300,690,1.05,{pose:'pend',lev,gauche:(c,xm,ym)=>sacFeuillesCpm(c,xm-20,ym+214,181,214)});
         seauCaillouxCpm(c,430,690,100,{lueur:T>=tA2?1:0});
         if(T>=tRien2r) etiquetteME(c,'léger',130,190,48,{z:zoom(T,tRien2r,.45),coul:BLEU}); }
       else { /* le seau, à deux mains, et elle force */
-        herissonCpm(c,-25,690,1.05,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
+        herissonCpm(c,-12,690,1,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
         etiquetteME(c,'léger',165,330,48,{coul:BLEU});
         linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+40,104)});
         if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }

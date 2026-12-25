@@ -138,10 +138,10 @@ FILMS['defi']=function(outils){
         if(T>=tPailleQ2-.2) panierPleinCpm4(c,375,690,160,'paille');
         if(T>=tPareilQ2) rondNombreE(c,'?',270,130,54,{z:zoom(T,tPareilQ2,.5),coul:ORANGE}); }
       else { const p=douxE(entreE(T,r2+.2,r2+1));
-        balFilsCpm4(c,300,690,.5,{penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,118,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,118,'paille')});
+        balFilsCpm4(c,316,690,.5,{penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,118,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,118,'paille')});
         if(T>=tTaille2r) etiquetteME(c,'même taille',270,82,44,{z:zoom(T,tTaille2r,.45),coul:BLEU});
         if(T>=tMasse2r) etiquetteME(c,'pas même masse',270,186,44,{z:zoom(T,tMasse2r,.45),coul:ROSE});
-        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',155,395,38,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
+        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',172,395,38,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les trois paniers fermés, dans l'ordre où on les a vus */

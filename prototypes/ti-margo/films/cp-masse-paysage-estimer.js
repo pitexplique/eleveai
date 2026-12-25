@@ -207,7 +207,7 @@ FILMS['estimer']=function(outils){
         if(T>=tSouris2r) sourisCpm3(c,105,690,.85,{lueur:T<tTortue2r?1:0});
         if(T>=tTortue2r) tortueCpm3(c,245,690,.75,{lueur:T<tPoney2r?1:0});
         if(T>=tPoney2r) poneyCpm3(c,415,690,.6,{lueur:1});
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',330,250,36,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',330,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
         if(T>=tTrois2r) flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); }
       tab.maj(); return; }
 
@@ -218,9 +218,9 @@ FILMS['estimer']=function(outils){
       if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x-4,y,.72),{z:zoom(T,tLapQ1,.45)});
       if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.95),{z:zoom(T,tHamQ1,.45)});
       if(!enR){ if(T>=tTroisQ1) rondNombreE(c,'?',272,250,54,{z:zoom(T,tTroisQ1,.5),coul:ORANGE}); }
-      else { if(T>=tBat1) etiquetteME(c,'bat',218,345,36,{z:zoom(T,tBat1,.45),coul:ORANGE});
-        if(T>=tBatB1) etiquetteME(c,'bat',362,345,36,{z:zoom(T,tBatB1,.45),coul:ORANGE});
-        if(T>=tLourd1r) etiquetteME(c,'le plus lourd',150,250,34,{z:zoom(T,tLourd1r,.45),coul:ROSE}); }
+      else { if(T>=tBat1) etiquetteME(c,'bat',218,345,42,{z:zoom(T,tBat1,.45),coul:ORANGE});
+        if(T>=tBatB1) etiquetteME(c,'bat',362,345,42,{z:zoom(T,tBatB1,.45),coul:ORANGE});
+        if(T>=tLourd1r) etiquetteME(c,'le plus lourd',160,250,42,{z:zoom(T,tLourd1r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : du plus léger au plus lourd */
