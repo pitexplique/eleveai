@@ -48,7 +48,7 @@ const PANIERS_CPM4={rouge:['#e03131','#8f1d1d'],bleu:['#1c7ed6','#0b4c8c'],jaune
 const panierCpm4=(c,qui,x,yBas,w,lueur=0)=>panierFermeCpm4(c,x,yBas,w,PANIERS_CPM4[qui][0],PANIERS_CPM4[qui][1],{lueur});
 /* Un panier OUVERT, plein : 'pommes' ou 'paille' ; (x, yBas), w */
 function panierPleinCpm4(c,x,yBas,w,quoi,{lueur=0}={}){ const h=w*.62, yH=yBas-h;
-  if(lueur>0) lueurCP(c,x,yBas-h*.6,w*.8,lueur);
+  if(lueur>0) lueurCP(c,x,yBas-h*.6,w*.68,lueur); /* 25/12 : halo plus petit, loin de « plus lourd » */
   if(quoi==='pommes'){ for(const [dx,dy] of [[-.3,0],[0,0],[.3,0],[-.15,-.2],[.15,-.2],[0,-.36]]) pommeE(c,x+dx*w,yH-w*.06+dy*w,w*.14); }
   else { c.strokeStyle='#e9c46a'; c.lineWidth=4; c.lineCap='round'; for(let k=0;k<22;k++){ const a=-.9+k*.085, dx=(k/21-.5)*w*.8; c.beginPath(); c.moveTo(x+dx,yH+6); c.lineTo(x+dx+Math.sin(a)*w*.22,yH-Math.cos(a)*w*.26); c.stroke(); } c.lineCap='butt'; }
   c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yH); c.lineTo(x+w/2,yH); c.lineTo(x+w*.42,yBas); c.lineTo(x-w*.42,yBas); c.closePath(); c.fill(); c.stroke();
@@ -96,7 +96,7 @@ FILMS['defi']=function(outils){
   outils.panneau.style.display='none'; cssCartes();
   /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
   { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:50px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.08;} html.cpm4Q2 #carte .choix{font-size:33px!important;line-height:1.05;min-height:70px;} html.cpm4Q2 #carte .q{font-size:37px!important;line-height:1.03;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:50px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.08;margin-bottom:22px!important;} html.cpm4Q2 #carte .choix{font-size:33px!important;line-height:1.05;min-height:86px;} html.cpm4Q2 #carte .q{font-size:37px!important;line-height:1.03;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tChloe0=m0('Chloé'), tTrois0=m0('trois'), tRouge0=m0('rouge'), tBleu0=m0('bleu'), tJaune0=m0('jaune'), tLourd0=m0('lourd');
@@ -119,7 +119,7 @@ FILMS['defi']=function(outils){
     const p=pose2(T,tG,1,tD,-1), [dx,dy]=plateauCpm4(BX,BY,BS,p,1);
     balFilsCpm4(c,BX,BY,BS,{penche:p,fil:300,ecart:135,gauche:T>=tG-.1?((c,x,y)=>panierCpm4(c,g,x,y,PW)):null,droite:T>=tD-.1?((c,x,y)=>panierCpm4(c,d,x,y,PW)):null});
     if(T>=tPesee) etiquetteME(c,txt,BX,80,62,{z:zoom(T,tPesee,.45),coul:FONCE});
-    if(T>=tDesc) flecheVCpm4(c,dx,dy-330,80,1,ORANGE);
+    if(T>=tDesc) flecheVCpm4(c,dx+48,dy-330,80,1,ORANGE); /* à côté du bout du fléau, pas dessus */
     if(T>=tLourd) etiquetteME(c,'plus lourd',dx,dy+112,52,{z:zoom(T,tLourd,.45),coul:ROSE}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -141,7 +141,7 @@ FILMS['defi']=function(outils){
         balFilsCpm4(c,300,690,.45,{fil:440,ecart:135,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,100,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,100,'paille')}); /* fils longs : le crochet loin des pommes et de la paille */
         if(T>=tTaille2r) etiquetteME(c,'même taille',270,82,44,{z:zoom(T,tTaille2r,.45),coul:BLEU});
         if(T>=tMasse2r) etiquetteME(c,'pas même masse',270,186,44,{z:zoom(T,tMasse2r,.45),coul:ROSE});
-        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',150,690,30,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
+        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',150,674,28,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les trois paniers fermés, dans l'ordre où on les a vus */
@@ -150,7 +150,7 @@ FILMS['defi']=function(outils){
       if(!enR){ if(T>=tLegerQ1) rondNombreE(c,'?',280,200,54,{z:zoom(T,tLegerQ1,.5),coul:ORANGE}); }
       else { if(T>=tPerd1) etiquetteME(c,'perd',440,515,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
         if(T>=tPerdB1) etiquetteME(c,'perd',275,515,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
-        if(T>=tLeger1r) etiquetteME(c,'le plus léger',370,290,40,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
+        if(T>=tLeger1r) etiquetteME(c,'le plus léger',400,290,34,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : jaune, bleu, rouge ; le jaune est le plus lourd ; 2 pesées */
@@ -171,9 +171,9 @@ FILMS['defi']=function(outils){
     balFilsCpm4(c,625,580,.42,{penche:0});
     chloeCpm4(c,150,690,1.8);
     if(T>=tRouge0) etiquetteME(c,'3 paniers',870,80,56,{z:zoom(T,tRouge0,.45),coul:FONCE});
-    if(T>=tRouge0-.1) panierCpm4(c,'rouge',805,690,120);
-    if(T>=tBleu0-.1) panierCpm4(c,'bleu',940,690,120);
-    if(T>=tJaune0-.1) panierCpm4(c,'jaune',1075,690,120);
+    if(T>=tRouge0-.1) panierCpm4(c,'rouge',795,690,108); /* 25/12 : paniers plus petits et écartés, loin du tronc */
+    if(T>=tBleu0-.1) panierCpm4(c,'bleu',930,690,108);
+    if(T>=tJaune0-.1) panierCpm4(c,'jaune',1065,690,108);
     if(T>=tLourd0) rondNombreE(c,'?',760,200,54,{z:zoom(T,tLourd0,.5),coul:ORANGE});
     tab.maj();
   }
