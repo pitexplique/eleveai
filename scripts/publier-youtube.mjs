@@ -483,6 +483,44 @@ function ecrireManifeste(entrees) {
   fs.renameSync(tmp, MANIFESTE);
 }
 
+/**
+ * 25/12/2026 : met à jour lib/videos/videos-r2.json pour les seules vidéos envoyées
+ * (champ `youtube`), sans rien retirer ni réécrire d'autre. Une vidéo du manifeste
+ * absente de la table y entre si son MP4 existe ici (comme le faisait
+ * generer-videos-r2.mjs) ; ⚠ son MP4 doit encore partir sur R2 (r2-videos.ps1).
+ * L'ancien ID d'une vidéo remplacée va dans lib/videos/anciens-youtube.json.
+ */
+function majTableR2(envoyees) {
+  const TABLE = path.join(RACINE, "lib", "videos", "videos-r2.json");
+  const ANCIENS = path.join(RACINE, "lib", "videos", "anciens-youtube.json");
+  const ytId = (u) => u?.match(/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/)?.[1] ?? null;
+  const existe = (rel) => rel && fs.existsSync(path.join(SORTIES, ...rel.split("/")));
+  const table = JSON.parse(fs.readFileSync(TABLE, "utf8"));
+  const anciens = fs.existsSync(ANCIENS) ? JSON.parse(fs.readFileSync(ANCIENS, "utf8")) : {};
+  let poses = 0, ajoutees = 0, nAnciens = 0;
+  for (const v of envoyees) {
+    const id = ytId(v.url);
+    if (!id) continue;
+    if (table[v.id]) {
+      table[v.id].youtube = id;
+      poses++;
+    } else if (existe(v.fichier)) {
+      const voisine = v.fichier.replace(/\.mp4$/, ".png");
+      const poster = existe(voisine) ? voisine : existe(v.miniature) ? v.miniature : null;
+      const vignette = [poster?.replace(/\.png$/, ".vignette.webp"), v.fichier.replace(/\.mp4$/, ".vignette.webp")].find((w) => w && existe(w)) ?? null;
+      table[v.id] = { fichier: v.fichier, poster, vignette, titre: v.titre, short: v.type === "short", youtube: id, coach: null };
+      ajoutees++;
+      console.log(`  ⚠ ${v.id} entre dans la table : envoyer son MP4 sur R2 (scripts/r2-videos.ps1).`);
+    }
+    const a = ytId(v.ancienne_url ?? "");
+    if (a && a !== id) { anciens[a] = v.id; nAnciens++; }
+  }
+  const tri = (o) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => x.localeCompare(y)));
+  fs.writeFileSync(TABLE, JSON.stringify(table, null, 1) + "\n", "utf8");
+  if (nAnciens) fs.writeFileSync(ANCIENS, JSON.stringify(tri(anciens), null, 1) + "\n", "utf8");
+  console.log(`videos-r2 : ${poses} id YouTube posés, ${ajoutees} vidéos ajoutées, ${nAnciens} anciens ID ; rien retiré.`);
+}
+
 /** Nom de fichier d'origine (en minuscules) → id, pour toute la chaîne (~12 unités). */
 async function videosDeLaChaine(token) {
   const H = { headers: { Authorization: `Bearer ${token}` } };
@@ -902,6 +940,7 @@ async function main() {
   };
 
   let envoyees = 0;
+  const envoyeesListe = []; // 25/12 : pour majTableR2
   for (const v of aFaire) {
     process.stdout.write(`\n→ ${v.titre}\n  envoi…`);
     try {
@@ -949,6 +988,7 @@ async function main() {
         ecrireManifeste([v]);
       }
       envoyees++;
+      envoyeesListe.push(v);
     } catch (e) {
       console.error(`  ✖ échec : ${e.message}`);
       console.error("    Le journal n'est pas modifié : relancer reprendra à cette vidéo.");
@@ -965,8 +1005,15 @@ async function main() {
   }
   if (envoyees) {
     // La table « ID YouTube → R2 » du site, à jour des nouvelles url.
+    // ⛔ 25/12/2026 : plus de régénération complète par generer-videos-r2.mjs, qui
+    // retirait 211 films branchés hors manifeste (terminale-der-*, margo-*, 6e-*)
+    // et ajoutait 1 360 entrées (anciens MP4 remplacés, séries hors site). On pose
+    // seulement l'id YouTube des vidéos envoyées ; le reste de la table ne bouge pas.
+    majTableR2(envoyeesListe.filter((v) => v.url && !v.film));
     const { execFileSync } = await import("child_process");
-    execFileSync(process.execPath, [path.join(RACINE, "scripts", "generer-videos-r2.mjs")], { stdio: "inherit" });
+    for (const s of ["generer-mots-videos.mjs", "generer-bilans-videos.mjs"]) {
+      execFileSync(process.execPath, [path.join(RACINE, "scripts", s)], { stdio: "inherit" });
+    }
   }
   console.log("\nTerminé. Journal : manim/sorties/.publiees.json\n");
 }
