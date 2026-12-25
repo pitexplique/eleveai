@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Karim. Karim est charpentier : il assemble les poutres en bois des toits. Chaque poutre doit avoir le bon angle. Aujourd'hui, il compare des angles !",
+  "01-ouverture": "Un angle, c'est deux côtés qui partent d'un même point : le sommet. Pour comparer deux angles, je regarde leur ouverture.",
+  "02-calque": "Les poutres sont trop lourdes pour les poser l'une sur l'autre. Alors Karim recopie le premier angle sur un papier calque. Il pose le calque sur le deuxième : sommet sur sommet, un côté sur un côté. Si le deuxième angle dépasse du calque, c'est lui le plus grand.",
+  "03-equerre": "Autre outil : l'équerre, ou le coin d'une feuille. C'est un angle droit. Plus fermé que l'angle droit, l'angle est aigu. Plus ouvert, il est obtus.",
+  "04-question": "Question ! Karim pose deux poutres. La première est bien droite. La deuxième est penchée. Il décalque l'angle de la première : sur la deuxième, les côtés se recouvrent exactement. Lequel est le plus grand ? A : celui de la poutre droite. B : celui de la poutre penchée. C : ils sont égaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Les côtés se recouvrent exactement : les deux angles ont la même ouverture. Pencher un angle, ou le tourner, ne change pas sa taille.",
+  "05-question": "Question ! Karim range trois angles, du plus fermé au plus ouvert. Le rouge est plus fermé que le coin de l'équerre. Le bleu est plus ouvert. Le vert tombe pile sur le coin : c'est un angle droit. Quel est le bon ordre ? A : bleu, vert, rouge. B : rouge, vert, bleu. C : vert, rouge, bleu. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le rouge est aigu : c'est le plus fermé. Le vert est droit. Le bleu est obtus : c'est le plus ouvert. A range du plus ouvert au plus fermé.",
+  "06-appris": "Ce que tu as appris ! Pour comparer deux angles, je regarde leur ouverture : ni la longueur des côtés, ni la façon dont l'angle est penché. Je vérifie avec un calque. Et l'équerre m'aide à ranger : aigu, droit, obtus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

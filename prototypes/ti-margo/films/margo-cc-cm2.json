@@ -4,8 +4,8 @@
   "sortie": "manim/sorties/margo-cc/{num}-cm2-{ep}",
   "nom": "eleveai-maths-margo-cc-cm2-{ep}-short",
   "episodes": {
-    "benefice": "130",
-    "interet": "131",
-    "facture-tva": "132"
+    "benefice": "252",
+    "interet": "253",
+    "facture-tva": "254"
   }
 }
