@@ -16,7 +16,7 @@
 function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droite=null,devant=null,dhG=0,dhD=0}={}){
   c.save(); c.translate(x,yBas); c.scale(s,s);
   const PEAU='#c68642', JEAN='#3b5bdb', JEAN_F='#2541b2', CHEMISE='#c92a2a';
-  const oy=40*flechi, kx=46*flechi;
+  const oy=22*flechi, kx=34*flechi; /* genoux pliés lisibles, pas de galette */
   /* les jambes (le jean de la salopette), les genoux qui s'écartent quand elle plie */
   c.lineCap='round'; c.lineJoin='round'; c.strokeStyle=JEAN; c.lineWidth=28;
   for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*16,-132+oy); c.lineTo(sg*(17+kx),-92+oy*.5); c.lineTo(sg*17,-60); c.stroke(); }
@@ -54,7 +54,7 @@ function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droi
   main(hg); main(hd);
   if(pose==='une'&&droite) droite(c,hd[0],hd[1]-8);
   if(pose==='soupese'){ if(gauche) gauche(c,hg[0],hg[1]-8); if(droite) droite(c,hd[0],hd[1]-8); }
-  if(pose==='pend'&&gauche) gauche(c,hg[0],hg[1]);
+  if(pose==='pend'&&gauche){ gauche(c,hg[0],hg[1]); main(hg); } /* la main se voit, elle tient le haut du sac */
   c.restore(); }
 
 /* Les légumes : (x, yBas) = le bas de l'objet posé ; r = la demi-largeur */
@@ -169,18 +169,18 @@ FILMS['lexique']=function(outils){
     if(T>=q2){ /* question 2 : le gros sac de feuilles, le petit seau de cailloux */
       potagerCpm(c,T,{rangs:false}); const enR=T>=r2;
       if(!enR){
-        if(T>=tSacQ2-.2){ herissonCpm(c,5,690,.8,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
+        if(T>=tSacQ2-.2){ herissonCpm(c,-18,690,.75,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201); }
         if(T>=tSeauQ2-.2) seauCaillouxCpm(c,322,690,110);
         linaCpm(c,452,690,.95);
         if(T>=tLourdQ2) rondNombreE(c,'?',220,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else if(T<tCail2r-.15){ /* elle soulève le sac d'une seule main */
-        herissonCpm(c,5,690,.8,{dir:-1,T});
+        herissonCpm(c,-18,690,.75,{dir:-1,T});
         const lev=douxE(entreE(T,r2+.2,r2+.9));
-        linaCpm(c,300,690,1.05,{pose:'pend',lev,gauche:(c,xm,ym)=>sacFeuillesCpm(c,xm-40,ym+214,181,214)});
+        linaCpm(c,300,690,1.05,{pose:'pend',lev,gauche:(c,xm,ym)=>sacFeuillesCpm(c,xm-20,ym+222,181,214)});
         seauCaillouxCpm(c,430,690,100,{lueur:T>=tA2?1:0});
         if(T>=tRien2r) etiquetteME(c,'léger',130,190,48,{z:zoom(T,tRien2r,.45),coul:BLEU}); }
       else { /* le seau, à deux mains, et elle force */
-        herissonCpm(c,5,690,.8,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
+        herissonCpm(c,-18,690,.75,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
         etiquetteME(c,'léger',165,330,48,{coul:BLEU});
         linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+40,104)});
         if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
@@ -229,7 +229,7 @@ FILMS['lexique']=function(outils){
     /* le potager de Lina : les rangs, la brouette vide, deux poules qui picorent */
     potagerCpm(c,T);
     if(T>=tBrouette0-.3) brouetteCpm(c,610,690,1.1);
-    pouleCpm(c,880,690,.68,T,1,0); pouleCpm(c,1050,690,.62,T,-1,1);
+    pouleCpm(c,850,690,.68,T,1,0); pouleCpm(c,1100,690,.62,T,-1,1); /* têtes écartées */
     linaCpm(c,150,690,1.9);
     if(T>=tLourd0) etiquetteME(c,'lourd\u00a0?',560,180,62,{z:zoom(T,tLourd0,.45),coul:ROSE});
     if(T>=tLeger0) etiquetteME(c,'léger\u00a0?',880,180,62,{z:zoom(T,tLeger0,.45),coul:BLEU});
