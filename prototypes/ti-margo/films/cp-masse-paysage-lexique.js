@@ -136,7 +136,7 @@ FILMS['lexique']=function(outils){
   const [acc,lo,le,so,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=cadrePaysageE();
+  const SALLE=poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
   { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
@@ -270,6 +270,8 @@ FILMS['lexique']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
+      /* 25/12 (5e fille) : le petit bureau de la classe est caché tant que le tableau est là : la queue de Ti Margo passait devant lui */
+      if(SALLE?.bureau) SALLE.bureau.visible=gros||dansF||!!window.MINI;
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpmLexQ2',T>=q2&&T<ap); document.documentElement.classList.toggle('cpmLexR2',T>=r2&&T<ap);
 

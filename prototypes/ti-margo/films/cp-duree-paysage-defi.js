@@ -89,12 +89,14 @@ FILMS['defi']=function(outils){
   const finTitre=tVictor0-.08;
   const ORANGE='#e67700', BLEU='#1c7ed6', FONCE='#212529', ROSE='#c2255c', ROUGE='#e03131', VERT='#2f9e44';
   const lu=(T,t,d=.5)=>T>=t?Math.min(1,(T-t)/d):0;
+  /* 25/12 (5e fille) : le rond jaune du « 12 » s’éteint 1,8 s après le mot : il cachait le bout de la grande aiguille, qui paraissait à peine plus longue que la petite */
+  const bref=(T,t)=>Math.max(0,lu(T,t)-lu(T,t+1.8));
   /* l'horloge des questions : (300, 190), r 120 */
   const QX=300, QY=190, QR=120;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur midi ; avance : je recule ; retarde : j'avance */
-      horlogeDO(c,300,420,210,{h:12,lueur:{h:lu(T,tDouzeA),m:lu(T,tDouzeA)},nb:{12:lu(T,tDouzeA)}});
+      horlogeDO(c,300,420,210,{h:12,lueur:{h:lu(T,tDouzeA),m:lu(T,tDouzeA)},nb:{12:bref(T,tDouzeA)}});
       if(T>=tMidiA) ecrire(c,'midi :',830,230,52*zoom(T,tMidiA,.4),'#74c0fc');
       if(T>=tDouzeA) ecrire(c,'les 2 sur le 12',830,298,56*zoom(T,tDouzeA,.4),CRAIE.jaune);
       if(T>=tReculeA) ecrire(c,'avance : je recule',830,430,50*zoom(T,tReculeA,.4),'#ff8787');
@@ -114,7 +116,7 @@ FILMS['defi']=function(outils){
 
     if(T>=q1){ /* question 1 : il est midi ; où sont les aiguilles ? trois petites horloges A, B, C */
       salleCpd5(c); const enR=T>=r1;
-      horlogeDO(c,QX,175,110,{h:12,vis:enR?{h:lu(T,tDouze1r,.6),m:lu(T,tDouze1r+.4,.6)}:{h:0,m:0},nb:enR?{12:lu(T,tDouze1r)}:{}});
+      horlogeDO(c,QX,175,110,{h:12,vis:enR?{h:lu(T,tDouze1r,.6),m:lu(T,tDouze1r+.4,.6)}:{h:0,m:0},nb:enR?{12:bref(T,tDouze1r)}:{}});
       if(T>=tMidiQ1) etiquetteME(c,'midi',QX,350,44,{z:zoom(T,tMidiQ1,.45),coul:FONCE});
       if(!enR&&T>=tAiguillesQ1) rondNombreE(c,'?',80,175,44,{z:zoom(T,tAiguillesQ1,.5),coul:ORANGE});
       victorCpd5(c,-25,690,.85);
@@ -145,7 +147,7 @@ FILMS['defi']=function(outils){
 
     if(T>=mi){ /* midi : 12 heures pile, les 2 aiguilles sur le 12, l'une sur l'autre */
       salleCpd5(c);
-      horlogeDO(c,340,380,230,{h:12,coque:'#1f3a93',lueur:{h:lu(T,tPetite1)*(T<tGrande1?1:.4),m:lu(T,tGrande1)},nb:{12:lu(T,tDouze1)}});
+      horlogeDO(c,340,380,230,{h:12,coque:'#1f3a93',lueur:{h:lu(T,tPetite1)*(T<tGrande1?1:.4),m:lu(T,tGrande1)},nb:{12:bref(T,tDouze1)}});
       if(T>=tDouzeH1) etiquetteME(c,'midi = 12'+NBSP+'heures',880,110,46,{z:zoom(T,tDouzeH1,.45),coul:FONCE});
       if(T>=tDouze1) etiquetteME(c,'la petite sur le 12',880,215,42,{z:zoom(T,tDouze1,.45),coul:BLEU});
       if(T>=tAussi1) etiquetteME(c,'la grande aussi',880,320,42,{z:zoom(T,tAussi1,.45),coul:ROUGE});
