@@ -117,7 +117,7 @@ FILMS['aire-decomposer']=function(outils){
         if(T>=kc(1)&&T<kc(10)) fondu(c,ap(T,kc(1),.4),()=>contour(c,x0-8,y0-8,w+16,h+16,JA,5));
         if(T>=kc(10)&&T<kc(17)) fondu(c,ap(T,kc(10),.4),()=>contour(c,F[0][0]-8,F[0][1]-8,fw+16,fh+16,JA,5));
         if(T>=kc(17)) for(const [fx,fy] of F) smC14Hachures(c,fx,fy,fw,fh,RO,ap(T,kc(17),.6));
-        sol(c,860,1000,y0+h); smC14Fatou(c,900,y0+h,.6,T,'bas');
+        sol(c,860,1000,y0+h); smC14Fatou(c,900,y0+h,.4,T,'bas');
         rsLigne(c,T,[{s:'mur :',t:kc(1)},{s:'8',t:kc(3)},{s:'×',t:kc(4)},{s:'2,5',t:kc(5)},{s:'=',t:kc(6)},{s:'20 m²',t:kc(6),coul:JA}],528,410,42);
         rsLigne(c,T,[{s:'1 fenêtre :',t:kc(10)},{s:'1,5',t:kc(11)},{s:'×',t:kc(12)},{s:'1',t:kc(13)},{s:'=',t:kc(14)},{s:'1,5 m²',t:kc(14),coul:RO}],528,472,40);
         rsLigne(c,T,[{s:'2 fenêtres :',t:kc(17)},{s:'3 m²',t:kc(19),coul:RO}],528,534,40);
@@ -129,11 +129,11 @@ FILMS['aire-decomposer']=function(outils){
         const kd=i=>K('08-defi',i), x0=230, y0=150, w=8*kD, h=2.5*kD, fw=1.5*kD, fh=1*kD;
         sol(c,-60,200,520); smC14Fatou(c,100,520,.8,T,'bas');
         fondu(c,ap(T,kd(5),.5),()=>{ sol(c,x0-15,x0+w+15,y0+h); smC14Mur(c,x0,y0,w,h); });
-        if(T>=kd(7)) etiqCraie(c,'8 m',x0+w/2,y0+h+35,40*zz(T,kd(7)),JA,SF);
+        if(T>=kd(7)) etiqCraie(c,'8 m',x0+w/2,y0+h+45,40*zz(T,kd(7)),JA,SF);
         if(T>=kd(10)) etiqCraie(c,'2,5 m',x0+w+62,y0+h/2,38*zz(T,kd(10)),JA,SF);
         fondu(c,ap(T,kd(14),.5),()=>{ smC14Fenetre(c,x0+1.5*kD,y0+.6*kD,fw,fh); smC14Fenetre(c,x0+5*kD,y0+.6*kD,fw,fh); });
-        rsLigne(c,T,[{s:'2 fenêtres :',t:kd(13)},{s:'1,5 m',t:kd(16)},{s:'×',t:kd(18)},{s:'1 m',t:kd(19)}],640,492,40,JA);
-        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,548,40*zz(T,kd(22)),AL_BLANC);
+        rsLigne(c,T,[{s:'2 fenêtres :',t:kd(13)},{s:'1,5 m',t:kd(16)},{s:'×',t:kd(18)},{s:'1 m',t:kd(19)}],640,512,40,JA);
+        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,574,40*zz(T,kd(22)),AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : le pignon, rectangle 6 × 3 et toit = moitié d'un rectangle 6 × 2 */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=80, yw=230, w=6*kP, h=3*kP, ht=2*kP, enRep=T>=S.r2;
@@ -142,21 +142,22 @@ FILMS['aire-decomposer']=function(outils){
         fondu(c,ap(T,kq(17),.5),()=>smC14Toit(c,x0,yw,w,ht));
         if(T>=kq(24)) fondu(c,ap(T,kq(24),.5),()=>tirets(c,[[x0,yw],[x0,yw-ht],[x0+w,yw-ht],[x0+w,yw]],'#f8f9fa',4));
         fondu(c,ap(T,kq(2),.5),()=>smC14Pigeon(c,10,yw+h,.6,1,T));
-        if(!enRep&&T>=kq(8)) etiqCraie(c,'6 m',x0+w/2,yw+h+36,38*zz(T,kq(8)),JA,SF);
+        if(!enRep&&T>=kq(8)) etiqCraie(c,'6 m',x0+w/2,yw+h+44,38*zz(T,kq(8)),JA,SF);
         if(T>=kq(11)) etiqCraie(c,'3 m',25,yw+70,36*zz(T,kq(11)),JA,SF);
         if(T>=kq(29)) etiqCraie(c,'2 m',25,yw-ht/2,36*zz(T,kq(29)),JA,SF);
-        if(!enRep){ smC14Fatou(c,-50,700,.62,T,'bas');
+        smC14Fatou(c,-40,700,.62,T,'bas');
+        if(!enRep){
           if(T>=kq(11)) etiqCraie(c,'rectangle : 6 m × 3 m',256,528,36*zz(T,kq(11)),AL_BLANC);
           if(T>=kq(29)) etiqCraie(c,'toit : moitié de 6 m × 2 m',256,592,34*zz(T,kq(29)),JA);
           if(T>=kq(34)) etiqCraie(c,'aire du pignon ?',256,656,40*zz(T,kq(34)),AL_BLANC);
           return; }
         if(T>=kr(3)) fondu(c,ap(T,kr(3),.4),()=>contour(c,x0-6,yw+6,w+12,h-6,JA,5));
         if(T>=kr(9)) fondu(c,ap(T,kr(9),.4),()=>{ c.fillStyle='rgba(140,233,154,.35)'; c.beginPath(); c.moveTo(x0,yw); c.lineTo(x0+w/2,yw-ht); c.lineTo(x0+w,yw); c.closePath(); c.fill(); });
-        rsLigne(c,T,[{s:'rectangle :',t:kr(3)},{s:'6',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'18',t:kr(7),coul:JA}],256,462,36);
-        rsLigne(c,T,[{s:'toit :',t:kr(9)},{s:'6',t:kr(10)},{s:'×',t:kr(11)},{s:'2',t:kr(12)},{s:'= 12,',t:kr(13)},{s:'÷ 2',t:kr(14)},{s:'= 6',t:kr(17),coul:JA}],256,514,34);
-        rsLigne(c,T,[{s:'18',t:kr(20)},{s:'+',t:kr(21)},{s:'6',t:kr(22)},{s:'=',t:kr(23)},{s:'24 m²',t:kr(23),coul:OK}],256,568,42);
-        if(T>=kr(26)) etiqCraie(c,'A : oublie ÷ 2 ✗',256,622,32*zz(T,kr(26)),RO,SF);
-        if(T>=kr(32)) etiqCraie(c,'C : oublie le toit ✗',256,670,32*zz(T,kr(32)),RO,SF);
+        rsLigne(c,T,[{s:'rectangle :',t:kr(3)},{s:'6',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'18',t:kr(7),coul:JA}],256,460,32);
+        rsLigne(c,T,[{s:'toit :',t:kr(9)},{s:'6',t:kr(10)},{s:'×',t:kr(11)},{s:'2',t:kr(12)},{s:'= 12,',t:kr(13)},{s:'÷ 2',t:kr(14)},{s:'= 6',t:kr(17),coul:JA}],256,516,32);
+        rsLigne(c,T,[{s:'18',t:kr(20)},{s:'+',t:kr(21)},{s:'6',t:kr(22)},{s:'=',t:kr(23)},{s:'24 m²',t:kr(23),coul:OK}],256,574,36);
+        if(T>=kr(26)) etiqCraie(c,'A : oublie ÷ 2 ✗',256,632,28*zz(T,kr(26)),RO,SF);
+        if(T>=kr(32)) etiqCraie(c,'C : oublie le toit ✗',256,688,28*zz(T,kr(32)),RO,SF);
         return; }
       if(T>=S.pi){ /* le piège : un trou s'enlève ; un triangle rectangle = la moitié du rectangle, ÷ 2 */
         alBandeauPiege(c,T,S.pi);
@@ -177,7 +178,8 @@ FILMS['aire-decomposer']=function(outils){
         fondu(c,ap(T,kq(2),.5),()=>smC14Pigeon(c,135,y0,.6,1,T));
         if(T>=kq(4)) etiqCraie(c,'5 m',x0+w/2+40,y0-32,38*zz(T,kq(4)),JA,SF);
         if(T>=kq(7)) etiqCraie(c,'3 m',15,y0+h/2,36*zz(T,kq(7)),JA,SF);
-        if(!enRep){ smC14Fatou(c,-50,700,.62,T,'bas');
+        smC14Fatou(c,-40,700,.62,T,'bas');
+        if(!enRep){
           if(T>=kq(7)) etiqCraie(c,'mur : 5 m × 3 m',270,430,40*zz(T,kq(7)),AL_BLANC);
           if(T>=kq(16)) etiqCraie(c,'porte : 1 m × 2 m',270,500,40*zz(T,kq(16)),JA);
           if(T>=kq(21)) etiqCraie(c,'quelle aire à peindre ?',256,580,40*zz(T,kq(21)),AL_BLANC);
@@ -185,11 +187,11 @@ FILMS['aire-decomposer']=function(outils){
         if(T>=kr(3)&&T<kr(9)) fondu(c,ap(T,kr(3),.4),()=>contour(c,x0-7,y0-7,w+14,h+14,JA,5));
         if(T>=kr(9)&&T<kr(14)) fondu(c,ap(T,kr(9),.4),()=>contour(c,px-6,py-6,pw+12,phh+6,JA,5));
         if(T>=kr(14)) smC14Hachures(c,px,py,pw,phh,RO,ap(T,kr(14),.6));
-        rsLigne(c,T,[{s:'mur :',t:kr(3)},{s:'5',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'15',t:kr(7),coul:JA}],256,420,38);
-        rsLigne(c,T,[{s:'porte :',t:kr(9)},{s:'1',t:kr(10)},{s:'×',t:kr(11)},{s:'2',t:kr(12)},{s:'=',t:kr(12)+.45},{s:'2',t:kr(12)+.45,coul:RO}],256,480,38);
-        rsLigne(c,T,[{s:'15',t:kr(15)},{s:'−',t:kr(16)},{s:'2',t:kr(17)},{s:'=',t:kr(18)},{s:'13 m²',t:kr(18),coul:OK}],256,540,42);
-        if(T>=kr(21)) etiqCraie(c,'B : oublie la porte ✗',256,605,34*zz(T,kr(21)),RO,SF);
-        if(T>=kr(25)) etiqCraie(c,'C : 15 + 2 = 17 ✗',256,660,34*zz(T,kr(25)),RO,SF);
+        rsLigne(c,T,[{s:'mur :',t:kr(3)},{s:'5',t:kr(4)},{s:'×',t:kr(5)},{s:'3',t:kr(6)},{s:'=',t:kr(7)},{s:'15',t:kr(7),coul:JA}],256,418,36);
+        rsLigne(c,T,[{s:'porte :',t:kr(9)},{s:'1',t:kr(10)},{s:'×',t:kr(11)},{s:'2',t:kr(12)},{s:'=',t:kr(12)+.45},{s:'2',t:kr(12)+.45,coul:RO}],256,478,36);
+        rsLigne(c,T,[{s:'15',t:kr(15)},{s:'−',t:kr(16)},{s:'2',t:kr(17)},{s:'=',t:kr(18)},{s:'13 m²',t:kr(18),coul:OK}],256,542,40);
+        if(T>=kr(21)) etiqCraie(c,'B : oublie la porte ✗',256,604,32*zz(T,kr(21)),RO,SF);
+        if(T>=kr(25)) etiqCraie(c,'C : 15 + 2 = 17 ✗',256,666,32*zz(T,kr(25)),RO,SF);
         return; }
       if(T>=S.e3){ /* le triangle rectangle de 4 m sur 3 : la moitié du rectangle ; 4 × 3 = 12 ; 12 ÷ 2 = 6 m² */
         const kt=i=>K('04-triangle',i), x0=140, y0=230, w=4*kT, h=3*kT;

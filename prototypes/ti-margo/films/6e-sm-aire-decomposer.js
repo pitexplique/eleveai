@@ -30,13 +30,27 @@ function smC14Canard(c,x,y,w,dir=1,T=0){ c.save(); c.translate(x,y+1.5*Math.sin(
   c.fillStyle='#212529'; c.beginPath(); c.arc(w*.28,-w*.45,w*.04,0,7); c.fill();
   c.restore(); }
 /* Un sac de graines (toile de jute, ouvert, graines qui débordent) : (x, yBas) = le milieu du bas */
-function smC14Sac(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round';
-  c.fillStyle='#d9a066'; c.strokeStyle='#7c4a03'; c.lineWidth=4; c.beginPath(); c.moveTo(-50,-100); c.quadraticCurveTo(-64,-40,-52,0); c.lineTo(52,0); c.quadraticCurveTo(64,-40,50,-100); c.closePath(); c.fill(); c.stroke();
-  c.strokeStyle='rgba(124,74,3,.35)'; c.lineWidth=2; for(let k=-40;k<=40;k+=12){ c.beginPath(); c.moveTo(k,-96); c.lineTo(k*1.1,-4); c.stroke(); }
-  c.fillStyle='#c08550'; c.strokeStyle='#7c4a03'; c.lineWidth=4; c.beginPath(); c.ellipse(0,-100,52,14,0,0,7); c.fill(); c.stroke();
-  c.fillStyle='#e9c46a'; c.beginPath(); c.ellipse(0,-104,40,10,0,0,7); c.fill();
-  c.fillStyle='#e9c46a'; for(const [a,b] of [[-20,-110],[-8,-114],[6,-112],[18,-108],[-2,-106],[12,-104]]){ c.beginPath(); c.ellipse(a,b,4,2.6,.6,0,7); c.fill(); }
-  c.fillStyle='#2f9e44'; c.beginPath(); c.moveTo(0,-30); c.quadraticCurveTo(-22,-56,0,-74); c.quadraticCurveTo(22,-56,0,-30); c.fill();
+function smC14Sac(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
+  /* la panse souple, plus large en bas, posée et un peu tassée */
+  c.fillStyle='#d9a066'; c.strokeStyle='#7c4a03'; c.lineWidth=4;
+  c.beginPath(); c.moveTo(-22,-96); c.bezierCurveTo(-46,-84,-70,-46,-62,-12); c.quadraticCurveTo(-58,2,-40,2); c.quadraticCurveTo(0,8,40,2); c.quadraticCurveTo(58,2,62,-12); c.bezierCurveTo(70,-46,46,-84,22,-96); c.closePath(); c.fill(); c.stroke();
+  /* la toile de jute : un fin quadrillage clair, dans la panse seulement */
+  c.save(); c.clip(); c.strokeStyle='rgba(124,74,3,.22)'; c.lineWidth=1.5;
+  for(let k=-80;k<=80;k+=9){ c.beginPath(); c.moveTo(k,-100); c.lineTo(k+30,6); c.stroke(); c.beginPath(); c.moveTo(k,-100); c.lineTo(k-30,6); c.stroke(); }
+  c.restore();
+  /* deux plis de la toile */
+  c.strokeStyle='rgba(124,74,3,.55)'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(-14,-90); c.quadraticCurveTo(-30,-60,-34,-24); c.stroke();
+  c.beginPath(); c.moveTo(16,-88); c.quadraticCurveTo(26,-62,24,-38); c.stroke();
+  /* le haut replié qui s'ouvre en collerette froissée, les graines dedans */
+  c.fillStyle='#c98f55'; c.strokeStyle='#7c4a03'; c.lineWidth=4;
+  c.beginPath(); c.moveTo(-22,-96); c.lineTo(-40,-114); c.lineTo(-26,-112); c.lineTo(-20,-124); c.lineTo(-8,-114); c.lineTo(2,-126); c.lineTo(12,-114); c.lineTo(24,-124); c.lineTo(28,-111); c.lineTo(42,-114); c.lineTo(22,-96); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle='#e9c46a'; for(const [a,b] of [[-14,-110],[-4,-106],[6,-110],[16,-106],[0,-114],[10,-102],[-10,-102]]){ c.beginPath(); c.ellipse(a,b,4,2.6,.6,0,7); c.fill(); }
+  /* la ficelle nouée au cou */
+  c.strokeStyle='#5c3d1e'; c.lineWidth=5; c.beginPath(); c.moveTo(-24,-94); c.quadraticCurveTo(0,-88,24,-94); c.stroke();
+  c.lineWidth=3.5; c.beginPath(); c.moveTo(18,-92); c.quadraticCurveTo(34,-80,30,-66); c.moveTo(18,-92); c.quadraticCurveTo(38,-90,44,-78); c.stroke();
+  /* une pousse imprimée sur la toile */
+  c.fillStyle='#2f9e44'; c.beginPath(); c.moveTo(0,-24); c.quadraticCurveTo(-20,-46,0,-64); c.quadraticCurveTo(20,-46,0,-24); c.fill();
   c.restore(); }
 /* Un petit cœur : (x, y) = le centre */
 function smC14Coeur(c,x,y,r,coul='#ff6b6b'){ c.save(); c.fillStyle=coul; c.beginPath(); c.moveTo(x,y+r); c.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.8,y-r*1.4,x,y-r*.5); c.bezierCurveTo(x+r*.8,y-r*1.4,x+r*1.6,y-r*.2,x,y+r); c.fill(); c.restore(); }
@@ -82,7 +96,7 @@ FILMS['aire-decomposer']=function(outils){
       else { c.fillStyle='#e9c46a'; c.beginPath(); c.ellipse(g[0],g[1],3.2,2.2,.6,0,7); c.fill(); }
       c.restore(); }
     if(alarme>0){ const p=.5+.5*Math.sin(T*6); c.save(); c.globalAlpha=alarme; c.strokeStyle=RO; c.lineWidth=5+2*p; c.beginPath(); c.roundRect(MX-9,MY-9,MW+18,MH+18,18); c.stroke(); c.restore(); }
-        smC14Canard(c,MX+35,MY+70,50,1,T); smC14Canard(c,MX+75,MY+135,50,-1,T+1);
+        smC14Canard(c,MX+45,MY+70,50,1,T); smC14Canard(c,MX+65,MY+135,50,-1,T+1);
     for(const [x,y,d] of MOUTONS) smC14Mouton(c,x,y,1.25,d,T+x*.01);
     if(coeurs>0){ c.save(); c.globalAlpha=coeurs; for(const [x,y,d] of MOUTONS) smC14Coeur(c,x+d*100,y-82,11); smC14Coeur(c,MX+82,MY+36,10); c.restore(); } };
 
