@@ -122,13 +122,13 @@ FILMS['ordonner']=function(outils){
   outils.panneau.style.display='none'; cssCartes();
   /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
   { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:37px!important;min-height:78px;white-space:nowrap;} #carte .q{font-size:42px!important;line-height:1.06;} html.cpd4R #carte .q{font-size:39px!important;line-height:1.03;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:34px!important;min-height:66px;line-height:1.05;} #carte .q{font-size:37px!important;line-height:1.03;} html.cpd4R #carte .q{font-size:36px!important;line-height:1.02;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tSamuel0=m0('Samuel'), tTableau0=m0('tableau'), tNote0=m0('note');
   const m1=(w,n=1)=>mot('01-ordre',w,n), tAbord1=m1('D\'abord'), tMidi1=m1('midi'), tPuis1=m1('Puis'), tAprem1=m1('l\'après-midi'), tPuisB1=m1('Puis',2), tEnfin1=m1('enfin'), tSoir1=m1('soir');
   const m2=(w,n=1)=>mot('02-heures',w,n), tPart2=m2('part'), tSept2=m2('7'), tEcole2=m2('l\'école'), tHuit2=m2('8'), tPetite2=m2('petite'), tPremier2=m2('premier');
-  const m3=(w,n=1)=>mot('03-suivante',w,n), tNombres3=m3('nombres'), tAvant3=m3('Avant'), tSept3=m3('7'), tApres3=m3('Après'), tNeuf3=m3('9');
+  const m3=(w,n=1)=>mot('03-suivante',w,n), tSuivent3=m3('suivent'), tNombres3=m3('nombres'), tAvant3=m3('Avant'), tSept3=m3('7'), tApres3=m3('Après'), tNeuf3=m3('9');
   const mq1=(w,n=1)=>mot('04-question',w,n), tNeufQ1=mq1('9'), tCanardsQ1=mq1('canards'), tPleinQ1=mq1('plein'), tOnzeQ1=mq1('11'), tPremierQ1=mq1('premier');
   const mr1=(w,n=1)=>mot('04b-reponse',w,n), tA1=mr1('A'), tNeuf1r=mr1('9'), tOnze1r=mr1('11'), tAbord1r=mr1('d\'abord');
   const mq2=(w,n=1)=>mot('05-question',w,n), tOrdreQ2=mq2('ordre'), tA_Q2=mq2('A');
@@ -178,12 +178,13 @@ FILMS['ordonner']=function(outils){
 
     if(T>=su){ /* les heures se suivent comme les nombres : 7, 8, 9 */
       routeCpd4(c); voile(c,.62);
-      if(T>=tNombres3) etiquetteME(c,'comme les nombres',520,70,46,{z:zoom(T,tNombres3,.45),coul:FONCE});
+      if(T>=tSuivent3) etiquetteME(c,'les heures se suivent',520,55,40,{z:zoom(T,tSuivent3,.45),coul:FONCE});
+      if(T>=tNombres3) etiquetteME(c,'comme les nombres',520,135,40,{z:zoom(T,tNombres3,.45),coul:FONCE});
       const NX=[260,520,780], tn=[tSept3,tAvant3,tNeuf3];
       [7,8,9].forEach((n,i)=>{ if(T<tn[i]-.1) return; const z=zoom(T,tn[i],.45);
-        rondNombreE(c,String(n),NX[i],250,62,{z,coul:i===1?CRAIE.jaune:'#fff'}); horlogeDO(c,NX[i],500,95,{h:n,z}); });
-      if(T>=tSept3){ flecheCpd4(c,NX[0]+76,NX[1]-76,250,BLEU,8); etiquetteME(c,'avant',390,160,40,{z:zoom(T,tSept3,.45),coul:BLEU}); }
-      if(T>=tApres3){ flecheCpd4(c,NX[1]+76,NX[2]-76,250,ROSE,8); etiquetteME(c,'après',650,160,40,{z:zoom(T,tApres3,.45),coul:ROSE}); }
+        rondNombreE(c,String(n),NX[i],290,62,{z,coul:i===1?CRAIE.jaune:'#fff'}); horlogeDO(c,NX[i],515,92,{h:n,z}); });
+      if(T>=tSept3){ flecheCpd4(c,NX[0]+76,NX[1]-76,290,BLEU,8); etiquetteME(c,'avant',390,205,38,{z:zoom(T,tSept3,.45),coul:BLEU}); }
+      if(T>=tApres3){ flecheCpd4(c,NX[1]+76,NX[2]-76,290,ROSE,8); etiquetteME(c,'après',650,205,38,{z:zoom(T,tApres3,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=he){ /* le matin : départ à 7 heures, l'école à 8 heures ; la plus petite heure vient en premier */
