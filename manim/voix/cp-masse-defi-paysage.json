@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Chloé. Elle est arboricultrice : elle soigne les arbres fruitiers. Elle a trois paniers fermés : un rouge, un bleu, un jaune. Lequel est le plus lourd ?",
+  "01-pesee1": "Première pesée : le rouge contre le bleu. Le plateau du bleu descend. Le bleu est plus lourd que le rouge.",
+  "02-pesee2": "Deuxième pesée : le bleu contre le jaune. Le plateau du jaune descend. Le jaune est plus lourd que le bleu.",
+  "03-rang": "Le jaune bat le bleu, et le bleu bat le rouge. Le jaune est le plus lourd ! Et je n'ai fait que 2 pesées.",
+  "04-question": "Question ! Quel panier est le plus léger ? A : le jaune. B : le bleu. C : le rouge. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le rouge perd contre le bleu, et le bleu perd contre le jaune. Le rouge est le plus léger.",
+  "05-question": "Question ! Deux paniers de la même taille : un plein de pommes, un plein de paille. Pèsent-ils pareil ? A : oui, ils ont la même taille. B : non, les pommes sont plus lourdes. C : non, la paille est plus lourde. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Même taille, mais pas même masse. Les pommes sont bien plus lourdes que la paille.",
+  "06-appris": "Avec 2 pesées, je range 3 paniers et je trouve le plus lourd. Et la taille ne dit pas la masse.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

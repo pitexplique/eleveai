@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Samuel. Il est chauffeur de bus. Sa journée suit toujours le même ordre. Il la note sur un tableau.",
+  "01-ordre": "D'abord le matin. Puis midi. Puis l'après-midi. Et enfin le soir.",
+  "02-heures": "Le matin, Samuel part à 7 heures. Il arrive à l'école à 8 heures. La plus petite heure vient en premier.",
+  "03-suivante": "Les heures se suivent comme les nombres. Avant 8 heures, il y a 7 heures. Après 8 heures vient 9 heures.",
+  "04-question": "Question ! Ce matin, Samuel s'arrête à 9 heures, pour laisser passer des canards. Il fait le plein à 11 heures. Que fait-il en premier ? A : il s'arrête pour les canards. B : il fait le plein. C : les deux en même temps. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! 9 heures vient avant 11 heures. Samuel s'arrête d'abord pour les canards.",
+  "05-question": "Question ! Quel est le bon ordre ? A : ramener les enfants, déjeuner, partir le matin. B : déjeuner, partir le matin, ramener les enfants. C : partir le matin, déjeuner, ramener les enfants. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le matin, il part. À midi, il déjeune. L'après-midi, il ramène les enfants. On avance du matin vers le soir.",
+  "06-appris": "La journée va du matin au soir. Dans le même matin, la plus petite heure vient d'abord. Après une heure vient la suivante.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

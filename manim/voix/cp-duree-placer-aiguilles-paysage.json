@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Manon. Elle est soigneuse : elle s'occupe des manchots. Devant le bassin, il y a une horloge en bois. Manon y montre l'heure du repas.",
+  "01-petite": "Le repas est à 4 heures. D'abord, la petite aiguille : c'est elle qui donne l'heure. Manon la met sur le 4.",
+  "02-grande": "Ensuite, la grande aiguille. 4 heures, c'est une heure pile : la grande va sur le 12.",
+  "03-verifier": "Je vérifie : la petite est sur le 4, la grande sur le 12. L'horloge montre 4 heures.",
+  "04-question": "Question ! Le bain des manchots est à 10 heures. Où va la petite aiguille ? A : sur le 12. B : sur le 10. C : sur le 11. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La petite aiguille donne l'heure : elle va sur le 10.",
+  "05-question": "Question ! La sieste des manchots est à 11 heures. Où va la grande aiguille ? A : sur le 12. B : sur le 11. C : sur le 6. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Pour une heure pile, la grande aiguille va toujours sur le 12. Sur le 11, c'est la petite !",
+  "06-appris": "La petite aiguille va sur le nombre de l'heure. Pour une heure pile, la grande va sur le 12. Et je vérifie les 2 aiguilles.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

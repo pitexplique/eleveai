@@ -1,0 +1,6 @@
+/* Série TI MARGO, CP masse : les PAYSAGES en dessin animé (25/12/2026), qui remplacent les paysages Manim de cp_masse_*.
+   Script validé par Frédéric le 25/12 (« Oui aux quatre ») : side-session-notes/local_eff2fd92…/cp-34/SCRIPTS-cp-34.md. Voix : manim/voix/cp-masse-<ép>-paysage.json (Julie −6), 10 clés.
+   Relit les mêmes fichiers que les paysages CE1 durées (margo-do-ce1-paysage.js), tous en lecture seule : balanceCal, horlogeDO, friseDO…
+   Films : films/cp-masse-paysage-<épisode>.js. ⛔ Ce socle et le .json ne sont modifiés que par la mère. */
+(function(){ for(const f of ["films/cp-entier-paysage.js", "films/cp-entier2-dessins.js", "films/cp-entier3-dessins.js", "films/idriss-dessins.js", "films/idriss-dessins-cp.js", "films/idriss-dessins-ce1.js", "films/idriss-dessins-ce2.js", "films/margo-dessins.js", "films/margo-dessins-ce1.js", "films/margo-dessins-cp.js", "films/margo-dessins-cp-calcul.js", "films/margo-dessins-ce1-calcul.js", "films/margo-dessins-ce1-fractions.js", "films/margo-dessins-ce1-mesures.js", "films/margo-dessins-ce1-temps.js"]){ const x=new XMLHttpRequest(); x.open('GET',f,false); x.send();
+  if(x.status&&x.status!==200&&x.status!==0) continue; const s=document.createElement('script'); s.textContent=x.responseText; document.head.append(s); } })();

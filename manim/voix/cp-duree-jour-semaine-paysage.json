@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Léonie. Elle est garde forestière : elle veille sur la forêt, du matin au soir. Dans la forêt, chaque animal a son moment.",
+  "01-moments": "La journée a des moments. Le matin, on se lève. À midi, on déjeune. L'après-midi, on goûte. Le soir, on dîne et on se couche.",
+  "02-deux-fois": "Mais une heure revient 2 fois par jour. Il y a 8 heures du matin, et 8 heures du soir.",
+  "03-indice": "Pour savoir, je regarde le ciel, et ce qu'on fait. À 8 heures du matin, Léonie part en tournée. À 8 heures du soir, la chouette se réveille.",
+  "04-question": "Question ! Il est midi. Léonie s'assoit sous un arbre. Que fait-elle ? A : elle se couche. B : elle prend son petit-déjeuner. C : elle déjeune. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! À midi, on déjeune. Léonie mange son pique-nique.",
+  "05-question": "Question ! Il est 9 heures. La lune brille, la chouette chasse. Quel moment de la journée est-ce ? A : le matin. B : le soir. C : midi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La lune brille : il est 9 heures du soir. Le nombre seul ne suffit pas : je regarde le ciel !",
+  "06-appris": "La journée a des moments : le matin, midi, l'après-midi et le soir. Une heure revient 2 fois par jour : je regarde ce qu'on fait.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

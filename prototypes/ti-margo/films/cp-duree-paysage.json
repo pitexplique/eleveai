@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "cp-duree-{ep}-paysage",
+  "sons": "public/sons/cp-duree-{ep}-paysage",
+  "sortie": "manim/sorties/cp/maths/duree/{num}-{ep}",
+  "nom": "eleveai-maths-cp-duree-{ep}-paysage",
+  "episodes": { "lire-heure": "01", "placer-aiguilles": "02", "jour-semaine": "03", "ordonner": "04", "defi": "05" }
+}

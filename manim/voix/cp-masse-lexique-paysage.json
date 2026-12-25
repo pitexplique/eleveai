@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Lina. Elle est maraîchère : elle fait pousser des légumes. Elle remplit sa brouette. Qu'est-ce qui est lourd ? Et qu'est-ce qui est léger ?",
+  "01-lourd": "Une citrouille : Lina la porte à deux mains, et elle force. La citrouille est lourde.",
+  "02-leger": "Une salade : elle la soulève d'une main, sans forcer. La salade est légère.",
+  "03-soupeser": "Pour savoir, je soupèse : un légume dans chaque main. La main qui descend tient le plus lourd.",
+  "04-question": "Question ! Une citrouille et une fraise : laquelle est la plus légère ? A : la citrouille. B : c'est pareil. C : la fraise. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La fraise est toute petite. Dans la main, on la sent à peine : elle est légère.",
+  "05-question": "Question ! Un gros sac de feuilles mortes, et un petit seau de cailloux. Lequel est le plus lourd ? A : le seau de cailloux. B : le sac de feuilles. C : c'est pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le sac est gros, mais les feuilles ne pèsent presque rien. Les cailloux, eux, sont lourds. Gros ne veut pas dire lourd !",
+  "06-appris": "Lourd ou léger : je soupèse, un objet dans chaque main. Et un gros objet n'est pas toujours lourd.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

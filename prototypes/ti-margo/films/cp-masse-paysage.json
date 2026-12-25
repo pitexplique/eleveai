@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "cp-masse-{ep}-paysage",
+  "sons": "public/sons/cp-masse-{ep}-paysage",
+  "sortie": "manim/sorties/cp/maths/masse/{num}-{ep}",
+  "nom": "eleveai-maths-cp-masse-{ep}-paysage",
+  "episodes": { "lexique": "01", "comparer": "02", "estimer": "03", "defi": "04" }
+}

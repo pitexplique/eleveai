@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Sofia. Elle est vétérinaire : elle soigne les animaux. Ce matin, elle reçoit un hamster, un lapin et un chien. Elle veut les ranger, du plus léger au plus lourd.",
+  "01-deux": "Je compare deux par deux. Le hamster est plus léger que le lapin.",
+  "02-deux": "Et le lapin est plus léger que le chien.",
+  "03-rang": "Alors, du plus léger au plus lourd : le hamster, le lapin, le chien.",
+  "04-question": "Question ! Le chat est plus lourd que le lapin. Le lapin est plus lourd que le hamster. Qui est le plus lourd des trois ? A : le chat. B : le lapin. C : le hamster. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le chat bat le lapin, et le lapin bat le hamster. Le chat est le plus lourd.",
+  "05-question": "Question ! Sans balance, range-les du plus léger au plus lourd : une souris, une tortue, un poney. A : le poney, la tortue, la souris. B : la souris, la tortue, le poney. C : la tortue, la souris, le poney. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La souris est toute petite. La tortue est plus lourde. Et le poney est le plus lourd des trois. A, c'est l'ordre à l'envers !",
+  "06-appris": "Pour ranger trois objets, je compare deux par deux. Puis je les range, du plus léger au plus lourd.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

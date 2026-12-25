@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Victor. Il est gardien de phare. Il surveille la lumière, et la grande horloge du phare. Aujourd'hui : un défi !",
+  "01-midi": "Midi, c'est 12 heures pile. La petite aiguille est sur le 12. La grande aussi. Les 2 aiguilles sont l'une sur l'autre.",
+  "02-avance": "Mais l'horloge du phare avance : elle montre 1 heure de plus que la vraie heure. Pour trouver la vraie heure, je recule de 1 heure.",
+  "03-retarde": "Une horloge qui retarde montre 1 heure de moins. Alors, j'avance de 1 heure.",
+  "04-question": "Question ! Il est midi. Où sont les aiguilles ? A : la petite sur le 12, la grande sur le 6. B : les 2 sur le 12. C : les 2 sur le 6. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! À midi, les 2 aiguilles sont sur le 12, l'une sur l'autre.",
+  "05-question": "Question ! L'horloge du phare avance de 1 heure. Elle montre 8 heures. Quelle est la vraie heure ? A : 7 heures. B : 9 heures. C : 8 heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'horloge avance : je recule de 1 heure. Juste avant 8, il y a 7 : il est 7 heures. 9 heures, c'est avancer au lieu de reculer !",
+  "06-appris": "À midi, les 2 aiguilles sont sur le 12. Si l'horloge avance, je recule. Si elle retarde, j'avance.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

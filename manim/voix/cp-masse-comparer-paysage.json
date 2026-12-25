@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut, c'est Ti Margo ! Je te présente Karim. Il est boulanger. Sur son comptoir, il a une balance à deux plateaux. Avec elle, on compare deux masses.",
+  "01-balance": "Un gros pain à gauche, un croissant à droite. Le plateau du pain descend. Le pain est plus lourd.",
+  "02-regle": "Le plateau qui descend porte le plus lourd. Le plateau qui monte porte le plus léger.",
+  "03-pareil": "Deux baguettes pareilles : les plateaux restent au même niveau. Elles ont la même masse.",
+  "04-question": "Question ! Une brioche à gauche, un sac de farine à droite. Le plateau de droite descend. Qui est le plus lourd ? A : la brioche. B : le sac de farine. C : c'est pareil. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le plateau de droite descend : le sac de farine est le plus lourd.",
+  "05-question": "Question ! Une tarte à gauche, un pot de miel à droite. Le plateau de gauche monte. Qui est le plus lourd ? A : la tarte. B : c'est pareil. C : le pot de miel. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le plateau de gauche monte, donc celui de droite descend. Le pot de miel est le plus lourd. Le plateau qui monte porte le plus léger !",
+  "06-appris": "Sur une balance, le plateau qui descend porte le plus lourd. Au même niveau, c'est la même masse.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
