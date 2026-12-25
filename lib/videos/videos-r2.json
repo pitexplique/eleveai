@@ -34044,5 +34044,41 @@
   "short": false,
   "youtube": "hOaIGacFDKw",
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "margo-gs-enumerer": {
+  "fichier": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-paysage-miniature.vignette.webp",
+  "titre": "Les fleurs de Léa : compter sans en oublier — Ti Margo — épisode 67 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_enumerer&display=simple"
+ },
+ "margo-gs-enumerer-short": {
+  "fichier": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-short.mp4",
+  "poster": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-short-miniature.vignette.webp",
+  "titre": "Les étoiles de mer collées : combien sont-elles ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_enumerer&display=simple"
+ },
+ "margo-gs-doigts": {
+  "fichier": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-paysage.mp4",
+  "poster": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-paysage-miniature.vignette.webp",
+  "titre": "Les doigts de Bakary : montrer les nombres — Ti Margo — épisode 68 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_doigts&display=simple"
+ },
+ "margo-gs-doigts-short": {
+  "fichier": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-short.mp4",
+  "poster": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-short-miniature.vignette.webp",
+  "titre": "Les escargots du mur : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_doigts&display=simple"
  }
 }

@@ -177215,6 +177215,286 @@
       ]
     },
     {
+      "id": "margo-gs-enumerer",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_enumerer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-paysage-miniature.png",
+      "titre": "Les fleurs de Léa : compter sans en oublier — Ti Margo — épisode 67 · Maths grande section",
+      "accroche": "Léa est fleuriste : elle fait des bouquets. Avec Ti Margo, on compte ses fleurs sans en oublier une seule !\n\nDans cette vidéo :\n• pour ne rien oublier, je marque chaque objet que j'ai compté\n• quand ils sont en rond, je pars d'un objet que je reconnais, et je tourne dans un seul sens\n• chaque objet, une seule fois !\n\n⏸ 2 questions-pauses : l'enfant montre la réponse avec ses doigts, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_enumerer&display=simple\n\n🦎 Épisode 67 de Ti Margo d'EleveAI en grande section, série « Voir et compter jusqu'à 10 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fleurs de Léa"
+        ],
+        [
+          "00:12",
+          "Une étiquette sur chaque fleur"
+        ],
+        [
+          "00:36",
+          "Les fleurs en rond"
+        ],
+        [
+          "00:50",
+          "Chaque fleur, une seule fois"
+        ],
+        [
+          "01:03",
+          "Question 1"
+        ],
+        [
+          "02:00",
+          "Question 2"
+        ],
+        [
+          "02:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compter sans oublier",
+        "une seule fois",
+        "marquer ce qu'on a compté",
+        "compter jusqu'à 10",
+        "fleuriste",
+        "fleurs",
+        "étoiles de mer",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "01:03",
+          "question": "Les marguerites sont en désordre dans le vase. Léa pose une étiquette sur chaque fleur comptée. Combien de marguerites ?",
+          "choix": [
+            "7",
+            "5",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "Un, deux, trois, quatre, cinq, six : six marguerites ! Cinq, c'est quand on en oublie une. Sept, c'est quand on en compte une deux fois."
+        },
+        {
+          "t": "02:00",
+          "question": "Léa fait une couronne de fleurs, en rond. Je commence par la fleur bleue, et je tourne. Combien de fleurs ?",
+          "choix": [
+            "9",
+            "8",
+            "7"
+          ],
+          "reponse": 1,
+          "explication": "Je pars de la fleur bleue, je tourne, et je m'arrête avant de revenir sur elle. Huit fleurs ! Neuf, c'est quand on recompte la fleur bleue à la fin. Sept, c'est quand on en saute une."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-enumerer-short",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_enumerer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-enumerer",
+      "fichier": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-short.mp4",
+      "miniature": "gs/maths/ti-margo/67-gs-enumerer/eleveai-maths-margo-gs-enumerer-short-miniature.png",
+      "titre": "Les étoiles de mer collées : combien sont-elles ? — grande section #Shorts",
+      "accroche": "Je suis au bord de la mer. Des étoiles de mer sont collées sur le rocher : je ne peux pas les bouger !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_enumerer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "compter sans oublier",
+        "une seule fois",
+        "marquer ce qu'on a compté",
+        "compter jusqu'à 10",
+        "fleuriste",
+        "fleurs",
+        "étoiles de mer",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je pose un petit caillou à côté de chaque étoile que je compte. Combien d'étoiles de mer ?",
+          "choix": [
+            "7",
+            "6",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "Un caillou pour chaque étoile. Un, deux, trois, quatre, cinq, six, sept. Sept étoiles de mer ! Un petit crabe vient leur dire bonjour."
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-gs-doigts",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_doigts",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-paysage-miniature.png",
+      "titre": "Les doigts de Bakary : montrer les nombres — Ti Margo — épisode 68 · Maths grande section",
+      "accroche": "Bakary est maître-nageur. À la piscine, il y a beaucoup de bruit : alors Bakary parle avec ses doigts ! Avec Ti Margo, on montre les nombres avec nos mains.\n\nDans cette vidéo :\n• je peux montrer un nombre avec mes doigts, de plusieurs façons\n• après cinq, je prends mes deux mains : une main entière, et je continue\n• deux mains entières, c'est dix !\n\n⏸ 2 questions-pauses : l'enfant montre la réponse avec ses doigts, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_doigts&display=simple\n\n🦎 Épisode 68 de Ti Margo d'EleveAI en grande section, série « Voir et compter jusqu'à 10 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les doigts de Bakary"
+        ],
+        [
+          "00:13",
+          "Trois, de deux façons"
+        ],
+        [
+          "00:25",
+          "Six : une main entière, et encore un"
+        ],
+        [
+          "00:34",
+          "Six, c'est aussi trois et trois"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "les nombres avec les doigts",
+        "une main entière, c'est cinq",
+        "compter jusqu'à 10",
+        "maître-nageur",
+        "piscine",
+        "escargots",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Bakary lève une main entière, et trois doigts sur l'autre main. Combien d'enfants peuvent nager ?",
+          "choix": [
+            "3",
+            "8",
+            "7"
+          ],
+          "reponse": 1,
+          "explication": "Une main entière, c'est cinq. Puis six, sept, huit. Huit enfants ! Trois, c'est seulement l'autre main. Sept, il manque un doigt."
+        },
+        {
+          "t": "01:32",
+          "question": "Bakary lève ses deux mains, tous les doigts levés : c'est l'heure de sortir de l'eau ! Combien de doigts ?",
+          "choix": [
+            "9",
+            "5",
+            "10"
+          ],
+          "reponse": 2,
+          "explication": "Une main, c'est cinq. Deux mains, cinq et encore cinq : ça fait dix. Cinq, c'est une seule main. Neuf, il manque un doigt."
+        }
+      ],
+      "centres": [
+        "natation",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-gs-doigts-short",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_doigts",
+      "type": "short",
+      "renvoie_vers": "margo-gs-doigts",
+      "fichier": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-short.mp4",
+      "miniature": "gs/maths/ti-margo/68-gs-doigts/eleveai-maths-margo-gs-doigts-short-miniature.png",
+      "titre": "Les escargots du mur : combien en tout ? — grande section #Shorts",
+      "accroche": "Après la pluie, les escargots grimpent sur mon mur. Je vais te dire combien il y en a, avec mes doigts !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_doigts&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "les nombres avec les doigts",
+        "une main entière, c'est cinq",
+        "compter jusqu'à 10",
+        "maître-nageur",
+        "piscine",
+        "escargots",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je lève une main entière, et encore un doigt. Combien d'escargots sur mon mur ?",
+          "choix": [
+            "6",
+            "5",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "Une main entière, c'est cinq. Et encore un, ça fait six. Six escargots ! Ils montent, tout doucement."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
