@@ -88,7 +88,7 @@ function tortueCpm3(c,x,yBas,s=1,{dir=1,lueur=0}={}){ c.save(); c.translate(x,yB
   c.fillStyle='#2b8a3e'; c.fillRect(-74,-24,148,10);
   c.restore(); }
 function poneyCpm3(c,x,yBas,s=1,{dir=1,lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(dir*s,s);
-  if(lueur>0) lueurCP(c,-10,-140,150,lueur);
+  if(lueur>0) lueurCP(c,-10,-140,128,lueur);
   const ROBE='#a0522d', ROBE_F='#5c2d0e', CRIN='#3b2412';
   c.strokeStyle=CRIN; c.lineWidth=20; c.lineCap='round'; c.beginPath(); c.moveTo(-96,-150); c.quadraticCurveTo(-130,-110,-118,-60); c.stroke(); c.lineCap='butt';
   c.fillStyle=ROBE; c.strokeStyle=ROBE_F; c.lineWidth=3;
@@ -126,13 +126,28 @@ function cabinetCpm3(c,T,{fenetre=false}={}){ c.fillStyle='#e6fcf5'; c.fillRect(
   c.fillStyle='#c3fae8'; c.fillRect(-170,560,1396,130); c.fillStyle='#96f2d7'; c.fillRect(-170,556,1396,8);
   c.fillStyle='#dee2e6'; c.fillRect(-170,690,1396,70); c.strokeStyle='#ced4da'; c.lineWidth=3; for(let x=-170;x<1230;x+=90){ c.beginPath(); c.moveTo(x,690); c.lineTo(x,760); c.stroke(); }
   if(fenetre){ const x=400,y=150,w=260,h=200; c.fillStyle='#868e96'; c.fillRect(x-12,y-12,w+24,h+24); c.fillStyle='#a5d8ff'; c.fillRect(x,y,w,h);
-    c.fillStyle='#8ce99a'; c.beginPath(); c.ellipse(x+w*.3,y+h,w*.6,h*.35,0,Math.PI,2*Math.PI); c.fill(); c.fillStyle='#69db7c'; c.beginPath(); c.ellipse(x+w*.85,y+h,w*.5,h*.28,0,Math.PI,2*Math.PI); c.fill();
+    c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); c.fillStyle='#8ce99a'; c.beginPath(); c.ellipse(x+w*.3,y+h,w*.6,h*.35,0,Math.PI,2*Math.PI); c.fill(); c.fillStyle='#69db7c'; c.beginPath(); c.ellipse(x+w*.85,y+h,w*.5,h*.28,0,Math.PI,2*Math.PI); c.fill(); c.restore();
     c.strokeStyle='#868e96'; c.lineWidth=7; c.beginPath(); c.moveTo(x+w/2,y); c.lineTo(x+w/2,y+h); c.stroke(); } }
 /* La cour : le ciel, une barrière en bois, l'herbe */
 function courCpm3(c){ c.fillStyle='#d0ebff'; c.fillRect(-170,-40,1396,800); c.fillStyle='#b2f2bb'; c.fillRect(-170,470,1396,290);
   c.fillStyle='#c08552'; for(let x=-150;x<1230;x+=70) c.fillRect(x,400,16,90); c.fillRect(-170,420,1396,12); c.fillRect(-170,456,1396,12);
   c.fillStyle='#8ce99a'; c.fillRect(-170,690,1396,70); }
 const plateauCpm3=(x,yBas,s,penche,sg)=>{ const ang=penche*.16, L=290*s; return [x+sg*Math.cos(ang)*L,yBas-330*s-sg*Math.sin(ang)*L+120*s]; };
+
+/* La balance à 2 plateaux à FILS LONGS (même dessin que balanceCal, mêmes plateaux au même endroit) : le fléau monte de (fil − 120)·s,
+   pour passer AU-DESSUS des objets posés au lieu de les traverser ; les fils pendent du bout du fléau jusqu'au plateau */
+function balFilsCpm3(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=250}={}){
+  const H=(330+fil-120)*s, L=290*s, ang=penche*.16, yAxe=yBas-H;
+  if(lueur>0) lueurCP(c,x,yAxe+40*s,360*s,lueur);
+  c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-110*s,yBas-26*s,220*s,26*s,10*s); c.fill();
+  c.fillStyle='#a0522d'; c.fillRect(x-12*s,yAxe,24*s,H-20*s);
+  const bx=Math.cos(ang)*L, by=Math.sin(ang)*L, pl=[];
+  [[-1,gauche],[1,droite]].forEach(([sg,f])=>{ const px=x+sg*bx, py=yAxe-sg*by, yP=py+fil*s; pl.push([px,py,yP,f]);
+    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-110*s,yP); c.moveTo(px,py); c.lineTo(px+110*s,yP); c.stroke();
+    c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,135*s,22*s,0,0,7); c.fill(); c.stroke(); });
+  c.strokeStyle='#5c3d1e'; c.lineWidth=14*s; c.lineCap='round'; c.beginPath(); c.moveTo(x-bx,yAxe+by); c.lineTo(x+bx,yAxe-by); c.stroke(); c.lineCap='butt';
+  c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yAxe,18*s,0,7); c.fill();
+  for(const [px,py,yP,f] of pl){ c.fillStyle='#495057'; c.beginPath(); c.arc(px,py,7*s+2,0,7); c.fill(); if(f) f(c,px,yP); } }
 
 FILMS['estimer']=function(outils){
   const NBSP='\u00a0';
@@ -165,7 +180,7 @@ FILMS['estimer']=function(outils){
   /* la balance des méthodes : à gauche le plus léger (en haut) */
   function balanceDeux(c,T,g,d,t0,tG,tD,tLeger){ const p=-douxE(entreE(T,t0,t0+.8));
     const [gx,gy]=plateauCpm3(BX,BY,BS,p,-1), [dx,dy]=plateauCpm3(BX,BY,BS,p,1);
-    balanceCal(c,BX,BY,BS,{penche:p,gauche:(c,x,y)=>dansPanierCpm3(c,g,x,y),droite:(c,x,y)=>dansPanierCpm3(c,d,x,y)});
+    balFilsCpm3(c,BX,BY,BS,{penche:p,gauche:(c,x,y)=>dansPanierCpm3(c,g,x,y),droite:(c,x,y)=>dansPanierCpm3(c,d,x,y)});
     if(T>=tG) etiquetteME(c,g,gx,gy+120,50,{z:zoom(T,tG,.45),coul:BLEU});
     if(T>=tD) etiquetteME(c,d,dx,dy+120,50,{z:zoom(T,tD,.45),coul:ROSE});
     if(T>=tLeger) etiquetteME(c,'plus léger',gx,120,56,{z:zoom(T,tLeger,.45),coul:BLEU});
@@ -173,11 +188,11 @@ FILMS['estimer']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux balances, puis le rang des trois */
-      if(T>=tCompA-.2) balanceCal(c,250,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62)});
-      if(T>=tDeuxA-.2) balanceCal(c,770,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.62)});
+      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62)});
+      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.62),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.62)});
       if(T>=tRangeA){ hamsterCpm3(c,280,680,1); lapinCpm3(c,520,680,.8); chienCpm3(c,780,680,.8); }
-      if(T>=tLegerA){ flecheHCpm3(c,220,860,500,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'léger',115,500,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
-      if(T>=tLourdA) etiquetteME(c,'lourd',955,500,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
+      if(T>=tLegerA){ flecheHCpm3(c,220,860,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'léger',115,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
+      if(T>=tLourdA) etiquetteME(c,'lourd',975,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : dans la cour, sans balance ; PAS dans l'ordre d'un choix (tortue, poney, souris) */
@@ -190,20 +205,20 @@ FILMS['estimer']=function(outils){
         if(T>=tSouris2r) sourisCpm3(c,105,690,.85,{lueur:T<tTortue2r?1:0});
         if(T>=tTortue2r) tortueCpm3(c,245,690,.75,{lueur:T<tPoney2r?1:0});
         if(T>=tPoney2r) poneyCpm3(c,415,690,.6,{lueur:1});
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',300,200,44,{z:zoom(T,tLourd2r,.45),coul:ROSE});
-        if(T>=tTrois2r) flecheHCpm3(c,40,490,300,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); }
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',330,250,36,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tTrois2r) flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois cartes, le chat, le lapin, le hamster */
       cabinetCpm3(c,T); sofiaCpm3(c,-25,690,.85); const enR=T>=r1;
       const lu=enR&&T>=tA1?1:0;
-      if(T>=tChatQ1-.1) carteAnimalCpm3(c,118,520,140,180,(c,x,y)=>chatE(c,x-8,y,.5),{lueur:lu,z:zoom(T,tChatQ1,.45)});
-      if(T>=tLapQ1-.1) carteAnimalCpm3(c,272,520,140,180,(c,x,y)=>lapinCpm3(c,x-4,y,.72),{z:zoom(T,tLapQ1,.45)});
-      if(T>=tHamQ1-.1) carteAnimalCpm3(c,426,520,140,180,(c,x,y)=>hamsterCpm3(c,x,y,.95),{z:zoom(T,tHamQ1,.45)});
+      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-8,y,.5),{lueur:lu,z:zoom(T,tChatQ1,.45)});
+      if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x-4,y,.72),{z:zoom(T,tLapQ1,.45)});
+      if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.95),{z:zoom(T,tHamQ1,.45)});
       if(!enR){ if(T>=tTroisQ1) rondNombreE(c,'?',272,250,54,{z:zoom(T,tTroisQ1,.5),coul:ORANGE}); }
-      else { if(T>=tBat1) etiquetteME(c,'bat',195,345,44,{z:zoom(T,tBat1,.45),coul:ORANGE});
-        if(T>=tBatB1) etiquetteME(c,'bat',349,345,44,{z:zoom(T,tBatB1,.45),coul:ORANGE});
-        if(T>=tLourd1r) etiquetteME(c,'le plus lourd',190,210,48,{z:zoom(T,tLourd1r,.45),coul:ROSE}); }
+      else { if(T>=tBat1) etiquetteME(c,'bat',218,345,36,{z:zoom(T,tBat1,.45),coul:ORANGE});
+        if(T>=tBatB1) etiquetteME(c,'bat',362,345,36,{z:zoom(T,tBatB1,.45),coul:ORANGE});
+        if(T>=tLourd1r) etiquetteME(c,'le plus lourd',150,250,34,{z:zoom(T,tLourd1r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : du plus léger au plus lourd */

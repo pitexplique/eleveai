@@ -16,7 +16,7 @@
 function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droite=null,devant=null,dhG=0,dhD=0}={}){
   c.save(); c.translate(x,yBas); c.scale(s,s);
   const PEAU='#c68642', JEAN='#3b5bdb', JEAN_F='#2541b2', CHEMISE='#c92a2a';
-  const oy=24*flechi, kx=22*flechi;
+  const oy=40*flechi, kx=34*flechi;
   /* les jambes (le jean de la salopette), les genoux qui s'écartent quand elle plie */
   c.lineCap='round'; c.lineJoin='round'; c.strokeStyle=JEAN; c.lineWidth=28;
   for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*16,-132+oy); c.lineTo(sg*(17+kx),-92+oy*.5); c.lineTo(sg*17,-60); c.stroke(); }
@@ -156,7 +156,7 @@ FILMS['lexique']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux mains qui soupèsent ; gros ne veut pas dire lourd */
       const dh=T>=tSoupA?70*douxE(entreE(T,tSoupA,tSoupA+.7)):0;
-      linaCpm(c,270,690,1.3,{pose:'soupese',dhG:dh*.6,gauche:(c,x,y)=>pdtCpm(c,x,y,44),droite:(c,x,y)=>radisCpm(c,x,y,19)});
+      linaCpm(c,270,690,1.3,{pose:'soupese',dhG:40+dh*.5,dhD:-25,gauche:(c,x,y)=>pdtCpm(c,x,y,44),droite:(c,x,y)=>radisCpm(c,x,y,19)});
       if(T>=tLourdA) etiquetteME(c,'lourd',90,645,52,{z:zoom(T,tLourdA,.45),coul:ROSE});
       if(T>=tLegerA) etiquetteME(c,'léger',450,645,52,{z:zoom(T,tLegerA,.45),coul:BLEU});
       if(T>=tSoupA) ecrire(c,'je soupèse',800,290,76*zoom(T,tSoupA,.4),CRAIE.jaune);
@@ -179,9 +179,9 @@ FILMS['lexique']=function(outils){
         if(T>=tRien2r) etiquetteME(c,'léger',130,190,48,{z:zoom(T,tRien2r,.45),coul:BLEU}); }
       else { /* le seau, à deux mains, et elle force */
         herissonCpm(c,-25,690,1.05,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
-        etiquetteME(c,'léger',165,380,48,{coul:BLEU});
+        etiquetteME(c,'léger',165,330,48,{coul:BLEU});
         linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+40,104)});
-        if(T>=tLourds2r) etiquetteME(c,'lourd',360,250,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
+        if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
       if(enR&&T>=tGros2r){ ecrire(c,'gros ne veut pas',220,90,54*zoom(T,tGros2r,.4),ROSE); }
       if(enR&&T>=tLourd2r){ ecrire(c,'dire lourd\u00a0!',220,160,54*zoom(T,tLourd2r,.4),ROSE); }
       tab.maj(); return; }
@@ -195,8 +195,8 @@ FILMS['lexique']=function(outils){
         if(T>=tLegereQ1) rondNombreE(c,'?',200,110,54,{z:zoom(T,tLegereQ1,.5),coul:ORANGE}); }
       else { /* Lina soupèse : la main de la fraise monte */
         const u=douxE(entreE(T,r1+.3,r1+1.1));
-        linaCpm(c,215,690,1.4,{pose:'soupese',dhG:36*u,dhD:-30*u,
-          gauche:(c,x,y)=>citrouilleCpm(c,x,y,52),droite:(c,x,y)=>fraiseCraie(c,x,y-26,20,1,T>=tC1?1:0)});
+        citrouilleCpm(c,70,690,52);
+        linaCpm(c,230,690,1.4,{pose:'une',u:.6+.4*u,droite:(c,x,y)=>fraiseCraie(c,x,y-26,20,1,T>=tC1?1:0)});
         if(T>=tLegere1r) etiquetteME(c,'légère',405,505,48,{z:zoom(T,tLegere1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 

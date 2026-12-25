@@ -85,6 +85,21 @@ function comptoirCpm2(c,x1,x2,y){ c.fillStyle='#a0522d'; c.fillRect(x1,y,x2-x1,2
 /* Les points d'un plateau de balanceCal(x, yBas, s, penche) : sg = -1 à gauche, 1 à droite → [x, y du dessus du plateau] */
 const plateauCpm2=(x,yBas,s,penche,sg)=>{ const ang=penche*.16, L=290*s; return [x+sg*Math.cos(ang)*L,yBas-330*s-sg*Math.sin(ang)*L+120*s]; };
 
+/* La balance à 2 plateaux à FILS LONGS (même dessin que balanceCal, mêmes plateaux au même endroit) : le fléau monte de (fil − 120)·s,
+   pour passer AU-DESSUS des objets posés au lieu de les traverser ; les fils pendent du bout du fléau jusqu'au plateau */
+function balFilsCpm2(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=220}={}){
+  const H=(330+fil-120)*s, L=290*s, ang=penche*.16, yAxe=yBas-H;
+  if(lueur>0) lueurCP(c,x,yAxe+40*s,360*s,lueur);
+  c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-110*s,yBas-26*s,220*s,26*s,10*s); c.fill();
+  c.fillStyle='#a0522d'; c.fillRect(x-12*s,yAxe,24*s,H-20*s);
+  const bx=Math.cos(ang)*L, by=Math.sin(ang)*L, pl=[];
+  [[-1,gauche],[1,droite]].forEach(([sg,f])=>{ const px=x+sg*bx, py=yAxe-sg*by, yP=py+fil*s; pl.push([px,py,yP,f]);
+    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-110*s,yP); c.moveTo(px,py); c.lineTo(px+110*s,yP); c.stroke();
+    c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,135*s,22*s,0,0,7); c.fill(); c.stroke(); });
+  c.strokeStyle='#5c3d1e'; c.lineWidth=14*s; c.lineCap='round'; c.beginPath(); c.moveTo(x-bx,yAxe+by); c.lineTo(x+bx,yAxe-by); c.stroke(); c.lineCap='butt';
+  c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yAxe,18*s,0,7); c.fill();
+  for(const [px,py,yP,f] of pl){ c.fillStyle='#495057'; c.beginPath(); c.arc(px,py,7*s+2,0,7); c.fill(); if(f) f(c,px,yP); } }
+
 FILMS['comparer']=function(outils){
   const NBSP='\u00a0';
   const DUR={'00-accroche':13.53,'01-balance':8.075,'02-regle':6.63,'03-pareil':6.06,'04-question':19.475,'04b-reponse':6.385,
@@ -117,15 +132,15 @@ FILMS['comparer']=function(outils){
   /* La balance des méthodes (01-03) sur le grand comptoir, Karim à gauche */
   const BX=600, BY=560, BS=.95;
   /* La petite balance des questions sur le petit comptoir (x < 512), Karim à gauche */
-  const QX=290, QY=600, QS=.5;
+  const QX=270, QY=600, QS=.5;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : une balance qui penche, une à niveau */
       fournilCpm2(c,T);
-      balanceCal(c,250,470,.7,{penche:1,gauche:(c,x,y)=>bouleCpm2(c,x,y,110),droite:(c,x,y)=>croissantCpm2(c,x,y,90)});
+      balFilsCpm2(c,250,470,.7,{penche:1,gauche:(c,x,y)=>bouleCpm2(c,x,y,110),droite:(c,x,y)=>croissantCpm2(c,x,y,90)});
       if(T>=tDescA) ecrire(c,'descend',250,545,52*zoom(T,tDescA,.4),ROSE);
       if(T>=tLourdA) ecrire(c,'= plus lourd',250,620,52*zoom(T,tLourdA,.4),ROSE);
-      if(T>=tAuA-.2) balanceCal(c,830,470,.7,{penche:0,gauche:(c,x,y)=>baguetteCpm2(c,x,y,150),droite:(c,x,y)=>baguetteCpm2(c,x,y,150)});
+      if(T>=tAuA-.2) balFilsCpm2(c,830,470,.7,{penche:0,gauche:(c,x,y)=>baguetteCpm2(c,x,y,150),droite:(c,x,y)=>baguetteCpm2(c,x,y,150)});
       if(T>=tNivA) ecrire(c,'même niveau',830,545,52*zoom(T,tNivA,.4),BLEU);
       if(T>=tMasseA) ecrire(c,'= même masse',830,620,52*zoom(T,tMasseA,.4),BLEU);
       tab.maj(); return; }
@@ -134,30 +149,30 @@ FILMS['comparer']=function(outils){
       fournilCpm2(c,T); comptoirCpm2(c,60,500,QY); karimCpm2(c,-25,690,.85); const enR=T>=r2;
       const p=pose2(T,tTarteQ2,1,tMielQ2,-1);
       const [gx,gy]=plateauCpm2(QX,QY,QS,p,-1), [dx,dy]=plateauCpm2(QX,QY,QS,p,1);
-      if(enR&&T>=tC2) lueurCP(c,dx,dy-30,95,1);
-      balanceCal(c,QX,QY,QS,{penche:p,gauche:T>=tTarteQ2-.1?((c,x,y)=>tarteCpm2(c,x,y,110)):null,droite:T>=tMielQ2-.1?((c,x,y)=>potMielCpm2(c,x,y,62)):null});
+      if(enR&&T>=tC2) lueurCP(c,dx,dy-34,82,1);
+      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tTarteQ2-.1?((c,x,y)=>tarteCpm2(c,x,y,140)):null,droite:T>=tMielQ2-.1?((c,x,y)=>potMielCpm2(c,x,y,80)):null});
       if(T>=tMonteQ2) flecheVCpm2(c,gx,gy-60,80,-1,BLEU);
       if(!enR){ if(T>=tLourdQ2) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else { if(T>=tDesc2r) flecheVCpm2(c,dx,dy-170,60,1,ROSE);
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',QX,250,50,{z:zoom(T,tLourd2r,.45),coul:ROSE});
-        if(T>=tMonte2r) ecrire(c,'monte :',QX,90,50*zoom(T,tMonte2r,.4),BLEU);
-        if(T>=tLeger2r) ecrire(c,'plus léger',QX,160,50*zoom(T,tLeger2r,.4),BLEU); }
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',372,190,32,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tMonte2r) ecrire(c,'monte :',100,110,40*zoom(T,tMonte2r,.4),BLEU);
+        if(T>=tLeger2r) ecrire(c,'plus léger',100,175,40*zoom(T,tLeger2r,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la brioche à gauche, le sac de farine à droite ; le plateau de droite descend */
       fournilCpm2(c,T); comptoirCpm2(c,60,500,QY); karimCpm2(c,-25,690,.85); const enR=T>=r1;
       const p=pose2(T,tBrioQ1,1,tFarQ1,-1);
       const [dx,dy]=plateauCpm2(QX,QY,QS,p,1);
-      if(enR&&T>=tB1) lueurCP(c,dx,dy-45,100,1);
-      balanceCal(c,QX,QY,QS,{penche:p,gauche:T>=tBrioQ1-.1?((c,x,y)=>briocheCpm2(c,x,y,90)):null,droite:T>=tFarQ1-.1?((c,x,y)=>sacFarineCpm2(c,x,y,96,112)):null});
+      if(enR&&T>=tB1) lueurCP(c,dx,dy-46,84,1);
+      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tBrioQ1-.1?((c,x,y)=>briocheCpm2(c,x,y,112)):null,droite:T>=tFarQ1-.1?((c,x,y)=>sacFarineCpm2(c,x,y,110,106)):null});
       if(T>=tDescQ1) flecheVCpm2(c,dx,dy-190,60,1,ORANGE);
       if(!enR){ if(T>=tLourdQ1) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ1,.5),coul:ORANGE}); }
-      else if(T>=tLourd1r) etiquetteME(c,'le plus lourd',QX,250,50,{z:zoom(T,tLourd1r,.45),coul:ROSE});
+      else if(T>=tLourd1r) etiquetteME(c,'le plus lourd',372,190,32,{z:zoom(T,tLourd1r,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=pa){ /* deux baguettes pareilles : les plateaux restent au même niveau */
       fournilCpm2(c,T); comptoirCpm2(c,170,1110,BY); karimCpm2(c,40,690,1.5);
-      balanceCal(c,BX,BY,BS,{penche:0,gauche:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null,droite:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null});
+      balFilsCpm2(c,BX,BY,BS,{penche:0,gauche:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null,droite:T>=tBag3-.1?((c,x,y)=>baguetteCpm2(c,x,y,200)):null});
       if(T>=tNiv3){ const [,yy]=plateauCpm2(BX,BY,BS,0,-1); c.strokeStyle=BLEU; c.lineWidth=6; c.setLineDash([16,12]); c.beginPath(); c.moveTo(200,yy+44); c.lineTo(200+800*entreE(T,tNiv3,tNiv3+.5),yy+44); c.stroke(); c.setLineDash([]); }
       if(T>=tMasse3) etiquetteME(c,'même masse',BX,90,66,{z:zoom(T,tMasse3,.45),coul:BLEU,lueur:1});
       tab.maj(); return; }
@@ -166,7 +181,7 @@ FILMS['comparer']=function(outils){
       fournilCpm2(c,T); comptoirCpm2(c,170,1110,BY); karimCpm2(c,40,690,1.5);
       const p=T>=re?1:pose2(T,tPain1,1,1e9,1);
       const [gx,gy]=plateauCpm2(BX,BY,BS,p,-1), [dx,dy]=plateauCpm2(BX,BY,BS,p,1);
-      balanceCal(c,BX,BY,BS,{penche:p,gauche:T>=tPain1-.1?((c,x,y)=>bouleCpm2(c,x,y,190)):null,droite:T>=tCrois1-.1?((c,x,y)=>croissantCpm2(c,x,y,150)):null});
+      balFilsCpm2(c,BX,BY,BS,{penche:p,gauche:T>=tPain1-.1?((c,x,y)=>bouleCpm2(c,x,y,190)):null,droite:T>=tCrois1-.1?((c,x,y)=>croissantCpm2(c,x,y,150)):null});
       if(T<re){ if(T>=tDesc1) flecheVCpm2(c,gx,gy-225,90,1,ORANGE);
         if(T>=tLourd1) etiquetteME(c,'plus lourd',gx,gy+105,54,{z:zoom(T,tLourd1,.45),coul:ROSE}); }
       else { if(T>=tDesc2) flecheVCpm2(c,gx,gy-225,90,1,ROSE);
@@ -178,10 +193,10 @@ FILMS['comparer']=function(outils){
     /* le fournil de Karim : les pains sur les étagères, la fenêtre et les moineaux, la balance sur le comptoir */
     fournilCpm2(c,T,{fenetre:true,etageres:true});
     comptoirCpm2(c,330,1130,560);
-    if(T>=tBal0-.2) balanceCal(c,720,560,.7,{penche:0});
+    if(T>=tBal0-.2) balFilsCpm2(c,720,560,.7,{penche:0});
     karimCpm2(c,150,690,1.7,{montre:douxE(entreE(T,tComptoir0,tComptoir0+.6))});
     ligneCpm2(c,[['une balance',tBal0,FONCE],['à 2 plateaux',tDeux0,FONCE]],720,630,50,T);
-    ligneCpm2(c,[['on compare',tComp0,ROSE],['2 masses',tDeuxB0,ROSE]],545,50,50,T);
+    ligneCpm2(c,[['on compare',tComp0,ROSE],['2 masses',tDeuxB0,ROSE]],545,42,44,T);
     tab.maj();
   }
 
