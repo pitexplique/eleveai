@@ -156,9 +156,9 @@ FILMS['comparer']=function(outils){
       if(T>=tMonteQ2) flecheVCpm2(c,gx,gy-168,70,-1,BLEU);
       if(!enR){ if(T>=tLourdQ2) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
       else { if(T>=tDesc2r) flecheVCpm2(c,dx,dy-245,60,1,ROSE);
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',372,190,40,{z:zoom(T,tLourd2r,.45),coul:ROSE});
-        if(T>=tMonte2r) ecrire(c,'monte :',130,118,40*zoom(T,tMonte2r,.4),BLEU);
-        if(T>=tLeger2r) ecrire(c,'plus léger',130,176,40*zoom(T,tLeger2r,.4),BLEU); }
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',385,190,40,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tMonte2r) ecrire(c,'monte :',95,118,40*zoom(T,tMonte2r,.4),BLEU);
+        if(T>=tLeger2r) ecrire(c,'plus léger',95,176,40*zoom(T,tLeger2r,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la brioche à gauche, le sac de farine à droite ; le plateau de droite descend */
