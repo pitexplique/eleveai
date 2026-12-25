@@ -110,12 +110,12 @@ function carteCpd4(c,cx,cy,w,h,k,{z=1,lueur=0}={}){ if(z<=0) return; const kk=Ma
   else if(k===1){ soleilCpd4(c,x0+w*.19,y0+hc*.26,hc*.1);
     { const bx=cx+w*.27, bb=y0+hc*.78, rt=hc*.13; c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=2; c.beginPath(); c.roundRect(bx-rt*1.3,bb-rt*2.2,rt*2.6,rt*2.2,[rt*.6,rt*.6,0,0]); c.fill(); c.stroke(); teteSamuelCpd4(c,bx,bb-rt*3.1,rt); }
     c.fillStyle='#a0692e'; c.fillRect(cx-w*.32,y0+hc*.74,w*.52,hc*.06); c.fillRect(cx-w*.3,y0+hc*.8,w*.025,hc*.2); c.fillRect(cx+w*.155,y0+hc*.8,w*.025,hc*.2);
-    c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.ellipse(cx-w*.06,y0+hc*.7,w*.2,hc*.08,0,0,7); c.fill(); c.stroke();
-    c.fillStyle='#e9b872'; c.strokeStyle='#a0692e'; c.beginPath(); c.roundRect(cx-w*.04,y0+hc*.55,w*.16,hc*.11,6); c.fill(); c.stroke(); /* le sandwich, petit, devant Samuel */
-    c.fillStyle='#8ce99a'; c.fillRect(cx-w*.03,y0+hc*.59,w*.14,hc*.03);
-    c.fillStyle='#ff8787'; c.beginPath(); c.arc(cx-w*.13,y0+hc*.63,hc*.06,0,7); c.fill(); }
-  else { soleilCpd4(c,x0+w*.8,y0+hc*.23,hc*.085); busSamCpd4(c,cx-w*.12,y0+hc*.8,w*.5);
-    for(const [dx,col] of [[.26,'#f783ac'],[.385,'#ffa94d']]){ const xx=cx+w*dx, yb=y0+hc*.86; c.fillStyle=col; c.beginPath(); c.roundRect(xx-hc*.07,yb-hc*.3,hc*.14,hc*.22,5); c.fill();
+    c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.ellipse(cx-w*.08,y0+hc*.7,Math.min(w*.2,w*.35-hc*.169-10),hc*.08,0,0,7) /* 25/12 (6e fille) : l'assiette à 10 px de Samuel, même dans la petite carte */; c.fill(); c.stroke();
+    c.fillStyle='#e9b872'; c.strokeStyle='#a0692e'; c.beginPath(); c.roundRect(cx-w*.08,y0+hc*.55,w*.14,hc*.11,6); c.fill(); c.stroke(); /* le sandwich, petit, devant Samuel */
+    c.fillStyle='#8ce99a'; c.fillRect(cx-w*.07,y0+hc*.59,w*.12,hc*.03);
+    c.fillStyle='#ff8787'; c.beginPath(); c.arc(cx-w*.2,y0+hc*.63,hc*.06,0,7); c.fill(); }
+  else { soleilCpd4(c,x0+w*.8,y0+hc*.23,hc*.085); busSamCpd4(c,cx-w*.18,y0+hc*.8,w*.5); /* 25/12 (6e fille) : enfants séparés et loin du bus, même dans la petite carte */
+    for(const [dx,col] of [[0,'#f783ac'],[1,'#ffa94d']]){ const xx=cx+w*.2+dx*hc*.24, yb=y0+hc*.86; c.fillStyle=col; c.beginPath(); c.roundRect(xx-hc*.07,yb-hc*.3,hc*.14,hc*.22,5); c.fill();
       c.fillStyle='#c68642'; c.beginPath(); c.arc(xx,yb-hc*.38,hc*.08,0,7); c.fill(); c.fillStyle='#495057'; c.fillRect(xx-hc*.06,yb-hc*.08,hc*.04,hc*.08); c.fillRect(xx+hc*.02,yb-hc*.08,hc*.04,hc*.08); } }
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc); c.restore();
   c.strokeStyle=lueur>.5?'#f08c00':'#495057'; c.lineWidth=lueur>.5?6:4; c.beginPath(); c.roundRect(x0,y0,w,h,16); c.stroke();
