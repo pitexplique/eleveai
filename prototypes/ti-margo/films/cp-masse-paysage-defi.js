@@ -38,7 +38,7 @@ function panierFermeCpm4(c,x,yBas,w,coul,bord,{lueur=0}={}){ const h=w*.78;
   if(lueur>0) lueurCP(c,x,yBas-h*.55,w*.82,lueur);
   c.strokeStyle=bord; c.lineWidth=Math.max(4,w*.05); c.beginPath(); c.arc(x,yBas-h,w*.3,Math.PI,0); c.stroke();
   c.fillStyle=coul; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yBas-h*.82); c.lineTo(x+w/2,yBas-h*.82); c.lineTo(x+w*.42,yBas); c.lineTo(x-w*.42,yBas); c.closePath(); c.fill(); c.stroke();
-  c.strokeStyle='rgba(0,0,0,.22)'; c.lineWidth=2.5; for(let k=1;k<4;k++){ const y=yBas-h*.82+k*h*.82/4; c.beginPath(); c.moveTo(x-w*.48,y); c.lineTo(x+w*.48,y); c.stroke(); }
+  c.strokeStyle='rgba(0,0,0,.22)'; c.lineWidth=2.5; for(let k=1;k<4;k++){ const y=yBas-h*.82+k*h*.82/4, dm=w*(.5-.08*k/4)-6; /* rayures coupées aux flancs évasés */ c.beginPath(); c.moveTo(x-dm,y); c.lineTo(x+dm,y); c.stroke(); }
   c.fillStyle=coul; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.roundRect(x-w*.54,yBas-h,w*1.08,h*.2,6); c.fill(); c.stroke();
   /* le couvercle bombé en osier clair, et son bouton : le panier est FERMÉ, on ne voit pas dedans */
   c.fillStyle='#e9c46a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.ellipse(x,yBas-h,w*.5,h*.2,0,Math.PI,0); c.closePath(); c.fill(); c.stroke();
@@ -127,7 +127,7 @@ FILMS['defi']=function(outils){
       if(T>=tDeuxA-.2){ balFilsCpm4(c,230,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'rouge',x,y,80),droite:(c,x,y)=>panierCpm4(c,'bleu',x,y,80)});
         balFilsCpm4(c,620,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'bleu',x,y,80),droite:(c,x,y)=>panierCpm4(c,'jaune',x,y,80)});
         etiquetteME(c,'2 pesées',985,330,46,{z:zoom(T,tDeuxA,.45),coul:ORANGE}); }
-      if(T>=tRangeA){ panierCpm4(c,'jaune',190,640,110,T>=tLourdA?1:0); panierCpm4(c,'bleu',340,640,110); panierCpm4(c,'rouge',490,640,110); }
+      if(T>=tRangeA){ panierCpm4(c,'jaune',170,640,110,T>=tLourdA?1:0); panierCpm4(c,'bleu',330,640,110); panierCpm4(c,'rouge',490,640,110); }
       if(T>=tTailleA) ecrire(c,'la taille ne dit',830,540,50*zoom(T,tTailleA,.4),'#8ce99a');
       if(T>=tMasseA) ecrire(c,'pas la masse',830,610,50*zoom(T,tMasseA,.4),'#8ce99a');
       tab.maj(); return; }
@@ -141,16 +141,16 @@ FILMS['defi']=function(outils){
         balFilsCpm4(c,300,690,.45,{fil:440,ecart:135,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,100,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,100,'paille')}); /* fils longs : le crochet loin des pommes et de la paille */
         if(T>=tTaille2r) etiquetteME(c,'même taille',270,82,44,{z:zoom(T,tTaille2r,.45),coul:BLEU});
         if(T>=tMasse2r) etiquetteME(c,'pas même masse',270,186,44,{z:zoom(T,tMasse2r,.45),coul:ROSE});
-        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',172,672,34,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
+        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',150,690,30,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les trois paniers fermés, dans l'ordre où on les a vus */
       vergerCpm4(c,T); chloeCpm4(c,-25,690,.85); const enR=T>=r1;
-      if(T>=tPanQ1-.2){ panierCpm4(c,'jaune',150,690,116); panierCpm4(c,'bleu',295,690,116); panierCpm4(c,'rouge',440,690,116,enR&&T>=tC1?1:0); /* l'ordre du rang : jaune, bleu, rouge */ }
+      if(T>=tPanQ1-.2){ panierCpm4(c,'jaune',140,690,116); panierCpm4(c,'bleu',275,690,116); panierCpm4(c,'rouge',440,690,116,enR&&T>=tC1?1:0); /* l'ordre du rang : jaune, bleu, rouge */ }
       if(!enR){ if(T>=tLegerQ1) rondNombreE(c,'?',280,200,54,{z:zoom(T,tLegerQ1,.5),coul:ORANGE}); }
-      else { if(T>=tPerd1) etiquetteME(c,'perd',440,530,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
-        if(T>=tPerdB1) etiquetteME(c,'perd',295,530,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
-        if(T>=tLeger1r) etiquetteME(c,'le plus léger',400,290,42,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
+      else { if(T>=tPerd1) etiquetteME(c,'perd',440,515,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
+        if(T>=tPerdB1) etiquetteME(c,'perd',275,515,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
+        if(T>=tLeger1r) etiquetteME(c,'le plus léger',370,290,40,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : jaune, bleu, rouge ; le jaune est le plus lourd ; 2 pesées */
