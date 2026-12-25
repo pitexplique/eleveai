@@ -28,10 +28,11 @@ function etFR119P(c,T,t,txt,x,y,taille,coul,{lueur=0,maxW=2000,fond='#fff9db'}={
   if(lueur>0){ c.fillStyle='rgba(255,212,59,.45)'; c.beginPath(); c.roundRect(x-w/2-14,y-h/2-14,w+28,h+28,taille*.4); c.fill(); }
   c.fillStyle=fond; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,taille*.28); c.fill(); c.stroke();
   c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; l.forEach((s,i)=>c.fillText(s,x,y+(i-(n-1)/2)*pas+taille*.04)); c.restore(); }
-/* Une ligne à la craie, alignée à gauche (bilan) ; parts comme foFR119P, sans carton */
-function liFR119P(c,T,t,parts,x,y,taille,coul=CRAIE.blanc){ if(T<t) return; const z=Math.min(1.06,zoom(T,t,.25)); c.save(); c.font=`800 ${taille}px "Segoe UI"`;
-  const P=typeof parts==='string'?[[t,parts]]:parts.map(p=>[t,...p]); let W=0; for(const p of P){ if(Array.isArray(p[1])){ c.font=`800 ${taille*.84}px "Segoe UI"`; W+=Math.max(c.measureText(String(p[1][0])).width,c.measureText(String(p[1][1])).width)+taille*.5; c.font=`800 ${taille}px "Segoe UI"`; } else W+=c.measureText(p[1]).width; }
-  c.restore(); foFR119P(c,T,P,x+W*z/2,y,taille*z,{fond:null,coul}); }
+/* Une ligne à la craie, alignée à gauche (bilan) ; parts comme foFR119P, sans carton ; réduite pour tenir dans maxW */
+function liFR119P(c,T,t,parts,x,y,taille,coul=CRAIE.blanc,maxW=1180){ if(T<t) return; const z=Math.min(1.06,zoom(T,t,.25)); c.save();
+  const P=typeof parts==='string'?[[t,parts]]:parts.map(p=>[t,...p]);
+  const larg=tt=>{ let W=0; for(const p of P){ if(Array.isArray(p[1])){ c.font=`800 ${tt*.84}px "Segoe UI"`; W+=Math.max(c.measureText(String(p[1][0])).width,c.measureText(String(p[1][1])).width)+tt*.5; } else { c.font=`800 ${tt}px "Segoe UI"`; W+=c.measureText(p[1]).width; } } return W; };
+  const tt=taille*Math.min(1,maxW/larg(taille))*z, W=larg(tt); c.restore(); foFR119P(c,T,P,x+W/2,y,tt,{fond:null,coul}); }
 /* Une fraction empilée pour les cartes (HTML) */
 function frFR119P(n,d){ return `<span class="frFR119P"><span>${n}</span><span>${d}</span></span>`; }
 function cssFrFR119P(){ return `.frFR119P{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.94em;margin:0 4px;}
@@ -127,13 +128,15 @@ FILMS['fraction-lire']=function(outils){
       liFR119P(c,T,mA('haut'),'2. en haut : combien on en prend',-60,320,50,CR);
       liFR119P(c,T,mA('retiens'),'3. demi, tiers, quart, puis cinquième…',-60,440,50,CRAIE.jaune);
       F([[mA('bas'),[3,8],'#ffd43b','#ffc078','#74c0fc'],[mA('bas'),' : trois huitièmes']],528,610,58,{fond:null,coul:CR});
-    } else if(T>=q2){ clair(c,-120,640); const rep=T>=r2; /* question 2 : l'étiquette du pot */
+    } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : l'étiquette du pot */
+      c.save(); c.translate(200,560); c.scale(.85,.85); c.translate(-200,-560); /* pot un peu plus petit : la fleur rose loin de l'étiquette */
       potFR119P(c,200,560,i=>rep&&i!==1?lu(T,p2('Trois')):0);
       if(T>=n2('deux')) ecrire(c,'2',200,458,48,'#212529'); if(T>=n2('haut')){ c.strokeStyle='#212529'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(178,488); c.lineTo(222,488); c.stroke(); } if(T>=n2('trois')) ecrire(c,'3',200,520,48,'#212529');
+      c.restore();
       if(!rep){ e(n2("l'étiquette"),`l'étiquette du pot`,200,70,44,BLEU,{maxW:580}); e(n2('Comment'),`comment se lit-elle${NBSP}?`,200,665,40,ROSE,{lueur:1,maxW:600}); }
-      else { F([[p2('deux'),[2,3],ROSE],[p2('deux'),' = deux tiers',ROSE]],200,92,48,{lueur:1,maxW:600}); e(p2('Trois'),'3 fleurs, 2 jaunes',200,200,36,VERT,{maxW:520});
+      else { F([[p2('deux'),[2,3],ROSE],[p2('deux'),' = deux tiers',ROSE]],200,92,48,{lueur:1,maxW:600}); e(p2('Trois'),'3 fleurs, 2 jaunes',200,190,36,VERT,{maxW:520});
         e(lettre('05b-reponse','A'),`✗ A : pas « troisièmes »`,200,610,36,ROUGE,{maxW:600}); e(lettre('05b-reponse','B'),`✗ B : le nom manque`,200,680,36,ROUGE,{maxW:600}); }
-    } else if(T>=q1){ clair(c,-120,640); const rep=T>=r1; /* question 1 : le bouquet de 6 */
+    } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : le bouquet de 6 */
       bouquetFR119P(c,200,420,1,B6,i=>rep&&i!==4?lu(T,p1('tulipes')):0);
       if(!rep){ e(n1('fleurs'),'6 fleurs en tout',200,70,46,BLEU,{maxW:600}); e(n1('marguerite'),'5 tulipes, 1 marguerite',200,590,40,VERT,{maxW:600});
         e(n1('Quelle'),`tulipes : ?`,200,672,44,ROSE,{lueur:1,maxW:600}); }

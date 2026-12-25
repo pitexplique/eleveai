@@ -28,10 +28,11 @@ function etFR119(c,T,t,txt,x,y,taille,coul,{lueur=0,maxW=2000,fond='#fff9db'}={}
   if(lueur>0){ c.fillStyle='rgba(255,212,59,.45)'; c.beginPath(); c.roundRect(x-w/2-14,y-h/2-14,w+28,h+28,taille*.4); c.fill(); }
   c.fillStyle=fond; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,taille*.28); c.fill(); c.stroke();
   c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; l.forEach((s,i)=>c.fillText(s,x,y+(i-(n-1)/2)*pas+taille*.04)); c.restore(); }
-/* Une ligne à la craie, alignée à gauche (bilan) ; parts comme foFR119, sans carton */
-function liFR119(c,T,t,parts,x,y,taille,coul=CRAIE.blanc){ if(T<t) return; const z=Math.min(1.06,zoom(T,t,.25)); c.save(); c.font=`800 ${taille}px "Segoe UI"`;
-  const P=typeof parts==='string'?[[t,parts]]:parts.map(p=>[t,...p]); let W=0; for(const p of P){ if(Array.isArray(p[1])){ c.font=`800 ${taille*.84}px "Segoe UI"`; W+=Math.max(c.measureText(String(p[1][0])).width,c.measureText(String(p[1][1])).width)+taille*.5; c.font=`800 ${taille}px "Segoe UI"`; } else W+=c.measureText(p[1]).width; }
-  c.restore(); foFR119(c,T,P,x+W*z/2,y,taille*z,{fond:null,coul}); }
+/* Une ligne à la craie, alignée à gauche (bilan) ; parts comme foFR119, sans carton ; réduite pour tenir dans maxW */
+function liFR119(c,T,t,parts,x,y,taille,coul=CRAIE.blanc,maxW=1180){ if(T<t) return; const z=Math.min(1.06,zoom(T,t,.25)); c.save();
+  const P=typeof parts==='string'?[[t,parts]]:parts.map(p=>[t,...p]);
+  const larg=tt=>{ let W=0; for(const p of P){ if(Array.isArray(p[1])){ c.font=`800 ${tt*.84}px "Segoe UI"`; W+=Math.max(c.measureText(String(p[1][0])).width,c.measureText(String(p[1][1])).width)+tt*.5; } else { c.font=`800 ${tt}px "Segoe UI"`; W+=c.measureText(p[1]).width; } } return W; };
+  const tt=taille*Math.min(1,maxW/larg(taille))*z, W=larg(tt); c.restore(); foFR119(c,T,P,x+W/2,y,tt,{fond:null,coul}); }
 /* Une fraction empilée pour les cartes (HTML) */
 function frFR119(n,d){ return `<span class="frFR119"><span>${n}</span><span>${d}</span></span>`; }
 function cssFrFR119(){ return `.frFR119{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.94em;margin:0 4px;}
@@ -60,9 +61,9 @@ function persoFR119(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
 /* La SAVANE : ciel, herbe jaune, un acacia, le point d'eau à gauche */
-function savaneFR119(c,T){ c.fillStyle='#ffe8cc'; c.fillRect(0,0,1056,720); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(930,90,46,0,7); c.fill();
+function savaneFR119(c,T){ c.fillStyle='#ffe8cc'; c.fillRect(0,0,1056,720); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(995,62,38,0,7); c.fill();
   c.fillStyle='#e9c46a'; c.fillRect(0,330,1056,390); c.fillStyle='#d4a373'; c.beginPath(); c.ellipse(528,332,700,18,0,0,7); c.fill();
-  c.fillStyle='#7a4a1d'; c.fillRect(1010,190,12,150); c.fillStyle='#2f9e44'; c.beginPath(); c.ellipse(1016,190,70,24,0,0,7); c.fill();
+  c.fillStyle='#7a4a1d'; c.fillRect(1036,200,12,140); c.fillStyle='#2f9e44'; c.beginPath(); c.ellipse(1042,200,60,22,0,0,7); c.fill();
   c.fillStyle='#4dabf7'; c.strokeStyle='#1c7ed6'; c.lineWidth=5; c.beginPath(); c.ellipse(300,600,280,80,0,0,7); c.fill(); c.stroke();
   c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=4; for(let k=0;k<5;k++){ const x=110+k*95+10*Math.sin(T*2+k), y=600+(k%2)*28; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+18,y-7,x+36,y); c.stroke(); }
   c.fillStyle='#82c91e'; for(const [x,y] of [[640,690],[760,600],[900,700],[1000,610],[700,470],[880,480]]) for(let k=-2;k<=2;k++){ c.beginPath(); c.moveTo(x+k*7,y); c.lineTo(x+k*9,y-26+Math.abs(k)*5); c.lineTo(x+k*7+4,y); c.fill(); } }
@@ -71,8 +72,8 @@ function zebreFR119(c,x,yBas,s,dir,T,{lueur=0}={}){ c.save(); c.translate(x,yBas
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,lueur)})`; c.beginPath(); c.ellipse(10,-90,128,96,0,0,7); c.fill(); }
   const N='#212529', B='#f8f9fa';
   c.strokeStyle=N; c.lineWidth=5; c.beginPath(); c.moveTo(-70,-116); c.quadraticCurveTo(-92,-96,-86,-62); c.stroke(); c.fillStyle=N; c.beginPath(); c.ellipse(-86,-58,6,11,0,0,7); c.fill();
-  for(const [lx,ph] of [[-52,0],[-34,1],[34,.5],[52,1.5]]){ c.fillStyle=B; c.strokeStyle=N; c.lineWidth=3; c.beginPath(); c.roundRect(lx-8,-100,16,96,6); c.fill(); c.stroke();
-    c.fillStyle=N; for(let k=0;k<3;k++) c.fillRect(lx-8,-80+k*22,16,7); c.fillRect(lx-9,-10,18,10); }
+  for(const [lx,ph] of [[-58,0],[-30,1],[30,.5],[58,1.5]]){ c.fillStyle=B; c.strokeStyle=N; c.lineWidth=3; c.beginPath(); c.roundRect(lx-6,-100,12,96,5); c.fill(); c.stroke();
+    c.fillStyle=N; for(let k=0;k<3;k++){ c.beginPath(); c.moveTo(lx-6,-78+k*22); c.lineTo(lx+6,-84+k*22); c.lineTo(lx+6,-79+k*22); c.lineTo(lx-6,-73+k*22); c.fill(); } c.beginPath(); c.roundRect(lx-7,-11,14,11,3); c.fill(); }
   c.save(); c.beginPath(); c.ellipse(0,-118,76,40,0,0,7); c.fillStyle=B; c.fill(); c.clip(); c.fillStyle=N;
   for(let k=-4;k<=4;k++){ c.beginPath(); c.moveTo(k*17-5,-160); c.quadraticCurveTo(k*17+6,-118,k*17-3,-76); c.lineTo(k*17+5,-76); c.quadraticCurveTo(k*17+14,-118,k*17+3,-160); c.fill(); } c.restore();
   c.strokeStyle=N; c.lineWidth=3; c.beginPath(); c.ellipse(0,-118,76,40,0,0,7); c.stroke();
@@ -110,13 +111,13 @@ FILMS['fraction-lire']=function(outils){
     BROUTE.slice(0,2).forEach(([x,y,s,d])=>zebreFR119(c,x,y,s,d,T,{lueur:Math.max(0,lr)}));
     BOIT.forEach(([x,y,s,d])=>zebreFR119(c,x,y,s,d,T,{lueur:Math.max(0,lb)}));
     BROUTE.slice(2).forEach(([x,y,s,d])=>zebreFR119(c,x,y,s,d,T,{lueur:Math.max(0,lr)}));
-    if(T<q){ e(m0('sept'),'7 zèbres',528,62,58,BLEU); e(m0('point'),`le point d'eau`,300,400,44,VERT,{maxW:420}); tab.maj(); return; }
+    if(T<q){ e(m0('sept'),'7 zèbres',528,62,58,BLEU); e(m0('point'),`le point d'eau`,300,378,44,VERT,{maxW:420}); tab.maj(); return; }
     e(q,'7 zèbres en tout',528,56,52,BLEU);
     if(!enC){ e(mq('boivent'),'3 boivent',300,340,44,VERT); e(mq('broutent'),'4 broutent',820,340,44,ORANGE); }
     if(T<r){ e(mq('Quelle'),`boivent : ?`,300,164,52,ROSE,{lueur:1}); tab.maj(); return; }
     if(enR){ foFR119(c,T,[[mr('Trois'),'3 sur 7 en tout = '],[mr('septièmes'),[3,7],VERT]],300,170,46,{lueur:T>=mr('septièmes')?1:0,maxW:560});
-      e(lettre('01b-reponse','B'),['✗ B : 4 =','ceux qui broutent'],820,150,36,ROUGE,{maxW:390});
-      e(lettre('01b-reponse','C'),`✗ C : à l'envers`,820,250,36,ROUGE,{maxW:390}); tab.maj(); return; }
+      e(lettre('01b-reponse','B'),['✗ B : 4 =','ceux qui broutent'],770,160,36,ROUGE,{maxW:390});
+      e(lettre('01b-reponse','C'),`✗ C : à l'envers`,770,262,36,ROUGE,{maxW:390}); tab.maj(); return; }
     e(mc('toi'),`À toi${NBSP}!`,300,170,56,ORANGE);
     e(mc('broute'),`broutent : ?`,820,170,52,ROSE,{lueur:1});
     tab.maj();

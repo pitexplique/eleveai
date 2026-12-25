@@ -103,7 +103,7 @@ FILMS['fraction-comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR122(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR122(c,T,parts,x,y,taille,o); foretFR122(c);
     if(T<com){ const rep=T>=r, lg=rep?Math.min(1,Math.max(0,(T-mr('Un'))/.4)):0;
       rayonFR122(c,XG,YR,W,H,rep?4:1,{lu:i=>i===0?lg:0}); rayonFR122(c,XD,YR,W,H,rep?2:1,{lu:i=>i===0?lg:0});
-      oursonFR122(c,XG,690,1,{tache:rep}); oursonFR122(c,XD,690,1,{tache:rep});
+      oursonFR122(c,XG-70,690,1,{tache:rep}); oursonFR122(c,XD+70,690,1,{tache:rep});
       if(T<q){ e(m0('rayons'),'2 rayons de miel pareils',528,90,48,ORANGE); tab.maj(); return; }
       F([[mq('quart'),[1,4],BLEU],[mq('rayon'),' du rayon']],XG,110,46); F([[mq('demi'),[1,2],VERT],[mq('sien'),' du rayon']],XD,110,46);
       if(!rep){ e(mq('Qui'),`qui mange le plus${NBSP}?`,528,440,40,ROSE,{lueur:1,maxW:400}); tab.maj(); return; }
@@ -111,14 +111,14 @@ FILMS['fraction-comparer']=function(outils){
       e(lettre('01b-reponse','A'),'✗ A : piégé par le 4',528,560,30,ROUGE,{maxW:360}); e(lettre('01b-reponse','B'),'✗ B : pas la même taille',528,640,30,ROUGE,{maxW:360});
       tab.maj(); return; }
     /* à toi : un tiers ou un huitième ? */
-    rayonFR122(c,XG,YR,W,H,3); rayonFR122(c,XD,YR,W,H,8); oursonFR122(c,XG,690,1); oursonFR122(c,XD,690,1);
+    rayonFR122(c,XG,YR,W,H,3); rayonFR122(c,XD,YR,W,H,8); oursonFR122(c,XG-70,690,1); oursonFR122(c,XD+70,690,1);
     e(mc('toi'),`À toi${NBSP}!`,528,80,52,ORANGE);
     F([[mc('tiers'),[1,3],BLEU],[mc('ou'),`${NBSP}ou `],[mc('huitième'),[1,8],VERT]],528,440,40);
     e(mc('gros'),['quel morceau',`est le plus gros${NBSP}?`],528,600,34,ROSE,{lueur:1,maxW:360});
     tab.maj();
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const phraseQ=[phraseE('1 quart contre 1 demi :'.replace(' :',NBSP+':'),[mq('un'),mq('quart'),mq('quart'),mq('un',2),mq('demi')]),phraseE(`qui mange le plus${NBSP}?`,[mq('Qui'),mq('mange',2),mq('le'),mq('plus')])];
+  const phraseQ=[phraseE('1 quart contre 1 demi :'.replace(' :',NBSP+':'),[mq('un'),mq('quart'),mq('quart'),mq('un',2),mq('demi')]),phraseE(`qui mange le plus${NBSP}?`,[mq('Qui'),mq('mange',2),mq('le',3),mq('plus')])];
   const rep=[phraseE('Un demi, c\'est deux fois',[mr('Un'),mr('demi'),mr("c'est"),mr('deux'),mr('fois')]),phraseE(`plus qu'un quart${NBSP}!`,[mr('plus'),mr("qu'un"),mr('quart')])];
   poserMiniature(outils,q-.3,`Comparer<br>des fractions`,ardoiseMini([['1 quart ou 1 demi ?','#f8f9fa'],['qui mange le plus ?','#ffd43b']]));
   const tRepC=mc('Réponds');

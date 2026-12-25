@@ -62,7 +62,7 @@ function persoFR121(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   if(tenu) tenu(c); c.restore(); }
 /* LA MARE : les deux bords (herbe), l'eau, des roseaux */
 function mareFR121(c,T,X0,X1){ c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,300,1056,420);
-  c.fillStyle='#4dabf7'; c.strokeStyle='#1c7ed6'; c.lineWidth=5; c.beginPath(); c.moveTo(X0,330); c.lineTo(X1,330); c.quadraticCurveTo(X1+30,470,X1,610); c.lineTo(X0,610); c.quadraticCurveTo(X0-30,470,X0,330); c.fill(); c.stroke();
+  c.fillStyle='#4dabf7'; c.strokeStyle='#1c7ed6'; c.lineWidth=5; c.beginPath(); c.moveTo(X0,330); c.lineTo(X1,330); c.quadraticCurveTo(X1+30,490,X1,650); c.lineTo(X0,650); c.quadraticCurveTo(X0-30,490,X0,330); c.fill(); c.stroke();
   c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4; for(let k=0;k<6;k++){ const x=X0+60+k*140+12*Math.sin(T*2+k), y=380+(k%3)*80; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+20,y-8,x+40,y); c.stroke(); }
   c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.lineCap='round'; for(const x of [30,60,1000,1030]){ c.beginPath(); c.moveTo(x,690); c.lineTo(x+6,560); c.stroke(); c.fillStyle='#7a4a1d'; c.beginPath(); c.ellipse(x+6,556,8,22,0,0,7); c.fill(); } }
 /* UN NÉNUPHAR : disque vert échancré, (x, y) = le centre */
@@ -91,11 +91,11 @@ FILMS['fraction-droite']=function(outils){
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('Cette')-.08, tC=lettre('01b-reponse','C');
-  const X0=120, X1=936, Y=470, xs=i=>X0+(X1-X0)*i/4;
+  const X0=180, X1=876, Y=470, xs=i=>X0+(X1-X0)*i/4;
   /* un saut : arc pointillé de la part i à i + 1 ; u = 0 → 1 tracé */
   const arc=(c,i,u,coul='#e8590c')=>{ if(u<=0) return; c.save(); c.setLineDash([12,9]); c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); const a=xs(i), b=xs(i+1);
     for(let k=0;k<=24*Math.min(1,u);k++){ const t=k/24; c.lineTo(a+(b-a)*t,Y-34-110*Math.sin(Math.PI*t)); } c.stroke(); c.restore(); };
-  function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR121(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR121(c,T,parts,x,y,taille,o); mareFR121(c,T,X0,X1);
+  function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR121(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR121(c,T,parts,x,y,taille,o); mareFR121(c,T,X0-70,X1+70);
     const vu=T>=q;
     for(let i=1;i<4;i++) nenupharFR121(c,xs(i),Y,44);
     if(vu){ c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0,Y); c.lineTo(X1,Y); c.stroke();
@@ -110,7 +110,7 @@ FILMS['fraction-droite']=function(outils){
       e(mq('pareilles'),'4 parts pareilles',528,70,48,BLEU); e(mq('sauts'),`3 sauts d'une part`,528,190,44,ORANGE); e(mq('Où'),`où arrive-t-elle${NBSP}?`,528,660,46,ROSE,{lueur:1}); tab.maj(); return; }
     grenouilleFR121(c,gx,gy,1);
     if(T<com){ F([[mr('Trois'),'3 parts sur 4 = '],[mr('quarts'),[3,4],VERT]],528,86,48,{lueur:T>=mr('quarts')?1:0});
-      if(T>=mr('quarts')) F([[mr('quarts'),[3,4],VERT]],xs(3),640,34,{});
+      if(T>=mr('quarts')) F([[mr('quarts'),[3,4],VERT]],xs(3),582,32,{});
       e(lettre('01b-reponse','A'),['✗ A et B : des tiers ?','non, des quarts'],300,226,34,ROUGE,{maxW:540}); tab.maj(); return; }
     e(mc('toi'),`À toi${NBSP}!`,528,80,56,ORANGE);
     e(mc('encore'),`encore combien de sauts`,528,200,44,ROSE,{lueur:1}); e(mc('un'),`jusqu'à 1${NBSP}?`,528,650,46,ROSE,{lueur:1});
@@ -118,7 +118,7 @@ FILMS['fraction-droite']=function(outils){
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const phraseQ=[phraseE('4 parts pareilles, 3 sauts.',[mq('quatre'),mq('parts'),mq('pareilles'),mq('trois'),mq('sauts')]),phraseE(`Où arrive-t-elle${NBSP}?`,[mq('Où'),mq('arrive-t-elle')])];
-  const rep=[phraseE(`3 parts sur 4${NBSP}:`,[mr('Trois'),mr('parts'),mr('sur'),mr('quatre')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
+  const rep=[phraseE(`3 parts sur 4${NBSP}:`,[mr('Trois'),mr('part'),mr('sur'),mr('quatre')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
   poserMiniature(outils,q-.3,`Fraction sur<br>une droite`,ardoiseMini([['0 … 1 en 4 parts','#f8f9fa'],['3 sauts : où ?','#ffd43b']]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:'La grenouille',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',

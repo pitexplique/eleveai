@@ -103,11 +103,11 @@ FILMS['fraction-dessiner']=function(outils){
       F([[m0('quarts'),[3,4],BLEU],[m0('bleu'),' en bleu']],870,410,56,{lueur:1}); tab.maj(); return; }
     if(T<com){ const rep=T>=r, lu=rep?Math.min(1,Math.max(0,(T-mr('Quatre'))/.4)):0;
       voilierFR120(c,X[0],470,T,{pris:3,inegal:INEG}); voilierFR120(c,X[1],470,T,{pris:3,lueur:lu}); voilierFR120(c,X[2],470,T,{pris:1});
-      ['A','B','C'].forEach((L,i)=>e(lettre('01-question',L),L,X[i],585,46,'#212529',{fond:'#fff'}));
+      ['A','B','C'].forEach((L,i)=>e(lettre('01-question',L),L,X[i],552,46,'#212529',{fond:'#fff'}));
       if(!rep){ F([[mq('trois'),[3,4],BLEU],[mq('bleu'),` en bleu${NBSP}?`]],528,80,46,{lueur:1}); tab.maj(); return; }
       F([[mr('Quatre'),'3 bandes sur 4 pareilles = '],[mr('quarts'),[3,4],VERT]],528,80,44,{lueur:T>=mr('quarts')?1:0,maxW:1000});
-      e(lettre('01b-reponse','A'),'✗ A : pas pareilles',X[0],668,34,ROUGE,{maxW:330});
-      F([[lettre('01b-reponse','C'),'✗ C : ',ROUGE],[lettre('01b-reponse','C'),[1,4],ROUGE]],X[2],670,30,{maxW:330});
+      e(lettre('01b-reponse','A'),'✗ A : pas pareilles',X[0],636,34,ROUGE,{maxW:330});
+      F([[lettre('01b-reponse','C'),'✗ C : ',ROUGE],[lettre('01b-reponse','C'),[1,4],ROUGE]],X[2],638,30,{maxW:330});
       tab.maj(); return; }
     /* à toi : une voile en 6 bandes pareilles */
     voilierFR120(c,640,560,T,{w:330,h:330,n:6});
@@ -119,14 +119,14 @@ FILMS['fraction-dessiner']=function(outils){
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const phraseQ=[phraseE(`Quelle voile montre`,[mq('Quelle'),mq('voile'),mq('montre')]),phraseE(`trois quarts en bleu${NBSP}?`,[mq('trois'),mq('quarts'),mq('en'),mq('bleu')])];
-  const rep=[phraseE(`4 bandes pareilles, 3 bleues${NBSP}:`,[mr('Quatre'),mr('bandes'),mr('pareilles'),mr('trois'),mr('bleues')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
+  const rep=[phraseE(`4 bandes pareilles, 3${NBSP}bleues${NBSP}:`,[mr('Quatre'),mr('bandes'),mr('pareilles'),mr('trois')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
   poserMiniature(outils,q-.3,`Dessiner<br>une fraction`,ardoiseMini([['4 bandes pareilles','#f8f9fa'],['3 quarts en bleu ?','#74c0fc']]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:'La voile',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,
-      choix:choixDe('01-question',['4 bandes pas pareilles, 3 bleues','4 bandes pareilles, 3 bleues','4 bandes pareilles, 1 bleue']),
+      choix:choixDe('01-question',[`4 bandes pas pareilles, 3${NBSP}bleues`,`4 bandes pareilles, 3${NBSP}bleues`,`4 bandes pareilles, 1${NBSP}bleue`]),
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

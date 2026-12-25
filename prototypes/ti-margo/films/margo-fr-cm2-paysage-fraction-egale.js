@@ -100,20 +100,20 @@ FILMS['fraction-egale']=function(outils){
       liFR123P(c,T,mA('Des'),'1. même quantité, écritures différentes',-60,180,50,CR);
       liFR123P(c,T,mA('multiplie'),'2. × le même nombre en haut et en bas',-60,310,50,CR);
       liFR123P(c,T,mA('Un'),[['3. '],[[1,2]],[' = '],[[2,4]],[' = '],[[4,8]]],-60,460,56,CRAIE.jaune);
-    } else if(T>=q2){ clair(c,-120,640); const rep=T>=r2; /* question 2 : 1/3 = ? sixièmes */
+    } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : 1/3 = ? sixièmes */
       const k=rep?pr(T,p2('coupe'),.4):0;
-      gateauFR123P(c,195,350,300,1,rep&&T>=p2('coupe')?6:3,(i,j)=>rep&&T>=p2('coupe')?(j<2?1:0):(j<1?1:0),{lueur:rep&&T>=p2('sixièmes')?1:0});
+      gateauFR123P(c,195,330,260,1,rep&&T>=p2('coupe')?6:3,(i,j)=>rep&&T>=p2('coupe')?(j<2?1:0):(j<1?1:0),{lueur:rep&&T>=p2('sixièmes')?1:0});
       if(!rep){ F([[n2('tiers'),[1,3],ORANGE],[n2('combien'),' = '],[n2('sixièmes'),['?',6],ROSE]],195,96,46,{lueur:T>=n2('sixièmes')?1:0}); }
       else { F([[p2('un'),'1 × 2 = 2']],70,96,32); F([[p2('six'),'3 × 2 = 6']],330,96,32);
-        F([[p2('sixièmes'),[1,3],ORANGE],[p2('sixièmes'),' = '],[p2('sixièmes'),[2,6],VERT]],195,580,42,{lueur:T>=p2('sixièmes')?1:0});
-        e(lettre('05b-reponse','A'),['✗ A : la moitié'],80,680,28,ROUGE,{maxW:290}); e(lettre('05b-reponse','C'),'✗ C : trop petit',330,680,28,ROUGE,{maxW:260}); }
-    } else if(T>=q1){ clair(c,-120,640); const rep=T>=r1; /* question 1 : = 3/4 ? */
+        F([[p2('sixièmes'),[1,3],ORANGE],[p2('sixièmes'),' = '],[p2('sixièmes'),[2,6],VERT]],195,540,42,{lueur:T>=p2('sixièmes')?1:0});
+        e(lettre('05b-reponse','A'),['✗ A : la moitié'],80,652,28,ROUGE,{maxW:290}); e(lettre('05b-reponse','C'),'✗ C : trop petit',330,652,28,ROUGE,{maxW:260}); }
+    } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : = 3/4 ? */
       const huit=rep&&T>=p1('huit');
-      gateauFR123P(c,195,350,300,huit?4:2,2,(i,j)=>huit?((j*4+i)<6?1:0):((j*2+i)<3?1:0),{lueur:rep&&T>=p1('huitièmes')?1:0});
-      if(!rep){ F([[n1('quarts'),[3,4],ORANGE],[n1('quarts'),' servis']],195,96,46); F([[n1('égale'),'= '],[n1('quarts',2),[3,4],ROSE],[n1('quarts',2),`${NBSP}?`,ROSE]],195,610,46,{lueur:1}); }
+      gateauFR123P(c,195,330,260,huit?4:2,2,(i,j)=>huit?((j*4+i)<6?1:0):((j*2+i)<3?1:0),{lueur:rep&&T>=p1('huitièmes')?1:0});
+      if(!rep){ F([[n1('quarts'),[3,4],ORANGE],[n1('quarts'),' servis']],195,96,46); F([[n1('égale'),'= '],[n1('quarts',2),[3,4],ROSE],[n1('quarts',2),`${NBSP}?`,ROSE]],195,560,46,{lueur:1}); }
       else { F([[p1('Trois'),'3 × 2 = '],[p1('six'),'6']],70,96,34); F([[p1('quatre'),'4 × 2 = '],[p1('huit'),'8']],330,96,34);
-        F([[p1('huitièmes'),[3,4],ORANGE],[p1('huitièmes'),' = '],[p1('huitièmes'),[6,8],VERT]],195,580,42,{lueur:T>=p1('huitièmes')?1:0});
-        e(lettre('04b-reponse','A'),['✗ A : × 2','en bas seulement'],70,672,26,ROUGE,{maxW:290}); e(lettre('04b-reponse','B'),['✗ B : + 1 ne','marche pas'],330,672,26,ROUGE,{maxW:260}); }
+        F([[p1('huitièmes'),[3,4],ORANGE],[p1('huitièmes'),' = '],[p1('huitièmes'),[6,8],VERT]],195,540,42,{lueur:T>=p1('huitièmes')?1:0});
+        e(lettre('04b-reponse','A'),['✗ A : × 2','en bas seulement'],70,646,26,ROUGE,{maxW:290}); e(lettre('04b-reponse','B'),['✗ B : + 1 ne','marche pas'],330,646,26,ROUGE,{maxW:260}); }
     } else if(T>=l3){ clair(c); /* le truc : × 2 en haut et en bas */
       const X=[140,520,900], Y=360;
       F([[l3,[1,2],ORANGE]],X[0],Y,110,{fond:null});

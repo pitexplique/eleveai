@@ -101,7 +101,7 @@ FILMS['fraction-droite']=function(outils){
   const m0=M('00-accroche'), m1=M('01-droite'), m2=M('02-quarts'), m3=M('03-compter'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Léa')-.08;
   const pr=(T,t,d=.5)=>Math.max(0,Math.min(1,(T-t)/d));
-  const foret=c=>{ c.fillStyle='#e6fcf5'; c.fillRect(-120,0,1300,720); for(let k=0;k<11;k++) sapinFR121P(c,-90+k*125,250,.9); c.fillStyle='#b2f2bb'; c.fillRect(-120,250,1300,470); };
+  const foret=(c,trou=null)=>{ c.fillStyle='#e6fcf5'; c.fillRect(-120,0,1300,720); for(let k=0;k<11;k++){ const x=-90+k*125; if(trou&&Math.abs(x-trou[0])<trou[1]) continue; sapinFR121P(c,x,250,.9); } /* une clairière sous chaque étiquette */ c.fillStyle='#b2f2bb'; c.fillRect(-120,250,1300,470); };
   const point=(c,x,y,coul='#e03131')=>{ c.fillStyle=coul; c.strokeStyle='#fff'; c.lineWidth=4; c.beginPath(); c.arc(x,y,15,0,7); c.fill(); c.stroke(); };
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR121P(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR121P(c,T,parts,x,y,taille,o);
     if(T>=ap){ ardoise(c); /* ce que tu as appris */
@@ -109,14 +109,14 @@ FILMS['fraction-droite']=function(outils){
       liFR121P(c,T,mA('compte'),'2. je compte les parts depuis 0',-60,290,46,CR);
       liFR121P(c,T,mA('trois'),[[`3. `],[[3,3]],[' = 1,  '],[[4,4]],[' = 1']],-60,430,52,CRAIE.jaune);
       if(T>=mA('Entre')){ const xs=droiteFR121P(c,200,860,610,4,{nombres:{0:'0',4:'1'},coul:CR,taille:40,parts:i=>T>=mA('compte')+i*.3?1:0}); }
-    } else if(T>=q2){ clair(c,-120,640); const rep=T>=r2; /* question 2 : jusqu'à 2, en tiers ; où est 4/3 ? */
+    } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : jusqu'à 2, en tiers ; où est 4/3 ? */
       const xs=droiteFR121P(c,-60,450,330,6,{nombres:{0:'0',3:'1',6:'2'},parts:i=>rep?(i<3?pr(T,p2('Trois')):(i===3?pr(T,p2('Encore')):0)):0});
       if(!rep){ e(n2('kilomètres'),`jusqu'à 2 km, en tiers`,195,90,40,BLEU,{maxW:600}); F([[n2('quatre'),[4,3],ROSE],[n2('tiers',2),`${NBSP}?`,ROSE]],195,560,50,{lueur:1}); }
       else { F([[p2('Trois'),[3,3],ORANGE],[p2('un'),' = 1',ORANGE]],xs(3),180,42);
         if(T>=p2('Encore')) F([[p2('Encore'),'+ '],[p2('Encore'),[1,3]]],xs(3.5),484,32,{fond:'#fff'});
         if(T>=p2('premier')){ point(c,xs(4),330); F([[p2('premier'),[4,3],VERT]],xs(4)+70,250,36,{lueur:1}); }
         e(lettre('05b-reponse','A'),'✗ A : ne dépasse pas 1',195,590,32,ROUGE,{maxW:560}); F([[lettre('05b-reponse','C'),`✗ C : 4 n'est pas `,ROUGE],[lettre('05b-reponse','C'),[4,3],ROUGE]],195,672,30,{maxW:560}); }
-    } else if(T>=q1){ clair(c,-120,640); const rep=T>=r1; /* question 1 : 5 parts, le banc au 2e trait */
+    } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : 5 parts, le banc au 2e trait */
       const xs=droiteFR121P(c,-60,450,360,5,{nombres:{0:'0',5:'1'},parts:i=>rep&&i<2?pr(T,p1('deux')+i*.25,.3):0});
       if(T>=n1('banc')) bancFR121P(c,xs(2),326);
       if(!rep){ e(n1('pareilles'),'5 parts pareilles',195,90,44,BLEU,{maxW:600}); e(n1('trait'),'le banc : 2e trait',195,200,40,ORANGE,{maxW:600}); e(n1('quelle'),`quelle fraction${NBSP}?`,195,580,44,ROSE,{lueur:1,maxW:600}); }
@@ -128,12 +128,12 @@ FILMS['fraction-droite']=function(outils){
       if(T>=m3('parts')){ point(c,xs(3),400); F([[m3('parts'),[3,4],'#e03131']],xs(3),580,46); }
       F([[m3('placer'),'placer '],[m3('quarts'),[3,4]]],520,90,54);
       e(m3('traits'),'je compte les parts, pas les traits',520,672,44,VERT,{lueur:1});
-    } else if(T>=l2){ foret(c); /* 3 panneaux : le sentier en 4 parts pareilles */
+    } else if(T>=l2){ foret(c,[520,250]); /* 3 panneaux : le sentier en 4 parts pareilles */
       const xs=droiteFR121P(c,100,940,440,4,{nombres:{0:'0',4:'1'}});
       for(let i=1;i<4;i++) if(T>=m2('plante')+(i-1)*.35) panneauFR121P(c,xs(i),420,.9);
       e(m2('pareilles'),'4 parts pareilles',520,80,48,BLEU);
       [[1,m2('quart')],[2,m2('quarts')],[3,m2('quarts',2)]].forEach(([i,t])=>{ if(T>=t) F([[t,[i,4],ORANGE]],xs(i),600,44); });
-      cabaneFR121P(c,1040,700);
+      cabaneFR121P(c,1030,676);
     } else if(T>=l1){ foret(c); /* le sentier devient une droite graduée */
       const k=pr(T,m1('dessine'),.8);
       c.fillStyle='#d4a373'; c.beginPath(); c.roundRect(60,420,920,44,22); c.fill();
@@ -141,7 +141,7 @@ FILMS['fraction-droite']=function(outils){
       if(T>=m1('zéro')) ecrire(c,'0',100,520,56,'#212529'); if(T>=m1('un')) ecrire(c,'1',940,520,56,'#212529');
       e(m1('départ'),'départ',100,360,40,BLEU); cabaneFR121P(c,940,404); e(m1('kilomètre'),'1 km',520,360,48,ORANGE);
       e(m1('graduée'),'une droite graduée',520,640,48,VERT,{lueur:1});
-    } else { foret(c); /* l'accroche : Léa plante un petit panneau au bord du sentier */
+    } else { foret(c,[250,130]); /* l'accroche : Léa plante un petit panneau au bord du sentier */
       c.fillStyle='#d4a373'; c.beginPath(); c.moveTo(-120,620); c.quadraticCurveTo(500,520,1180,600); c.lineTo(1180,680); c.quadraticCurveTo(500,600,-120,700); c.fill();
       persoFR121P(c,250,660,.9,{peau:'#c68642',cheveux:'#1b1b1b',coupe:'queue',coiffe:'chapeau',haut:'#e6fcf5',bas:'#5c4320',bottes:1,gilet:'#2b8a3e',bandes:'#2b8a3e',mains:[[90,-200],[120,-180]]});
       panneauFR121P(c,380,640,1.1);

@@ -110,14 +110,14 @@ FILMS['fraction-comparer']=function(outils){
       liFR122P(c,T,mA('Même'),[['1. même nombre en bas : je compare le haut  '],[[5,8]],[' > '],[[3,8]]],-60,180,46,CR);
       liFR122P(c,T,mA('Même',2),[['2. même nombre en haut : plus de parts, plus petites  '],[[1,2]],[' > '],[[1,6]]],-60,330,46,CR);
       liFR122P(c,T,mA('Et'),[['3. haut plus grand que bas : plus que 1  '],[[9,8]],[' > 1']],-60,480,46,CRAIE.jaune);
-    } else if(T>=q2){ clair(c,-120,640); const rep=T>=r2; /* question 2 : plus grand que 1 ? */
+    } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : plus grand que 1 ? */
       if(!rep){ e(n2('un'),`plus grand que 1${NBSP}?`,195,100,50,ROSE,{lueur:1,maxW:600}); citerneFR122P(c,195,600,170,360,8,8); e(n2('un'),'1 = la citerne pleine',195,650,30,BLEU,{maxW:560}); }
       else { citerneFR122P(c,70,470,150,260,8,8); citerneFR122P(c,320,470,150,260,8,pr(T,p2('plus'),.6),{lueur:0});
         F([[p2('Huit'),[8,8],BLEU],[p2('un'),' = 1']],70,110,34); F([[p2('huitième'),'+ '],[p2('huitième'),[1,8],BLEU]],320,110,34);
         F([[p2('neuf'),[9,8],VERT],[p2('neuf'),' = 1 + '],[p2('neuf'),[1,8],VERT]],195,540,38,{lueur:T>=p2('neuf')?1:0,maxW:600});
         if(T>=lettre('05b-reponse','B')) F([[lettre('05b-reponse','B'),'✗ B : ',ROUGE],[lettre('05b-reponse','B'),[8,9],ROUGE],[lettre('05b-reponse','B'),' < 1',ROUGE]],70,640,30,{maxW:260});
         if(T>=lettre('05b-reponse','C')) F([[lettre('05b-reponse','C'),'✗ C : ',ROUGE],[lettre('05b-reponse','C'),[1,8],ROUGE],[lettre('05b-reponse','C'),' tout petit',ROUGE]],335,640,30,{maxW:250}); }
-    } else if(T>=q1){ clair(c,-120,640); const rep=T>=r1; /* question 1 : 1/3 de sac ou 1/5 de sac */
+    } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : 1/3 de sac ou 1/5 de sac */
       if(!rep){ sacFR122P(c,60,330,1); sacFR122P(c,330,330,1);
         F([[n1('tiers'),[1,3],ORANGE],[n1('poules'),' : poules']],60,430,42,{maxW:280}); F([[n1('cinquième'),[1,5],BLEU],[n1('canards'),' : canards']],330,430,42,{maxW:280});
         e(n1('Qui'),`qui en a le plus${NBSP}?`,195,610,46,ROSE,{lueur:1,maxW:600}); e(n1('pareil'),'2 sacs pareils',195,80,44,VERT,{maxW:600}); }
@@ -125,7 +125,7 @@ FILMS['fraction-comparer']=function(outils){
         F([[p1('trois'),[1,3],ORANGE],[p1('trois'),' de sac']],195,80,36); bandeFR122P(c,x0,190,L,80,3,k>0?1:0,'#ffa94d',{lueur:T>=p1('tiers')?1:0});
         F([[p1('cinq'),[1,5],BLEU],[p1('cinq'),' de sac']],195,300,36); bandeFR122P(c,x0,410,L,80,5,T>=p1('cinq')?1:0,'#74c0fc');
         F([[p1('tiers'),[1,3],ORANGE],[p1('plus',2),' > '],[p1('cinquième'),[1,5],BLEU]],195,520,44,{lueur:T>=p1('cinquième')?1:0});
-        e(lettre('04b-reponse','A'),'✗ A : piégé par le 5',195,620,30,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),'✗ C : les parts ne sont pas pareilles',195,680,30,ROUGE,{maxW:560}); }
+        e(lettre('04b-reponse','A'),'✗ A : piégé par le 5',195,620,30,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),'✗ C : parts pas pareilles',195,680,30,ROUGE,{maxW:560}); }
     } else if(T>=l3){ clair(c); /* 8/8 = 1 ; 7/8 < 1 */
       citerneFR122P(c,250,640,200,440,8,pr(T,m3('Huit'),.8)*8); citerneFR122P(c,790,640,200,440,8,T>=m3('Sept')?pr(T,m3('Sept'),.8)*7:0);
       F([[m3('huitièmes'),[8,8],BLEU],[m3('un'),' = 1']],250,80,48,{lueur:T>=m3('un')?1:0}); e(m3('pleine'),'pleine',520,330,40,BLEU,{maxW:300});
@@ -156,7 +156,7 @@ FILMS['fraction-comparer']=function(outils){
       [phraseE(`Coupé en 3${NBSP}: de plus grosses parts.`,[p1('coupé'),p1('en'),p1('trois'),p1('de'),p1('plus'),p1('grosses'),p1('parts')]),phraseE(`1 tiers > 1 cinquième`,[p1('un',2),p1('tiers'),p1('plus',2),p1("qu'un",2),p1('cinquième')])]),
     question('05-question','05b-reponse','A',[phraseE('Une seule est plus grande que 1.',[n2('Une'),n2('seule'),n2('est'),n2('plus'),n2('grande'),n2('que'),n2('un')]),phraseE(`Laquelle${NBSP}?`,[n2('Laquelle')])],
       [frFR122P(9,8),frFR122P(8,9),frFR122P(1,8)],
-      [phraseE('8 huitièmes = 1, + 1 huitième :'.replace(' :',NBSP+':'),[p2('Huit'),p2('huitièmes'),p2('font'),p2('un'),p2('plus'),p2('un',2),p2('huitième')]),phraseE(`neuf huitièmes > 1${NBSP}!`,[p2('neuf'),p2('huitièmes',2),p2('plus',2),p2('un',3)])])
+      [phraseE(`8 huitièmes = 1, + 1${NBSP}huitième${NBSP}:`,[p2('Huit'),p2('huitièmes'),p2('font'),p2('un'),p2('plus'),p2('un',2)]),phraseE(`neuf huitièmes > 1${NBSP}!`,[p2('neuf'),p2('huitièmes',2),p2('plus',2),p2('un',3)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Comparer<br>des fractions');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

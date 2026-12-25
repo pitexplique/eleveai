@@ -62,10 +62,10 @@ function persoFR123(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   if(tenu) tenu(c); c.restore(); }
 /* LA ROUTE du marathon */
 function routeFR123(c){ c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720); c.fillStyle='#b2f2bb'; c.fillRect(0,0,1056,60); c.fillStyle='#ced4da'; c.fillRect(0,60,1056,660);
-  c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([40,30]); c.beginPath(); c.moveTo(0,420); c.lineTo(1056,420); c.stroke(); c.setLineDash([]); }
+  c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([40,30]); c.beginPath(); c.moveTo(0,380); c.lineTo(1056,380); c.stroke(); c.setLineDash([]); }
 /* UN COUREUR de profil (vers la droite) : (x, yBas) = les pieds ; s = 1 → ≈ 120 px ; fille = queue de cheval ; n = le numéro du dossard ; T anime les jambes si court */
 function coureurFR123(c,x,yBas,s,T,{fille=0,peau='#e0ac69',maillot='#1c7ed6',n='12',court=1}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.lineJoin='round';
-  const a=court?Math.sin(T*10)*.6:0;
+  const a=court?Math.sin(T*10)*.6:.35; /* à l'arrêt : une jambe devant, une derrière */
   const membre=(x0,y0,ang,L,coul,ep)=>{ c.strokeStyle=coul; c.lineWidth=ep; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0+Math.sin(ang)*L,y0+Math.cos(ang)*L); c.stroke(); };
   membre(0,-50,a,50,'#343a40',11); membre(0,-50,-a,50,'#495057',11);
   c.fillStyle=maillot; c.beginPath(); c.roundRect(-16,-104,32,58,10); c.fill();
@@ -98,22 +98,22 @@ FILMS['fraction-egale']=function(outils){
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('Voici')-.08, tA=lettre('01b-reponse','A');
-  const X0=190, L=800, Y1=300, Y2=560, H=64;
+  const X0=190, L=760, Y1=330, Y2=590, H=56;
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR123(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR123(c,T,parts,x,y,taille,o); routeFR123(c);
     if(T<q){ arriveeFR123(c,980,400); coureurFR123(c,380,380,1.5,T,{n:'12'}); coureurFR123(c,560,600,1.5,T,{fille:1,maillot:'#e64980',n:'27'});
       e(m0('marathon'),'le marathon',528,150,52,BLEU); e(m0('devant'),`lequel est devant${NBSP}?`,528,660,46,ROSE,{lueur:1}); tab.maj(); return; }
     if(T<com){ const rep=T>=r, k=rep?Math.min(1,Math.max(0,(T-mr('Deux'))/1.2)):0;
       pisteFR123(c,X0,Y1,L,H,4,2*k,'#74c0fc',{lueur:rep&&T>=mr('moitié')?1:0}); pisteFR123(c,X0,Y2,L,H,8,4*k,'#faa2c1',{lueur:rep&&T>=mr('moitié')?1:0});
-      const xr=X0+L/2*k; coureurFR123(c,xr,Y1-H/2-8,.9,T,{n:'12',court:k>0&&k<1}); coureurFR123(c,xr,Y2-H/2-8,.9,T,{fille:1,maillot:'#e64980',n:'27',court:k>0&&k<1});
+      const xr=X0+L/2*k; coureurFR123(c,xr,Y1-H/2-8,1.1,T,{n:'12',court:k>0&&k<1}); coureurFR123(c,xr,Y2-H/2-8,1.1,T,{fille:1,maillot:'#e64980',n:'27',court:k>0&&k<1});
       arriveeFR123(c,X0+L+30,Y1-H/2); arriveeFR123(c,X0+L+30,Y2-H/2);
       F([[mq('quarts'),[2,4],BLEU]],95,Y1,46); F([[mq('huitièmes'),[4,8],ROSE]],95,Y2,46);
-      e(mq('course'),'le coureur',95,Y1+95,28,BLEU,{maxW:170}); e(mq('coureuse'),'la coureuse',95,Y2+95,28,ROSE,{maxW:170});
+      e(mq('course'),'le coureur',95,Y1+82,28,BLEU,{maxW:170}); e(mq('coureuse'),'la coureuse',95,Y2+82,28,ROSE,{maxW:170});
       if(!rep){ e(mq('Qui'),`qui est devant${NBSP}?`,560,70,46,ROSE,{lueur:1}); tab.maj(); return; }
       F([[mr('Deux'),[2,4],BLEU],[mr('huitièmes'),' = '],[mr('huitièmes'),[4,8],ROSE],[mr('moitié'),' = '],[mr('moitié'),[1,2],VERT]],560,70,40,{lueur:T>=mr('moitié')?1:0});
-      e(lettre('01b-reponse','B'),'✗ B : seulement le 4',620,640,28,ROUGE,{maxW:440}); e(lettre('01b-reponse','C'),'✗ C : plus de huitièmes',620,690,28,ROUGE,{maxW:440});
+      e(lettre('01b-reponse','B'),'✗ B : seulement le 4',430,668,28,ROUGE,{maxW:320}); e(lettre('01b-reponse','C'),'✗ C : plus de huitièmes',800,668,28,ROUGE,{maxW:340});
       tab.maj(); return; }
     /* à toi : la moitié de la course en dixièmes */
-    pisteFR123(c,X0,Y1,L,H,2,1,'#8ce99a'); arriveeFR123(c,X0+L+30,Y1-H/2); coureurFR123(c,X0+L/2,Y1-H/2-8,.9,T,{n:'12',court:0});
+    pisteFR123(c,X0,Y1,L,H,2,1,'#8ce99a'); arriveeFR123(c,X0+L+30,Y1-H/2); coureurFR123(c,X0+L/2,Y1-H/2-8,1.1,T,{n:'12',court:0});
     e(mc('toi'),`À toi${NBSP}!`,560,70,52,ORANGE);
     F([[mc('moitié'),[1,2],VERT],[mc('course'),' de la course = '],[mc('dixièmes'),['?',10],ROSE]],528,520,50,{lueur:T>=mc('dixièmes')?1:0});
     tab.maj();

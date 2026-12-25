@@ -117,13 +117,13 @@ FILMS['fraction-dessiner']=function(outils){
       liFR120P(c,T,mA('colorie'),'2. je colorie le nombre du haut',-60,310,48,CR);
       liFR120P(c,T,mA('Et'),'3. parts pas pareilles : pas de fraction',-60,430,48,CRAIE.jaune);
       if(T>=mA('coupe')){ bandePartsE(c,420,600,520,90,5,i=>T>=mA('colorie')&&i<2?1:0,{fond:'#fff4e6',bord:'#7a4a1d',coul:'#ffa94d'}); F([[mA('colorie'),[2,5],'#ffd43b']],830,600,56,{fond:null}); }
-    } else if(T>=q2){ clair(c,-120,640); const rep=T>=r2; /* question 2 : trois hublots */
+    } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : trois hublots */
       const H=[[20,3,null],[210,3,[60,180,120]],[400,4,null]];
       H.forEach(([x,n,ineg],i)=>{ hublotFR120P(c,x,320,72,n,1,{inegal:ineg,lueur:rep&&i===0?lu(T,p2('Trois')):0}); e(lettre('05-question','ABC'[i]),'ABC'[i],x,455,44,'#212529',{fond:'#fff'}); });
       if(!rep) F([[n2('tiers'),[1,3],ROSE],[n2('tiers'),`${NBSP}?`,ROSE]],200,104,52,{lueur:1});
       else { F([[p2('Trois'),'1 part sur 3 pareilles = '],[p2('tiers'),[1,3],VERT]],200,96,40,{lueur:T>=p2('tiers')?1:0,maxW:600});
         e(lettre('05b-reponse','B'),'✗ B : pas pareilles',150,560,36,ROUGE,{maxW:420}); F([[lettre('05b-reponse','C'),'✗ C : ',ROUGE],[lettre('05b-reponse','C'),[1,4],ROUGE]],380,640,32,{maxW:240}); }
-    } else if(T>=q1){ clair(c,-120,640); const rep=T>=r1; /* question 1 : trois fenêtres (en rangées de carreaux pareils) */
+    } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : trois fenêtres (en rangées de carreaux pareils) */
       const R=[[8,5],[11,3],[8,3]], Y=[170,350,530];
       R.forEach(([n,l],i)=>{ rangee(c,30,Y[i],n,l,rep&&i===2?lu(T,p1('Huit')):0); e(lettre('04-question','ABC'[i]),'ABC'[i],-22,Y[i]+39,44,'#212529',{fond:'#fff'}); });
       if(!rep){ F([[n1('huitièmes'),[3,8],ROSE],[n1('lavés'),` lavés${NBSP}?`,ROSE]],200,80,46,{lueur:1}); }
@@ -158,11 +158,11 @@ FILMS['fraction-dessiner']=function(outils){
   }
   const questions=[
     question('04-question','04b-reponse','C',[phraseE('Quelle fenêtre a',[n1('Quelle'),n1('fenêtre'),n1('a')]),phraseE(`trois huitièmes de lavés${NBSP}?`,[n1('trois'),n1('huitièmes'),n1('de'),n1('lavés')])],
-      ['8 carreaux, 5 lavés','11 carreaux, 3 lavés','8 carreaux, 3 lavés'],
-      [phraseE('8 carreaux pareils, 3 lavés :'.replace(' :',NBSP+':'),[p1('Huit'),p1('carreaux'),p1('pareils'),p1('trois'),p1('lavés')]),phraseE('trois huitièmes',[p1('trois',2),p1('huitièmes')])]),
+      ['8 carreaux, 5 lavés','11 carreaux, 3 lavés','8 carreaux, 3 lavés'].map(s=>s.replace(/(\d) /g,'$1'+NBSP)),
+      [phraseE(`8 carreaux pareils, 3${NBSP}lavés${NBSP}:`,[p1('Huit'),p1('carreaux'),p1('pareils'),p1('trois')]),phraseE('trois huitièmes',[p1('trois',2),p1('huitièmes')])]),
     question('05-question','05b-reponse','A',[phraseE(`Quel hublot montre un tiers${NBSP}?`,[n2('Quel'),n2('hublot'),n2('montre'),n2('un'),n2('tiers')])],
-      ['3 parts pareilles, 1 colorée','3 parts pas pareilles, 1 colorée','4 parts pareilles, 1 colorée'],
-      [phraseE('3 parts pareilles, 1 colorée :'.replace(' :',NBSP+':'),[p2('Trois'),p2('parts'),p2('pareilles'),p2('une'),p2('colorée')]),phraseE('un tiers',[p2('un'),p2('tiers')])])
+      ['3 parts pareilles, 1 colorée','3 parts pas pareilles, 1 colorée','4 parts pareilles, 1 colorée'].map(s=>s.replace(/, 1 /,', 1'+NBSP)),
+      [phraseE(`3 parts pareilles, 1${NBSP}colorée${NBSP}:`,[p2('Trois'),p2('parts'),p2('pareilles'),p2('une')]),phraseE('un tiers',[p2('un'),p2('tiers')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Dessiner<br>une fraction');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
