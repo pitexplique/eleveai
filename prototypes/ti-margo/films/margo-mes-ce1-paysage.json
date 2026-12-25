@@ -1,0 +1,14 @@
+{
+  "format": "paysage",
+  "voix": "ce1-{ep}-paysage",
+  "sons": "public/sons/ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-mes/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-mes-ce1-{ep}-paysage",
+  "episodes": {
+    "masse-kg-g": "01",
+    "masse-relation": "02",
+    "masse-estimer": "03",
+    "masse-probleme": "04",
+    "masse-defi": "05"
+  }
+}
