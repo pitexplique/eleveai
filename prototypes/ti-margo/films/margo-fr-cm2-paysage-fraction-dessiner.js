@@ -62,6 +62,27 @@ function persoFR120P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR120P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* UN CARREAU : propre (bleu clair, reflet) ou sale (gris-brun, taches) ; (x, y) = le coin haut gauche */
 function carreauFR120P(c,x,y,w,h,propre,{lueur=0}={}){ c.fillStyle=propre?'#a5d8ff':'#ced4da'; c.fillRect(x,y,w,h);
   if(propre){ c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=Math.max(3,w*.06); c.lineCap='round'; c.beginPath(); c.moveTo(x+w*.2,y+h*.55); c.lineTo(x+w*.5,y+h*.2); c.moveTo(x+w*.4,y+h*.7); c.lineTo(x+w*.65,y+h*.4); c.stroke(); }
@@ -80,7 +101,7 @@ function hublotFR120P(c,x,y,r,n,pris,{inegal=null,lueur=0}={}){ if(lueur>0){ c.f
 /* LA NACELLE suspendue, avec Hugo, son seau et sa raclette */
 function nacelleFR120P(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s);
   c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(-150,-30); c.lineTo(-150,-640); c.moveTo(150,-30); c.lineTo(150,-640); c.stroke();
-  persoFR120P(c,0,10,1,{peau:'#e0ac69',cheveux:'#3b2314',coiffe:'casque',haut:'#1c7ed6',bas:'#343a40',gilet:'#ff922b',mains:[[-100,-250],[120,-330]],
+  persoFR120P(c,0,-8,1,{peau:'#e0ac69',cheveux:'#3b2314',coiffe:'casque',haut:'#1c7ed6',bas:'#343a40',gilet:'#ff922b',mains:[[-100,-250],[120,-330]],
     tenu:c=>{ c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(120,-330); c.lineTo(150,-420); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.roundRect(110,-440,90,18,6); c.fill(); c.fillStyle='#4dabf7'; c.fillRect(114,-428,82,8); }});
   c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=6; c.beginPath(); c.roundRect(-170,-140,340,140,12); c.fill(); c.stroke();
   c.strokeStyle='#e67700'; c.lineWidth=5; for(let k=-1;k<=1;k++){ c.beginPath(); c.moveTo(-170,-70+k*30); c.lineTo(170,-70+k*30); c.stroke(); }
@@ -90,7 +111,7 @@ function nacelleFR120P(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s);
 FILMS['fraction-dessiner']=function(outils){
   const NBSP='\u00a0';
   const DUR={"00-accroche":8.005,"01-carreaux":8.19,"02-dessiner":7.525,"03-pareilles":7.875,"04-question":15.645,"04b-reponse":12.855,"05-question":16.885,"05b-reponse":10.96,"06-appris":11.915,"07-abonne":6.1};
-  const clips=enchainer(.4,Object.keys(DUR),DUR,{"00-accroche":1.1,"01-carreaux":1.2,"02-dessiner":1.2,"03-pareilles":1.2,"04-question":8.4,"04b-reponse":1.6,"05-question":8.4,"05b-reponse":1.6,"06-appris":1.6});
+  const clips=enchainer(.4,Object.keys(DUR),DUR,{"00-accroche":1.1,"01-carreaux":1.2,"02-dessiner":1.2,"03-pareilles":2.4,"04-question":8.4,"04b-reponse":1.6,"05-question":8.4,"05b-reponse":1.6,"06-appris":1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['fraction-dessiner'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x], M=clip=>(w,k=1)=>mot(clip,w,k);
@@ -132,7 +153,7 @@ FILMS['fraction-dessiner']=function(outils){
     } else if(T>=l3){ clair(c); /* les parts doivent être pareilles */
       if(T>=m3('Quatre')){ hublotFR120P(c,260,330,170,4,0,{inegal:[50,140,70,100]}); }
       if(T>=m3('différentes')){ const u=Math.min(1,(T-m3('différentes'))/.5); c.strokeStyle='#e03131'; c.lineWidth=16; c.lineCap='round'; c.beginPath(); c.moveTo(120,190); c.lineTo(120+280*u,190+280*u); c.moveTo(400,190); c.lineTo(400-280*u,190+280*u); c.stroke(); }
-      e(m3('quarts'),'pas des quarts',260,620,48,ROUGE);
+      e(m3('pas'),'pas des quarts',260,620,48,ROUGE);
       if(T>=m3('pareilles')){ hublotFR120P(c,800,330,170,4,0); e(m3('pareilles'),'4 parts pareilles',800,620,48,VERT); }
       e(m3('quarts'),'des quarts',800,72,48,BLEU);
     } else if(T>=l2){ clair(c); /* dessiner 2/5 sur une bande */

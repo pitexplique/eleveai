@@ -60,6 +60,27 @@ function persoFR120(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR120(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* LA MER et le ciel du short */
 function merFR120(c,T){ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#ffe066'; c.beginPath(); c.arc(960,80,40,0,7); c.fill();
   c.fillStyle='#1c7ed6'; c.fillRect(0,470,1056,250); c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4;
@@ -88,19 +109,19 @@ FILMS['fraction-dessiner']=function(outils){
   const lettre=(clip,L)=>A[clip]+CL[clip].find(x=>x[1]===L)[0];
   const choixDe=(clip,txts)=>{ const l=CL[clip], ix=['A','B','C','Mets'].map(L=>l.findIndex(x=>x[1]===L)); return txts.map((s,i)=>[s,l[ix[i]][0],l[ix[i+1]-1][0]]); };
 
-  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; accessoireFR120('gilet'); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:96px;font-size:40px!important;line-height:1.08;} ${cssFrFR120()}`; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
-  const finTitre=m0('Cette')-.08, tB=lettre('01b-reponse','B');
+  const finTitre=m0('Cette')-.08, tB=lettre('01b-reponse','B'), tRepC=mc('Réponds');
   const X=[180,528,876], INEG=[1,2.1,1.3,.6];
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR120(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR120(c,T,parts,x,y,taille,o); merFR120(c,T);
     if(T<q){ /* l'accroche : le voilier à la voile blanche, la skippeuse et son pinceau */
-      voilierFR120(c,480,560,T,{w:300,h:300,n:1}); skippeuseFR120(c,640,534,.5);
-      e(m0('skippeuse'),'une skippeuse',870,230,46,BLEU,{maxW:340});
-      F([[m0('quarts'),[3,4],BLEU],[m0('bleu'),' en bleu']],870,410,56,{lueur:1}); tab.maj(); return; }
+      voilierFR120(c,400,560,T,{w:300,h:300,n:1}); skippeuseFR120(c,560,534,.5);
+      e(m0('skippeuse'),'une skippeuse',840,230,46,BLEU,{maxW:320});
+      F([[m0('quarts'),[3,4],BLEU],[m0('bleu'),' en bleu']],840,410,56,{lueur:1}); tab.maj(); return; }
     if(T<com){ const rep=T>=r, lu=rep?Math.min(1,Math.max(0,(T-mr('Quatre'))/.4)):0;
       voilierFR120(c,X[0],470,T,{pris:3,inegal:INEG}); voilierFR120(c,X[1],470,T,{pris:3,lueur:lu}); voilierFR120(c,X[2],470,T,{pris:1});
       ['A','B','C'].forEach((L,i)=>e(lettre('01-question',L),L,X[i],552,46,'#212529',{fond:'#fff'}));
@@ -112,6 +133,7 @@ FILMS['fraction-dessiner']=function(outils){
     /* à toi : une voile en 6 bandes pareilles */
     voilierFR120(c,640,560,T,{w:330,h:330,n:6});
     e(mc('toi'),`À toi${NBSP}!`,180,90,56,ORANGE);
+    e(tRepC,`Réponds en commentaire${NBSP}!`,622,90,38,BLEU,{maxW:600});
     e(mc('six'),'6 bandes pareilles',180,230,38,BLEU,{maxW:300});
     F([[mc('sixièmes'),[5,6],BLEU],[mc('bleu'),' en bleu']],180,380,44);
     e(mc('Combien'),['combien de','bandes','blanches ?'],180,560,38,ROSE,{lueur:1,maxW:300});
@@ -121,7 +143,6 @@ FILMS['fraction-dessiner']=function(outils){
   const phraseQ=[phraseE(`Quelle voile montre`,[mq('Quelle'),mq('voile'),mq('montre')]),phraseE(`trois quarts en bleu${NBSP}?`,[mq('trois'),mq('quarts'),mq('en'),mq('bleu')])];
   const rep=[phraseE(`4 bandes pareilles, 3${NBSP}bleues${NBSP}:`,[mr('Quatre'),mr('bandes'),mr('pareilles'),mr('trois')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
   poserMiniature(outils,q-.3,`Dessiner<br>une fraction`,ardoiseMini([['4 bandes pareilles','#f8f9fa'],['3 quarts en bleu ?','#74c0fc']]));
-  const tRepC=mc('Réponds');
   return { clips,FIN,titre:'La voile',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,

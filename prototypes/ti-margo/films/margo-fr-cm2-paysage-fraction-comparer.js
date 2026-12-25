@@ -61,6 +61,27 @@ function persoFR122P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR122P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* UNE CITERNE verticale (x = le milieu, yBas = le sol), w × h, en n parts (graduations régulières), remplie de k parts (k peut être fractionnaire pendant le remplissage) */
 function citerneFR122P(c,x,yBas,w,h,n,k,{lueur=0}={}){ const y0=yBas-30-h;
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x-w/2-18,y0-18,w+36,h+36,26); c.fill(); }
@@ -115,19 +136,19 @@ FILMS['fraction-comparer']=function(outils){
       else { citerneFR122P(c,70,470,150,260,8,8); citerneFR122P(c,320,470,150,260,8,pr(T,p2('plus'),.6),{lueur:0});
         F([[p2('Huit'),[8,8],BLEU],[p2('un'),' = 1']],70,110,34); F([[p2('huitième'),'+ '],[p2('huitième'),[1,8],BLEU]],320,110,34);
         F([[p2('neuf'),[9,8],VERT],[p2('neuf'),' = 1 + '],[p2('neuf'),[1,8],VERT]],195,540,38,{lueur:T>=p2('neuf')?1:0,maxW:600});
-        if(T>=lettre('05b-reponse','B')) F([[lettre('05b-reponse','B'),'✗ B : ',ROUGE],[lettre('05b-reponse','B'),[8,9],ROUGE],[lettre('05b-reponse','B'),' < 1',ROUGE]],70,640,30,{maxW:260});
-        if(T>=lettre('05b-reponse','C')) F([[lettre('05b-reponse','C'),'✗ C : ',ROUGE],[lettre('05b-reponse','C'),[1,8],ROUGE],[lettre('05b-reponse','C'),' tout petit',ROUGE]],335,640,30,{maxW:250}); }
+        if(T>=lettre('05b-reponse','B')) F([[lettre('05b-reponse','B'),'✗ B : ',ROUGE],[lettre('05b-reponse','B'),[8,9],ROUGE],[lettre('05b-reponse','B'),' < 1',ROUGE]],70,655,30,{maxW:260});
+        if(T>=lettre('05b-reponse','C')) F([[lettre('05b-reponse','C'),'✗ C : ',ROUGE],[lettre('05b-reponse','C'),[1,8],ROUGE],[lettre('05b-reponse','C'),' tout petit',ROUGE]],335,655,30,{maxW:250}); }
     } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : 1/3 de sac ou 1/5 de sac */
       if(!rep){ sacFR122P(c,60,330,1); sacFR122P(c,330,330,1);
         F([[n1('tiers'),[1,3],ORANGE],[n1('poules'),' : poules']],60,430,42,{maxW:280}); F([[n1('cinquième'),[1,5],BLEU],[n1('canards'),' : canards']],330,430,42,{maxW:280});
         e(n1('Qui'),`qui en a le plus${NBSP}?`,195,610,46,ROSE,{lueur:1,maxW:600}); e(n1('pareil'),'2 sacs pareils',195,80,44,VERT,{maxW:600}); }
       else { const L=480, x0=-45, k=pr(T,p1('Un'),.6);
-        F([[p1('trois'),[1,3],ORANGE],[p1('trois'),' de sac']],195,80,36); bandeFR122P(c,x0,190,L,80,3,k>0?1:0,'#ffa94d',{lueur:T>=p1('tiers')?1:0});
-        F([[p1('cinq'),[1,5],BLEU],[p1('cinq'),' de sac']],195,300,36); bandeFR122P(c,x0,410,L,80,5,T>=p1('cinq')?1:0,'#74c0fc');
-        F([[p1('tiers'),[1,3],ORANGE],[p1('plus',2),' > '],[p1('cinquième'),[1,5],BLEU]],195,520,44,{lueur:T>=p1('cinquième')?1:0});
-        e(lettre('04b-reponse','A'),'✗ A : piégé par le 5',195,620,30,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),'✗ C : parts pas pareilles',195,680,30,ROUGE,{maxW:560}); }
+        F([[p1('trois'),[1,3],ORANGE],[p1('trois'),' de sac']],195,76,36); bandeFR122P(c,x0,180,L,80,3,k>0?1:0,'#ffa94d',{lueur:T>=p1('tiers')?1:0});
+        F([[p1('cinq'),[1,5],BLEU],[p1('cinq'),' de sac']],195,282,36); bandeFR122P(c,x0,388,L,80,5,T>=p1('cinq')?1:0,'#74c0fc');
+        F([[p1('tiers'),[1,3],ORANGE],[p1('plus',2),' > '],[p1('cinquième'),[1,5],BLEU]],195,502,36,{lueur:T>=p1('cinquième')?1:0});
+        e(lettre('04b-reponse','A'),'✗ A : piégé par le 5',195,598,30,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),'✗ C : parts pas pareilles',195,660,30,ROUGE,{maxW:560}); }
     } else if(T>=l3){ clair(c); /* 8/8 = 1 ; 7/8 < 1 */
-      citerneFR122P(c,250,640,200,440,8,pr(T,m3('Huit'),.8)*8); citerneFR122P(c,790,640,200,440,8,T>=m3('Sept')?pr(T,m3('Sept'),.8)*7:0);
+      citerneFR122P(c,250,664,200,420,8,pr(T,m3('Huit'),.8)*8); citerneFR122P(c,790,664,200,420,8,T>=m3('Sept')?pr(T,m3('Sept'),.8)*7:0);
       F([[m3('huitièmes'),[8,8],BLEU],[m3('un'),' = 1']],250,80,48,{lueur:T>=m3('un')?1:0}); e(m3('pleine'),'pleine',520,330,40,BLEU,{maxW:300});
       F([[m3('huitièmes',2),[7,8],BLEU],[m3('moins'),' < 1']],790,80,48,{lueur:T>=m3('moins')?1:0}); e(m3('manque'),'il manque 1 part',520,480,32,ROUGE,{maxW:300});
     } else if(T>=l2){ clair(c); /* 1/2 ou 1/6 ? */
@@ -137,9 +158,9 @@ FILMS['fraction-comparer']=function(outils){
       F([[m2('demi',2),[1,2],ORANGE],[m2('plus'),' > '],[m2('sixième',2),[1,6],BLEU]],520,640,46,{lueur:T>=m2('sixième',2)?1:0});
     } else if(T>=l1){ clair(c); /* même dénominateur : 5/8 > 3/8 */
       citerneFR122P(c,300,660,190,430,8,pr(T,m1('trois'),.8)*3); citerneFR122P(c,740,660,190,430,8,pr(T,m1('cinq'),.8)*5);
-      e(m1('huitièmes'),'2 citernes pareilles, en huitièmes',520,60,38,BLEU,{maxW:1000});
+      e(m1('huitièmes'),'2 citernes pareilles, en huitièmes',520,54,38,BLEU,{maxW:1000});
       F([[m1('huitièmes',2),[3,8],BLEU]],80,450,46); F([[m1('huitièmes',3),[5,8],BLEU]],960,450,46);
-      F([[m1('cinq',2),[5,8],VERT],[m1('plus',3),' > '],[m1('grand'),[3,8],VERT]],520,150,40,{lueur:T>=m1('grand')?1:0});
+      F([[m1('cinq',2),[5,8],VERT],[m1('plus',3),' > '],[m1('grand'),[3,8],VERT]],520,170,40,{lueur:T>=m1('grand')?1:0});
     } else { /* l'accroche : la ferme, Nadia, deux citernes, des vaches au pré */
       c.fillStyle='#d0ebff'; c.fillRect(-120,0,1300,720); c.fillStyle='#8ce99a'; c.fillRect(-120,380,1300,340);
       c.fillStyle='#ffe066'; for(let k=0;k<7;k++){ c.fillRect(-100+k*26,250,10,140); } c.fillStyle='#2f9e44'; for(let k=0;k<7;k++){ c.beginPath(); c.ellipse(-95+k*26,300,14,6,.8,0,7); c.fill(); }

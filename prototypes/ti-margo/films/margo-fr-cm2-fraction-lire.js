@@ -60,6 +60,27 @@ function persoFR119(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR119(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* La SAVANE : ciel, herbe jaune, un acacia, le point d'eau à gauche */
 function savaneFR119(c,T){ c.fillStyle='#ffe8cc'; c.fillRect(0,0,1056,720); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(995,62,38,0,7); c.fill();
   c.fillStyle='#e9c46a'; c.fillRect(0,330,1056,390); c.fillStyle='#d4a373'; c.beginPath(); c.ellipse(528,332,700,18,0,0,7); c.fill();
@@ -96,15 +117,15 @@ FILMS['fraction-lire']=function(outils){
   const lettre=(clip,L)=>A[clip]+CL[clip].find(x=>x[1]===L)[0];
   const choixDe=(clip,txts)=>{ const l=CL[clip], ix=['A','B','C','Mets'].map(L=>l.findIndex(x=>x[1]===L)); return txts.map((s,i)=>[s,l[ix[i]][0],l[ix[i+1]-1][0]]); };
 
-  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; accessoireFR119('jumelles'); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:110px;font-size:54px!important;} ${cssFrFR119()}`; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
-  const finTitre=m0('Regarde')-.08, tA=lettre('01b-reponse','A');
+  const finTitre=m0('Regarde')-.08, tA=lettre('01b-reponse','A'), tRepC=mc('Réponds');
   /* 3 zèbres au point d'eau (tête vers l'eau), 4 dans l'herbe (2 au fond, 2 devant) */
-  const BOIT=[[100,575,.8,1],[280,575,.8,1],[455,570,.8,1]], BROUTE=[[700,480,.62,1],[900,480,.62,-1],[680,690,.8,1],[930,690,.8,-1]];
+  const BOIT=[[100,575,.8,1],[280,575,.8,1],[455,570,.8,1]], BROUTE=[[700,515,.62,1],[900,515,.62,-1],[680,690,.8,1],[930,690,.8,-1]];
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR119(c,T,t,txt,x,y,taille,coul,o); savaneFR119(c,T);
     const enR=T>=r&&T<com, enC=T>=com;
     const lb=enR?Math.min(1,(T-mr('Trois'))/.4):0, lr=enC?Math.min(1,(T-com-.2)/.4):0;
@@ -113,20 +134,20 @@ FILMS['fraction-lire']=function(outils){
     BROUTE.slice(2).forEach(([x,y,s,d])=>zebreFR119(c,x,y,s,d,T,{lueur:Math.max(0,lr)}));
     if(T<q){ e(m0('sept'),'7 zèbres',528,62,58,BLEU); e(m0('point'),`le point d'eau`,300,378,44,VERT,{maxW:420}); tab.maj(); return; }
     e(q,'7 zèbres en tout',528,56,52,BLEU);
-    if(!enC){ e(mq('boivent'),'3 boivent',300,340,44,VERT); e(mq('broutent'),'4 broutent',820,340,44,ORANGE); }
+    if(!enC){ e(mq('boivent'),'3 boivent',300,352,44,VERT); e(mq('broutent'),'4 broutent',820,352,44,ORANGE); }
     if(T<r){ e(mq('Quelle'),`boivent : ?`,300,164,52,ROSE,{lueur:1}); tab.maj(); return; }
     if(enR){ foFR119(c,T,[[mr('Trois'),'3 sur 7 en tout = '],[mr('septièmes'),[3,7],VERT]],300,170,46,{lueur:T>=mr('septièmes')?1:0,maxW:560});
-      e(lettre('01b-reponse','B'),['✗ B : 4 =','ceux qui broutent'],770,160,36,ROUGE,{maxW:390});
-      e(lettre('01b-reponse','C'),`✗ C : à l'envers`,770,262,36,ROUGE,{maxW:390}); tab.maj(); return; }
+      e(lettre('01b-reponse','B'),['✗ B : 4 =','ceux qui broutent'],770,158,36,ROUGE,{maxW:390});
+      e(lettre('01b-reponse','C'),`✗ C : à l'envers`,770,260,36,ROUGE,{maxW:390}); tab.maj(); return; }
     e(mc('toi'),`À toi${NBSP}!`,300,170,56,ORANGE);
-    e(mc('broute'),`broutent : ?`,820,170,52,ROSE,{lueur:1});
+    e(mc('broute'),`broutent : ?`,760,170,52,ROSE,{lueur:1});
+    e(tRepC,`Réponds en commentaire${NBSP}!`,528,272,46,BLEU,{maxW:760});
     tab.maj();
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const phraseQ=[phraseE('Trois zèbres boivent.',[mq('Trois'),mq('zèbres'),mq('boivent')]),phraseE(`Quelle fraction du troupeau boit${NBSP}?`,[mq('Quelle'),mq('fraction'),mq('du'),mq('troupeau'),mq('boit')])];
   const rep=[phraseE(`3 zèbres sur 7 en tout${NBSP}:`,[mr('Trois'),mr('zèbres'),mr('sur'),mr('sept'),mr('en'),mr('tout')]),phraseE('trois septièmes',[mr('trois',2),mr('septièmes')])];
   poserMiniature(outils,q-.3,`Lire<br>une fraction`,ardoiseMini([['7 zèbres','#f8f9fa'],['3 boivent : ?','#ffd43b']]));
-  const tRepC=mc('Réponds');
   return { clips,FIN,titre:'Les zèbres',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,

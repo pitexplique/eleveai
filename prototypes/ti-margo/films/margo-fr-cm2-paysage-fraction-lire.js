@@ -60,6 +60,27 @@ function persoFR119P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR119P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* UNE FLEUR vue de face : type 'rose', 'tulipe', 'marguerite', 'ronde' ; (x, y) = le cœur, r = le rayon ; lueur 0 → 1 */
 function fleurFR119P(c,x,y,r,type,coul,{lueur=0}={}){ c.save(); c.lineJoin='round';
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.7*Math.min(1,lueur)})`; c.beginPath(); c.arc(x,y,r*1.45,0,7); c.fill(); }
@@ -129,19 +150,19 @@ FILMS['fraction-lire']=function(outils){
       liFR119P(c,T,mA('retiens'),'3. demi, tiers, quart, puis cinquième…',-60,440,50,CRAIE.jaune);
       F([[mA('bas'),[3,8],'#ffd43b','#ffc078','#74c0fc'],[mA('bas'),' : trois huitièmes']],528,610,58,{fond:null,coul:CR});
     } else if(T>=q2){ clair(c); const rep=T>=r2; /* question 2 : l'étiquette du pot */
-      c.save(); c.translate(200,560); c.scale(.85,.85); c.translate(-200,-560); /* pot un peu plus petit : la fleur rose loin de l'étiquette */
+      c.save(); c.translate(0,-18); c.translate(200,560); c.scale(.85,.85); c.translate(-200,-560); /* pot un peu plus petit : la fleur rose loin de l'étiquette */
       potFR119P(c,200,560,i=>rep&&i!==1?lu(T,p2('Trois')):0);
       if(T>=n2('deux')) ecrire(c,'2',200,458,48,'#212529'); if(T>=n2('haut')){ c.strokeStyle='#212529'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(178,488); c.lineTo(222,488); c.stroke(); } if(T>=n2('trois')) ecrire(c,'3',200,520,48,'#212529');
       c.restore();
-      if(!rep){ e(n2("l'étiquette"),`l'étiquette du pot`,200,70,44,BLEU,{maxW:580}); e(n2('Comment'),`comment se lit-elle${NBSP}?`,200,665,40,ROSE,{lueur:1,maxW:600}); }
-      else { F([[p2('deux'),[2,3],ROSE],[p2('deux'),' = deux tiers',ROSE]],200,92,48,{lueur:1,maxW:600}); e(p2('Trois'),'3 fleurs, 2 jaunes',200,190,36,VERT,{maxW:520});
-        e(lettre('05b-reponse','A'),`✗ A : pas « troisièmes »`,200,610,36,ROUGE,{maxW:600}); e(lettre('05b-reponse','B'),`✗ B : le nom manque`,200,680,36,ROUGE,{maxW:600}); }
+      if(!rep){ e(n2("l'étiquette"),`l'étiquette du pot`,200,70,44,BLEU,{maxW:580}); e(n2('Comment'),`comment se lit-elle${NBSP}?`,200,645,40,ROSE,{lueur:1,maxW:600}); }
+      else { F([[p2('deux'),[2,3],ROSE],[p2('deux'),' = deux tiers',ROSE]],200,80,44,{lueur:1,maxW:600}); e(p2('Trois'),'3 fleurs, 2 jaunes',200,180,34,VERT,{maxW:520});
+        e(lettre('05b-reponse','A'),`✗ A : pas « troisièmes »`,200,590,36,ROUGE,{maxW:600}); e(lettre('05b-reponse','B'),`✗ B : le nom manque`,200,660,36,ROUGE,{maxW:600}); }
     } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : le bouquet de 6 */
-      bouquetFR119P(c,200,420,1,B6,i=>rep&&i!==4?lu(T,p1('tulipes')):0);
-      if(!rep){ e(n1('fleurs'),'6 fleurs en tout',200,70,46,BLEU,{maxW:600}); e(n1('marguerite'),'5 tulipes, 1 marguerite',200,590,40,VERT,{maxW:600});
-        e(n1('Quelle'),`tulipes : ?`,200,672,44,ROSE,{lueur:1,maxW:600}); }
+      bouquetFR119P(c,200,400,1,B6,i=>rep&&i!==4?lu(T,p1('tulipes')):0);
+      if(!rep){ e(n1('fleurs'),'6 fleurs en tout',200,70,46,BLEU,{maxW:600}); e(n1('marguerite'),`5 tulipes, 1${NBSP}marguerite`,200,576,40,VERT,{maxW:600});
+        e(n1('Quelle'),`tulipes : ?`,200,652,44,ROSE,{lueur:1,maxW:600}); }
       else { F([[p1('Cinq'),'5 sur 6 = '],[p1('sixièmes'),[5,6],VERT]],200,96,50,{lueur:T>=p1('sixièmes')?1:0,maxW:600});
-        e(lettre('04b-reponse','A'),`✗ A : à l'envers`,200,600,38,ROUGE,{maxW:600}); e(lettre('04b-reponse','C'),`✗ C : 6 fleurs en tout`,200,676,38,ROUGE,{maxW:600}); }
+        e(lettre('04b-reponse','A'),`✗ A : à l'envers`,200,578,36,ROUGE,{maxW:600}); e(lettre('04b-reponse','C'),`✗ C : 6 fleurs en tout`,200,646,36,ROUGE,{maxW:600}); }
     } else if(T>=l3){ clair(c); /* les noms : demi, tiers, quart */
       [[150,2,'demi',' un demi'],[528,3,'tiers',' un tiers'],[906,4,'quart',' un quart']].forEach(([x,n,w,nom])=>{ vaseFR119P(c,x,400,n); F([[m3(w),[1,n],ROUGE],[m3(w),nom]],x,505,54); });
       const L=[['cinquième','cinquième,'],['sixième',' sixième,'],['septième',' septième,'],['huitième',' huitième…']];
@@ -159,16 +180,16 @@ FILMS['fraction-lire']=function(outils){
       if(T>=m1('huitièmes')) F([[m1('huitièmes'),[3,8],ROUGE],[m1('huitièmes'),' du bouquet']],800,460,72,{lueur:1});
     } else { /* l'accroche : la boutique de fleurs */
       c.fillStyle='#fff0f6'; c.fillRect(-120,0,1300,720); c.fillStyle='#d3f9d8'; c.fillRect(-120,520,1300,200); c.fillStyle='#8f6a3a'; c.fillRect(-120,612,1300,108);
-      seauFR119P(c,520,612,'rose','#e03131'); seauFR119P(c,690,612,'tulipe','#fcc419'); seauFR119P(c,860,612,'marguerite','#fff'); seauFR119P(c,1030,612,'ronde','#b197fc');
+      seauFR119P(c,520,585,'rose','#e03131'); seauFR119P(c,690,585,'tulipe','#fcc419'); seauFR119P(c,860,585,'marguerite','#fff'); seauFR119P(c,1030,585,'ronde','#b197fc');
       persoFR119P(c,150,700,.95,{peau:'#f1c27d',cheveux:'#6b3e1f',coupe:'queue',haut:'#ffe3e3',bas:'#495057',tablier:'#2f9e44',mains:[[-96,-236],[104,-262]],
         tenu:c=>{ c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.moveTo(-96,-236); c.lineTo(-118,-196); c.moveTo(-96,-236); c.lineTo(-82,-194); c.stroke(); c.fillStyle='#e03131'; c.beginPath(); c.arc(-100,-244,9,0,7); c.fill();
           for(const [dx,dy,co] of [[-20,-60,'#e03131'],[14,-74,'#fcc419'],[44,-56,'#b197fc']]){ c.strokeStyle='#2f9e44'; c.lineWidth=5; c.beginPath(); c.moveTo(104,-262); c.lineTo(104+dx,-262+dy); c.stroke(); fleurFR119P(c,104+dx,-262+dy,18,'ronde',co); } }});
-      e(m0('Inès'),'Inès',150,52,52,BLEU); e(m0('fleuriste'),'fleuriste',780,80,52,VERT); e(m0('bouquets'),'des bouquets',780,668,44,ORANGE,{lueur:1});
+      e(m0('Inès'),'Inès',150,52,52,BLEU); e(m0('fleuriste'),'fleuriste',780,80,52,VERT); e(m0('bouquets'),'des bouquets',780,652,40,ORANGE,{lueur:1});
     }
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','B',[phraseE(`6 fleurs${NBSP}: 5 tulipes, 1 marguerite.`,[n1('six'),n1('fleurs'),n1('cinq'),n1('tulipes'),n1('une'),n1('marguerite')]),phraseE(`Quelle fraction sont les tulipes${NBSP}?`,[n1('Quelle'),n1('fraction'),n1('sont'),n1('les'),n1('tulipes',2)])],
+    question('04-question','04b-reponse','B',[phraseE(`6 fleurs${NBSP}: 5 tulipes, 1${NBSP}marguerite.`,[n1('six'),n1('fleurs'),n1('cinq'),n1('tulipes'),n1('une')]),phraseE(`Quelle fraction sont les tulipes${NBSP}?`,[n1('Quelle'),n1('fraction'),n1('sont'),n1('les'),n1('tulipes',2)])],
       [frFR119P(6,5),frFR119P(5,6),frFR119P(5,1)],
       [phraseE(`5 tulipes sur 6 fleurs${NBSP}:`,[p1('Cinq'),p1('tulipes'),p1('sur'),p1('six'),p1('fleurs')]),phraseE('cinq sixièmes',[p1('cinq',2),p1('sixièmes')])]),
     question('05-question','05b-reponse','C',[phraseE('2 en haut, 3 en bas.',[n2('deux'),n2('en'),n2('haut'),n2('trois'),n2('en',2),n2('bas')]),phraseE(`Comment se lit-elle${NBSP}?`,[n2('Comment'),n2('se'),n2('lit-elle')])],

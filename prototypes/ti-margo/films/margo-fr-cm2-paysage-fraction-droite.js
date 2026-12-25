@@ -61,6 +61,27 @@ function persoFR121P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR121P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* UNE DROITE GRADUÉE de x0 à x1 en n parts pareilles ; nombres = {i: '0'} écrits sous les traits ; parts(i) = lueur de la part i ; renvoie xDe(i) */
 function droiteFR121P(c,x0,x1,y,n,{nombres={},parts=()=>0,coul='#212529',taille=44}={}){ const xs=i=>x0+(x1-x0)*i/n;
   for(let i=0;i<n;i++){ const l=parts(i); if(l>0){ c.strokeStyle=`rgba(255,146,43,${.9*Math.min(1,l)})`; c.lineWidth=18; c.lineCap='butt'; c.beginPath(); c.moveTo(xs(i),y); c.lineTo(xs(i+1),y); c.stroke(); } }
@@ -82,7 +103,7 @@ function bancFR121P(c,x,y){ c.fillStyle='#8f6a3a'; c.strokeStyle='#5c3d1e'; c.li
 FILMS['fraction-droite']=function(outils){
   const NBSP='\u00a0';
   const DUR={"00-accroche":8.145,"01-droite":8.76,"02-quarts":10.025,"03-compter":7.735,"04-question":18.865,"04b-reponse":12.795,"05-question":18.055,"05b-reponse":13.83,"06-appris":10.995,"07-abonne":6.1};
-  const clips=enchainer(.4,Object.keys(DUR),DUR,{"00-accroche":1.1,"01-droite":1.2,"02-quarts":1.2,"03-compter":1.2,"04-question":8.4,"04b-reponse":1.6,"05-question":8.4,"05b-reponse":1.6,"06-appris":1.6});
+  const clips=enchainer(.4,Object.keys(DUR),DUR,{"00-accroche":1.1,"01-droite":1.2,"02-quarts":1.2,"03-compter":2.4,"04-question":8.4,"04b-reponse":1.6,"05-question":8.4,"05b-reponse":1.6,"06-appris":1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['fraction-droite'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x], M=clip=>(w,k=1)=>mot(clip,w,k);
@@ -115,19 +136,19 @@ FILMS['fraction-droite']=function(outils){
       else { F([[p2('Trois'),[3,3],ORANGE],[p2('un'),' = 1',ORANGE]],xs(3),180,42);
         if(T>=p2('Encore')) F([[p2('Encore'),'+ '],[p2('Encore'),[1,3]]],xs(3.5),484,32,{fond:'#fff'});
         if(T>=p2('premier')){ point(c,xs(4),330); F([[p2('premier'),[4,3],VERT]],xs(4)+70,250,36,{lueur:1}); }
-        e(lettre('05b-reponse','A'),'✗ A : ne dépasse pas 1',195,590,32,ROUGE,{maxW:560}); F([[lettre('05b-reponse','C'),`✗ C : 4 n'est pas `,ROUGE],[lettre('05b-reponse','C'),[4,3],ROUGE]],195,672,30,{maxW:560}); }
+        e(lettre('05b-reponse','A'),'✗ A : ne dépasse pas 1',195,562,32,ROUGE,{maxW:560}); F([[lettre('05b-reponse','C'),`✗ C : 4 n'est pas `,ROUGE],[lettre('05b-reponse','C'),[4,3],ROUGE]],195,640,30,{maxW:560}); }
     } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : 5 parts, le banc au 2e trait */
       const xs=droiteFR121P(c,-60,450,360,5,{nombres:{0:'0',5:'1'},parts:i=>rep&&i<2?pr(T,p1('deux')+i*.25,.3):0});
       if(T>=n1('banc')) bancFR121P(c,xs(2),326);
       if(!rep){ e(n1('pareilles'),'5 parts pareilles',195,90,44,BLEU,{maxW:600}); e(n1('trait'),'le banc : 2e trait',195,200,40,ORANGE,{maxW:600}); e(n1('quelle'),`quelle fraction${NBSP}?`,195,580,44,ROSE,{lueur:1,maxW:600}); }
       else { F([[p1('deux'),'2 parts sur 5 = '],[p1('cinquièmes'),[2,5],VERT]],195,110,44,{lueur:T>=p1('cinquièmes')?1:0,maxW:600});
-        e(lettre('04b-reponse','B'),['✗ B : 4 traits,','mais 5 parts'],195,560,34,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),`✗ C : à l'envers`,195,672,34,ROUGE,{maxW:560}); }
+        e(lettre('04b-reponse','B'),['✗ B : 4 traits,','mais 5 parts'],195,548,34,ROUGE,{maxW:560}); e(lettre('04b-reponse','C'),`✗ C : à l'envers`,195,650,34,ROUGE,{maxW:560}); }
     } else if(T>=l3){ clair(c); /* compter les parts, pas les traits */
       const xs=droiteFR121P(c,100,940,400,4,{nombres:{0:'0',4:'1'},parts:i=>i<3?pr(T,m3('compte')+i*.35,.3):0});
       for(let i=0;i<3;i++) if(T>=m3('compte')+i*.35) ecrire(c,String(i+1),(xs(i)+xs(i+1))/2,330,56,ORANGE);
-      if(T>=m3('parts')){ point(c,xs(3),400); F([[m3('parts'),[3,4],'#e03131']],xs(3),580,46); }
+      if(T>=m3('parts')){ point(c,xs(3),400); F([[m3('parts'),[3,4],'#e03131']],xs(3),500,46); }
       F([[m3('placer'),'placer '],[m3('quarts'),[3,4]]],520,90,54);
-      e(m3('traits'),'je compte les parts, pas les traits',520,672,44,VERT,{lueur:1});
+      e(m3('compte',2),'je compte les parts, pas les traits',520,640,44,VERT,{lueur:1});
     } else if(T>=l2){ foret(c,[520,250]); /* 3 panneaux : le sentier en 4 parts pareilles */
       const xs=droiteFR121P(c,100,940,440,4,{nombres:{0:'0',4:'1'}});
       for(let i=1;i<4;i++) if(T>=m2('plante')+(i-1)*.35) panneauFR121P(c,xs(i),420,.9);

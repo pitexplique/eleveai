@@ -60,9 +60,30 @@ function persoFR121(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR121(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* LA MARE : les deux bords (herbe), l'eau, des roseaux */
 function mareFR121(c,T,X0,X1){ c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,300,1056,420);
-  c.fillStyle='#4dabf7'; c.strokeStyle='#1c7ed6'; c.lineWidth=5; c.beginPath(); c.moveTo(X0,330); c.lineTo(X1,330); c.quadraticCurveTo(X1+30,490,X1,650); c.lineTo(X0,650); c.quadraticCurveTo(X0-30,490,X0,330); c.fill(); c.stroke();
+  c.fillStyle='#4dabf7'; c.strokeStyle='#1c7ed6'; c.lineWidth=5; c.beginPath(); c.moveTo(X0,330); c.lineTo(X1,330); c.quadraticCurveTo(X1+30,505,X1,680); c.lineTo(X0,680); c.quadraticCurveTo(X0-30,505,X0,330); c.fill(); c.stroke();
   c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4; for(let k=0;k<6;k++){ const x=X0+60+k*140+12*Math.sin(T*2+k), y=380+(k%3)*80; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+20,y-8,x+40,y); c.stroke(); }
   c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.lineCap='round'; for(const x of [30,60,1000,1030]){ c.beginPath(); c.moveTo(x,690); c.lineTo(x+6,560); c.stroke(); c.fillStyle='#7a4a1d'; c.beginPath(); c.ellipse(x+6,556,8,22,0,0,7); c.fill(); } }
 /* UN NÉNUPHAR : disque vert échancré, (x, y) = le centre */
@@ -84,13 +105,13 @@ FILMS['fraction-droite']=function(outils){
   const lettre=(clip,L)=>A[clip]+CL[clip].find(x=>x[1]===L)[0];
   const choixDe=(clip,txts)=>{ const l=CL[clip], ix=['A','B','C','Mets'].map(L=>l.findIndex(x=>x[1]===L)); return txts.map((s,i)=>[s,l[ix[i]][0],l[ix[i+1]-1][0]]); };
 
-  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; accessoireFR121('rocher'); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:110px;font-size:54px!important;} ${cssFrFR121()}`; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
-  const finTitre=m0('Cette')-.08, tC=lettre('01b-reponse','C');
+  const finTitre=m0('Cette')-.08, tC=lettre('01b-reponse','C'), tRepC=mc('Réponds');
   const X0=180, X1=876, Y=470, xs=i=>X0+(X1-X0)*i/4;
   /* un saut : arc pointillé de la part i à i + 1 ; u = 0 → 1 tracé */
   const arc=(c,i,u,coul='#e8590c')=>{ if(u<=0) return; c.save(); c.setLineDash([12,9]); c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); const a=xs(i), b=xs(i+1);
@@ -105,22 +126,22 @@ FILMS['fraction-droite']=function(outils){
     let gx=X0, gy=Y-6;
     if(T>=r&&T<com){ const t0=mr('Trois'); for(let i=0;i<3;i++){ const u=Math.min(1,Math.max(0,(T-t0-i*.7)/.6)); arc(c,i,u>0?1:0,'#f08c00'); if(u>0&&u<1){ gx=xs(i)+(xs(i+1)-xs(i))*u; gy=Y-6-110*Math.sin(Math.PI*u); } else if(u>=1){ gx=xs(i+1); gy=Y-6; } } }
     if(T>=com){ gx=xs(3); gy=Y-6; }
-    if(T<q){ grenouilleFR121(c,gx,gy,1); e(m0('mare'),'la mare',528,200,52,BLEU); e(m0('nénuphar'),'des nénuphars',528,650,46,VERT); tab.maj(); return; }
+    if(T<q){ grenouilleFR121(c,gx,gy,1); e(m0('mare'),'la mare',528,200,52,BLEU); e(m0('nénuphar'),'des nénuphars',528,625,46,VERT); tab.maj(); return; }
     if(T<r){ for(let i=0;i<3;i++) arc(c,i,T>=mq('trois')?Math.min(1,(T-mq('trois')-i*.4)/.4):0); grenouilleFR121(c,gx,gy,1);
-      e(mq('pareilles'),'4 parts pareilles',528,70,48,BLEU); e(mq('sauts'),`3 sauts d'une part`,528,190,44,ORANGE); e(mq('Où'),`où arrive-t-elle${NBSP}?`,528,660,46,ROSE,{lueur:1}); tab.maj(); return; }
+      e(mq('pareilles'),'4 parts pareilles',528,70,48,BLEU); e(mq('sauts'),`3 sauts d'une part`,528,190,44,ORANGE); e(mq('Où'),`où arrive-t-elle${NBSP}?`,528,625,44,ROSE,{lueur:1}); tab.maj(); return; }
     grenouilleFR121(c,gx,gy,1);
     if(T<com){ F([[mr('Trois'),'3 parts sur 4 = '],[mr('quarts'),[3,4],VERT]],528,86,48,{lueur:T>=mr('quarts')?1:0});
       if(T>=mr('quarts')) F([[mr('quarts'),[3,4],VERT]],xs(3),582,32,{});
       e(lettre('01b-reponse','A'),['✗ A et B : des tiers ?','non, des quarts'],300,226,34,ROUGE,{maxW:540}); tab.maj(); return; }
     e(mc('toi'),`À toi${NBSP}!`,528,80,56,ORANGE);
-    e(mc('encore'),`encore combien de sauts`,528,200,44,ROSE,{lueur:1}); e(mc('un'),`jusqu'à 1${NBSP}?`,528,650,46,ROSE,{lueur:1});
+    e(mc('encore'),`encore combien de sauts`,528,178,44,ROSE,{lueur:1}); e(mc('un'),`jusqu'à 1${NBSP}?`,528,625,44,ROSE,{lueur:1});
+    e(tRepC,`Réponds en commentaire${NBSP}!`,528,276,40,BLEU,{maxW:720});
     tab.maj();
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const phraseQ=[phraseE('4 parts pareilles, 3 sauts.',[mq('quatre'),mq('parts'),mq('pareilles'),mq('trois'),mq('sauts')]),phraseE(`Où arrive-t-elle${NBSP}?`,[mq('Où'),mq('arrive-t-elle')])];
   const rep=[phraseE(`3 parts sur 4${NBSP}:`,[mr('Trois'),mr('part'),mr('sur'),mr('quatre')]),phraseE('trois quarts',[mr('trois',2),mr('quarts')])];
   poserMiniature(outils,q-.3,`Fraction sur<br>une droite`,ardoiseMini([['0 … 1 en 4 parts','#f8f9fa'],['3 sauts : où ?','#ffd43b']]));
-  const tRepC=mc('Réponds');
   return { clips,FIN,titre:'La grenouille',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,

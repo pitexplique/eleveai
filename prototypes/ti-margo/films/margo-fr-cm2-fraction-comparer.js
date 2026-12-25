@@ -60,15 +60,37 @@ function persoFR122(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
   c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke();
   if(tenu) tenu(c); c.restore(); }
+/* L'accessoire de Ti Margo (3D, colonne « Image » du script) : 'jumelles' (autour du cou), 'gilet' (de sauvetage), 'rocher' et 'souche' (derrière lui),
+   'bouteille' (d'eau, posée à ses pieds) ; petit, loin de la bouche et des yeux ; posé une fois, il le garde tout le film */
+function accessoireFR122(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+  if(type==='jumelles'){ tronc.add(g); const noir=toon(0x343a40), verre=toon(0x74c0fc), gris=toon(0x868e96); /* suspendues : deux tubes verticaux, gros objectifs en bas */
+    for(const s of [-1,1]){ piece(g,new THREE.CylinderGeometry(.068,.088,.26,18),noir,[s*.095,.86,.32],CONTOUR_FIN);
+      piece(g,new THREE.CylinderGeometry(.093,.093,.05,18),gris,[s*.095,.72,.32],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.05,.06,.06,14),gris,[s*.095,1.01,.31],CONTOUR_FIN);
+      piece(g,new THREE.SphereGeometry(.07,14,10).scale(1,.25,1),verre,[s*.095,.695,.32],null);
+      new Tube(g,()=>.017,noir,{seg:12,rad:6,trait:null}).maj([V3(s*.15,1.0,.3),V3(s*.2,1.08,.2),V3(s*.15,1.12,.06)]); }
+    piece(g,new THREE.BoxGeometry(.08,.2,.07),noir,[0,.88,.33],null); }
+  if(type==='gilet'){ tronc.add(g); const or=toon(0xff7a00), fonce=toon(0x343a40);
+    piece(g,ell(.405,.47,.355),or,[0,.7,.0],CONTOUR_SOMBRE);
+    const s=piece(g,new THREE.TorusGeometry(.4,.022,8,40),fonce,[0,.48,0],null); s.rotation.x=Math.PI/2; s.scale.set(1.02,.9,1);
+    piece(g,new THREE.BoxGeometry(.1,.07,.04),toon(0xadb5bd),[0,.48,.335],CONTOUR_FIN); }
+  if(type==='rocher'){ racine.add(g); const m=piece(g,new THREE.DodecahedronGeometry(.62,1),toon(0x868e96),[.05,.42,-.78],CONTOUR_SOMBRE); m.scale.set(1.25,.68,.8); }
+  if(type==='souche'){ racine.add(g); const b=toon(0x8d5a2b);
+    piece(g,new THREE.CylinderGeometry(.5,.6,.85,24),b,[.05,.425,-.8],CONTOUR_SOMBRE); piece(g,new THREE.CylinderGeometry(.47,.47,.02,24),toon(0xe8c08a),[.05,.855,-.8],null);
+    piece(g,new THREE.TorusGeometry(.26,.015,6,30),b,[.05,.87,-.8],null).rotation.x=Math.PI/2; }
+  if(type==='bouteille'){ racine.add(g); const v=toon(0x74c0fc,{transparent:true,opacity:.85});
+    piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
+    piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
+  return g; }
 /* LA FORÊT du short */
 function foretFR122(c){ c.fillStyle='#e6fcf5'; c.fillRect(0,0,1056,720); c.fillStyle='#b2f2bb'; c.fillRect(0,420,1056,300);
   for(const [x,h] of [[60,300],[180,260],[880,280],[1000,310]]){ c.fillStyle='#7a4a1d'; c.fillRect(x-14,420-h*.4,28,h*.4+20); c.fillStyle='#2f9e44'; c.beginPath(); c.arc(x,420-h*.55,h*.3,0,7); c.fill(); } }
 /* UN RAYON DE MIEL : rectangle w × h à alvéoles, coupé en n parts pareilles (traits marron), mange = parts déjà mangées (claires) depuis la gauche, lueur(i) */
-function rayonFR122(c,x,y,w,h,n,{mange=0,lu=()=>0}={}){ c.save(); c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,10); c.clip();
+function rayonFR122(c,x,y,w,h,n,{mange=0,lu=()=>0,bord='#1c7ed6'}={}){ c.save(); c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,10); c.clip();
   c.fillStyle='#fab005'; c.fillRect(x-w/2,y-h/2,w,h); c.strokeStyle='#e67700'; c.lineWidth=2;
   const r=16; for(let j=0;j*r*1.5<h+r;j++) for(let i=0;i*r*1.73<w+r;i++){ const cx=x-w/2+i*r*1.73+(j%2)*r*.87, cy=y-h/2+j*r*1.5; c.beginPath(); for(let k=0;k<6;k++){ const a=Math.PI/6+k*Math.PI/3; c.lineTo(cx+Math.cos(a)*r*.95,cy+Math.sin(a)*r*.95); } c.closePath(); c.stroke(); }
-  for(let i=0;i<n;i++){ const l=lu(i), x0=x-w/2+i*w/n; if(i<mange){ c.fillStyle='rgba(255,249,219,.82)'; c.fillRect(x0,y-h/2,w/n,h); } if(l>0){ c.fillStyle=`rgba(255,212,59,${.55*l})`; c.fillRect(x0,y-h/2,w/n,h); } }
-  c.restore(); c.strokeStyle='#7a4a1d'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,10); c.stroke();
+  for(let i=0;i<n;i++){ const l=lu(i), x0=x-w/2+i*w/n; if(i<mange){ c.fillStyle='rgba(255,249,219,.82)'; c.fillRect(x0,y-h/2,w/n,h); } if(l>0){ c.fillStyle=`rgba(255,255,255,${.55*l})`; c.fillRect(x0,y-h/2,w/n,h); } }
+  c.restore();
+  for(let i=0;i<n;i++){ const l=lu(i); if(l>0){ c.save(); c.globalAlpha=Math.min(1,l); c.strokeStyle=bord; c.lineWidth=9; c.strokeRect(x-w/2+i*w/n+5,y-h/2+5,w/n-10,h-10); c.restore(); } } c.strokeStyle='#7a4a1d'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,10); c.stroke();
   for(let i=1;i<n;i++){ c.beginPath(); c.moveTo(x-w/2+i*w/n,y-h/2); c.lineTo(x-w/2+i*w/n,y+h/2); c.stroke(); } }
 /* UN OURSON assis, (x, yBas) = le bas ; s ≈ 1 → 180 px de haut */
 function oursonFR122(c,x,yBas,s,{tache=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const B='#a0522d', BF='#5c2d12';
@@ -92,27 +114,28 @@ FILMS['fraction-comparer']=function(outils){
   const lettre=(clip,L)=>A[clip]+CL[clip].find(x=>x[1]===L)[0];
   const choixDe=(clip,txts)=>{ const l=CL[clip], ix=['A','B','C','Mets'].map(L=>l.findIndex(x=>x[1]===L)); return txts.map((s,i)=>[s,l[ix[i]][0],l[ix[i+1]-1][0]]); };
 
-  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; accessoireFR122('souche'); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:96px;font-size:40px!important;line-height:1.08;} ${cssFrFR122()}`; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#d9480f', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
-  const finTitre=m0('Deux')-.08, tC=lettre('01b-reponse','C');
+  const finTitre=m0('Deux')-.08, tC=lettre('01b-reponse','C'), tRepC=mc('Réponds');
   const XG=270, XD=786, YR=300, W=400, H=150;
   function dessiner(T){ const c=tab.c; tab.effacer(); const e=(t,txt,x,y,taille,coul,o)=>etFR122(c,T,t,txt,x,y,taille,coul,o), F=(parts,x,y,taille,o)=>foFR122(c,T,parts,x,y,taille,o); foretFR122(c);
     if(T<com){ const rep=T>=r, lg=rep?Math.min(1,Math.max(0,(T-mr('Un'))/.4)):0;
-      rayonFR122(c,XG,YR,W,H,rep?4:1,{lu:i=>i===0?lg:0}); rayonFR122(c,XD,YR,W,H,rep?2:1,{lu:i=>i===0?lg:0});
+      rayonFR122(c,XG,YR,W,H,rep?4:1,{lu:i=>i===0?lg:0,bord:BLEU}); rayonFR122(c,XD,YR,W,H,rep?2:1,{lu:i=>i===0?lg:0,bord:VERT});
       oursonFR122(c,XG-70,690,1,{tache:rep}); oursonFR122(c,XD+70,690,1,{tache:rep});
       if(T<q){ e(m0('rayons'),'2 rayons de miel pareils',528,90,48,ORANGE); tab.maj(); return; }
       F([[mq('quart'),[1,4],BLEU],[mq('rayon'),' du rayon']],XG,110,46); F([[mq('demi'),[1,2],VERT],[mq('sien'),' du rayon']],XD,110,46);
       if(!rep){ e(mq('Qui'),`qui mange le plus${NBSP}?`,528,440,40,ROSE,{lueur:1,maxW:400}); tab.maj(); return; }
       F([[mr('demi'),[1,2],VERT],[mr('plus'),' > '],[mr('quart'),[1,4],BLEU]],528,440,40,{lueur:T>=mr('quart')?1:0});
-      e(lettre('01b-reponse','A'),'✗ A : piégé par le 4',528,560,30,ROUGE,{maxW:360}); e(lettre('01b-reponse','B'),'✗ B : pas la même taille',528,640,30,ROUGE,{maxW:360});
+      e(lettre('01b-reponse','A'),'✗ A : piégé par le 4',528,548,30,ROUGE,{maxW:360}); e(lettre('01b-reponse','B'),'✗ B : pas la même taille',528,644,30,ROUGE,{maxW:360});
       tab.maj(); return; }
     /* à toi : un tiers ou un huitième ? */
     rayonFR122(c,XG,YR,W,H,3); rayonFR122(c,XD,YR,W,H,8); oursonFR122(c,XG-70,690,1); oursonFR122(c,XD+70,690,1);
-    e(mc('toi'),`À toi${NBSP}!`,528,80,52,ORANGE);
+    e(mc('toi'),`À toi${NBSP}!`,528,70,52,ORANGE);
+    e(tRepC,`Réponds en commentaire${NBSP}!`,528,158,36,BLEU,{maxW:560});
     F([[mc('tiers'),[1,3],BLEU],[mc('ou'),`${NBSP}ou `],[mc('huitième'),[1,8],VERT]],528,440,40);
     e(mc('gros'),['quel morceau',`est le plus gros${NBSP}?`],528,600,34,ROSE,{lueur:1,maxW:360});
     tab.maj();
@@ -121,7 +144,6 @@ FILMS['fraction-comparer']=function(outils){
   const phraseQ=[phraseE('1 quart contre 1 demi :'.replace(' :',NBSP+':'),[mq('un'),mq('quart'),mq('quart'),mq('un',2),mq('demi')]),phraseE(`qui mange le plus${NBSP}?`,[mq('Qui'),mq('mange',2),mq('le',3),mq('plus')])];
   const rep=[phraseE('Un demi, c\'est deux fois',[mr('Un'),mr('demi'),mr("c'est"),mr('deux'),mr('fois')]),phraseE(`plus qu'un quart${NBSP}!`,[mr('plus'),mr("qu'un"),mr('quart')])];
   poserMiniature(outils,q-.3,`Comparer<br>des fractions`,ardoiseMini([['1 quart ou 1 demi ?','#f8f9fa'],['qui mange le plus ?','#ffd43b']]));
-  const tRepC=mc('Réponds');
   return { clips,FIN,titre:'Les deux oursons',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
