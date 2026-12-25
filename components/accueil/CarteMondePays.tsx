@@ -1,7 +1,7 @@
 // LA CARTE DU MONDE AUX POINTS ROUGES (25/12/2026). Frédéric : « j'aurais bien aimé une
 // carte du monde aussi, avec des points rouges sur des pays ».
 // Le fond est public/carte-pays.svg (24/10 : nos pays en rouge, le Canada en rose pour le
-// Québec) ; par-dessus, un point rouge qui bat sur chacun des 7 pays. Les points sont posés
+// Québec) ; par-dessus, un point rouge qui bat sur chaque pays. Les points sont posés
 // au milieu du pays, mesuré dans le tracé de la carte (même repère 960 × 426).
 // Sans script ; les points ne battent plus si le visiteur a demandé moins d'animations.
 
@@ -13,6 +13,11 @@ const POINTS: { nom: string; x: number; y: number }[] = [
   { nom: "Maroc", x: 459, y: 152 },
   { nom: "Sénégal", x: 441, y: 205 },
   { nom: "Côte d'Ivoire", x: 463, y: 224 },
+  // 25/12 : les 4 pays entrés ce jour-là (gris sur le fond, le point rouge les signale).
+  { nom: "Bénin", x: 486, y: 220 },
+  { nom: "Cameroun", x: 513, y: 226 },
+  { nom: "RD Congo", x: 540, y: 260 },
+  { nom: "Djibouti", x: 594, y: 212 },
 ];
 
 export default function CarteMondePays({ className = "" }: { className?: string }) {

@@ -20,6 +20,10 @@ const NOM: Record<string, string> = {
   maroc: "Maroc",
   senegal: "Sénégal",
   "cote-divoire": "Côte d'Ivoire",
+  benin: "Bénin",
+  cameroun: "Cameroun",
+  "rd-congo": "RD Congo",
+  djibouti: "Djibouti",
 };
 
 const CARTE =

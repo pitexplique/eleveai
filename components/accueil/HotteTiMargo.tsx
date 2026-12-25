@@ -19,6 +19,10 @@ const POINTS = [
   { slug: "maroc", x: 459, y: 152, fleche: true },
   { slug: "senegal", x: 441, y: 205, fleche: true },
   { slug: "cote-divoire", x: 463, y: 224, fleche: true },
+  { slug: "benin", x: 486, y: 220, fleche: true },
+  { slug: "cameroun", x: 513, y: 226, fleche: true },
+  { slug: "rd-congo", x: 540, y: 260, fleche: true },
+  { slug: "djibouti", x: 594, y: 212, fleche: true },
 ];
 
 /** France + les pays de /pays + Monaco et Andorre, qui suivent le programme français. */
@@ -74,7 +78,7 @@ export default function HotteTiMargo({ className = "" }: { className?: string })
           la carte du monde (public/carte-pays.svg, blanchie), un point doré sur chaque pays et des flèches
           qui partent de la France. Belgique et Suisse touchent la France : un point, pas de flèche.
           Cadrée de l'Amérique à l'Afrique pour que les points se voient. Cachée sur téléphone. */}
-      <svg aria-hidden viewBox="225 30 345 215" className="relative hidden h-[124px] w-auto shrink-0 md:block lg:h-[134px]">
+      <svg aria-hidden viewBox="225 30 400 250" className="relative hidden h-[124px] w-auto shrink-0 md:block lg:h-[134px]">
         <defs>
           <marker id="hotte-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="#fde68a" />

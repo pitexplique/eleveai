@@ -69,6 +69,10 @@ export const NOM_COURT: Record<string, string> = {
   maroc: "Maroc",
   senegal: "Sénégal",
   "cote-divoire": "Côte d'Ivoire",
+  benin: "Bénin",
+  cameroun: "Cameroun",
+  "rd-congo": "RD Congo",
+  djibouti: "Djibouti",
 };
 
 /** « au Sénégal », « en Suisse romande » : le h1 dit le pays (12/12/2026). */
@@ -79,6 +83,10 @@ export const EN_PAYS: Record<string, string> = {
   maroc: "au Maroc",
   senegal: "au Sénégal",
   "cote-divoire": "en Côte d'Ivoire",
+  benin: "au Bénin",
+  cameroun: "au Cameroun",
+  "rd-congo": "en RD Congo",
+  djibouti: "à Djibouti",
 };
 
 /** La classe dans le titre, avec les mots du pays (12/12/2026) : « 9H »,
@@ -110,6 +118,10 @@ const DU_PAYS: Record<string, string> = {
   belgique: "de la Fédération Wallonie-Bruxelles",
   suisse: "de Suisse romande",
   "cote-divoire": "de Côte d'Ivoire",
+  benin: "du Bénin",
+  cameroun: "du Cameroun",
+  "rd-congo": "de la RD Congo",
+  djibouti: "de Djibouti",
 };
 
 const BADGE: Record<Couverture, { texte: string; cls: string }> = {

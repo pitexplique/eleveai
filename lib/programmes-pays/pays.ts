@@ -21,6 +21,12 @@ export const PAYS: InfoPays[] = [
   { slug: "maroc", nom: "Maroc", drapeau: "🇲🇦" },
   { slug: "senegal", nom: "Sénégal", drapeau: "🇸🇳" },
   { slug: "cote-divoire", nom: "Côte d'Ivoire", drapeau: "🇨🇮" },
+  // 25/12/2026, Frédéric : « mets à jour la page d'accueil », « drapeau pays et section map monde » :
+  // les 4 matrices écrites ce jour-là (collège seul) entrent sur le site.
+  { slug: "benin", nom: "Bénin", drapeau: "🇧🇯" },
+  { slug: "cameroun", nom: "Cameroun", drapeau: "🇨🇲" },
+  { slug: "rd-congo", nom: "RD Congo", drapeau: "🇨🇩" },
+  { slug: "djibouti", nom: "Djibouti", drapeau: "🇩🇯" },
 ];
 
 /** Une classe du pays dans la colonne de gauche du coach. */
@@ -131,13 +137,13 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
       ],
     },
   ],
-  // Bénin (25/12/2026, essai) : collège seul, benin-college.ts. Absent de PAYS : pas proposé.
+  // Bénin (25/12/2026, essai) : collège seul, benin-college.ts. En ligne le 25/12/2026.
   benin: [{ titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) }],
-  // Cameroun (25/12/2026) : collège seul, cameroun-college.ts. Absent de PAYS : pas proposé.
+  // Cameroun (25/12/2026) : collège seul, cameroun-college.ts. En ligne le 25/12/2026.
   cameroun: [{ titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) }],
-  // RD Congo (25/12/2026) : 7e-8e années de l'éducation de base, rd-congo-college.ts. Absent de PAYS : pas proposé.
+  // RD Congo (25/12/2026) : 7e-8e années de l'éducation de base, rd-congo-college.ts. En ligne le 25/12/2026.
   "rd-congo": [{ titre: "Éducation de base (cycle terminal)", classes: ["7e", "8e"].map((c) => ({ cle: c, court: c })) }],
-  // Djibouti (25/12/2026) : enseignement moyen, djibouti-college.ts. Absent de PAYS : pas proposé.
+  // Djibouti (25/12/2026) : enseignement moyen, djibouti-college.ts. En ligne le 25/12/2026.
   djibouti: [{ titre: "Enseignement moyen", classes: ["6e", "7e", "8e", "9e"].map((c) => ({ cle: `${c}-annee`, court: `${c} année` })) }],
   madagascar: [],
 };
