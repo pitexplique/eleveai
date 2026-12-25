@@ -140,11 +140,11 @@ FILMS['lire-heure']=function(outils){
     if(T>=li){ /* le train bleu part ; la petite sur le 3, la grande sur le 12 : 3 heures pile */
       gareCpd1(c);
       const u=douxE(entreE(T,tPart2,tPart2+2.4)); if(u<1) trainCpd1(c,640+900*u,555,760,BLEU,'#0b4c8c');
-      tigeCpd1(c,780,148,118);
-      horlogeDO(c,780,148,118,{h:3,lueur:{h:lu(T,tPetite2),m:lu(T,tGrande2)},nb:{3:lu(T,tTrois2),12:lu(T,tDouze2)}});
-      mehdiCpd1(c,150,690,1.6);
-      if(T>=tTroisH2) etiquetteME(c,'3'+NBSP+'heures',455,130,72,{z:zoom(T,tTroisH2,.45),coul:BLEU});
-      if(T>=tPile2) etiquetteME(c,'pile',455,255,60,{z:zoom(T,tPile2,.45),coul:ROUGE});
+      tigeCpd1(c,780,138,108);
+      horlogeDO(c,780,138,108,{h:3,lueur:{h:lu(T,tPetite2),m:lu(T,tGrande2)},nb:{3:lu(T,tTrois2),12:lu(T,tDouze2)}});
+      mehdiCpd1(c,120,690,1.6);
+      if(T>=tTroisH2) etiquetteME(c,'3'+NBSP+'heures',440,130,72,{z:zoom(T,tTroisH2,.45),coul:BLEU});
+      if(T>=tPile2) etiquetteME(c,'pile',440,255,60,{z:zoom(T,tPile2,.45),coul:ROUGE});
       tab.maj(); return; }
 
     if(T>=ai){ /* l'horloge en gros : 2 aiguilles ; la petite, courte, donne l'heure ; la grande est longue */
@@ -196,7 +196,7 @@ FILMS['lire-heure']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
-      if(!gros&&!dansF) scene.x=-3.2; /* la queue de Ti Margo loin du montant du tableau */
+      if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpd1R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 

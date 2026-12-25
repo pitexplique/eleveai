@@ -275,7 +275,7 @@ FILMS['estimer']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
-      if(!gros&&!dansF) scene.x=-3.2; /* la queue de Ti Margo loin du montant du tableau */
+      if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpm3Q2',T>=q2&&T<ap); document.documentElement.classList.toggle('cpm3R',(T>=r1&&T<q2)||(T>=r2&&T<ap));
 
