@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Zélie est barista : elle prépare les cafés, les chocolats chauds, et dessine des cœurs dans la mousse.",
+  "01-defi": "C'est le grand défi des contenances ! Zélie prépare un grand pichet de chocolat chaud : un litre de lait, cinquante centilitres de crème, et deux cent cinquante millilitres de sirop. Son pichet fait deux litres.",
+  "02-convertir": "Je mets tout en centilitres : un litre, cent ; la crème, cinquante ; deux cent cinquante millilitres, vingt-cinq. Total : cent soixante-quinze centilitres.",
+  "03-pichet": "Le pichet fait deux litres, deux cents centilitres : ça rentre !",
+  "04-question": "Question ! Zélie verse le chocolat dans des tasses de vingt-cinq centilitres. Combien de tasses pleines ? A : soixante-dix. B : huit. C : sept . Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Vingt-cinq, cinquante, soixante-quinze… cent soixante-quinze : sept tasses. A mélange les unités. Et B compte une tasse de trop : il n'y a plus de chocolat pour la huitième !",
+  "05-question": "Question ! Avant de servir, combien de centilitres peut-elle encore ajouter dans son pichet de deux litres ? A : vingt-cinq centilitres. B : zéro virgule vingt-cinq centilitre. C : cent soixante-quinze centilitres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux cents moins cent soixante-quinze, vingt-cinq centilitres. B donne la réponse en litres, mais avec le mot centilitre. Et C donne ce qu'il y a déjà dans le pichet.",
+  "06-appris": "Pour un défi de contenances, je mets tout dans la même unité. J'ajoute, je compare avec le récipient. Et pour savoir ce qui reste, je soustrais !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

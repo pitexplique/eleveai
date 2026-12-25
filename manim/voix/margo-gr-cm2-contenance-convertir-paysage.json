@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hélène est technicienne de laboratoire : elle mesure et analyse des liquides, avec beaucoup de précision.",
+  "01-unites": "dL | cL | mL ». | Un litre, c'est cent centilitres, et mille millilitres. Mon tableau : litres, décilitres, centilitres, millilitres.",
+  "02-cl": "Zéro virgule vingt-cinq litre : je place les chiffres dans le tableau. Vingt-cinq centilitres.",
+  "03-ml": "Des millilitres aux centilitres, je divise par dix : trois cents millilitres, trente centilitres.",
+  "04-question": "Question ! Hélène verse un virgule deux litre. Combien de millilitres ? A : cent vingt millilitres. B : douze millilitres. C : mille deux cents millilitres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un litre, mille millilitres : un virgule deux fois mille, mille deux cents. A donne la réponse en centilitres. Et B multiplie seulement par dix.",
+  "05-question": "Question ! Un flacon contient quarante centilitres. Combien de litres ? A : quatre litres. B : zéro virgule quatre litre. C : quatre cents litres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cent centilitres font un litre : quarante divisé par cent, zéro virgule quatre litre. A divise seulement par dix. Et C multiplie au lieu de diviser.",
+  "06-appris": "Un litre, c'est cent centilitres, mille millilitres. Vers une unité plus petite, je multiplie ; vers une plus grande, je divise. Et le tableau m'aide à placer les chiffres !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

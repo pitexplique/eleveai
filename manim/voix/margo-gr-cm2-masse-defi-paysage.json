@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nicolas est grutier : du haut de sa grue, il soulève les charges lourdes du chantier.",
+  "01-defi": "C'est le grand défi des masses ! La grue de Nicolas soulève deux tonnes au plus. Pas un kilo de plus !",
+  "02-charges": "Deux tonnes, c'est deux mille kilogrammes. Une palette de briques, huit cents kilogrammes, et une poutre, sept cent cinquante kilogrammes. Ensemble : mille cinq cent cinquante kilogrammes. Ça passe !",
+  "03-unite": "Pour ajouter des masses, je mets tout dans la même unité.",
+  "04-question": "Question ! Avec la palette et la poutre, combien de kilogrammes peut-il encore ajouter avant deux tonnes ? A : cinq cent cinquante kilogrammes. B : quatre cent cinquante kilogrammes. C : un virgule quarante-cinq kilogramme. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Deux mille moins mille cinq cent cinquante, quatre cent cinquante. Je vérifie : mille cinq cent cinquante plus quatre cent cinquante, deux mille. A oublie une retenue. Et C mélange les tonnes et les kilos.",
+  "05-question": "Question ! Peut-il soulever trois sacs de ciment de cinq cents kilogrammes, et une cuve de zéro virgule six tonne, en une fois ? A : oui, mille cinq cents virgule six kilogrammes. B : oui, juste deux mille kilogrammes. C : non, deux mille cent kilogrammes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois sacs, mille cinq cents kilogrammes. La cuve : zéro virgule six tonne, six cents kilogrammes. Total : deux mille cent, c'est trop ! A ajoute des tonnes à des kilos. Et B se trompe en convertissant la cuve.",
+  "06-appris": "Pour un défi de masses, je mets tout dans la même unité. J'ajoute, puis je compare avec la limite. Et zéro virgule six tonne, c'est six cents kilogrammes !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard est boucher : il prépare la viande, la coupe et la pèse pour ses clients.",
+  "01-rotis": "Un premier rôti pèse un virgule quatre kilogramme. Un deuxième, un virgule trente-cinq kilogramme.",
+  "02-comparer": "Je compare comme pour les longueurs : un et un, pareil. Puis les dixièmes : quatre contre trois. Le premier rôti est le plus lourd.",
+  "03-unites": "Attention aux unités ! Huit cents grammes, ou un kilogramme ? Un kilogramme, c'est mille grammes : c'est plus. Je mets tout dans la même unité avant de comparer.",
+  "04-question": "Question ! Lequel est le plus lourd : deux virgule six kilogrammes, ou deux virgule cinquante-huit kilogrammes ? A : deux virgule six. B : deux virgule cinquante-huit, car cinquante-huit est plus grand que six. C : ils pèsent pareil. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux virgule six, c'est deux virgule soixante : soixante centièmes, plus que cinquante-huit. B compare les chiffres après la virgule comme des entiers. Et C oublie de comparer les centièmes.",
+  "05-question": "Question ! Lequel est le plus lourd : mille deux cents grammes, ou un virgule un kilogramme ? A : un virgule un kilogramme, les kilos sont plus lourds. B : ils pèsent pareil. C : mille deux cents grammes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un virgule un kilogramme, c'est mille cent grammes. Mille deux cents grammes, c'est plus. A se fait piéger par le mot kilo. Et B oublie de convertir.",
+  "06-appris": "Avant de comparer, je mets tout dans la même unité : un kilogramme, c'est mille grammes. Puis je compare la partie entière, les dixièmes, les centièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

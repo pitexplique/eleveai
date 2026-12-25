@@ -1,0 +1,21 @@
+{
+  "format": "paysage",
+  "voix": "margo-gr-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-gr-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-gr/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-gr-cm2-{ep}-paysage",
+  "episodes": {
+    "longueur-comparer": "160",
+    "longueur-convertir": "161",
+    "longueur-estimer": "162",
+    "longueur-defi": "163",
+    "masse-comparer": "164",
+    "masse-convertir": "165",
+    "masse-estimer": "166",
+    "masse-defi": "167",
+    "contenance-comparer": "168",
+    "contenance-convertir": "169",
+    "contenance-estimer": "170",
+    "contenance-defi": "171"
+  }
+}

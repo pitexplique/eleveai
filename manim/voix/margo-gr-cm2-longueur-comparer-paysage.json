@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marius est marchand de tissus : il mesure, coupe et vend des tissus au mètre.",
+  "01-coupons": "Marius a coupé deux coupons. Le bleu mesure deux virgule sept mètres. Le rouge, deux virgule soixante-cinq mètres. Lequel est le plus long ?",
+  "02-ordre": "Je compare d'abord les mètres : deux et deux, pareil. Puis les dixièmes : sept contre six. Le bleu est plus long !",
+  "03-zero": "Astuce : j'ajoute un zéro pour avoir autant de chiffres après la virgule. Deux virgule soixante-dix, et deux virgule soixante-cinq : soixante-dix centièmes, c'est plus.",
+  "04-question": "Question ! Lequel est le plus long : un virgule cinq mètre, ou un virgule quarante-cinq mètre ? A : un virgule quarante-cinq, car quarante-cinq est plus grand que cinq. B : ils sont pareils. C : un virgule cinq mètre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un virgule cinq, c'est un virgule cinquante : cinquante centièmes, plus que quarante-cinq. A compare les chiffres après la virgule comme des nombres entiers. Et B se trompe aussi.",
+  "05-question": "Question ! Marius range trois coupons, du plus court au plus long : trois virgule deux, trois virgule zéro huit, trois virgule quinze mètres. A : trois virgule zéro huit, trois virgule quinze, trois virgule deux. B : trois virgule deux, trois virgule zéro huit, trois virgule quinze. C : trois virgule deux, trois virgule quinze, trois virgule zéro huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! J'écris trois virgule vingt, trois virgule zéro huit, trois virgule quinze. Aux dixièmes : zéro, puis un, puis deux. B range deux, huit, quinze, comme des entiers. Et C range du plus long au plus court.",
+  "06-appris": "Je compare d'abord la partie entière, puis les dixièmes, puis les centièmes. Un zéro à la fin ne change rien : deux virgule sept, c'est deux virgule soixante-dix. Et après la virgule, le plus long nombre n'est pas forcément le plus grand !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

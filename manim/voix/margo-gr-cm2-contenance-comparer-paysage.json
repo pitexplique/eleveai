@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Joseph est laitier : il récolte le lait des vaches et le vend en bidons et en bouteilles.",
+  "01-deux": "Un bidon de un virgule cinq litre, et une bouteille de soixante-quinze centilitres. Lequel contient le plus ?",
+  "02-meme": "Je mets la même unité : un litre, c'est cent centilitres. Un virgule cinq litre, cent cinquante centilitres : plus que soixante-quinze !",
+  "03-ml": "Et un litre, c'est aussi mille millilitres.",
+  "04-question": "Question ! Qu'est-ce qui contient le plus : deux litres, ou cent cinquante centilitres ? A : deux litres. B : cent cinquante centilitres, car cent cinquante est plus grand que deux. C : c'est pareil. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux litres, deux cents centilitres : plus que cent cinquante. B compare les nombres sans regarder les unités. Et C oublie de convertir.",
+  "05-question": "Question ! Et zéro virgule cinq litre, ou quarante-cinq centilitres ? A : quarante-cinq centilitres, car quarante-cinq est plus grand. B : zéro virgule cinq litre. C : c'est pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Zéro virgule cinq litre, c'est cinquante centilitres : un peu plus que quarante-cinq. A se fait piéger par les nombres. Et C se trompe en convertissant.",
+  "06-appris": "Avant de comparer, je mets la même unité. Un litre, c'est cent centilitres, ou mille millilitres. Ensuite seulement, je compare !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé est paysagiste : elle dessine les jardins et les parcs, et elle y plante des arbres.",
+  "01-defi": "C'est le grand défi des longueurs ! Salomé plante des arbres le long d'une allée de vingt mètres : un au début, puis un tous les cinq mètres, jusqu'au bout. Combien d'arbres ?",
+  "02-espaces": "Vingt divisé par cinq : quatre espaces. Mais les arbres sont aux bords des espaces : à zéro, cinq, dix, quinze et vingt. Cinq arbres : un de plus que d'espaces !",
+  "03-dessin": "— | — | — | — | » ; « espaces : 4, arbres : 5 ». | Mon astuce : je fais un petit dessin. Je compte les espaces, puis les arbres.",
+  "04-question": "Question ! Une haie de trente mètres : un piquet au début, puis un tous les trois mètres, jusqu'au bout. Combien de piquets ? A : dix. B : quatre-vingt-dix. C : onze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente divisé par trois, dix espaces ; un piquet de plus : onze. A compte les espaces. Et B multiplie au lieu de diviser.",
+  "05-question": "Question ! Autour d'un bassin rond de vingt-quatre mètres de tour, Salomé plante un rosier tous les quatre mètres. Combien de rosiers ? A : sept . B : six. C : quatre-vingt-seize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Vingt-quatre divisé par quatre, six espaces. Mais le tour se referme : le dernier espace revient au premier rosier. Six rosiers ! A ajoute un, comme pour une allée droite. Et C multiplie.",
+  "06-appris": "Longueur divisée par l'écart : j'ai le nombre d'espaces. Sur une allée, du début au bout, il y a un objet de plus. Mais sur un tour fermé, il y en a autant que d'espaces !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

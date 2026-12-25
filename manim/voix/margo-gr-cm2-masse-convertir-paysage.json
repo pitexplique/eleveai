@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léna est meunière : dans son moulin, elle écrase le blé pour en faire de la farine.",
+  "01-unites": "Un kilogramme, c'est mille grammes. Et une tonne, c'est mille kilogrammes.",
+  "02-sac": "Un sac de deux virgule cinq kilogrammes : deux virgule cinq fois mille, deux mille cinq cents grammes.",
+  "03-diviser": "Dans l'autre sens, des grammes aux kilogrammes, je divise par mille : sept cent cinquante grammes, zéro virgule soixante-quinze kilogramme.",
+  "04-question": "Question ! Un camion emporte trois tonnes de farine. Combien de kilogrammes ? A : trois cents kilogrammes. B : trois mille kilogrammes. C : trente kilogrammes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Une tonne, mille kilogrammes : trois tonnes, trois mille kilogrammes. A multiplie par cent . Et C, par dix.",
+  "05-question": "Question ! Un petit paquet de farine pèse deux cent cinquante grammes. Combien de kilogrammes ? A : zéro virgule vingt-cinq kilogramme. B : vingt-cinq kilogrammes. C : deux virgule cinq kilogrammes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux cent cinquante divisé par mille, zéro virgule vingt-cinq : un quart de kilogramme. B divise seulement par dix. Et C, par cent.",
+  "06-appris": "Un kilogramme, c'est mille grammes ; une tonne, mille kilogrammes. Vers une unité plus petite, je multiplie ; vers une plus grande, je divise.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

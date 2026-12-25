@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Julia est plombière : elle installe les tuyaux, les robinets, et répare les fuites.",
+  "01-unites": "Julia coupe des tuyaux. Un mètre, c'est cent centimètres, et mille millimètres.",
+  "02-tableau": "dm | cm | mm » ; « 2,5 m » : 2 dans m, 5 dans dm, 0 dans cm ; « 250 cm ». | Un tuyau de deux virgule cinq mètres. Dans le tableau, le deux va dans les mètres, le cinq dans les décimètres, et j'ajoute un zéro dans les centimètres : deux cent cinquante centimètres.",
+  "03-regle": "Des mètres aux centimètres, je multiplie par cent . Vers les millimètres, par mille. Et dans l'autre sens, je divise.",
+  "04-question": "Question ! Un tuyau mesure un virgule deux mètre. Combien de centimètres ? A : douze centimètres. B : cent vingt centimètres. C : cent deux centimètres. Mets pause, et choisis !",
+  "04b-reponse": "2 | 0 ; « 1,2 × 100 = 120 » ; sous A « × 10 seulement » ; sous C « le 2 mal placé » ; le choix B s'éclaire. | Réponse B ! Un virgule deux fois cent : cent vingt centimètres. A multiplie seulement par dix. Et C met le deux dans les centimètres, au lieu des décimètres.",
+  "05-question": "Question ! Un joint mesure trente-cinq millimètres. Combien de centimètres ? A : trois cent cinquante centimètres. B : zéro virgule trente-cinq centimètre. C : trois virgule cinq centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un centimètre, c'est dix millimètres : trente-cinq divisé par dix, trois virgule cinq centimètres. A multiplie au lieu de diviser. Et B divise par cent.",
+  "06-appris": "Un mètre, c'est cent centimètres, mille millimètres. Vers une unité plus petite, je multiplie ; vers une plus grande, je divise. Et le tableau m, dm, cm, mm m'aide à placer chaque chiffre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
