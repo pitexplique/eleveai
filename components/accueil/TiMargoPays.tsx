@@ -56,8 +56,8 @@ export default function TiMargoPays({ className = "" }: { className?: string }) 
             Les maths n&apos;ont pas de frontières. Ton programme, si.
           </p>
           <p className="mt-1 text-sm font-bold text-slate-600 sm:text-base">
-            {pays.length + 1} pays où l&apos;on apprend les maths en français : les mêmes dessins animés et les mêmes
-            exercices, rangés selon le programme officiel de chacun.
+            {pays.length + 3} pays aujourd&apos;hui : {pays.length + 1} programmes officiels, plus Monaco et Andorre qui suivent
+            celui de la France. Les mêmes dessins animés et les mêmes exercices, rangés selon le programme de chacun.
           </p>
         </div>
       </div>

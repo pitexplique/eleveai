@@ -25,6 +25,7 @@ import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
 import TiMargoPays from "@/components/accueil/TiMargoPays";
+import HotteTiMargo from "@/components/accueil/HotteTiMargo";
 import { BilanDimanche, EspaceProfNuit, OffresNuit, TroisEtapes } from "@/components/accueil/BlocsNuit";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
@@ -95,7 +96,11 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
       {/* 1. LE BÉNÉFICE, ET UN SEUL APPEL */}
       <section className="relative overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50">
         <CollinesAccueil sousLaBande className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[200px]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-12">
+        <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-4 sm:pb-14 sm:pt-6">
+          {/* 25/12, Frédéric : « une section qui prend 1/5 de l'écran, qui dit que Ti Margo amène EleveAI
+              dans tous les pays, comme une hotte du Père Noël ou un cadeau de Nouvel An ». Tout en haut ;
+              elle mène au bloc des pays (#pays). RETOUR ARRIÈRE : retirer cette ligne et remettre pt-8 sm:pt-12. */}
+          <HotteTiMargo className="mx-auto mb-6 max-w-5xl sm:mb-8" />
           <div className="mx-auto flex max-w-4xl items-center justify-center gap-3 sm:gap-6">
             <Image
               src="/cahier-vacances/ti-margo-cahier-sac-a-dos.png"
@@ -177,7 +182,7 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
         )}
         {/* 3 bis. TI MARGO DANS TON PAYS (25/12, Frédéric : « faire paraître sur la page d'accueil que
             Ti Margo s'est adapté à plusieurs pays ») : un drapeau par pays, vers /pays/<pays>. */}
-        <section className="mt-14" aria-label="Ti Margo dans ton pays">
+        <section id="pays" className="mt-14 scroll-mt-24" aria-label="Ti Margo dans ton pays">
           <TiMargoPays />
         </section>
         {/* 4. CHOISIS TA CLASSE */}
