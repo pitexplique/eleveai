@@ -22,7 +22,7 @@ export default function HotteTiMargo({ className = "" }: { className?: string })
       prefetch={false}
       href="#pays"
       aria-label={`La hotte de Ti Margo apporte la connaissance dans ${AUJOURDHUI} pays, et bientôt dans ${BIENTOT}. Voir les pays.`}
-      className={`group relative flex min-h-[112px] items-center gap-3 overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-500 px-3 py-3 text-white shadow-lg ring-2 ring-amber-300/70 transition hover:shadow-xl sm:min-h-[150px] sm:gap-6 sm:px-8 ${className}`}
+      className={`group relative flex min-h-[112px] items-center gap-3 overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-500 px-3 py-3 text-white shadow-lg ring-2 ring-amber-300/70 transition hover:shadow-xl sm:min-h-[140px] sm:gap-6 sm:px-8 ${className}`}
     >
       <style>{`.hotte-drapeau{animation:hotte-saut 2.8s ease-in-out infinite}@keyframes hotte-saut{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media (prefers-reduced-motion:reduce){.hotte-drapeau{animation:none}}`}</style>
       {/* Quelques flocons dorés, fixes. */}
@@ -37,14 +37,14 @@ export default function HotteTiMargo({ className = "" }: { className?: string })
         alt=""
         width={123}
         height={200}
-        className="relative h-[88px] w-auto shrink-0 drop-shadow-md sm:h-[128px]"
+        className="relative h-[88px] w-auto shrink-0 drop-shadow-md sm:h-[112px]"
       />
       <div className="relative min-w-0 flex-1">
         <p className="text-[11px] font-black uppercase tracking-widest text-amber-200 sm:text-sm">🎁 La hotte de Ti Margo</p>
         {/* 25/12, Frédéric : « hotte de Ti Margo qui amène la connaissance à 9 pays, puis bientôt à 45 pays ».
             9 = France + les 6 pays de /pays + Monaco et Andorre (programme français). « 40 » et non 45 :
             sur les 45 lignes de pays-candidats.ts, 5 sont des pays écartés (maths dans une autre langue). */}
-        <p className="mt-0.5 text-lg font-black leading-tight sm:text-2xl lg:text-3xl">
+        <p className="mt-0.5 text-lg font-black leading-tight sm:text-xl lg:text-[1.65rem]">
           Ti Margo apporte la connaissance dans <span className="whitespace-nowrap text-amber-200">{AUJOURDHUI} pays</span>, et bientôt
           dans <span className="whitespace-nowrap text-amber-200">{BIENTOT}.</span>
         </p>
