@@ -59,7 +59,7 @@ FILMS['enumerer']=function(outils){
   /* ---------- les sept étoiles, collées au rocher (l'ordre où on compte : en haut de gauche à droite, puis en bas) ; et leurs cailloux ---------- */
   const ET=[[200,600,'orange',.1],[430,560,'rouge',-.2],[670,580,'violet',.3],[890,640,'orange',-.1],[310,820,'violet',.2],[570,800,'orange',-.3],[820,860,'rouge',0]], RE=80;
   const CA=ET.map(([x,y])=>[x+4,y+6]);   /* le caillou posé AU CENTRE de son étoile : à qui il appartient se voit */
-  const BUL=[545,468], CRABE={x:815,y:530,s:1.05}, DEPC=1200;
+  const BUL=[545,468], CRABE={x:885,y:500,s:.95} /* 25/12 relecture 67 n°2 : à ≥ 40 px des anneaux des étoiles violette et orange */, DEPC=1200;
 
   /* ---------- les ardoises (pendues à la poutre) ---------- */
   const AW=240, AH=140, XS=[190,540,890], YS=150;

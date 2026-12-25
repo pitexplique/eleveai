@@ -68,14 +68,16 @@ FILMS['enumerer']=function(outils){
       c.strokeStyle='#868e96'; c.lineWidth=4; c.lineCap='round'; c.beginPath(); c.moveTo(-8,-196); c.lineTo(-2,-160); c.moveTo(8,-196); c.lineTo(2,-160); c.stroke(); for(const g of [-1,1]) forme(c,null,'#e03131',4,ell(g*9,-204,7,6));
       forme(c,'#2b8a3e','#1b4d23',3,boite(-30,-180,60,40,6));
       forme(c,'#e64980',null,0,d=>{ d.moveTo(-22,-292); d.lineTo(0,-272); d.lineTo(22,-292); d.closePath(); }); }
-    const brasEN=(g,[hx,hy])=>{ const sx=g*44, sy=-276, L1=82, L2=78, dx=hx-sx, dy=hy-sy, D=Math.min(L1+L2-1,Math.hypot(dx,dy)), a0=Math.atan2(dy,dx), cA=Math.acos(Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)));
+    /* 25/12 relecture 67 n°2 : pour le coucou, l'épaule s'écarte et la main monte plus en dehors (bras à ≥ 40 px de l'oreille) */
+    const ecart=coucou>0?Math.min(1,coucou*2):0;
+    const brasEN=(g,[hx,hy])=>{ const sx=g*(44+(g>0?12*ecart:0)), sy=-276, L1=82, L2=78, dx=hx-sx, dy=hy-sy, D=Math.min(L1+L2-1,Math.hypot(dx,dy)), a0=Math.atan2(dy,dx), cA=Math.acos(Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)));
       hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
       const Es=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]);
       const E=typeof coude==='function'?coude(Es,g,[sx,sy],[hx,hy]):Es.sort((p,q)=>q[1]-p[1])[0];
       c.lineCap='round'; for(const [k,w] of [['#a86f00',32],['#ffd43b',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(E[0],E[1]); c.lineTo(hx,hy); c.stroke(); }
       c.lineCap='butt'; if(tient&&tient[g]) tient[g](c,hx,hy); forme(c,PEAU,PEAUB,3.5,ell(hx,hy,15,14)); forme(c,'rgba(255,255,255,.2)',null,0,ell(hx-4,hy-3,7,5)); };
-    if(bras&&bras!=='d') brasEN(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0, W=[110,-330], k1=Math.min(1,coucou*2), k2=Math.max(0,coucou*2-1);
-      brasEN(1,coucou>0?(coucou<.5?[mel(md[0],W[0],k1),mel(md[1],W[1],k1)]:[mel(W[0],108+v,k2),mel(W[1],-430,k2)]):md); }
+    if(bras&&bras!=='d') brasEN(-1,mg); if(bras&&bras!=='g'){ const v=coucou>0?14*Math.sin(T*9)*coucou:0, W=[140,-320], k1=Math.min(1,coucou*2), k2=Math.max(0,coucou*2-1);
+      brasEN(1,coucou>0?(coucou<.5?[mel(md[0],W[0],k1),mel(md[1],W[1],k1)]:[mel(W[0],170+v,k2),mel(W[1],-420,k2)]):md); }
     if(corps){ /* la tête : cheveux noirs bouclés relevés en chignon, une fleur rose dans les cheveux, grand sourire */
       c.save(); c.translate(0,h);
       forme(c,PEAU,PEAUB,3,boite(-12,-306,24,22,4)); for(const g of [-1,1]) forme(c,PEAU,PEAUB,3,ell(g*44,-334,8,11));
@@ -158,7 +160,8 @@ FILMS['enumerer']=function(outils){
     const lm=lumGF(T,tMousse1-.1,tMousse1+1), tous=lumGF(T,tCinq1b-.1,tCinq1b+1.3);
     tulipesEN(c,X5,YT5,R5,COL5,{l:tUn1.map(t=>Math.max(lm,tous,lumGF(T,t-.08,t+.8))),cpt:tUn1.map(t=>passe(T,t-.08,t+.12)),et:tUn1.map(t=>T<t?0:zoom(T,t,.3))});
     /* « une petite étiquette » : la première se montre, posée à côté de la mousse */
-    if(T>=tEtiq1-.1&&T<tUn1[0]) etiquetteEN(c,100,YC-80,zoom(T,tEtiq1-.1,.3));
+    /* 25/12 relecture 67 n°2 : posée À PLAT sur le comptoir, à gauche de la mousse (elle ne flotte plus, ne touche plus la mousse) */
+    if(T>=tEtiq1-.1&&T<tUn1[0]) etiquetteEN(c,40,YC-60,Math.min(1,zoom(T,tEtiq1-.1,.3)));
     let n=0; tN1.forEach((t,k)=>{ if(T>=t) n=k+1; }); if(n) bulleNbGS(c,740,250,n,{r:62,z:zoom(T,tN1[n-1],.3),lueur:tous}); }
 
   /* ---------- 02 : sept roses en rond sur un chevalet ; une flèche tourne dans un seul sens et s'arrête au ruban ---------- */
