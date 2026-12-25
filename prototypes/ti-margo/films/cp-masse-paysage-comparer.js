@@ -139,10 +139,10 @@ FILMS['comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : une balance qui penche, une à niveau */
       fournilCpm2(c,T);
-      balFilsCpm2(c,250,470,.7,{penche:1,gauche:(c,x,y)=>bouleCpm2(c,x,y,110),droite:(c,x,y)=>croissantCpm2(c,x,y,90)});
+      balFilsCpm2(c,250,470,.62,{penche:1,gauche:(c,x,y)=>bouleCpm2(c,x,y,110),droite:(c,x,y)=>croissantCpm2(c,x,y,90)});
       if(T>=tDescA) ecrire(c,'descend',250,545,52*zoom(T,tDescA,.4),ROSE);
       if(T>=tLourdA) ecrire(c,'= plus lourd',250,620,52*zoom(T,tLourdA,.4),ROSE);
-      if(T>=tAuA-.2) balFilsCpm2(c,830,470,.7,{penche:0,gauche:(c,x,y)=>baguetteCpm2(c,x,y,150),droite:(c,x,y)=>baguetteCpm2(c,x,y,150)});
+      if(T>=tAuA-.2) balFilsCpm2(c,830,470,.62,{penche:0,gauche:(c,x,y)=>baguetteCpm2(c,x,y,150),droite:(c,x,y)=>baguetteCpm2(c,x,y,150)});
       if(T>=tNivA) ecrire(c,'même niveau',830,545,52*zoom(T,tNivA,.4),BLEU);
       if(T>=tMasseA) ecrire(c,'= même masse',830,620,52*zoom(T,tMasseA,.4),BLEU);
       tab.maj(); return; }
@@ -152,13 +152,13 @@ FILMS['comparer']=function(outils){
       const p=pose2(T,tTarteQ2,1,tMielQ2,-1);
       const [gx,gy]=plateauCpm2(QX,QY,QS,p,-1), [dx,dy]=plateauCpm2(QX,QY,QS,p,1);
       if(enR&&T>=tC2) lueurCP(c,dx,dy-34,82,1);
-      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tTarteQ2-.1?((c,x,y)=>tarteCpm2(c,x,y,140)):null,droite:T>=tMielQ2-.1?((c,x,y)=>potMielCpm2(c,x,y,80)):null});
-      if(T>=tMonteQ2) flecheVCpm2(c,gx,gy-60,80,-1,BLEU);
+      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tTarteQ2-.1?((c,x,y)=>tarteCpm2(c,x,y,140)):null,droite:T>=tMielQ2-.1?((c,x,y)=>potMielCpm2(c,x,y,80)):null,fil:300});
+      if(T>=tMonteQ2) flecheVCpm2(c,gx,gy-168,70,-1,BLEU);
       if(!enR){ if(T>=tLourdQ2) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ2,.5),coul:ORANGE}); }
-      else { if(T>=tDesc2r) flecheVCpm2(c,dx,dy-170,60,1,ROSE);
+      else { if(T>=tDesc2r) flecheVCpm2(c,dx,dy-245,60,1,ROSE);
         if(T>=tLourd2r) etiquetteME(c,'le plus lourd',372,190,40,{z:zoom(T,tLourd2r,.45),coul:ROSE});
-        if(T>=tMonte2r) ecrire(c,'monte :',100,110,40*zoom(T,tMonte2r,.4),BLEU);
-        if(T>=tLeger2r) ecrire(c,'plus léger',100,175,40*zoom(T,tLeger2r,.4),BLEU); }
+        if(T>=tMonte2r) ecrire(c,'monte :',130,118,40*zoom(T,tMonte2r,.4),BLEU);
+        if(T>=tLeger2r) ecrire(c,'plus léger',130,176,40*zoom(T,tLeger2r,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la brioche à gauche, le sac de farine à droite ; le plateau de droite descend */
@@ -166,8 +166,8 @@ FILMS['comparer']=function(outils){
       const p=pose2(T,tBrioQ1,1,tFarQ1,-1);
       const [dx,dy]=plateauCpm2(QX,QY,QS,p,1);
       if(enR&&T>=tB1) lueurCP(c,dx,dy-46,84,1);
-      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tBrioQ1-.1?((c,x,y)=>briocheCpm2(c,x,y,112)):null,droite:T>=tFarQ1-.1?((c,x,y)=>sacFarineCpm2(c,x,y,110,106)):null});
-      if(T>=tDescQ1) flecheVCpm2(c,dx,dy-190,60,1,ORANGE);
+      balFilsCpm2(c,QX,QY,QS,{penche:p,gauche:T>=tBrioQ1-.1?((c,x,y)=>briocheCpm2(c,x,y,112)):null,droite:T>=tFarQ1-.1?((c,x,y)=>sacFarineCpm2(c,x,y,110,106)):null,fil:300});
+      if(T>=tDescQ1) flecheVCpm2(c,dx,dy-250,60,1,ORANGE);
       if(!enR){ if(T>=tLourdQ1) rondNombreE(c,'?',QX,110,54,{z:zoom(T,tLourdQ1,.5),coul:ORANGE}); }
       else if(T>=tLourd1r) etiquetteME(c,'le plus lourd',372,190,40,{z:zoom(T,tLourd1r,.45),coul:ROSE});
       tab.maj(); return; }
