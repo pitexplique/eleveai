@@ -26,6 +26,18 @@ function samuelCpd4(c,x,yBas,s=1,{dir=1,montre=false}={}){ c.save(); c.translate
   c.strokeStyle='#5c2d0e'; c.lineWidth=3; c.beginPath(); c.arc(0,-272,10,.15*Math.PI,.85*Math.PI); c.stroke();
   c.fillStyle=PEAU; c.beginPath(); c.arc(hg[0],hg[1],12,0,7); c.arc(hd[0],hd[1],12,0,7); c.fill();
   c.restore(); }
+/* La tête de Samuel seule (mêmes traits que samuelCpd4), centrée en (x, y), de rayon r */
+function teteSamuelCpd4(c,x,y,r){ c.save(); c.translate(x,y); c.scale(r/34,r/34); c.translate(0,288); const PEAU='#c68642';
+  c.fillStyle=PEAU; c.beginPath(); c.arc(0,-288,34,0,7); c.fill();
+  c.fillStyle='#212529'; c.beginPath(); c.arc(0,-298,35,Math.PI*1.05,Math.PI*1.95); c.fill();
+  c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(-12,-286,8,0,7); c.moveTo(20,-286); c.arc(12,-286,8,0,7); c.moveTo(-4,-286); c.lineTo(4,-286); c.stroke();
+  c.fillStyle='#212529'; for(const sx of [-1,1]){ c.beginPath(); c.arc(sx*12,-286,3.5,0,7); c.fill(); }
+  c.strokeStyle='#5c2d0e'; c.lineWidth=3; c.beginPath(); c.arc(0,-272,10,.15*Math.PI,.85*Math.PI); c.stroke(); c.restore(); }
+/* Le bus avec Samuel au volant : son visage dans le pare-brise (à gauche, l'avant du bus) */
+function busSamCpd4(c,x,yBas,w){ busE(c,x,yBas,w); const h=w*.42, x0=x-w/2, y0=yBas-h, px=x0+10, pw=w*.13, py=y0+h*.3, ph=h*.36;
+  c.save(); c.beginPath(); c.roundRect(px,py,pw,ph,[16,6,6,6]); c.clip();
+  c.fillStyle='#74c0fc'; c.fillRect(px,py+ph*.78,pw,ph*.3);
+  teteSamuelCpd4(c,px+pw/2,py+ph*.48,Math.min(pw,ph)*.4); c.restore(); }
 /* Un canard qui se dandine (local tourné vers la droite) */
 function canardCpd4(c,x,yBas,s=1,{dir=1,T=0,k=0}={}){ c.save(); c.translate(x,yBas); c.rotate(.08*Math.sin(T*6+k)); c.scale(s*dir,s);
   c.strokeStyle='#f76707'; c.lineWidth=5; c.beginPath(); c.moveTo(-6,-14); c.lineTo(-10,0); c.moveTo(8,-14); c.lineTo(10,0); c.stroke();
@@ -87,13 +99,14 @@ function carteCpd4(c,cx,cy,w,h,k,{z=1,lueur=0}={}){ if(z<=0) return; const kk=Ma
   c.save(); c.beginPath(); c.roundRect(x0,y0,w,h,16); c.clip();
   cielCpd4(c,x0,y0,w,hc,k===0?0:k===1?1:2); c.fillStyle='#868e96'; c.fillRect(x0,y0+hc*.78,w,hc*.22);
   const s=Math.min(w/360,hc/108);
-  if(k===0){ soleilCpd4(c,x0+w*.2,y0+hc*.62,hc*.12); busE(c,cx+w*.12,y0+hc*.9,w*.5); }
-  else if(k===1){ soleilCpd4(c,x0+w*.82,y0+hc*.24,hc*.11);
+  if(k===0){ soleilCpd4(c,x0+w*.2,y0+hc*.62,hc*.12); busSamCpd4(c,cx+w*.12,y0+hc*.9,w*.5); }
+  else if(k===1){ soleilCpd4(c,x0+w*.13,y0+hc*.26,hc*.11);
+    { const bx=cx+w*.3, bb=y0+hc*.78, rt=hc*.13; c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=2; c.beginPath(); c.roundRect(bx-rt*1.3,bb-rt*2.2,rt*2.6,rt*2.2,[rt*.6,rt*.6,0,0]); c.fill(); c.stroke(); teteSamuelCpd4(c,bx,bb-rt*3.1,rt); }
     c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.ellipse(cx-w*.06,y0+hc*.7,w*.2,hc*.11,0,0,7); c.fill(); c.stroke();
     c.fillStyle='#e9b872'; c.strokeStyle='#a0692e'; c.beginPath(); c.roundRect(cx-w*.2,y0+hc*.5,w*.26,hc*.16,8); c.fill(); c.stroke();
     c.fillStyle='#8ce99a'; c.fillRect(cx-w*.19,y0+hc*.56,w*.24,hc*.04);
     c.fillStyle='#ff8787'; c.beginPath(); c.arc(cx+w*.1,y0+hc*.62,hc*.07,0,7); c.fill(); }
-  else { soleilCpd4(c,x0+w*.84,y0+hc*.4,hc*.11); busE(c,cx-w*.1,y0+hc*.9,w*.5);
+  else { soleilCpd4(c,x0+w*.84,y0+hc*.4,hc*.11); busSamCpd4(c,cx-w*.1,y0+hc*.9,w*.5);
     for(const [dx,col] of [[.24,'#f783ac'],[.38,'#ffa94d']]){ const xx=cx+w*dx, yb=y0+hc*.9; c.fillStyle=col; c.beginPath(); c.roundRect(xx-hc*.07,yb-hc*.3,hc*.14,hc*.22,5); c.fill();
       c.fillStyle='#c68642'; c.beginPath(); c.arc(xx,yb-hc*.38,hc*.08,0,7); c.fill(); c.fillStyle='#495057'; c.fillRect(xx-hc*.06,yb-hc*.08,hc*.04,hc*.08); c.fillRect(xx+hc*.02,yb-hc*.08,hc*.04,hc*.08); } }
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc); c.restore();
@@ -167,7 +180,7 @@ FILMS['ordonner']=function(outils){
     if(T>=q1){ /* question 1 : les canards à 9 heures, le plein à 11 heures */
       routeCpd4(c); const enR=T>=r1;
       pompeCpd4(c,380,445,190);
-      busE(c,330,640,380);
+      busSamCpd4(c,330,640,380);
       const parti=enR?douxE(entreE(T,tAbord1r,tAbord1r+2.5)):0;
       for(let k=0;k<3;k++) canardCpd4(c,-55+k*62-parti*260,652,.62,{dir:-1,T,k:k*1.7});
       if(T>=tNeufQ1) etiquetteME(c,'9'+NBSP+'heures',5,480,40,{z:zoom(T,tNeufQ1,.45),coul:FONCE,lueur:enR?lu(T,tNeuf1r):0});
