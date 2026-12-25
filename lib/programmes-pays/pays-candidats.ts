@@ -41,6 +41,8 @@ export type FamilleProgramme =
   | "propre";
 
 export type PaysCandidat = {
+  /** Rang proposé pour écrire la matrice (1 = le premier) ; seulement pour les pays éligibles sans matrice. */
+  ordre?: number;
   slug: string;
   nom: string;
   groupe: GroupePays;
@@ -75,27 +77,27 @@ export const PAYS_CANDIDATS: PaysCandidat[] = [
   { slug: "ontario", nom: "Ontario (écoles de langue française)", groupe: "retire", famille: "canada", mathsEnFrancais: "Écoles de langue française.", monnaie: "CAD", verifie: true, note: "9e année écrite ; retiré le 24/10." },
 
   // ── C. À écrire : maths en français sur toute la scolarité ou presque ───────────────────
-  { slug: "benin", nom: "Bénin", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XOF", verifie: false },
-  { slug: "togo", nom: "Togo", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XOF", verifie: false },
-  { slug: "guinee", nom: "Guinée", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "GNF", verifie: false, note: "Programmes de collège HPM de juin 1992 cités par un document guinéen." },
-  { slug: "cameroun", nom: "Cameroun (sous-système francophone)", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité du sous-système francophone.", monnaie: "XAF", verifie: false },
-  { slug: "gabon", nom: "Gabon", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
-  { slug: "congo", nom: "Congo", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
-  { slug: "centrafrique", nom: "Centrafrique", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
-  { slug: "tchad", nom: "Tchad", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Écoles francophones ; il existe aussi un enseignement en arabe.", monnaie: "XAF", verifie: false },
-  { slug: "rd-congo", nom: "RD Congo", groupe: "a-ecrire", famille: "heritage-belge", mathsEnFrancais: "Français après les premières années du primaire (langues nationales au début).", monnaie: "CDF", verifie: false, note: "Le plus grand pays francophone." },
-  { slug: "burundi", nom: "Burundi", groupe: "a-ecrire", famille: "heritage-belge", mathsEnFrancais: "Maths en français dès la 4e année ; kirundi avant.", monnaie: "BIF", verifie: true, source: "https://axl.cefan.ulaval.ca/afrique/burundi-decret-100-078-2019.htm", note: "Décret n° 100/078 du 22 mai 2019, article 3." },
-  { slug: "madagascar", nom: "Madagascar", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Maths en français à partir de la 3e année du primaire ; malgache avant.", monnaie: "MGA", verifie: true, source: "https://irem.univ-grenoble-alpes.fr/medias/fichier/115x4_1641389733942-pdf", note: "Réforme annoncée pour 2026-2027 (22/10) : attendre sa publication." },
-  { slug: "djibouti", nom: "Djibouti", groupe: "a-ecrire", famille: "propre", mathsEnFrancais: "Toute la scolarité.", monnaie: "DJF", verifie: false },
-  { slug: "comores", nom: "Comores", groupe: "a-ecrire", famille: "propre", mathsEnFrancais: "Toute la scolarité.", monnaie: "KMF", verifie: false },
+  { ordre: 1, slug: "benin", nom: "Bénin", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XOF", verifie: false },
+  { ordre: 2, slug: "togo", nom: "Togo", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XOF", verifie: false },
+  { ordre: 6, slug: "guinee", nom: "Guinée", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "GNF", verifie: false, note: "Programmes de collège HPM de juin 1992 cités par un document guinéen." },
+  { ordre: 3, slug: "cameroun", nom: "Cameroun (sous-système francophone)", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité du sous-système francophone.", monnaie: "XAF", verifie: false },
+  { ordre: 4, slug: "gabon", nom: "Gabon", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
+  { ordre: 5, slug: "congo", nom: "Congo", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
+  { ordre: 9, slug: "centrafrique", nom: "Centrafrique", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Toute la scolarité.", monnaie: "XAF", verifie: false },
+  { ordre: 10, slug: "tchad", nom: "Tchad", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Écoles francophones ; il existe aussi un enseignement en arabe.", monnaie: "XAF", verifie: false },
+  { ordre: 7, slug: "rd-congo", nom: "RD Congo", groupe: "a-ecrire", famille: "heritage-belge", mathsEnFrancais: "Français après les premières années du primaire (langues nationales au début).", monnaie: "CDF", verifie: false, note: "Le plus grand pays francophone." },
+  { ordre: 8, slug: "burundi", nom: "Burundi", groupe: "a-ecrire", famille: "heritage-belge", mathsEnFrancais: "Maths en français dès la 4e année ; kirundi avant.", monnaie: "BIF", verifie: true, source: "https://axl.cefan.ulaval.ca/afrique/burundi-decret-100-078-2019.htm", note: "Décret n° 100/078 du 22 mai 2019, article 3." },
+  { ordre: 13, slug: "madagascar", nom: "Madagascar", groupe: "a-ecrire", famille: "afrique-hpm", mathsEnFrancais: "Maths en français à partir de la 3e année du primaire ; malgache avant.", monnaie: "MGA", verifie: true, source: "https://irem.univ-grenoble-alpes.fr/medias/fichier/115x4_1641389733942-pdf", note: "Réforme annoncée pour 2026-2027 (22/10) : attendre sa publication." },
+  { ordre: 11, slug: "djibouti", nom: "Djibouti", groupe: "a-ecrire", famille: "propre", mathsEnFrancais: "Toute la scolarité.", monnaie: "DJF", verifie: false },
+  { ordre: 12, slug: "comores", nom: "Comores", groupe: "a-ecrire", famille: "propre", mathsEnFrancais: "Toute la scolarité.", monnaie: "KMF", verifie: false },
 
   // ── D. Partiel ──────────────────────────────────────────────────────────────────────────
-  { slug: "tunisie", nom: "Tunisie", groupe: "partiel", famille: "maghreb", mathsEnFrancais: "Lycée seulement, jusqu'au baccalauréat ; en arabe à l'école de base (9 ans).", monnaie: "TND", verifie: true, source: "https://businessnews.com.tn/2026/04/07/les-langues-ou-un-talon-dachille-de-notre-systeme-educatif/1395447/", note: "Articles de presse et de recherche, pas de texte officiel lu." },
-  { slug: "liban", nom: "Liban", groupe: "partiel", famille: "propre", mathsEnFrancais: "Maths et sciences en français OU en anglais, selon l'école.", monnaie: "LBP", verifie: true, source: "https://www.oise.utoronto.ca/escape-projects/international-curriculum-comparison/lebanon", note: "Part des écoles en français non trouvée." },
-  { slug: "luxembourg", nom: "Luxembourg", groupe: "partiel", famille: "propre", mathsEnFrancais: "Secondaire : maths en français ; fondamental surtout en allemand (alphabétisation en français au choix dès 2026-2027).", monnaie: "EUR", verifie: true, source: "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/luxembourg/enseignement-et-apprentissage-dans-lenseignement-secondaire", note: "Drapeau déjà dans public/drapeaux." },
-  { slug: "nouveau-brunswick", nom: "Nouveau-Brunswick (secteur francophone)", groupe: "partiel", famille: "canada", mathsEnFrancais: "Écoles du secteur francophone.", monnaie: "CAD", verifie: false },
-  { slug: "ouest-canadien", nom: "Manitoba et Ouest canadien", groupe: "partiel", famille: "canada", mathsEnFrancais: "Écoles francophones et immersion.", monnaie: "CAD", verifie: false },
-  { slug: "vanuatu", nom: "Vanuatu (filière francophone)", groupe: "partiel", famille: "propre", mathsEnFrancais: "Filière francophone ; petit effectif.", monnaie: "VUV", verifie: false },
+  { ordre: 14, slug: "tunisie", nom: "Tunisie", groupe: "partiel", famille: "maghreb", mathsEnFrancais: "Lycée seulement, jusqu'au baccalauréat ; en arabe à l'école de base (9 ans).", monnaie: "TND", verifie: true, source: "https://businessnews.com.tn/2026/04/07/les-langues-ou-un-talon-dachille-de-notre-systeme-educatif/1395447/", note: "Articles de presse et de recherche, pas de texte officiel lu." },
+  { ordre: 16, slug: "liban", nom: "Liban", groupe: "partiel", famille: "propre", mathsEnFrancais: "Maths et sciences en français OU en anglais, selon l'école.", monnaie: "LBP", verifie: true, source: "https://www.oise.utoronto.ca/escape-projects/international-curriculum-comparison/lebanon", note: "Part des écoles en français non trouvée." },
+  { ordre: 15, slug: "luxembourg", nom: "Luxembourg", groupe: "partiel", famille: "propre", mathsEnFrancais: "Secondaire : maths en français ; fondamental surtout en allemand (alphabétisation en français au choix dès 2026-2027).", monnaie: "EUR", verifie: true, source: "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/luxembourg/enseignement-et-apprentissage-dans-lenseignement-secondaire", note: "Drapeau déjà dans public/drapeaux." },
+  { ordre: 17, slug: "nouveau-brunswick", nom: "Nouveau-Brunswick (secteur francophone)", groupe: "partiel", famille: "canada", mathsEnFrancais: "Écoles du secteur francophone.", monnaie: "CAD", verifie: false },
+  { ordre: 18, slug: "ouest-canadien", nom: "Manitoba et Ouest canadien", groupe: "partiel", famille: "canada", mathsEnFrancais: "Écoles francophones et immersion.", monnaie: "CAD", verifie: false },
+  { ordre: 19, slug: "vanuatu", nom: "Vanuatu (filière francophone)", groupe: "partiel", famille: "propre", mathsEnFrancais: "Filière francophone ; petit effectif.", monnaie: "VUV", verifie: false },
 
   // ── E. Incertain : ne rien écrire avant vérification ────────────────────────────────────
   { slug: "mali", nom: "Mali", groupe: "incertain", famille: "afrique-hpm", mathsEnFrancais: "Français devenu « langue de travail » (Constitution de 2023) ; langue de l'école primaire non confirmée.", monnaie: "XOF", verifie: false, note: "A quitté l'OIF le 18/03/2025." },
@@ -116,3 +118,17 @@ export const PAYS_CANDIDATS: PaysCandidat[] = [
 export function candidatsDuGroupe(groupe: GroupePays): PaysCandidat[] {
   return PAYS_CANDIDATS.filter((p) => p.groupe === groupe);
 }
+
+/* ── LA LISTE DES PAYS ÉLIGIBLES (25/12/2026, Frédéric : « construis la liste des pays éligibles ») ──
+   Éligible = on peut y servir les maths en français : programme français, matrice déjà écrite, ou
+   matrice à écrire (complète ou partielle). Les « incertain » attendent une vérification, les
+   « ecarte » n'y entrent pas. */
+const GROUPES_ELIGIBLES: GroupePays[] = ["programme-francais", "en-ligne", "retire", "a-ecrire", "partiel"];
+
+/** Tous les pays éligibles, dans l'ordre du tableau. */
+export const PAYS_ELIGIBLES: PaysCandidat[] = PAYS_CANDIDATS.filter((p) => GROUPES_ELIGIBLES.includes(p.groupe));
+
+/** Les matrices qui restent à écrire, dans l'ordre proposé (`ordre`). */
+export const MATRICES_A_ECRIRE: PaysCandidat[] = PAYS_CANDIDATS.filter((p) => p.ordre !== undefined).sort(
+  (a, b) => (a.ordre ?? 0) - (b.ordre ?? 0),
+);
