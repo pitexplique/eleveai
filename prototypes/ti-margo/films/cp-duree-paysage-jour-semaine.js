@@ -123,7 +123,7 @@ function caseCpd3(c,cx,y0,w,h,k,{z=1,lueur=0,txt=null,taille=null,T=0}={}){ if(z
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc);
   c.restore();
   c.strokeStyle=lueur>.5?'#f08c00':'#495057'; c.lineWidth=lueur>.5?7:4; c.beginPath(); c.roundRect(x0,y0,w,h,18); c.stroke();
-  const t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
+  let t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; const tx=txt||MOMENTS_CPD3[k], mw=c.measureText(tx).width; if(mw>w-18){ t=Math.floor(t*(w-18)/mw); c.font=`800 ${t}px "Segoe UI"`; } c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
   c.fillText(txt||MOMENTS_CPD3[k],cx,y0+hc+(h-hc)/2+2);
   c.restore(); }
 /* Un panneau (ciel du moment k) avec son sol : pour comparer deux moments côte à côte */
@@ -144,11 +144,13 @@ FILMS['jour-semaine']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
+  /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
+  { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
   const css=document.createElement('style'); css.textContent='#carte .choix{font-size:44px!important;min-height:80px;white-space:nowrap;} #carte .q{font-size:44px!important;line-height:1.06;} html.cpd3R #carte .q{font-size:41px!important;line-height:1.03;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tLeonie0=m0('Léonie'), tForet0=m0('forêt'), tAnimal0=m0('animal');
-  const m1=(w,n=1)=>mot('01-moments',w,n), tMatin1=m1('matin'), tLeve1=m1('lève'), tMidi1=m1('midi'), tDej1=m1('déjeune'), tAprem1=m1('l\'après-midi'), tGoute1=m1('goûte'), tSoir1=m1('soir'), tDine1=m1('dîne'), tCouche1=m1('couche');
+  const m1=(w,n=1)=>mot('01-moments',w,n), tMoments1=m1('moments'), tMatin1=m1('matin'), tLeve1=m1('lève'), tMidi1=m1('midi'), tDej1=m1('déjeune'), tAprem1=m1('l\'après-midi'), tGoute1=m1('goûte'), tSoir1=m1('soir'), tDine1=m1('dîne'), tCouche1=m1('couche');
   const m2=(w,n=1)=>mot('02-deux-fois',w,n), tDeux2=m2('2'), tMatin2=m2('matin'), tSoir2=m2('soir'), tHuitM2=m2('8'), tHuitS2=m2('8',3);
   const m3=(w,n=1)=>mot('03-indice',w,n), tCiel3=m3('ciel'), tFait3=m3('fait'), tMatin3=m3('matin'), tTournee3=m3('tournée'), tSoir3=m3('soir'), tChouette3=m3('chouette'), tReveil3=m3('réveille');
   const mq1=(w,n=1)=>mot('04-question',w,n), tMidiQ1=mq1('midi'), tAssoitQ1=mq1('s\'assoit'), tFaitQ1=mq1('fait-elle');
@@ -221,6 +223,7 @@ FILMS['jour-semaine']=function(outils){
 
     if(T>=mo){ /* la frise : le matin on se lève, à midi on déjeune, l'après-midi on goûte, le soir on dîne et on se couche */
       foretCpd3(c,1,T); voile(c,.6);
+      if(T>=tMoments1) etiquetteME(c,'la journée a des moments',520,70,44,{z:zoom(T,tMoments1,.45),coul:FONCE});
       const tt=[tMatin1,tMidi1,tAprem1,tSoir1], ta=[[['on se lève',tLeve1]],[['on déjeune',tDej1]],[['on goûte',tGoute1]],[['on dîne',tDine1],['on se couche',tCouche1]]];
       for(let k=0;k<4;k++){ if(T<tt[k]-.2) continue;
         caseCpd3(c,FX[k],FY,FW,FH,k,{z:zoom(T,tt[k],.45),lueur:lu(T,tt[k])*(T<(tt[k+1]||fin('01-moments'))?1:0),T});
@@ -229,9 +232,9 @@ FILMS['jour-semaine']=function(outils){
 
     /* la forêt : la cabane, Léonie et ses jumelles, une biche qui passe entre les arbres */
     foretCpd3(c,1,T);
-    sapinCpd3(c,420,520,300); sapinCpd3(c,600,515,260,'#2f9e44'); sapinCpd3(c,1100,520,320);
-    cabaneCpd3(c,860,560,300);
-    { const u=entreE(T,tForet0-.6,fin('00-accroche')+.8); bicheCpd3(c,1180-700*u,600,.85,{dir:-1,T}); }
+    sapinCpd3(c,400,520,300); sapinCpd3(c,525,515,260,'#2f9e44'); sapinCpd3(c,1100,520,320);
+    cabaneCpd3(c,760,560,300);
+    { const u=entreE(T,tForet0-.6,fin('00-accroche')+.8); bicheCpd3(c,1200-150*u,610,.85,{dir:-1,T}); }
     leonieCpd3(c,150,690,1.6,{montre:T>=tAnimal0});
     tab.maj();
   }

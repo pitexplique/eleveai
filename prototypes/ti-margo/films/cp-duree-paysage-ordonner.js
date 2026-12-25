@@ -74,7 +74,7 @@ function caseCpd4(c,cx,y0,w,h,k,{z=1,lueur=0,taille=null}={}){ if(z<=0) return; 
   else { luneCpd4(c,cx+w*.18,y0+hc*.32,r,'#14294b'); c.fillStyle='#fff3bf'; for(const [dx,dy] of [[-.3,.25],[-.08,.5],[-.22,.62]]){ c.beginPath(); c.arc(cx+w*dx,y0+hc*dy,3.5,0,7); c.fill(); } }
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc); c.restore();
   c.strokeStyle=lueur>.5?'#f08c00':'#495057'; c.lineWidth=lueur>.5?7:4; c.beginPath(); c.roundRect(x0,y0,w,h,18); c.stroke();
-  const t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
+  let t=taille||Math.round(h*.16); c.font=`800 ${t}px "Segoe UI"`; const tx=MOMENTS_CPD4[k], mw=c.measureText(tx).width; if(mw>w-18){ t=Math.floor(t*(w-18)/mw); c.font=`800 ${t}px "Segoe UI"`; } c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle';
   c.fillText(MOMENTS_CPD4[k],cx,y0+hc+(h-hc)/2+2); c.restore(); }
 /* Une flèche horizontale de x1 à x2 (y) */
 function flecheCpd4(c,x1,x2,y,coul='#495057',ep=8,z=1){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=ep;
@@ -120,6 +120,8 @@ FILMS['ordonner']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
+  /* la bonne réponse ne grossit plus (le socle la grossissait de 14 % et elle débordait de la carte) : surcharge locale */
+  { const st=document.createElement('style'); st.textContent='#carte .choix{transform:none!important;}'; document.head.append(st); }
   const css=document.createElement('style'); css.textContent='#carte .choix{font-size:37px!important;min-height:78px;white-space:nowrap;} #carte .q{font-size:42px!important;line-height:1.06;} html.cpd4R #carte .q{font-size:39px!important;line-height:1.03;}'; document.head.append(css);
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); }
 
