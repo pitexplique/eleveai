@@ -10,6 +10,11 @@
 // ⛔ `verifie: true` = la langue des maths a été lue dans une source citée (`source`), le
 // 25/12/2026. `false` = dit de mémoire : à vérifier sur un texte officiel AVANT d'écrire la
 // matrice (leçon de l'Algérie, 27/10 : maths en arabe à l'école).
+// ⛔⛔ 25/12/2026, Frédéric : « les sources doivent être gouvernementales ». Une matrice ne s'écrit
+// que sur un texte du ministère de l'Éducation du pays (ou de son journal officiel) : son adresse va
+// dans `sourceOfficielle`. Presse, sites de cours, articles de recherche : bons pour s'orienter, pas
+// pour écrire. Les `source` ci-dessous (vérification de la langue, 25/12) ne sont PAS toutes
+// gouvernementales : elles ne suffisent pas pour une matrice.
 // ⛔ Une ligne ne dit rien du programme lui-même : il reste à trouver (colonne `programme`).
 
 export type GroupePays =
@@ -52,7 +57,10 @@ export type PaysCandidat = {
   /** Code ISO de la monnaie (pour les énoncés : « monnaie par pays dans les générateurs », approuvé le 05/11). */
   monnaie: string;
   verifie: boolean;
+  /** D'où vient la vérification de la langue (pas forcément gouvernementale). */
   source?: string;
+  /** Adresse du programme officiel sur un site du gouvernement du pays : obligatoire avant d'écrire la matrice. */
+  sourceOfficielle?: string;
   note?: string;
 };
 
