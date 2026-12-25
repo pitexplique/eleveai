@@ -129,11 +129,11 @@ FILMS['aire-decomposer']=function(outils){
         const kd=i=>K('08-defi',i), x0=230, y0=132, w=8*kD, h=2.5*kD, fw=1.5*kD, fh=1*kD;
         sol(c,-60,200,520); smC14Fatou(c,100,520,.8,T,'bas');
         fondu(c,ap(T,kd(5),.5),()=>{ sol(c,x0-15,x0+w+15,y0+h); smC14Mur(c,x0,y0,w,h); });
-        if(T>=kd(7)) etiqCraie(c,'8 m',x0+w/2,y0+h+45,40*zz(T,kd(7)),JA,SF);
-        if(T>=kd(10)) etiqCraie(c,'2,5 m',x0+w+62,y0+h/2,38*zz(T,kd(10)),JA,SF);
+        if(T>=kd(7)) etiqCraie(c,'8 m',x0+w/2,y0+h+47,40*Math.min(1.12,zz(T,kd(7))),JA,SF);
+        if(T>=kd(10)) etiqCraie(c,'2,5 m',x0+w+66,y0+h/2,34*Math.min(1.12,zz(T,kd(10))),JA,SF);
         fondu(c,ap(T,kd(14),.5),()=>{ smC14Fenetre(c,x0+1.5*kD,y0+.6*kD,fw,fh); smC14Fenetre(c,x0+5*kD,y0+.6*kD,fw,fh); });
         rsLigne(c,T,[{s:'2 fenêtres :',t:kd(13)},{s:'1,5 m',t:kd(16)},{s:'×',t:kd(18)},{s:'1 m',t:kd(19)}],640,494,40,JA);
-        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,553,36*zz(T,kd(22)),AL_BLANC);
+        if(T>=kd(22)) etiqCraie(c,'quelle aire à peindre ?',640,553,36*Math.min(1.12,zz(T,kd(22))),AL_BLANC);
         return; }
       if(T>=S.q2){ /* question 2 : le pignon, rectangle 6 × 3 et toit = moitié d'un rectangle 6 × 2 */
         const kq=i=>K('07-question',i), kr=i=>K('07b-reponse',i), x0=80, yw=230, w=6*kP, h=3*kP, ht=2*kP, enRep=T>=S.r2;
