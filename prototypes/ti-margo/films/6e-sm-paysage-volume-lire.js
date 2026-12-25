@@ -288,7 +288,7 @@ FILMS['volume-lire']=function(outils){
         if(T>=km(12)){ fondu(c,ap(T,km(12),.5),q=>smC15Seringue(q,120,385,kM,5*ap(T,km(15),km(17)-km(15))));
           etiqCraie(c,'la seringue de Noé',300,290,38*zz(T,km(12)),AL_BLANC,SF); }
         rsLigne(c,T,[{s:'5 mL',t:km(16)},{s:'=',t:km(18)},{s:'5 cm³',t:km(18),coul:OK}],875,392,56);
-        for(let i=0;i<5;i++){ const t=km(18)+(km(20)-km(18))*i/5; fondu(c,ap(T,t,.35),q=>smC15Pave(q,180+i*88,565,a,a,o,-o,{eau:1,lw:3})); }
+        for(let i=0;i<5;i++){ const t=km(18)+(km(20)-km(18))*i/5; fondu(c,ap(T,t,.35),q=>smC15Pave(q,180+i*98,565,a,a,o,-o,{eau:1,lw:3})); }
         return; }
       if(T>=S.e2){ /* 1 dm³ : un cube de 10 cm de côté (26 px/cm) ; il contient 1 L d'eau ; 1 dm³ = 1 L */
         const kl=i=>K('03-litre',i), a=10*kL, o=a*.35/1, x0=150, y0=250;

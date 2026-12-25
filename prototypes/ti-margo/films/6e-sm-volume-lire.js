@@ -145,11 +145,11 @@ FILMS['volume-lire']=function(outils){
       if(T>=m1(1)){ fondu(c,alAp(T,m1(1),.4),o=>{ smC15De(o,776,YS-14,14,4); });
         if(T>=m1(3)){ c.save(); c.globalAlpha=alAp(T,m1(3),.4); c.strokeStyle=TOUR; c.lineWidth=4; c.beginPath(); c.arc(785,YS-9,24,0,7); c.stroke(); c.restore(); } }
       alProg(c,[[m1(1),'1 cm³'],[m1(4),'1 cm³ : un petit dé']],T,800,485,40,TOUR);
-      if(T>=m1(13)) etiqCraie(c,'qu’une goutte !',420,425,44*alZ(T,m1(13)),RO,SF);
+      if(T>=m1(13)) etiqCraie(c,'qu’une goutte !',455,413,44*alZ(T,m1(13)),RO,SF);
       tab.maj(); return; }
     if(T>=finR&&T<com){ /* la réponse : 1,5 L = 1,5 dm³ (le bloc de 10 × 10 × 15 cm, à la même échelle) ; 1,5 m³ : plus que 7 baignoires ;
          puis ouf : la gourde pleine, le chien boit */
-      const tM=mr(15), aG=T<tM?1:(T<ouf?1-alAp(T,tM,.5):alAp(T,ouf,.5)), aB=T<ouf?alAp(T,tM+.3,.5):1-alAp(T,ouf,.4);
+      const tM=mr(15), aG=T<tM?1:(T<ouf?1-alAp(T,tM,.5):alAp(T,ouf+.4,.4)), aB=T<ouf?alAp(T,tM+.3,.5):1-alAp(T,ouf,.4);
       fondu(c,aG,o=>{ smC15Chemin(o,YS); smC15Gourde(o,XG,YS,KG,.95);
         if(T<ouf){ if(T>=mr(13)) smC15Fondu(o,alAp(T,mr(13),.5),p=>{ smC15Pave(p,330,YS-210,140,210,49,-49,{eau:1});
               p.save(); p.strokeStyle='rgba(255,255,255,.75)'; p.lineWidth=3; p.setLineDash([9,7]); p.beginPath(); p.moveTo(330,YS-140); p.lineTo(470,YS-140); p.lineTo(519,YS-189); p.stroke(); p.restore(); });
@@ -159,7 +159,7 @@ FILMS['volume-lire']=function(outils){
           if(T>=m3(6)) smC15Fondu(o,alAp(T,m3(6),.5),p=>smC15Chien(p,760,YS,1.05,T));
           if(T>=m3(12)) etiqCraie(o,'Ouf !',800,200,84*alZ(T,m3(12)),OK,SF); } });
       if(aB>0) fondu(c,aB,o=>{ if(T>=mr(16)) etiqCraie(o,'1,5 m³',528,120,66*alZ(T,mr(16)),RO,SF);
-        for(let k=0;k<7;k++){ const tk=mr(21)+(mr(24)-mr(21))*k/7; if(T<tk) continue; const row=k<4?0:1, i=row?k-4:k, x=row?198+i*230:83+i*230, y=row?375:225;
+        for(let k=0;k<7;k++){ const tk=mr(21)+(mr(24)-mr(21))*k/7; if(T<tk) continue; const row=k<4?0:1, i=row?k-4:k, x=row?192+i*236:74+i*236, y=row?375:225;
           smC15Fondu(o,alAp(T,tk,.3),p=>smC15Baignoire(p,x,y,200)); }
         if(T>=mr(21)) etiqCraie(o,'plus que 7 baignoires !',528,545,48*alZ(T,mr(21)),RO,SF); });
       tab.maj(); return; }
