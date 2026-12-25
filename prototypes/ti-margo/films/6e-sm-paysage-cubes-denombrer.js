@@ -230,7 +230,7 @@ FILMS['cubes-denombrer']=function(outils){
         if(T>=kq(10)) etiqCraie(c,'2',72,128,36*zz(T,kq(10)),JA,SF);
         if(T>=kq(14)) etiqCraie(c,'3',55,284,36*zz(T,kq(14)),JA,SF);
         if(!enRep){ smC16Olivier(c,-45,700,.62,T,'bas');
-          if(T>=kq(12)) etiqCraie(c,'5 de long, 2 de large',280,490,36*zz(T,kq(12)),AL_BLANC,SF);
+          if(T>=kq(12)) etiqCraie(c,'5 de long, 2 de large',280,486,36*zz(T,kq(12)),AL_BLANC,SF);
           if(T>=kq(15)) etiqCraie(c,'3 étages',280,555,38*zz(T,kq(15)),JA,SF);
           if(T>=kq(20)) etiqCraie(c,'combien en tout ?',280,625,38*zz(T,kq(20)),AL_BLANC,SF);
           return; }
@@ -239,7 +239,7 @@ FILMS['cubes-denombrer']=function(outils){
         rsLigne(c,T,[{s:'un étage :',t:kr(2)},{s:'5',t:kr(4)},{s:'×',t:kr(5)},{s:'2',t:kr(6)},{s:'=',t:kr(7)},{s:'10',t:kr(7),coul:E0}],270,488,36);
         rsLigne(c,T,[{s:'3',t:kr(11)},{s:'×',t:kr(12)},{s:'10',t:kr(13)},{s:'=',t:kr(14)},{s:'30 caisses',t:kr(14),coul:OK}],270,552,40);
         if(T>=kr(18)) etiqCraie(c,'A : celles qu’on voit ✗',270,620,32*zz(T,kr(18)),RO,SF);
-        if(T>=kr(25)) etiqCraie(c,'B : oublie le dessus ✗',270,678,32*zz(T,kr(25)),RO,SF);
+        if(T>=kr(25)) etiqCraie(c,'B : oublie le dessus ✗',270,682,32*zz(T,kr(25)),RO,SF);
         return; }
       if(T>=S.e3){ /* les caisses du dessous portent celles du dessus : sous la caisse du haut, deux caisses cachées */
         const ka=i=>K('04-caches',i), o={e:90,ox:120,oy:640};
