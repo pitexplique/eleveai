@@ -51,7 +51,7 @@ FILMS['doigts']=function(outils){
     if(F[0]<.5){ const [x0,y0,x1,y1,w]=segs[0]; c.strokeStyle=bord; c.lineWidth=w+8*k; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle=peau; c.lineWidth=w; c.stroke(); }
     segs.forEach(([,,x,y],i)=>{ if(i&&F[i]<.35){ c.strokeStyle=bord; c.lineWidth=3*k; c.beginPath(); c.moveTo(x-9*k,y+2*k); c.lineTo(x+9*k,y+2*k); c.stroke(); } });
     /* le doigt qui MANQUE (« il manque un doigt ») : il se plie, et un cercle rouge en pointillés, net, marque sa place vide */
-    manque.forEach((u,i)=>{ if(!(u>.01)) return; const [x,y]=boutBK(wx,wy,inner,i,1,k); c.save(); c.globalAlpha*=Math.min(1,u); c.beginPath(); c.arc(x,y,19*k,0,7); c.fillStyle='#fff'; c.fill(); c.setLineDash([8*k,6*k]); c.lineWidth=5*k; c.strokeStyle='#e03131'; c.stroke(); c.restore(); });
+    manque.forEach((u,i)=>{ if(!(u>.01)) return; const [x0,y0]=boutBK(wx,wy,inner,i,1,k), x=x0-inner*18*k, y=y0-8*k; c.save(); c.globalAlpha*=Math.min(1,u); c.beginPath(); c.arc(x,y,23*k,0,7);   /* un peu écarté vers l'extérieur de la main : loin du doigt levé voisin */ c.fillStyle='#fff'; c.fill(); c.setLineDash([8*k,6*k]); c.lineWidth=5*k; c.strokeStyle='#e03131'; c.stroke(); c.restore(); });
     segs.forEach(([,,x,y],i)=>{ const u=cpt[i]||0; if(u>.01){ c.save(); c.globalAlpha*=Math.min(1,u); c.lineWidth=8*k; c.strokeStyle='#e8590c'; c.beginPath(); c.arc(x,y,26*k,0,7); c.stroke(); c.lineWidth=4*k; c.strokeStyle='#ffd43b'; c.stroke(); c.restore(); } });
     c.restore(); }
   const N0=[0,0,0,0,0], N5=[1,1,1,1,1], T3a=[0,1,1,1,0], T3b=[1,1,1,0,0], U1=[0,1,0,0,0];
@@ -168,7 +168,7 @@ FILMS['doigts']=function(outils){
     ardoises(c,T,1,[9,5,10],cq2,enR); }
 
   /* ---------- 06 : un tableau blanc sur la plage, avec des mains dessinées ; Ti Margo, pouce levé, à droite ---------- */
-  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=1.3, GR=[{x:700,y:420,d:180,F:[T3a,T3b]},{x:360,y:860,d:145,F:[N5,U1]},{x:1040,y:860,d:145,F:[N5,N5]}];   /* en haut : 3 de deux façons ; en bas : 5+1 et 5+5 */
+  const TM5={x:1610,sol:1040,ech:165,ry:-.08}, KT=1.3, GR=[{x:700,y:420,d:180,F:[T3a,T3b]},{x:360,y:860,d:145,F:[N5,U1]},{x:1045,y:860,d:165,F:[N5,N5]}];   /* en haut : 3 de deux façons ; en bas : 5+1 et 5+5 */
   function manchetteBK(c,x,y,k){ forme(c,'#e03131','#8f1111',3,boite(x-PW*k*.42,y-4,PW*k*.84,34*k,8)); }
   function appris(c,T){ PISCINE(c);
     /* le tableau, sur deux pieds */ for(const x of [160,1240]) forme(c,'#868e96','#495057',4,boite(x-12,900,24,124,6));
