@@ -43,12 +43,12 @@ FILMS['enumerer']=function(outils){
   /* ---------- le bord de mer : le ciel, la mer, le grand rocher, le sable ; une poutre de bois sur deux poteaux, en haut ---------- */
   const HORIZON=380, ROCHER=[[60,950],[40,700],[120,520],[330,470],[620,462],[880,480],[1010,560],[1030,780],[990,950]];
   const MER=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,HORIZON); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1080,HORIZON+4);
-    c.fillStyle='#fff'; for(const [x,y,s] of [[820,300,.55],[260,250,.45]]){ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); } }
+    c.fillStyle='#fff'; for(const [x,y,s] of [[367,335,.4],[715,335,.4]])   /* les nuages entre les pastilles, loin d'elles */{ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); } }
     g=c.createLinearGradient(0,HORIZON,0,1100); g.addColorStop(0,'#339af0'); g.addColorStop(1,'#1c7ed6'); c.fillStyle=g; c.fillRect(0,HORIZON,1080,1100-HORIZON);
     c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=4; for(const [x,y,w] of [[160,420,140],[900,410,120],[540,440,180]]){ c.beginPath(); c.moveTo(x-w/2,y); c.quadraticCurveTo(x,y-10,x+w/2,y); c.stroke(); }
     /* le sable */ forme(c,'#ffe8a3','#e0b84f',4,d=>{ d.moveTo(-10,1040); d.quadraticCurveTo(540,960,1090,1020); d.lineTo(1090,1930); d.lineTo(-10,1930); d.closePath(); });
     c.fillStyle='rgba(224,184,79,.5)'; for(let i=0;i<80;i++){ c.beginPath(); c.arc((i*233)%1080,1080+(i*397)%840,3,0,7); c.fill(); }
-    for(const [x,y] of [[960,1800],[860,1860]]){ forme(c,'#fff4e6','#c9a27a',3,d=>{ d.moveTo(x-26,y); d.quadraticCurveTo(x,y-40,x+26,y); d.closePath(); }); }
+    for(const [x,y] of [[985,1760],[975,1880]]){ forme(c,'#fff4e6','#c9a27a',3,d=>{ d.moveTo(x-26,y); d.quadraticCurveTo(x,y-40,x+26,y); d.closePath(); }); }
     /* le grand rocher gris */ forme(c,'rgba(0,0,0,.18)',null,0,ell(540,975,520,40));
     forme(c,'#adb5bd','#495057',6,d=>{ d.moveTo(...ROCHER[0]); for(let i=1;i<ROCHER.length;i++){ const [x0,y0]=ROCHER[i-1], [x1,y1]=ROCHER[i]; d.quadraticCurveTo(x0,y0,(x0+x1)/2,(y0+y1)/2); } d.lineTo(...ROCHER[ROCHER.length-1]); d.closePath(); });
     c.fillStyle='rgba(73,80,87,.18)'; for(const [x,y,rx,ry] of [[250,690,60,26],[720,700,80,30],[480,900,70,24],[900,760,40,60]]){ c.beginPath(); c.ellipse(x,y,rx,ry,.2,0,7); c.fill(); }
@@ -57,9 +57,11 @@ FILMS['enumerer']=function(outils){
     /* la poutre et ses deux poteaux */ for(const x of [-6,1052]) forme(c,'#8b5a2b','#5c3317',5,boite(x,-10,34,HORIZON+60,6)); forme(c,'#8b5a2b','#5c3317',5,boite(-20,26,1120,30,8)); },true);
 
   /* ---------- les sept étoiles, collées au rocher (l'ordre où on compte : en haut de gauche à droite, puis en bas) ; et leurs cailloux ---------- */
-  const ET=[[200,600,'orange',.1],[430,560,'rouge',-.2],[670,580,'violet',.3],[890,640,'orange',-.1],[310,820,'violet',.2],[570,800,'orange',-.3],[820,860,'rouge',0]], RE=80;
-  const CA=ET.map(([x,y])=>[x+4,y+6]);   /* le caillou posé AU CENTRE de son étoile : à qui il appartient se voit */
-  const BUL=[545,468], CRABE={x:885,y:500,s:.95} /* 25/12 relecture 67 n°2 : à ≥ 40 px des anneaux des étoiles violette et orange */, DEPC=1200;
+  /* 25/12 relecture 67 n°3 : la voix dit « un petit caillou À CÔTÉ de chaque étoile » : chaque caillou est posé juste SOUS son étoile, hors de son anneau ;
+     deux rangées décalées (4 en haut, 3 en bas, entre les cailloux du haut) ; étoiles de 144 px (≈ 13 % de la largeur) */
+  const ET=[[208,593,'orange',.1],[434,593,'rouge',-.2],[660,593,'violet',.3],[882,593,'orange',-.1],[318,782,'violet',.2],[545,782,'orange',-.3],[772,782,'rouge',0]], RE=72;
+  const CA=ET.map(([x,y])=>[x,y+RE*1.1+30]);   /* le caillou À CÔTÉ de son étoile, juste en dessous : à qui il appartient se voit */
+  const BUL=[250,1092], CRABE={x:690,y:1875,s:1.2} /* le crabe arrive SUR LE SABLE, par la droite, et salue les étoiles */, DEPC=1250;
 
   /* ---------- les ardoises (pendues à la poutre) ---------- */
   const AW=240, AH=140, XS=[190,540,890], YS=150;
@@ -81,9 +83,9 @@ FILMS['enumerer']=function(outils){
     /* les cailloux : posés pendant « je pose un petit caillou… que je compte », un toutes les 0,4 s ; ils s'allument à « un caillou pour chaque étoile » */
     const lc=enR&&!fini?lumGF(T,tCaillouR-.1,tEtoileR+1):0;
     ET.forEach(([x,y,co,a],i)=>etoileET(c,x,y,RE,co,a,enR&&!fini?passe(T,tN[i]-.08,tN[i]+.12):0));
-    if(enQ&&!fini) CA.forEach /* posés SUR les étoiles : dessinés après elles */(([x,y],i)=>{ const t=tPose+.25+i*.42; lueurET(c,x,y,40,lc); caillouET(c,x,y,1.05*(enR?1:T<t?0:zoom(T,t,.3))); });
-    if(enR&&!fini){ let n=0; tN.forEach((t,k)=>{ if(T>=t) n=k+1; }); if(n) bulleNbGS(c,...BUL,n,{r:50,z:zoom(T,tN[n-1],.3),lueur:tous});
-      /* le petit crabe : il arrive à « crabe » sur le haut du rocher, lève la pince à « bonjour » */
+    if(enQ&&!fini) CA.forEach(([x,y],i)=>{ const t=tPose+.25+i*.42; lueurET(c,x,y,40,lc); caillouET(c,x,y,1.05*(enR?1:T<t?0:zoom(T,t,.3))); });
+    if(enR&&!fini){ let n=0; tN.forEach((t,k)=>{ if(T>=t) n=k+1; }); if(n) bulleNbGS(c,...BUL,n,{r:44,z:zoom(T,tN[n-1],.3),lueur:tous});
+      /* le petit crabe : il arrive à « crabe » sur le sable, lève la pince à « bonjour » */
       if(T>=tCrabe-1.1){ const u=passe(T,tCrabe-1.1,tCrabe+.2); crabeET(c,mel(DEPC,CRABE.x,u),CRABE.y,CRABE.s,{pas:u<1?T*2.4:-1,pince:lumGF(T,tBonjour-.2,1e9,.3)}); } }
     if(enQ&&!fini){ const [,,L,tOk,bonne]=K.Qs[0];
       XS.forEach((x,k)=>{ const ok=enR&&k===bonne?lumGF(T,tOk-.05,1e9,.3):0, pale=enR&&k!==bonne?passe(T,tOk,tOk+.3):0; ardoiseET(c,x,YS,T>=noms[k]?[7,6,8][k]:'',{z:T<L[k]?0:zoom(T,L[k],.3),l:ok,pale}); });
