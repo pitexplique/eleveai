@@ -38,7 +38,7 @@ FILMS['doigts']=function(outils){
     const a=inner*ANG[i-1], L=LEN[i-1]*k*(.26+.74*f); return [bx+Math.sin(a)*L,by-Math.cos(a)*L]; }
   /* la main : la paume d'abord (son contour), puis chaque doigt avec son propre contour (de l'auriculaire au pouce), puis le dedans de la paume par-dessus les bases :
      les doigts restent bien séparés */
-  function mainBK(c,wx,wy,inner,F,{k=1,l=[],lr=[],cpt=[],glow=0,peau='#7a4a2a',bord='#24120a',clair='#9a6440'}={}){ c.save(); c.lineCap='round'; c.lineJoin='round';
+  function mainBK(c,wx,wy,inner,F,{k=1,l=[],lr=[],cpt=[],manque=[],glow=0,peau='#7a4a2a',bord='#24120a',clair='#9a6440'}={}){ c.save(); c.lineCap='round'; c.lineJoin='round';
     const W=26*k, segs=[0,1,2,3,4].map(i=>[...baseBK(wx,wy,inner,i,k),...boutBK(wx,wy,inner,i,F[i],k),i?W:W*1.12]);
     const paume=d=>d.roundRect(wx-PW*k/2,wy-PH*k,PW*k,PH*k,30*k);
     if(glow>.01) lueurBK(c,wx,wy-PH*k*.9,PH*k*1.9,glow);
@@ -48,6 +48,8 @@ FILMS['doigts']=function(outils){
       if(i&&F[i]>.5) forme(c,clair,null,0,ell(x1,y1+4*k,W*.26,W*.3)); }
     forme(c,peau,null,0,paume); forme(c,clair,null,0,ell(wx-inner*6*k,wy-PH*k*.42,PW*k*.3,PH*k*.27));
     segs.forEach(([,,x,y],i)=>{ if(i&&F[i]<.35){ c.strokeStyle=bord; c.lineWidth=3*k; c.beginPath(); c.moveTo(x-9*k,y+2*k); c.lineTo(x+9*k,y+2*k); c.stroke(); } });
+    /* le doigt qui MANQUE (« il manque un doigt ») : il se plie, et un cercle rouge en pointillés, net, marque sa place vide */
+    manque.forEach((u,i)=>{ if(!(u>.01)) return; const [x,y]=boutBK(wx,wy,inner,i,1,k); c.save(); c.globalAlpha*=Math.min(1,u); c.beginPath(); c.arc(x,y,19*k,0,7); c.fillStyle='rgba(255,255,255,.92)'; c.fill(); c.setLineDash([8*k,6*k]); c.lineWidth=5*k; c.strokeStyle='#e03131'; c.stroke(); c.restore(); });
     segs.forEach(([,,x,y],i)=>{ const u=cpt[i]||0; if(u>.01){ c.save(); c.globalAlpha*=Math.min(1,u); c.lineWidth=8*k; c.strokeStyle='#e8590c'; c.beginPath(); c.arc(x,y,26*k,0,7); c.stroke(); c.lineWidth=4*k; c.strokeStyle='#ffd43b'; c.stroke(); c.restore(); } });
     c.restore(); }
   const N0=[0,0,0,0,0], N5=[1,1,1,1,1], T3a=[0,1,1,1,0], T3b=[1,1,1,0,0], U1=[0,1,0,0,0];
@@ -88,8 +90,8 @@ FILMS['doigts']=function(outils){
     forme(c,'#fff','#4a1a0e',3,d=>{ d.moveTo(-20,-305); d.quadraticCurveTo(0,-280,20,-305); d.quadraticCurveTo(0,-300,-20,-305); d.closePath(); });
     c.restore(); c.restore(); return poignets; }
   /* les grandes mains au bout des bras levés : FG, FD = les doigts ; o = {lG, lD, cG, cD, rG, rD, gG, gD} (halos, anneaux, halos rouges, lueur de la main) */
-  function mainsBK(c,pg,FG,FD,o={}){ for(const [g,F,l,cp,lr,gl] of [[-1,FG,o.lG,o.cG,o.rG,o.gG],[1,FD,o.lD,o.cD,o.rD,o.gD]]){ const [wx,wy,u]=pg[g]; if(u<.6||!F) continue; const k=Math.min(1,(u-.6)/.4)*(o.k||1);
-    mainBK(c,wx,wy,-g,F,{k,l:l||[],cpt:cp||[],lr:lr||[],glow:gl||0}); } }
+  function mainsBK(c,pg,FG,FD,o={}){ for(const [g,F,l,cp,lr,gl,mq] of [[-1,FG,o.lG,o.cG,o.rG,o.gG,o.mG],[1,FD,o.lD,o.cD,o.rD,o.gD,o.mD]]){ const [wx,wy,u]=pg[g]; if(u<.6||!F) continue; const k=Math.min(1,(u-.6)/.4)*(o.k||1);
+    mainBK(c,wx,wy,-g,F,{k,l:l||[],cpt:cp||[],lr:lr||[],manque:mq||[],glow:gl||0}); } }
   const hautDe=(pg,g,k=1)=>[pg[g][0],pg[g][1]-hautMain(k)];
 
   /* ---------- la piscine : le mur carrelé, trois grandes fenêtres, une bouée ; l'eau et ses lignes d'eau ; la plage carrelée ---------- */
@@ -102,7 +104,7 @@ FILMS['doigts']=function(outils){
     let g=c.createLinearGradient(0,EAU,0,BORD); g.addColorStop(0,'#3bc9db'); g.addColorStop(1,'#1098ad'); c.fillStyle=g; c.fillRect(0,EAU,1920,BORD-EAU);
     c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=4; for(let i=0;i<16;i++){ const x=(i*317)%1900+10, y=EAU+30+(i*97)%(BORD-EAU-60); c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+30,y-10,x+60,y); c.stroke(); }
     /* deux lignes d'eau : un cordon rayé continu */
-    for(const y of [620,770]){ c.lineCap='butt'; c.lineWidth=18; c.setLineDash([46,46]); c.strokeStyle='#e03131'; c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); c.lineDashOffset=46; c.strokeStyle='#fff'; c.stroke(); c.setLineDash([]); c.lineDashOffset=0; }
+    for(const y of [590,800]){ c.lineCap='butt'; c.lineWidth=18; c.setLineDash([46,46]); c.strokeStyle='#e03131'; c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); c.lineDashOffset=46; c.strokeStyle='#fff'; c.stroke(); c.setLineDash([]); c.lineDashOffset=0; }
     forme(c,'#f8f9fa','#adb5bd',4,boite(-10,BORD,1940,26,4)); g=c.createLinearGradient(0,BORD+26,0,1080); g.addColorStop(0,'#f3e3c3'); g.addColorStop(1,'#e2c792'); c.fillStyle=g; c.fillRect(0,BORD+26,1920,1080-BORD-26);
     c.strokeStyle='rgba(160,120,60,.3)'; c.lineWidth=3; for(let x=0;x<1920;x+=120){ c.beginPath(); c.moveTo(x,BORD+26); c.lineTo(x,1080); c.stroke(); } for(const y of [970,1030]){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); } },true);
 
@@ -116,7 +118,7 @@ FILMS['doigts']=function(outils){
     c.restore(); }
   function poteauBK(c){ forme(c,'rgba(0,0,0,.18)',null,0,ell(96,1000,60,12)); forme(c,'#8b5a2b','#5c3317',5,boite(78,90,36,912,8)); for(const y of YA) forme(c,'#adb5bd','#495057',3,boite(104,y-12,40,24,5)); }
   const ardoiseSvgBK=n=>`<svg width="330" height="222" viewBox="0 0 330 222" style="display:block"><rect x="40" y="16" width="250" height="190" rx="14" fill="#a0673a" stroke="#5c3317" stroke-width="5"/><rect x="56" y="32" width="218" height="158" rx="8" fill="#2f3e46" stroke="#1d262b" stroke-width="3"/><text x="165" y="117" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI" font-weight="900" font-size="122" fill="#fff">${n}</text></svg>`;
-  const ANCRES=YA.map(y=>({type:'rectangle',x:XA,y,t:ARD.w,r:ARD.w/ARD.h})), O={dirs:[0,0,0]};
+  const ANCRES=YA.map(y=>({type:'rectangle',x:XA,y,t:ARD.w,r:ARD.w/ARD.h})), O={dirs:[0,-.295,-.15]};   /* B remonte entre la fenêtre et le bord du bassin, C au milieu du couloir entre les deux lignes d'eau */
   function ardoises(c,T,qi,nb,cq,enR){ const [,,L,tOk,bonne]=K.Qs[qi]; poteauBK(c);
     YA.forEach((y,k)=>{ const ok=enR&&k===bonne?lumGF(T,tOk-.05,1e9,.3):0, pale=enR&&k!==bonne?passe(T,tOk,tOk+.3):0; ardoiseBK(c,XA,y,T>=cq[k]?nb[k]:'',{z:T<L[k]?0:zoom(T,L[k],.3),l:ok,pale}); });
     K.pastilles(c,T,qi,ANCRES,O); }
@@ -148,16 +150,18 @@ FILMS['doigts']=function(outils){
     const o={};
     if(enR){ const tous=lumGF(T,tHuitR-.1,tHuitR+1.3);
       o.gG=Math.max(lumGF(T,tCinqR-.1,tCinqR+1),tous);
-      o.lD=[0,...tUnR.map(t=>Math.max(lumGF(T,t-.08,t+.9),tous)),0]; o.cD=[0,...tUnR.map(t=>passe(T,t-.08,t+.12)),0];
-      o.gD=lumGF(T,tTroisR-.1,tTroisR+1.2); o.rD=[0,0,0,lumGF(T,tSeptR-.1,tSeptR+1.3),0]; }
-    mainsBK(c,pg,N5,T3a,o);
+      o.lD=[0,...tUnR.map(t=>Math.max(lumGF(T,t-.08,t+.9),tous)),0]; o.cD=[0,...tUnR.map(t=>passe(T,t-.08,t+.12)*(1-passe(T,tTroisR-.2,tTroisR+.1))),0];   /* les anneaux du compte s'effacent avant « trois » et « sept » */
+      o.gD=lumGF(T,tTroisR-.1,tTroisR+1.2); }
+    const pli1=enR?passe(T,tSeptR-.15,tSeptR+.3):0; if(enR) o.mD=[0,0,0,pli1,0];
+    mainsBK(c,pg,N5,melF(T3a,[0,1,1,0,0],pli1),o);
     if(enR){ bulleMain(c,pg,-1,5,tCinqR,T); let n=0; tTotR.forEach((t,k)=>{ if(T>=t) n=k+6; }); if(n) bulleNbGS(c,BQ.x,128,n,{r:58,z:zoom(T,tTotR[n-6],.3),lueur:lumGF(T,tHuitR-.1,tHuitR+1.3)}); }
     ardoises(c,T,0,[3,8,7],cq1,enR); }
   function question2(c,T,enR){ PISCINE(c);
     const u=enR?1:monte(T,tMainsQ+.1), pg=bakaryBK(c,BQ.x,BQ.y,BQ.s,T,{uG:u,uD:u});
     const o={};
-    if(enR){ const tous=lumGF(T,tDixS-.1,tDixS+1.3); o.gG=Math.max(lumGF(T,tCinqS-.1,tCinqS+1),lumGF(T,tCinqS2-.1,tCinqS2+.9),lumGF(T,tCinqS4-.1,tCinqS4+1.2),tous); o.gD=Math.max(lumGF(T,tCinqS3-.1,tCinqS3+1),tous); o.rD=[0,0,0,0,lumGF(T,tNeufS-.1,tNeufS+1.3)]; }
-    mainsBK(c,pg,N5,N5,o);
+    if(enR){ const tous=lumGF(T,tDixS-.1,tDixS+1.3); o.gG=Math.max(lumGF(T,tCinqS-.1,tCinqS+1),lumGF(T,tCinqS2-.1,tCinqS2+.9),lumGF(T,tCinqS4-.1,tCinqS4+1.2),tous); o.gD=Math.max(lumGF(T,tCinqS3-.1,tCinqS3+1),tous); }
+    const pli2=enR?passe(T,tNeufS-.15,tNeufS+.3):0; if(enR) o.mD=[0,0,0,0,pli2];
+    mainsBK(c,pg,N5,melF(N5,[1,1,1,1,0],pli2),o);
     if(enR){ bulleMain(c,pg,-1,5,tCinqS,T); bulleMain(c,pg,1,5,tCinqS3,T); if(T>=tDixS) bulleNbGS(c,BQ.x,128,10,{r:62,z:zoom(T,tDixS,.3),lueur:lumGF(T,tDixS-.1,tDixS+1.3)}); }
     ardoises(c,T,1,[9,5,10],cq2,enR); }
 

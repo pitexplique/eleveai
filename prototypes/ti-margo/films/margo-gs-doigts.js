@@ -57,9 +57,9 @@ FILMS['doigts']=function(outils){
     forme(c,'rgba(255,255,255,.35)',null,0,ell(-26,-62,14,7,-.4)); c.restore(); }
 
   /* ---------- le décor : le ciel après la pluie, le vieux mur de pierres, l'herbe et ses flaques ; une poutre de bois en haut ---------- */
-  const MUR_H=300, MUR_B=1200;
+  const MUR_H=430, MUR_B=1200;   /* le mur commence bas : les pastilles A, B, C sont dans le ciel, loin du chaperon (caché par le panneau pendant la question) */
   const DECOR=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,MUR_H); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1080,MUR_H+4);
-    c.fillStyle='#fff'; for(const [x,y,s] of [[820,260,.55],[260,250,.45]]) for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); }
+    c.fillStyle='#fff'; for(const [x,y,s] of [[715,300,.5],[365,300,.45]])   /* les nuages entre les pastilles */ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); }
     c.fillStyle='#ced4da'; c.fillRect(0,MUR_H,1080,MUR_B-MUR_H);
     const P=['#adb5bd','#c4b8a8','#b5a898','#a8a39b','#bfb3a3'];
     for(let row=0,y=MUR_H;y<MUR_B;row++,y+=100){ for(let x=-(row%2)*80,i=0;x<1080;x+=160,i++){ forme(c,P[(row*3+i)%5],'#6c6258',4,boite(x+6,y+6,148,88,22)); forme(c,'rgba(255,255,255,.18)',null,0,ell(x+50,y+30,30,10)); } }
@@ -99,9 +99,10 @@ FILMS['doigts']=function(outils){
     c.restore(); }
 
   /* ---------- les six escargots du mur (deux rangées de trois) ; ils montent tout doucement ---------- */
-  const ESC=[[180,590],[480,560],[780,590],[330,850],[630,820],[930,850]];
+  const ESC=[[180,665],[480,660],[780,665],   /* la rangée du haut descend : antennes loin du chaperon */
+    [330,850],[630,820],[930,850]];
   function escargots(c,T,fin){ const a=fin?1:passe(T,tSix2-.15,tSix2+.45), mont=fin?1:passe(T,tMontent-.2,tDouc+1.6); if(a<=.01) return;
-    ESC.forEach(([x,y],i)=>{ lueurDC(c,x,y-30,130,fin?0:lumGF(T,tSix2-.1,tSix2+1.2)); escargotDC(c,x+mont*36,y-mont*50,1.4*a,T+i,-.95); }); }
+    ESC.forEach(([x,y],i)=>{ lueurDC(c,x,y-30,130,fin?0:lumGF(T,tSix2-.1,tSix2+1.2)); escargotDC(c,x+mont*36,y-mont*22,1.4*a,T+i,-.95); }); }
 
   function dessiner(T){ const c=K.fond; DECOR(c);
     const enQ=T>=q, enR=T>=r, fini=T>=f;
