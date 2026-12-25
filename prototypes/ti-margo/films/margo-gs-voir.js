@@ -53,7 +53,7 @@ FILMS['voir']=function(outils){
   /* ---------- le jardin : la branche des ardoises, la grande feuille sur sa tige, l'herbe et des fleurs ---------- */
   const FEUILLE={x:580,y:650,rx:330,ry:175,a:-.1}, SOLC=960;
   const JARDIN=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,SOLC); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1080,SOLC+10);
-    c.fillStyle='#fff'; for(const [x,y,s] of [[820,330,.6],[240,380,.5]]){ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); } }
+    c.fillStyle='#fff'; for(const [x,y,s] of [[930,450,.5],[230,410,.5]]){ for(const [dx,dy,rr] of [[-70,10,42],[-20,-14,58],[44,-2,48],[90,16,32]]){ c.beginPath(); c.arc(x+dx*s,y+dy*s,rr*s,0,7); c.fill(); } }
     for(let i=0;i<9;i++) forme(c,i%2?'#69db7c':'#51cf66','#2b8a3e',3,ell(60+i*125,SOLC-8,90,44));
     g=c.createLinearGradient(0,SOLC,0,1920); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g; c.fillRect(0,SOLC,1080,1920);
     c.strokeStyle='rgba(43,138,62,.45)'; c.lineWidth=4; for(let i=0;i<70;i++){ const x=(i*233)%1080, y=SOLC+60+(i*397)%900; c.beginPath(); c.moveTo(x,y); c.lineTo(x-6,y-18); c.moveTo(x+6,y); c.lineTo(x+10,y-16); c.stroke(); }
@@ -117,19 +117,19 @@ FILMS['voir']=function(outils){
       K.pastilles(c,T,0,ANCRES,O); } }
 
   /* ---------- Ti Margo : les gestes du socle (corrigés le 23/12) ---------- */
-  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:190,sol:1650,ech:150,ry:.14};
+  const GRAND={x:330,sol:1790,ech:200,ry:.05}, PETIT={x:160,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=f||T<q?GRAND:PETIT;
   function jouer(P,T,cam){ const g=gestes(P,T), pl=plein(T), enQ=T>=q&&T<f; K.plein(true); K.nuit(T);
     for(const [a,b,L] of K.Qs) if(T>=a&&T<b+1) L.forEach((t,j)=>{ document.getElementById('c'+'ABC'[j]).style.display=T>=t?'':'none'; });
     camPleinGF(cam,pl); dessiner(T);
     if(T>=f) g.salut(T-f,K.FIN-f+1); else if(T<acc+1.4) g.salut(T-acc,1.4); else if(enQ) T<r?g.reflechit():g.fier(); else g.ouvre();
-    if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=-1.2; scene.taille=.6; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.62; cam.d=9.2; cam.e=.04; } }
+    if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=-1.2; scene.taille=.6; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.76; cam.d=9.2; cam.e=.04; } }
 
   /* ---------- la carte : les mêmes ardoises ---------- */
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:1,finR:f,choix:[5,4,3].map((n,i)=>[ardoiseSvgVC(n),noms[i]])});
   /* la miniature : la feuille, la coccinelle qui s'envole, élytres levées vues par en dessous (aucun point visible : aucune réponse), un « ? » */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(40,-360); JARDIN(c);
-    coccinelleVC(c,700,520,.8,{a:1.15,bat:1,dessous:true,rot:.35}); c.restore(); demandeCT(c,250,150,62,1); }
+    coccinelleVC(c,690,610,.72,{a:1.15,bat:1,dessous:true,rot:.35}); c.restore(); demandeCT(c,250,150,62,1); }
   miniShortGS(outils,q-.3,`Combien de points${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   return { clips,FIN,titre:"La coccinelle s'envole",ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,f],question:laQuestion,jouer };
 };

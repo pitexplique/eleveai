@@ -96,7 +96,7 @@ FILMS['enumerer']=function(outils){
     for(const [a,b,L] of K.Qs) if(T>=a&&T<b+1) L.forEach((t,j)=>{ document.getElementById('c'+'ABC'[j]).style.display=T>=t?'':'none'; });
     camPleinGF(cam,pl); dessiner(T);
     if(T>=f) g.salut(T-f,K.FIN-f+1); else if(T<acc+1.4) g.salut(T-acc,1.4); else if(enQ) T<r?g.reflechit():g.fier(); else g.ouvre();
-    if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=-1.2; scene.taille=.6; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.62; cam.d=9.2; cam.e=.04; } }
+    if(window.MINI){ K.plein(false); K.tab.g.visible=false; scene.y=0; scene.z=-1.2; scene.taille=.6; scene.cacherOmbre=false; P.jaw=.62; g.fier(); scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.76; cam.d=9.2; cam.e=.04; } }
 
   /* ---------- la carte : les mêmes ardoises ---------- */
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:f,choix:[7,6,8].map((n,i)=>[ardoiseSvgET(n),noms[i]])});

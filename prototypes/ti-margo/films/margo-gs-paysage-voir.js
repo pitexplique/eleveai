@@ -254,7 +254,7 @@ FILMS['voir']=function(outils){
     c.strokeStyle='rgba(168,128,30,.35)'; c.lineWidth=3; for(let k=-w/2+40;k<w/2-30;k+=26){ c.beginPath(); c.moveTo(x-w/2+30,y+k); c.lineTo(x+w/2-30,y+k); c.stroke(); } void l; }
   /* la place d'un poussin à l'instant T : sortie (t0 → t1), retour (t2 → t3) ; null = dans le poulailler */
   function poussinQ2(T,i,enR){ const r=ORDRE.indexOf(i), [dx,dy]=PLACES[i], X=MAT.x+dx-8, Y=MAT.y+dy+78;
-    const t0=enR?tDeS-1.7+r*.16:tSort-.05+r*.22, t1=enR?tDeS-.35+r*.1:tRang+.65+r*.12, t2=enR?1e9:tVite-.15+(4-r)*.1, t3=enR?1e9:tVite+.75+(4-r)*.1;
+    const t0=enR?tDeS-1.9+r*.3:tSort-.05+r*.36, t1=enR?tDeS-.55+r*.18:tRang+.45+r*.18, t2=enR?1e9:tVite-.2+(4-r)*.2, t3=enR?1e9:tVite+.65+(4-r)*.2;
     if(T<t0||T>t3) return null;
     if(T<t1){ const u=douxE(entreE(T,t0,t1)); return {x:mel(PORTE.x,X,u),y:mel(PORTE.y,Y,u)-Math.abs(Math.sin(u*PI*4))*10,dir:1,pas:(T-t0)*3,alpha:Math.min(1,entreE(T,t0,t0+.12))}; }
     if(T<t2) return {x:X,y:Y,dir:1,pas:-1,alpha:1};
@@ -283,7 +283,7 @@ FILMS['voir']=function(outils){
   function appris(c,T){ FOND_T(c); ETABLI(c);
     const out=passe(T,tEtA-.2,tEtA+.3), inn=passe(T,tEtA,tEtA+.45), tA=[tDeuxA,tTroisA,tQuatA];
     if(out<1){ c.save(); c.globalAlpha=1-out; BA.forEach((B,k)=>{ const lu=Math.max(lumGF(T,tA[k]-.1,tA[k]+1),lumGF(T,tCoupA-.1,tCoupA+1.1)); boiteVO(c,B,1,OA[k],{h:HA,l:Array(4).fill(lu)});
-      if(T>=tA[k]) bulleNbGS(c,B.x,B.top-HL-56,k+2,{r:50,z:zoom(T,tA[k],.3)}); }); c.restore(); }
+      if(T>=tA[k]) bulleNbGS(c,B.x,B.top-HL-92,k+2,{r:50,z:zoom(T,tA[k],.3)}); }); c.restore(); }
     if(inn>0){ c.save(); c.globalAlpha=inn; const l=lumGF(T,tQuatA2-.1,tCoinsA+1), lm=lumGF(T,tUnA-.1,tMilA+1.1); deVO(c,Math.max(l,lumGF(T,tCinqA-.1,tCinqA+1)),Math.max(lm,lumGF(T,tCinqA-.1,tCinqA+1)),0); c.restore();
       if(T>=tCinqA) bulleNbGS(c,DE.x-DE.c/2-110,DE.y-DE.c/2-20,5,{r:56,z:zoom(T,tCinqA,.3)}); } }
 
@@ -306,7 +306,7 @@ FILMS['voir']=function(outils){
     question({qc:'05-question',rc:'05b-reponse',bonne:0,finR:qs[1][2],choix:[5,6,4].map((n,i)=>[ardoiseSvgVO(n),cq2[i]])})];
   /* la miniature : une poule, la boîte fermée sur l'établi, et un « ? » (aucune réponse) */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-204,-440); c.scale(1.02,1.02); FOND_T(c); ETABLI(c);
-    boiteVO(c,BX,0,O3); pouleVO(c,335,YC,1.1,{dir:-1}); c.restore(); demandeCT(c,520,90,62,1); }
+    boiteVO(c,BX,0,O3); pouleVO(c,300,YC,1.1,{dir:-1}); c.restore(); demandeCT(c,150,80,56,1); }
   miniPaysageGS(outils,s1+.5,`D'un coup d'œil${NBSP}!<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:"Les œufs d'Albane",ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,s3,q1,r1,q2,r2,ap,f],question:questions[0],questions,jouer };
 };
