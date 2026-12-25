@@ -35,8 +35,12 @@ function leonieCpd3(c,x,yBas,s=1,{dir=1,montre=false,sac=false}={}){ c.save(); c
 /* Léonie assise par terre, dos à un arbre (local tournée vers la droite) ; mange = son sandwich tenu à deux mains, devant la poitrine */
 function leonieAssiseCpd3(c,x,yBas,s=1,{dir=1,mange=false}={}){ c.save(); c.translate(x,yBas); c.scale(s*dir,s);
   const PEAU='#e0ac69', KAKI='#a9a05a', BORD='#6b6430';
-  c.fillStyle='#4b5320'; c.beginPath(); c.roundRect(-10,-50,140,40,14); c.fill();
-  c.fillStyle='#5c3d1e'; c.beginPath(); c.roundRect(126,-56,30,56,[6,6,4,4]); c.fill();
+  /* deux jambes allongées, bien séparées, et deux bottes pointées vers le haut */
+  c.strokeStyle='#2f3414'; c.lineWidth=2.5;
+  c.fillStyle='#5a6328'; c.beginPath(); c.roundRect(-10,-54,132,22,11); c.fill(); c.stroke();
+  c.fillStyle='#4b5320'; c.beginPath(); c.roundRect(-10,-28,132,22,11); c.fill(); c.stroke();
+  c.fillStyle='#5c3d1e'; c.beginPath(); c.roundRect(116,-80,24,50,[8,8,4,4]); c.roundRect(116,-54,24,52,[8,8,4,4]); c.fill();
+  c.fillStyle='#3b2412'; c.fillRect(138,-80,6,48); c.fillRect(138,-54,6,52);
   c.fillStyle=KAKI; c.strokeStyle=BORD; c.lineWidth=3; c.beginPath(); c.roundRect(-40,-196,80,150,16); c.fill(); c.stroke();
   c.strokeStyle='#212529'; c.lineWidth=2.5; c.beginPath(); c.moveTo(-18,-194); c.lineTo(-9,-150); c.moveTo(18,-194); c.lineTo(9,-150); c.stroke();
   c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-18,-152,16,26,5); c.roundRect(2,-152,16,26,5); c.fill();
@@ -183,7 +187,10 @@ FILMS['jour-semaine']=function(outils){
       c.fillStyle='#5c3d1e'; c.fillRect(366,520,18,175); c.fillRect(345,684,60,10);
       horlogeDO(c,375,430,95,{h:9}); /* l'horloge loin de Léonie */
       leonieCpd3(c,172,690,.75);
-      chouetteCpd3(c,105,220,.75,{vol:T>=tChasseQ2-.3||enR,ouvre:1,T});
+      /* la branche morte où la chouette est perchée, puis elle s'envole pour chasser */
+      c.fillStyle='#4a3020'; c.beginPath(); c.roundRect(-20,258,170,12,6); c.fill();
+      { const vole=T>=tChasseQ2-.3||enR, dv=vole?Math.min(1,(T-(tChasseQ2-.3))/.8):0;
+        chouetteCpd3(c,105,216-40*(enR?1:dv),.75,{vol:vole,ouvre:1,T}); }
       if(!enR){ if(T>=tEstceQ2) rondNombreE(c,'?',375,250,44,{z:zoom(T,tEstceQ2,.5),coul:ORANGE}); }
       else { for(let k=0;k<4;k++) caseCpd3(c,PX[k],PY,PW,PH,k,{lueur:k===3?lu(T,tB2):0,taille:25,T});
         if(T>=tSoir2r) etiquetteME(c,'9'+NBSP+'heures du soir',370,285,34,{z:zoom(T,tSoir2r,.45),coul:BLEU}); }
@@ -194,7 +201,7 @@ FILMS['jour-semaine']=function(outils){
       if(!enR){ soleilCpd3(c,90,170,40); if(T>=tMidiQ1) etiquetteME(c,'midi',90,280,44,{z:zoom(T,tMidiQ1,.45),coul:FONCE}); }
       arbreCpd3(c,340,690,300,130);
       /* le sac de Léonie, posé à côté d'elle */
-      c.fillStyle='#c92a2a'; c.strokeStyle='#862e2e'; c.lineWidth=3; c.beginPath(); c.roundRect(72,620,58,70,14); c.fill(); c.stroke();
+      c.fillStyle='#c92a2a'; c.strokeStyle='#862e2e'; c.lineWidth=3; c.beginPath(); c.roundRect(48,620,58,70,14); c.fill(); c.stroke();
       leonieAssiseCpd3(c,262,690,.8,{dir:-1,mange:enR&&T>=tMange1r});
       if(!enR){ if(T>=tFaitQ1) rondNombreE(c,'?',90,400,46,{z:zoom(T,tFaitQ1,.5),coul:ORANGE}); }
       else for(let k=0;k<4;k++) caseCpd3(c,PX[k],PY,PW,PH,k,{lueur:k===1?lu(T,tMidi1r):0,taille:25,T});
