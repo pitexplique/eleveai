@@ -190,8 +190,8 @@ FILMS['estimer']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux balances, puis le rang des trois */
-      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:430,ecart:135,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52)});
-      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:430,ecart:135,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.52)});
+      if(T>=tCompA-.2) balFilsCpm3(c,250,430,.42,{fil:470,ecart:160,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'hamster',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52)});
+      if(T>=tDeuxA-.2) balFilsCpm3(c,770,430,.42,{fil:470,ecart:160,penche:-1,gauche:(c,x,y)=>dansPanierCpm3(c,'lapin',x,y,.52),droite:(c,x,y)=>dansPanierCpm3(c,'chien',x,y,.52)});
       if(T>=tRangeA){ hamsterCpm3(c,280,680,1); lapinCpm3(c,520,680,.8); chienCpm3(c,780,680,.8); }
       if(T>=tLegerA){ flecheHCpm3(c,265,815,482,ORANGE,entreE(T,tLegerA,tLourdA)); etiquetteME(c,'plus léger',125,482,46,{z:zoom(T,tLegerA,.45),coul:BLEU}); }
       if(T>=tLourdA) etiquetteME(c,'plus lourd',955,482,46,{z:zoom(T,tLourdA,.45),coul:ROSE});
