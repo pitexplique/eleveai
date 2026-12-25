@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Un kangourou peut faire des bonds d'environ huit mètres !",
+  "01-question": "Question ! Si chaque bond fait huit mètres, quelle distance pour dix bonds ? A : quatre-vingts mètres. B : dix-huit mètres. C : huit cents mètres. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Le coefficient, c'est huit : dix fois huit, quatre-vingts mètres. B ajoute dix et huit. Et C multiplie par cent au lieu de dix.",
+  "02-commentaire": "À toi : combien de bonds pour quatre cents mètres ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

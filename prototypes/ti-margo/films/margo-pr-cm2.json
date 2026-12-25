@@ -1,0 +1,14 @@
+{
+  "voix": "margo-pr-cm2-{ep}-short",
+  "sons": "public/sons/margo-pr-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-pr/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pr-cm2-{ep}-short",
+  "episodes": {
+    "proportionnel": "128",
+    "prop-tableau": "129",
+    "prop-coefficient": "130",
+    "prop-quatrieme": "131",
+    "prop-probleme": "132",
+    "prop-defi": "133"
+  }
+}

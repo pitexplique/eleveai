@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Antoine est glacier : il fabrique des glaces aux fruits et les sert dans des cornets.",
+  "01-defi": "C'est le grand défi de la proportionnalité ! Antoine propose deux offres : trois boules pour six euros, ou cinq boules pour neuf euros. Laquelle est la moins chère ?",
+  "02-meme": "Astuce : je compare pour le même nombre de boules, quinze. Première offre : cinq fois trois boules, cinq fois six, trente euros. Deuxième offre : trois fois cinq boules, trois fois neuf, vingt-sept euros.",
+  "03-conclusion": "Vingt-sept euros, c'est moins que trente : l'offre des cinq boules est la moins chère !",
+  "04-question": "Question ! Antoine achète du sucre : deux kilos pour huit euros, ou cinq kilos pour vingt euros. Quel sac est le moins cher au kilo ? A : le petit, il coûte moins. B : le grand, il y en a plus. C : pareil. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un kilo : huit divisé par deux, quatre euros. Et vingt divisé par cinq, quatre euros aussi : c'est pareil ! A regarde seulement le prix. Et B, seulement la quantité.",
+  "05-question": "Question ! Pour quatre boules à la fraise, Antoine utilise trois cents grammes de fraises. Combien pour six boules ? A : quatre cent cinquante grammes. B : trois cent deux grammes. C : six cents grammes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux boules, c'est la moitié de quatre : cent cinquante grammes. Six boules, c'est quatre plus deux : trois cents plus cent cinquante, quatre cent cinquante grammes. B ajoute deux. Et C double : ce serait pour huit boules.",
+  "06-appris": "Pour comparer deux offres, je les ramène à la même quantité, ou au prix pour un. Je peux ajouter des colonnes : six, c'est quatre plus deux. Et je vérifie toujours que c'est logique !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

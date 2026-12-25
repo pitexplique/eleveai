@@ -1,0 +1,15 @@
+{
+  "format": "paysage",
+  "voix": "margo-pr-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-pr-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-pr/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pr-cm2-{ep}-paysage",
+  "episodes": {
+    "proportionnel": "128",
+    "prop-tableau": "129",
+    "prop-coefficient": "130",
+    "prop-quatrieme": "131",
+    "prop-probleme": "132",
+    "prop-defi": "133"
+  }
+}

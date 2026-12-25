@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Emma est jardinière : elle sème, plante et arrose les jardins de la ville.",
+  "01-rang": "Dans chaque rang, Emma plante huit salades. Trois rangs : vingt-quatre salades.",
+  "02-coef": "Pour passer des rangs aux salades, je multiplie toujours par huit. Ce nombre s'appelle le coefficient de proportionnalité.",
+  "03-trouver": "Pour le trouver, je divise un nombre du bas par celui du haut : trente-deux divisé par quatre, huit.",
+  "04-question": "Question ! Emma plante trente-cinq tulipes en cinq rangs pareils. Quel est le coefficient ? A : trente. B : quarante. C : sept . Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-cinq divisé par cinq, sept tulipes par rang. A soustrait cinq. Et B ajoute cinq.",
+  "05-question": "Question ! Dans chaque pot, Emma sème neuf graines. Combien de graines pour douze pots ? A : vingt et un. B : cent huit. C : quatre-vingt-dix-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Dix fois neuf, quatre-vingt-dix ; deux fois neuf, dix-huit : cent huit graines. A ajoute au lieu de multiplier. Et C se trompe dans le calcul.",
+  "06-appris": "Le coefficient de proportionnalité, c'est le nombre par lequel je multiplie toujours. Je le trouve en divisant un nombre du bas par celui du haut. Ensuite, je multiplie !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucie est serveuse : elle prend les commandes, porte les plats et sert les boissons.",
+  "01-tableau": "Sur un plateau, Lucie pose six verres. Je fais un tableau : en haut les plateaux, en bas les verres.",
+  "02-remplir": "Deux plateaux : deux fois six, douze verres. Cinq plateaux : cinq fois six, trente verres. Pour passer d'en haut à en bas, je multiplie toujours par six.",
+  "03-ajouter": "Autre astuce : sept plateaux, c'est deux plateaux plus cinq. Donc douze verres plus trente : quarante-deux verres !",
+  "04-question": "Question ! Combien de verres sur trois plateaux ? A : neuf. B : dix-huit. C : trente-six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois fois six, dix-huit verres. A ajoute trois et six. Et C multiplie par douze au lieu de six.",
+  "05-question": "Question ! Lucie a soixante verres à servir. Combien de plateaux lui faut-il ? A : dix. B : cinquante-quatre. C : trois cent soixante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cette fois, je fais le chemin à l'envers : soixante divisé par six, dix plateaux. B enlève six au lieu de diviser. Et C multiplie au lieu de diviser.",
+  "06-appris": "Dans un tableau de proportionnalité, je passe d'en haut à en bas en multipliant toujours par le même nombre. Je peux ajouter deux colonnes. Et pour remonter, je divise !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

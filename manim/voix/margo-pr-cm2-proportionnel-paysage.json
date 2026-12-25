@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bruno est maçon : il construit des murs, coule du béton et pose des briques.",
+  "01-sacs": "Un sac de ciment pèse vingt-cinq kilos. Deux sacs, cinquante kilos. Quatre sacs, cent kilos.",
+  "02-fois": "Deux fois plus de sacs, c'est deux fois plus lourd. À chaque fois, je multiplie le nombre de sacs par vingt-cinq : c'est une situation de proportionnalité !",
+  "03-pas": "Mais attention ! Son fils mesure un mètre dix à cinq ans. À dix ans, il ne mesurera pas deux mètres vingt ! L'âge et la taille ne sont pas proportionnels.",
+  "04-question": "Question ! Une seule de ces situations est proportionnelle. Laquelle ? A : le prix des briques : une brique, deux euros ; trois briques, six euros. B : l'âge de Bruno et sa pointure. C : la température et l'heure de la journée. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois fois plus de briques, trois fois plus cher : c'est proportionnel. B : on ne grandit pas des pieds toute sa vie ! Et C : la température monte, puis redescend.",
+  "05-question": "Question ! Bruno note : un seau, dix litres ; deux seaux, vingt litres ; trois seaux, trente-cinq litres. Est-ce proportionnel ? A : oui, car ça augmente. B : oui, on ajoute dix à chaque fois. C : non. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois seaux de dix litres, ça fait trente litres, pas trente-cinq : ce n'est pas proportionnel. A : augmenter ne suffit pas . Et B se trompe : de vingt à trente-cinq, on ajoute quinze.",
+  "06-appris": "Proportionnel : deux fois plus, c'est deux fois plus ; trois fois plus, trois fois plus. Je multiplie toujours par le même nombre. Et une quantité qui augmente n'est pas forcément proportionnelle !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
