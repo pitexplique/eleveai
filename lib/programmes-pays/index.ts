@@ -1,4 +1,5 @@
 // Tous les programmes de pays déjà mis en correspondance (voir ./types.ts).
+import { BENIN_3E, BENIN_4E, BENIN_5E, BENIN_6E } from "./benin-college";
 import { BELGIQUE_P1, BELGIQUE_P2, BELGIQUE_P3, BELGIQUE_P4, BELGIQUE_P5, BELGIQUE_P6 } from "./belgique-primaire";
 import { BELGIQUE_S6 } from "./belgique-humanites";
 import { BELGIQUE_S1, BELGIQUE_S2, BELGIQUE_S3 } from "./belgique-secondaire";
@@ -129,6 +130,12 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   COTE_DIVOIRE_PS,
   COTE_DIVOIRE_MS,
   COTE_DIVOIRE_GS,
+  // Bénin (25/12/2026) : pays d'essai du passage de 8 à 40 pays. Collège seul ; PAS dans
+  // PAYS (pays.ts) : ni sélecteur, ni page /pays, ni sitemap tant que Frédéric ne l'a pas décidé.
+  BENIN_6E,
+  BENIN_5E,
+  BENIN_4E,
+  BENIN_3E,
 ];
 
 export type { ProgrammePays, ContenuPays, Couverture, RenvoiMicro } from "./types";
