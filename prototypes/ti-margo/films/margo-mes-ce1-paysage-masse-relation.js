@@ -13,7 +13,7 @@ const borneMx02=u=>Math.max(0,Math.min(1,u)), lisseMx02=u=>{ u=borneMx02(u); ret
 
 /* La balance de la poste : un socle gris, un écran (texte vert), un plateau ; (x, yBas) = le milieu du bas ; renvoie le dessus du plateau */
 function balancePosteMx02(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=220*s, h=70*s, yP=yBas-h-22*s;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.62,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx02(c,x,yBas-h/2,w*.62,h*.95,.5*lueur,yBas+10);
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12*s); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-w*.36,yBas-h*.78,w*.72,h*.56,6*s); c.fill();
   if(txt){ c.fillStyle='#69db7c'; c.font=`800 ${Math.round(30*s*taille)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,yBas-h*.5); }
@@ -36,6 +36,20 @@ function pauseDefiMx02(c,T,t0,t1,y){ if(T<t0||T>=t1) return; const u=borneMx02((
   c.fillStyle='#495057'; c.beginPath(); c.roundRect(228,y+56,600,26,13); c.fill();
   c.fillStyle='#fab005'; c.beginPath(); c.roundRect(228,y+56,600*(1-u),26,13); c.fill(); }
 
+/* Un halo jaune (25/12, A2) : l'ellipse remonte et s'arrête à yMax (le sol, 10 px sous l'objet) au lieu de descendre jusqu'au bas du tableau */
+function haloMx02(c,x,y,rx,ry,a,yMax){ if(y+ry>yMax){ const haut=y-ry; ry=Math.max(12,(yMax-haut)/2); y=haut+ry; }
+  c.fillStyle=`rgba(255,212,59,${a})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+
+/* Une étagère murale en bois (le dessus en y, de x0 à x1) et ses deux équerres : rien ne flotte dans « Ce que tu as appris » */
+function etagereMx02(c,x0,x1,y){ c.fillStyle='#8a5a2b'; for(const xx of [x0+18,x1-30]){ c.beginPath(); c.moveTo(xx,y+14); c.lineTo(xx+12,y+14); c.lineTo(xx+12,y+46); c.closePath(); c.fill(); }
+  c.fillStyle='#c08552'; c.strokeStyle='#8a5a2b'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y,x1-x0,14,4); c.fill(); c.stroke(); }
+
+/* La carte de la garde (25/12, A2) : une toile HTML à droite de Ti Margo pendant le gros plan du titre ; ce que dit la voix s'y dessine au mot près */
+function gardeToileMx02(){ const cv=document.createElement('canvas'); cv.width=560; cv.height=340; cv.className='cv';
+  cv.style.cssText='left:1320px;top:330px;width:560px;height:340px;z-index:4;display:none;pointer-events:none;'; document.body.append(cv); return cv; }
+function gardeFondMx02(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.strokeStyle='#17452a'; g.lineWidth=8; g.beginPath(); g.roundRect(4,4,552,332,34); g.fill(); g.stroke();
+  g.fillStyle='#c08552'; g.strokeStyle='#8a5a2b'; g.lineWidth=3; g.beginPath(); g.roundRect(30,290,500,14,5); g.fill(); g.stroke(); }
+
 /* Le film : garde → situation → méthode → Q1 → méthode → Q2 → défi (pause visible, aucun résultat) → correction → appris → fin */
 function filmMx02(outils,cfg){
   const {DUR}=cfg, cles=Object.keys(DUR);
@@ -51,7 +65,7 @@ function filmMx02(outils,cfg){
   const S={A,K,fin,ph,cles,garde:A[kG],q1:A[kQ[0]],r1:A[kR[0]],q2:A[kQ[1]],r2:A[kR[1]],de:A[kD],pz:fin(kD)+.2,co:A[kC],ap:A[kA],f:A[kF]};
   const FIN=+(S.f+DUR[kF]+1.5).toFixed(2), finTitre=fin(kG)+.3; S.finTitre=finTitre;
 
-  poserClasse(); const tab=cadrePaysageE();
+  const CLS=poserClasse(); const tab=cadrePaysageE(); const toile=cfg.garde?gardeToileMx02():null;
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#titre{text-wrap:balance;} #carte .q{font-size:46px!important;line-height:1.12;} #carte .choix{font-size:54px!important;min-height:84px;} '+
     '#carte .choix.bon{transform:scale(var(--zbonMx,1))!important;}';
@@ -64,7 +78,7 @@ function filmMx02(outils,cfg){
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:tB-r0,phrase:Q.phrase(S),
       pause:[ph(qc,[iM,iM+1,iM+2,iM+3],'Mets pause, et choisis\u00a0!')],choix,
       tete:[[r0+.1,'Réponse '],[tB,L[Q.bonne]+'\u00a0!']],reponse:Q.reponse(S),suite:[] }; });
-  const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
+  const groupes=[groupe(S.ap+.05,S.f,6,52,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
 
   miniPaysageE(outils,cfg.tMini(S),cfg.mini);
   const cuts=[finTitre,...cles.slice(1).map(k=>A[k])];
@@ -76,6 +90,11 @@ function filmMx02(outils,cfg){
       const dansF=T>=S.f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      /* 25/12, A2 : le pot reste caché derrière le tableau ; la queue de Ti Margo à distance du cadre ; à la fin, sa main n'est plus coupée par le bord */
+      if(CLS&&CLS.pot) CLS.pot.visible=!tab.g.visible;
+      if(!gros&&!dansF) scene.x-=.3; if(dansF) scene.x+=.28;
+      if(toile){ const on=gros&&!window.MINI&&T>=cfg.garde.t0(S); toile.style.display=on?'block':'none';
+        if(on){ const g2=toile.getContext('2d'); gardeFondMx02(g2); cfg.garde.dessiner(g2,T,S); } }
       const dansQ=(T>=S.q1&&T<S.r1)||(T>=S.q2&&T<S.r2), dansR=(T>=S.r1&&T<S.r1+2.5)||(T>=S.r2&&T<S.r2+2.5);
       if(T<S.garde+1.4) g.salut(T-S.garde,1.4);
       else if(gros) g.ouvre();
@@ -108,7 +127,7 @@ function epicerieMx02(c,T,{deco=true,comptoir=true,lueurs=[0,0,0]}={}){ c.fillSt
 
 /* Un bocal en verre plein (couleur c1, grains c2), couvercle en bois ; (x, yBas) = le milieu du bas */
 function bocalMx02(c,x,yBas,w,h,c1,c2,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.5,w*.68,h*.62,0,0,7); c.fill(); }
+  if(lueur>0) haloMx02(c,x,yBas-h*.5,w*.68,h*.62,.55*lueur,yBas+10);
   c.fillStyle=c1; c.beginPath(); c.roundRect(x-w/2+6,yBas-h*.78,w-12,h*.78-4,14); c.fill();
   c.fillStyle=c2; for(let k=0;k<26;k++){ const gx=x-w/2+16+((k*37)%(w-32)), gy=yBas-12-((k*23)%Math.round(h*.66)); c.beginPath(); c.ellipse(gx,gy,6,4,k,0,7); c.fill(); }
   c.strokeStyle='rgba(73,80,87,.8)'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h*.86,w,h*.86,16); c.stroke();
@@ -170,7 +189,7 @@ function poidsMx02(c,x,yBas,s=1,txt='1\u00a0kg'){ c.save(); c.translate(x,yBas);
 
 /* Un sac en papier kraft plié en haut, rempli ; (x, yBas) = le milieu du bas ; grain = la couleur qui dépasse */
 function sacVracMx02(c,x,yBas,w,h,{lueur=0,grain='#e8590c'}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.5,w*.75,h*.66,0,0,7); c.fill(); }
+  if(lueur>0) haloMx02(c,x,yBas-h*.5,w*.75,h*.66,.55*lueur,yBas+10);
   c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=3.5; c.beginPath(); c.moveTo(x-w/2,yBas); c.lineTo(x-w*.44,yBas-h*.86); c.lineTo(x+w*.44,yBas-h*.86); c.lineTo(x+w/2,yBas); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#c08552'; c.beginPath(); c.moveTo(x-w*.44,yBas-h*.86); for(let k=0;k<=6;k++) c.lineTo(x-w*.44+k*w*.88/6,yBas-h*(k%2?1:.92)); c.lineTo(x+w*.44,yBas-h*.86); c.closePath(); c.fill(); c.stroke();
   c.fillStyle=grain; for(let k=0;k<5;k++){ c.beginPath(); c.arc(x-w*.25+k*w*.125,yBas-h*.88,Math.max(3,w*.035),0,7); c.fill(); } }
@@ -189,6 +208,12 @@ FILMS['masse-relation']=function(outils){
 
   return filmMx02(outils,{ DUR, titre:'1 kilogramme = 1\u00a0000 grammes', ceinture:0,
     mini:'1&nbsp;kg, c\'est<br>combien de<br>grammes&nbsp;?', tMini:S=>S.A['02-equilibre']+8,
+    /* la garde : « 1 kilogramme, c'est combien de grammes ? Deux sacs de 500 grammes, est-ce 1 kilogramme ? » */
+    garde:{ t0:S=>S.K('00-garde',4)-.1, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
+      ligneMx02(g,[[kg(1),k(4),BLEU_MX02],[' = ',k(6)],['?\u00a0g',k(9),ORANGE_MX02]],280,60,56,T);
+      if(T>=k(10)-.2){ sacVracMx02(g,105,290,115,115); sacVracMx02(g,240,290,115,115); }
+      if(T>=k(13)) for(const x of [105,240]) etiquetteME(g,gr(500),x,135,32,{z:zoom(T,k(13),.45),coul:VERT_MX02});
+      if(T>=k(17)) etiquetteME(g,'= '+kg(1)+'\u00a0?',420,220,40,{z:zoom(T,k(17),.45),coul:BLEU_MX02}); } },
     questions:[
       { bonne:0, iMets:23, choix:[[`non, c'est ${G1000}`,11,12],['oui',16,17],[`non, c'est ${gr(10)}`,18,19]],
         phrase:S=>[S.ph('04-question',[1,2,3,4,6,7],`Un élève écrit\u00a0: 1${NB}kg = ${gr(100)}.`),S.ph('04-question',[9,10],'A-t-il raison\u00a0?')],
@@ -202,9 +227,9 @@ FILMS['masse-relation']=function(outils){
         const k=i=>K('08-finale',i); epicerieMx02(c,T,{deco:false,comptoir:false});
         ligneMx02(c,[[kg(1),k(5),BLEU_MX02],[' = ',k(7)],[G1000,k(8),VERT_MX02]],528,215,84,T);
         ligneMx02(c,[['2 × ',k(10)],[gr(500),k(12),VERT_MX02],[' = ',k(15)],[kg(1),k(16),BLEU_MX02]],528,335,72,T);
-        if(T>=k(12)){ sacVracMx02(c,300,660,150,170); sacVracMx02(c,500,660,150,170);
-          etiquetteME(c,gr(500),300,445,44,{coul:VERT_MX02}); etiquetteME(c,gr(500),500,445,44,{coul:VERT_MX02}); }
-        if(T>=k(16)){ ecrire(c,'=',650,580,80*zoom(T,k(16),.4),FONCE_MX02); poidsMx02(c,800,660,1.3); }
+        if(T>=k(12)){ sacVracMx02(c,300,690,150,170); sacVracMx02(c,500,690,150,170);
+          etiquetteME(c,gr(500),300,470,44,{coul:VERT_MX02}); etiquetteME(c,gr(500),500,470,44,{coul:VERT_MX02}); }
+        if(T>=k(16)){ ecrire(c,'=',650,610,80*zoom(T,k(16),.4),FONCE_MX02); poidsMx02(c,800,690,1.3); }
         return; }
 
       if(T>=S.co){ /* correction : 1 kg = 1 000 g ; de 600 à 1 000 il manque 400 ; Liam ajoute 400 g */
@@ -221,8 +246,8 @@ FILMS['masse-relation']=function(outils){
           for(let i=0;i<=40*u;i++){ const v=i/40, xx=X(600)+(X(1000)-X(600))*v, yy=YF-20-80*Math.sin(Math.PI*v); i?c.lineTo(xx,yy):c.moveTo(xx,yy); } c.stroke(); }
         if(T>=k(13)) etiquetteME(c,'+\u00a0400',(X(600)+X(1000))/2,YF-150,52,{z:zoom(T,k(13),.45),coul:ORANGE_MX02});
         const yP=balancePosteMx02(c,400,690,1.1,{txt:T>=k(17)?G1000:gr(600)});
-        sacVracMx02(c,360,yP,120,135,{grain:'#f8f9fa'});
-        if(T>=k(17)-.2){ const v=sautP(T,k(17)-.2,.5); sacVracMx02(c,480,yP-60*(1-v),80,100,{grain:'#f8f9fa',lueur:T>=k(17)?1:0}); }
+        sacVracMx02(c,345,yP,120,135,{grain:'#f8f9fa'});
+        if(T>=k(17)-.2){ const v=sautP(T,k(17)-.2,.5); sacVracMx02(c,460,yP-60*(1-v),80,100,{grain:'#f8f9fa',lueur:T>=k(17)?1:0}); }
         if(T>=k(17)) etiquetteME(c,'+\u00a0'+gr(400),720,590,56,{z:zoom(T,k(17),.45),coul:ORANGE_MX02});
         vendeurMx02(c,1055,700,1.15,{T,flip:true});
         return; }

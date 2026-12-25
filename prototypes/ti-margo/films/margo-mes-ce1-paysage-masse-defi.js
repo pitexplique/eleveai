@@ -13,7 +13,7 @@ const borneMx05=u=>Math.max(0,Math.min(1,u)), lisseMx05=u=>{ u=borneMx05(u); ret
 
 /* La balance de la poste : un socle gris, un écran (texte vert), un plateau ; (x, yBas) = le milieu du bas ; renvoie le dessus du plateau */
 function balancePosteMx05(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=220*s, h=70*s, yP=yBas-h-22*s;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.62,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx05(c,x,yBas-h/2,w*.62,h*.95,.5*lueur,yBas+10);
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12*s); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-w*.36,yBas-h*.78,w*.72,h*.56,6*s); c.fill();
   if(txt){ c.fillStyle='#69db7c'; c.font=`800 ${Math.round(30*s*taille)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,yBas-h*.5); }
@@ -36,6 +36,20 @@ function pauseDefiMx05(c,T,t0,t1,y){ if(T<t0||T>=t1) return; const u=borneMx05((
   c.fillStyle='#495057'; c.beginPath(); c.roundRect(228,y+56,600,26,13); c.fill();
   c.fillStyle='#fab005'; c.beginPath(); c.roundRect(228,y+56,600*(1-u),26,13); c.fill(); }
 
+/* Un halo jaune (25/12, A2) : l'ellipse remonte et s'arrête à yMax (le sol, 10 px sous l'objet) au lieu de descendre jusqu'au bas du tableau */
+function haloMx05(c,x,y,rx,ry,a,yMax){ if(y+ry>yMax){ const haut=y-ry; ry=Math.max(12,(yMax-haut)/2); y=haut+ry; }
+  c.fillStyle=`rgba(255,212,59,${a})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+
+/* Une étagère murale en bois (le dessus en y, de x0 à x1) et ses deux équerres : rien ne flotte dans « Ce que tu as appris » */
+function etagereMx05(c,x0,x1,y){ c.fillStyle='#8a5a2b'; for(const xx of [x0+18,x1-30]){ c.beginPath(); c.moveTo(xx,y+14); c.lineTo(xx+12,y+14); c.lineTo(xx+12,y+46); c.closePath(); c.fill(); }
+  c.fillStyle='#c08552'; c.strokeStyle='#8a5a2b'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y,x1-x0,14,4); c.fill(); c.stroke(); }
+
+/* La carte de la garde (25/12, A2) : une toile HTML à droite de Ti Margo pendant le gros plan du titre ; ce que dit la voix s'y dessine au mot près */
+function gardeToileMx05(){ const cv=document.createElement('canvas'); cv.width=560; cv.height=340; cv.className='cv';
+  cv.style.cssText='left:1320px;top:330px;width:560px;height:340px;z-index:4;display:none;pointer-events:none;'; document.body.append(cv); return cv; }
+function gardeFondMx05(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.strokeStyle='#17452a'; g.lineWidth=8; g.beginPath(); g.roundRect(4,4,552,332,34); g.fill(); g.stroke();
+  g.fillStyle='#c08552'; g.strokeStyle='#8a5a2b'; g.lineWidth=3; g.beginPath(); g.roundRect(30,290,500,14,5); g.fill(); g.stroke(); }
+
 /* Le film : garde → situation → méthode → Q1 → méthode → Q2 → défi (pause visible, aucun résultat) → correction → appris → fin */
 function filmMx05(outils,cfg){
   const {DUR}=cfg, cles=Object.keys(DUR);
@@ -51,7 +65,7 @@ function filmMx05(outils,cfg){
   const S={A,K,fin,ph,cles,garde:A[kG],q1:A[kQ[0]],r1:A[kR[0]],q2:A[kQ[1]],r2:A[kR[1]],de:A[kD],pz:fin(kD)+.2,co:A[kC],ap:A[kA],f:A[kF]};
   const FIN=+(S.f+DUR[kF]+1.5).toFixed(2), finTitre=fin(kG)+.3; S.finTitre=finTitre;
 
-  poserClasse(); const tab=cadrePaysageE();
+  const CLS=poserClasse(); const tab=cadrePaysageE(); const toile=cfg.garde?gardeToileMx05():null;
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#titre{text-wrap:balance;} #carte .q{font-size:46px!important;line-height:1.12;} #carte .choix{font-size:54px!important;min-height:84px;} '+
     '#carte .choix.bon{transform:scale(var(--zbonMx,1))!important;}';
@@ -64,7 +78,7 @@ function filmMx05(outils,cfg){
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:tB-r0,phrase:Q.phrase(S),
       pause:[ph(qc,[iM,iM+1,iM+2,iM+3],'Mets pause, et choisis\u00a0!')],choix,
       tete:[[r0+.1,'Réponse '],[tB,L[Q.bonne]+'\u00a0!']],reponse:Q.reponse(S),suite:[] }; });
-  const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
+  const groupes=[groupe(S.ap+.05,S.f,6,52,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
 
   miniPaysageE(outils,cfg.tMini(S),cfg.mini);
   const cuts=[finTitre,...cles.slice(1).map(k=>A[k])];
@@ -76,6 +90,11 @@ function filmMx05(outils,cfg){
       const dansF=T>=S.f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      /* 25/12, A2 : le pot reste caché derrière le tableau ; la queue de Ti Margo à distance du cadre ; à la fin, sa main n'est plus coupée par le bord */
+      if(CLS&&CLS.pot) CLS.pot.visible=!tab.g.visible;
+      if(!gros&&!dansF) scene.x-=.3; if(dansF) scene.x+=.28;
+      if(toile){ const on=gros&&!window.MINI&&T>=cfg.garde.t0(S); toile.style.display=on?'block':'none';
+        if(on){ const g2=toile.getContext('2d'); gardeFondMx05(g2); cfg.garde.dessiner(g2,T,S); } }
       const dansQ=(T>=S.q1&&T<S.r1)||(T>=S.q2&&T<S.r2), dansR=(T>=S.r1&&T<S.r1+2.5)||(T>=S.r2&&T<S.r2+2.5);
       if(T<S.garde+1.4) g.salut(T-S.garde,1.4);
       else if(gros) g.ouvre();
@@ -103,7 +122,7 @@ function chapiteauMx05(c,T,{deco=true}={}){ c.fillStyle='#fff4e6'; c.fillRect(-1
 
 /* Une quille de jongleur blanche à bandes rouges ; (x, yBas) = le milieu du bas ; h = la hauteur */
 function quilleMx05(c,x,yBas,h,{lueur=0,coul='#e03131'}={}){ const w=h*.36;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.5,w*1.2,h*.62,0,0,7); c.fill(); }
+  if(lueur>0) haloMx05(c,x,yBas-h*.5,w*1.2,h*.62,.55*lueur,yBas+10);
   c.fillStyle='#f8f9fa'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath();
   c.moveTo(x-w*.22,yBas); c.quadraticCurveTo(x-w*.62,yBas-h*.3,x-w*.5,yBas-h*.5); c.quadraticCurveTo(x-w*.18,yBas-h*.7,x-w*.16,yBas-h*.86);
   c.quadraticCurveTo(x-w*.24,yBas-h,x,yBas-h); c.quadraticCurveTo(x+w*.24,yBas-h,x+w*.16,yBas-h*.86);
@@ -120,7 +139,7 @@ function balleMx05(c,x,y,r,coul='#1c7ed6',{lueur=0}={}){
 
 /* La valise de Lina, à étoiles, fermée ; (x, yBas) = le milieu du bas */
 function valiseMx05(c,x,yBas,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.5,w*.68,h*.78,0,0,7); c.fill(); }
+  if(lueur>0) haloMx05(c,x,yBas-h*.5,w*.68,h*.78,.55*lueur,yBas+10);
   c.strokeStyle='#5c3d1e'; c.lineWidth=10; c.beginPath(); c.roundRect(x-w*.14,yBas-h-28,w*.28,36,12); c.stroke();
   c.fillStyle='#862e9c'; c.strokeStyle='#5f3dc4'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,16); c.fill(); c.stroke();
   c.fillStyle='#5c3d1e'; c.fillRect(x-w*.32,yBas-h,14,h); c.fillRect(x+w*.32-14,yBas-h,14,h);
@@ -152,11 +171,11 @@ function perroquetMx05(c,x,yBas,yP,T){ c.fillStyle='#8a5a2b'; c.fillRect(x-6,yP,
   c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(-6,-6); c.lineTo(-8,4); c.moveTo(6,-6); c.lineTo(6,4); c.stroke(); c.restore(); }
 
 /* Lina, la jongleuse : justaucorps violet à losanges, collerette jaune, chignon ; (x, yBas) = les pieds ; flip = tournée vers la gauche */
-function jongleuseMx05(c,x,yBas,s=1,{T=0,flip=false,quille=false}={}){ c.save(); c.translate(x,yBas); c.scale(flip?-s:s,s);
+function jongleuseMx05(c,x,yBas,s=1,{T=0,flip=false,quille=false,jongle=false}={}){ c.save(); c.translate(x,yBas); c.scale(flip?-s:s,s);
   const PEAU='#f1c27d', JU='#7048e8';
   c.fillStyle='#212529'; c.fillRect(-28,-135,24,125); c.fillRect(4,-135,24,125);
   c.fillStyle='#e03131'; c.beginPath(); c.roundRect(-36,-18,34,18,6); c.roundRect(2,-18,34,18,6); c.fill();
-  const hd=[104,-196+6*Math.sin(T*2)];
+  const hd=jongle?[122,-198+5*Math.sin(T*9.6)]:[104,-196+6*Math.sin(T*2)];
   c.strokeStyle=JU; c.lineWidth=17; c.lineCap='round'; c.lineJoin='round';
   c.beginPath(); c.moveTo(-38,-232); c.lineTo(-74,-180); c.lineTo(-52,-136); c.stroke();
   c.beginPath(); c.moveTo(38,-232); c.lineTo(hd[0],hd[1]); c.stroke(); c.lineCap='butt';
@@ -171,6 +190,8 @@ function jongleuseMx05(c,x,yBas,s=1,{T=0,flip=false,quille=false}={}){ c.save();
   c.strokeStyle='#a61e4d'; c.lineWidth=3; c.beginPath(); c.arc(0,-274,10,.15*Math.PI,.85*Math.PI); c.stroke();
   c.fillStyle=PEAU; c.beginPath(); c.arc(-52,-136,12,0,7); c.arc(hd[0],hd[1],12,0,7); c.fill();
   if(quille){ c.save(); c.translate(hd[0]+4,hd[1]+10); c.rotate(.25); quilleMx05(c,0,40,110); c.restore(); }
+  /* 25/12, A2 : elle JONGLE (« fontaine » de 3 balles à sa droite, lancées et rattrapées par la main droite, à plus de 60 px du visage) */
+  if(jongle){ const CJ=['#e03131','#fcc419','#be4bdb']; for(let i=0;i<3;i++){ const a=T*3.2+i*2*Math.PI/3; balleMx05(c,128+26*Math.cos(a),-282+78*Math.sin(a),13,CJ[i]); } }
   c.restore(); }
 
 FILMS['masse-defi']=function(outils){
@@ -182,6 +203,12 @@ FILMS['masse-defi']=function(outils){
 
   return filmMx05(outils,{ DUR, titre:'Le défi des masses', ceinture:1,
     mini:'5 quilles<br>de 200&nbsp;g&nbsp;: plus<br>lourd que 1&nbsp;kg&nbsp;?', tMini:S=>S.A['02-quilles']+9,
+    /* la garde : « 5 quilles de 200 grammes : est-ce plus lourd que 1 kilogramme ? » */
+    garde:{ t0:S=>S.K('00-garde',8)-.2, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
+      for(let i=0;i<5;i++) if(T>=k(8)-.2+.1*i) quilleMx05(g,58+i*52,290,115);
+      if(T>=k(11)) etiquetteME(g,'5 × '+gr(200),162,85,38,{z:zoom(T,k(11),.45),coul:ROSE_MX05});
+      if(T>=k(15)) rondNombreE(g,'?',345,200,36,{z:zoom(T,k(15),.5),coul:ORANGE_MX05});
+      if(T>=k(18)-.2) poidsMx05(g,460,290,1); } },
     questions:[
       { bonne:0, iMets:24, choix:[['les deux',15,16],['Kevin seulement',18,19],['Léa seulement',21,22]],
         phrase:S=>[S.ph('04-question',[1,2,3,4,5,6],`Le même sac\u00a0: Léa écrit 1${NB}kg,`),S.ph('04-question',[8,9,10],`Kevin écrit ${G1000}.`),S.ph('04-question',[12,13,14],'Qui a raison\u00a0?')],
@@ -290,14 +317,14 @@ FILMS['masse-defi']=function(outils){
       /* le cirque : Lina, sa valise, ses 5 quilles et ses balles ; le perroquet sur son perchoir */
       const k=i=>K('01-situation',i);
       chapiteauMx05(c,T);
-      ligneMx05(c,[['Lina',k(1),ROSE_MX05],['\u00a0: jongleuse',k(4),'#5f3dc4']],640,150,58,T);
-      if(T>=k(7)) ecrire(c,'dans un cirque',640,215,46*zoom(T,k(7),.4),'#495057');
+      ligneMx05(c,[['Lina',k(1),ROSE_MX05],['\u00a0: jongleuse',k(4),'#5f3dc4']],700,150,58,T);
+      if(T>=k(7)) ecrire(c,'dans un cirque',700,215,46*zoom(T,k(7),.4),'#495057');
       valiseMx05(c,500,690,260,150,{lueur:T>=k(10)&&T<k(14)?1:0});
       for(let i=0;i<5;i++) quilleMx05(c,665+i*55,690,120,{lueur:T>=k(14)&&T<k(17)?1:0});
       for(let i=0;i<3;i++) balleMx05(c,935+i*47,668,22,COULB[i],{lueur:T>=k(17)&&T<k(18)+.6?1:0});
       if(T>=k(22)) etiquetteME(c,'légère',500,450,50,{z:zoom(T,k(22),.45),coul:ORANGE_MX05});
       perroquetMx05(c,1110,688,300,T);
-      jongleuseMx05(c,130,700,1.6,{T});
+      jongleuseMx05(c,130,700,1.6,{T,jongle:true});
     } });
 };
 

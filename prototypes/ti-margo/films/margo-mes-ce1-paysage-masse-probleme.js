@@ -13,7 +13,7 @@ const borneMx04=u=>Math.max(0,Math.min(1,u)), lisseMx04=u=>{ u=borneMx04(u); ret
 
 /* La balance de la poste : un socle gris, un écran (texte vert), un plateau ; (x, yBas) = le milieu du bas ; renvoie le dessus du plateau */
 function balancePosteMx04(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=220*s, h=70*s, yP=yBas-h-22*s;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.62,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx04(c,x,yBas-h/2,w*.62,h*.95,.5*lueur,yBas+10);
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12*s); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-w*.36,yBas-h*.78,w*.72,h*.56,6*s); c.fill();
   if(txt){ c.fillStyle='#69db7c'; c.font=`800 ${Math.round(30*s*taille)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,yBas-h*.5); }
@@ -36,6 +36,20 @@ function pauseDefiMx04(c,T,t0,t1,y){ if(T<t0||T>=t1) return; const u=borneMx04((
   c.fillStyle='#495057'; c.beginPath(); c.roundRect(228,y+56,600,26,13); c.fill();
   c.fillStyle='#fab005'; c.beginPath(); c.roundRect(228,y+56,600*(1-u),26,13); c.fill(); }
 
+/* Un halo jaune (25/12, A2) : l'ellipse remonte et s'arrête à yMax (le sol, 10 px sous l'objet) au lieu de descendre jusqu'au bas du tableau */
+function haloMx04(c,x,y,rx,ry,a,yMax){ if(y+ry>yMax){ const haut=y-ry; ry=Math.max(12,(yMax-haut)/2); y=haut+ry; }
+  c.fillStyle=`rgba(255,212,59,${a})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+
+/* Une étagère murale en bois (le dessus en y, de x0 à x1) et ses deux équerres : rien ne flotte dans « Ce que tu as appris » */
+function etagereMx04(c,x0,x1,y){ c.fillStyle='#8a5a2b'; for(const xx of [x0+18,x1-30]){ c.beginPath(); c.moveTo(xx,y+14); c.lineTo(xx+12,y+14); c.lineTo(xx+12,y+46); c.closePath(); c.fill(); }
+  c.fillStyle='#c08552'; c.strokeStyle='#8a5a2b'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y,x1-x0,14,4); c.fill(); c.stroke(); }
+
+/* La carte de la garde (25/12, A2) : une toile HTML à droite de Ti Margo pendant le gros plan du titre ; ce que dit la voix s'y dessine au mot près */
+function gardeToileMx04(){ const cv=document.createElement('canvas'); cv.width=560; cv.height=340; cv.className='cv';
+  cv.style.cssText='left:1320px;top:330px;width:560px;height:340px;z-index:4;display:none;pointer-events:none;'; document.body.append(cv); return cv; }
+function gardeFondMx04(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.strokeStyle='#17452a'; g.lineWidth=8; g.beginPath(); g.roundRect(4,4,552,332,34); g.fill(); g.stroke();
+  g.fillStyle='#c08552'; g.strokeStyle='#8a5a2b'; g.lineWidth=3; g.beginPath(); g.roundRect(30,290,500,14,5); g.fill(); g.stroke(); }
+
 /* Le film : garde → situation → méthode → Q1 → méthode → Q2 → défi (pause visible, aucun résultat) → correction → appris → fin */
 function filmMx04(outils,cfg){
   const {DUR}=cfg, cles=Object.keys(DUR);
@@ -51,7 +65,7 @@ function filmMx04(outils,cfg){
   const S={A,K,fin,ph,cles,garde:A[kG],q1:A[kQ[0]],r1:A[kR[0]],q2:A[kQ[1]],r2:A[kR[1]],de:A[kD],pz:fin(kD)+.2,co:A[kC],ap:A[kA],f:A[kF]};
   const FIN=+(S.f+DUR[kF]+1.5).toFixed(2), finTitre=fin(kG)+.3; S.finTitre=finTitre;
 
-  poserClasse(); const tab=cadrePaysageE();
+  const CLS=poserClasse(); const tab=cadrePaysageE(); const toile=cfg.garde?gardeToileMx04():null;
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#titre{text-wrap:balance;} #carte .q{font-size:46px!important;line-height:1.12;} #carte .choix{font-size:54px!important;min-height:84px;} '+
     '#carte .choix.bon{transform:scale(var(--zbonMx,1))!important;}';
@@ -64,7 +78,7 @@ function filmMx04(outils,cfg){
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:tB-r0,phrase:Q.phrase(S),
       pause:[ph(qc,[iM,iM+1,iM+2,iM+3],'Mets pause, et choisis\u00a0!')],choix,
       tete:[[r0+.1,'Réponse '],[tB,L[Q.bonne]+'\u00a0!']],reponse:Q.reponse(S),suite:[] }; });
-  const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
+  const groupes=[groupe(S.ap+.05,S.f,6,52,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
 
   miniPaysageE(outils,cfg.tMini(S),cfg.mini);
   const cuts=[finTitre,...cles.slice(1).map(k=>A[k])];
@@ -76,6 +90,11 @@ function filmMx04(outils,cfg){
       const dansF=T>=S.f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      /* 25/12, A2 : le pot reste caché derrière le tableau ; la queue de Ti Margo à distance du cadre ; à la fin, sa main n'est plus coupée par le bord */
+      if(CLS&&CLS.pot) CLS.pot.visible=!tab.g.visible;
+      if(!gros&&!dansF) scene.x-=.3; if(dansF) scene.x+=.28;
+      if(toile){ const on=gros&&!window.MINI&&T>=cfg.garde.t0(S); toile.style.display=on?'block':'none';
+        if(on){ const g2=toile.getContext('2d'); gardeFondMx04(g2); cfg.garde.dessiner(g2,T,S); } }
       const dansQ=(T>=S.q1&&T<S.r1)||(T>=S.q2&&T<S.r2), dansR=(T>=S.r1&&T<S.r1+2.5)||(T>=S.r2&&T<S.r2+2.5);
       if(T<S.garde+1.4) g.salut(T-S.garde,1.4);
       else if(gros) g.ouvre();
@@ -92,7 +111,7 @@ function filmMx04(outils,cfg){
 }
 
 /* Le port : le ciel, (deco) les montagnes vertes et la barque colorée, la mer, le quai gris ; etal = la table du marché sur le quai */
-function portMx04(c,T,{deco=true,etal=false}={}){ const g=c.createLinearGradient(0,-40,0,330); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff');
+function portMx04(c,T,{deco=true,etal=false,etalX1=1070}={}){ const g=c.createLinearGradient(0,-40,0,330); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff');
   c.fillStyle=g; c.fillRect(-170,-40,1396,380);
   if(deco){ c.fillStyle='#5c940d'; c.beginPath(); c.moveTo(-170,330); c.lineTo(80,190); c.lineTo(260,270); c.lineTo(520,170); c.lineTo(760,280); c.lineTo(980,200); c.lineTo(1226,300); c.lineTo(1226,330); c.closePath(); c.fill();
     c.fillStyle='#74b816'; c.beginPath(); c.moveTo(-170,330); c.lineTo(160,260); c.lineTo(420,320); c.lineTo(700,250); c.lineTo(1000,315); c.lineTo(1226,280); c.lineTo(1226,330); c.closePath(); c.fill(); }
@@ -102,8 +121,8 @@ function portMx04(c,T,{deco=true,etal=false}={}){ const g=c.createLinearGradient
   if(deco){ barqueMx04(c,830,470,T); tortueMx04(c,1095,445,T); }
   c.fillStyle='#adb5bd'; c.fillRect(-170,520,1396,240); c.fillStyle='#868e96'; c.fillRect(-170,520,1396,14);
   c.strokeStyle='rgba(73,80,87,.35)'; c.lineWidth=2; for(let x=-170;x<1230;x+=140){ c.beginPath(); c.moveTo(x,534); c.lineTo(x,760); c.stroke(); }
-  if(etal){ c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(130,520,940,18,6); c.fill(); c.stroke();
-    c.fillStyle='#e9ecef'; c.fillRect(150,538,900,162); c.fillStyle='#ced4da'; for(let x=150;x<1050;x+=60) c.fillRect(x,538,30,162); } }
+  if(etal){ c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(130,520,etalX1-130,18,6); c.fill(); c.stroke();
+    c.fillStyle='#e9ecef'; c.fillRect(150,538,etalX1-170,162); c.fillStyle='#ced4da'; for(let x=150;x<etalX1-20;x+=60) c.fillRect(x,538,Math.min(30,etalX1-20-x),162); } }
 
 /* La barque de pêche, rouge, jaune et bleue, qui se balance doucement ; (x, y) = le milieu, à la ligne de l'eau */
 function barqueMx04(c,x,y,T){ c.save(); c.translate(x,y+3*Math.sin(T*1.2)); c.rotate(.02*Math.sin(T*1.1));
@@ -166,7 +185,7 @@ function poissonMx04(c,x,y,L,coul='#74c0fc',ventre='#e7f5ff',dir=1){ c.save(); c
 
 /* Un panier en osier, (plein) des poissons dedans ; (x, yBas) = le milieu du bas */
 function panierMx04(c,x,yBas,w,h,{plein=true,lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.55,w*.72,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx04(c,x,yBas-h*.55,w*.72,h*.95,.55*lueur,yBas+10);
   if(plein){ poissonMx04(c,x-w*.18,yBas-h*.98,w*.46,'#74c0fc','#e7f5ff',-1); poissonMx04(c,x+w*.18,yBas-h*1.02,w*.44,'#faa2c1','#fff0f6',1); poissonMx04(c,x,yBas-h*.9,w*.42,'#adb5bd','#f1f3f5',1); }
   c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yBas-h); c.lineTo(x+w/2,yBas-h); c.lineTo(x+w*.4,yBas); c.lineTo(x-w*.4,yBas); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='#a0703c'; c.lineWidth=3; for(let k=1;k<4;k++){ c.beginPath(); c.moveTo(x-w/2+k*w*.025,yBas-h+k*h/4); c.lineTo(x+w/2-k*w*.025,yBas-h+k*h/4); c.stroke(); }
@@ -175,7 +194,7 @@ function panierMx04(c,x,yBas,w,h,{plein=true,lueur=0}={}){
 
 /* Un bac bleu rempli de crevettes roses ; (x, yBas) = le milieu du bas */
 function bacCrevettesMx04(c,x,yBas,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.55,w*.68,h*.9,0,0,7); c.fill(); }
+  if(lueur>0) haloMx04(c,x,yBas-h*.55,w*.68,h*.9,.55*lueur,yBas+10);
   for(let k=0;k<11;k++){ const cx=x-w*.4+((k*67)%Math.round(w*.8)), cy=yBas-h-6+((k*29)%18); crevetteMx04(c,cx,cy,30,k*.7); }
   c.fillStyle='#1971c2'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yBas-h); c.lineTo(x+w/2,yBas-h); c.lineTo(x+w*.44,yBas); c.lineTo(x-w*.44,yBas); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#339af0'; c.fillRect(x-w*.38,yBas-h*.6,w*.76,h*.18); }
@@ -184,7 +203,7 @@ function crevetteMx04(c,x,y,r,a){ c.save(); c.translate(x,y); c.rotate(a); c.str
 
 /* Un sac de farine en toile ; (x, yBas) = le milieu du bas */
 function sacFarineMx04(c,x,yBas,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.5,w*.72,h*.66,0,0,7); c.fill(); }
+  if(lueur>0) haloMx04(c,x,yBas-h*.5,w*.72,h*.66,.55*lueur,yBas+10);
   c.fillStyle='#f1e3c6'; c.strokeStyle='#9c7a3c'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w*.42,yBas-h*.86); c.quadraticCurveTo(x-w*.58,yBas-h*.4,x-w*.5,yBas-12);
   c.quadraticCurveTo(x-w*.5,yBas,x-w*.38,yBas); c.lineTo(x+w*.38,yBas); c.quadraticCurveTo(x+w*.5,yBas,x+w*.5,yBas-12); c.quadraticCurveTo(x+w*.58,yBas-h*.4,x+w*.42,yBas-h*.86);
   c.lineTo(x+w*.2,yBas-h); c.lineTo(x-w*.2,yBas-h); c.closePath(); c.fill(); c.stroke();
@@ -207,6 +226,14 @@ FILMS['masse-probleme']=function(outils){
 
   return filmMx04(outils,{ DUR, titre:'Problèmes de masses', ceinture:0,
     mini:'Panier plein&nbsp;: 1&nbsp;kg<br>Vide&nbsp;: 300&nbsp;g<br>Les poissons&nbsp;?', tMini:S=>S.A['02-plein-vide']+6,
+    /* la garde : « Panier plein : 1 kilogramme. Vide : 300 grammes. Combien pèsent les poissons ? » */
+    garde:{ t0:S=>S.K('00-garde',7)-.2, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
+      panierMx04(g,115,290,150,85,{plein:true}); poissonMx04(g,98,186,84,'#74c0fc','#e7f5ff',-1); poissonMx04(g,134,178,78,'#faa2c1','#fff0f6',1);
+      if(T>=k(9)) etiquetteME(g,'plein\u00a0: '+kg(1),115,110,30,{z:zoom(T,k(9),.45),coul:BLEU_MX04});
+      if(T>=k(11)-.2) panierMx04(g,310,290,150,85,{plein:false});
+      if(T>=k(12)) etiquetteME(g,'vide\u00a0: '+gr(300),310,110,30,{z:zoom(T,k(12),.45),coul:ORANGE_MX04});
+      if(T>=k(18)-.2){ poissonMx04(g,470,262,110,'#74c0fc','#e7f5ff',1); poissonMx04(g,476,224,100,'#faa2c1','#fff0f6',-1); }
+      if(T>=k(18)) rondNombreE(g,'?',472,110,38,{z:zoom(T,k(18),.5),coul:ORANGE_MX04}); } },
     questions:[
       { bonne:1, iMets:29, choix:[[gr(400),16,17],[gr(600),20,21],[gr(M(1400)),24,25]],
         phrase:S=>[S.ph('04-question',[1,2,3,4,6,7],`Un sac de 1${NB}kg de farine.`),S.ph('04-question',[8,9,10,11],`On en prend ${gr(400)}.`),S.ph('04-question',[14,15],'Combien reste-t-il\u00a0?')],
@@ -261,16 +288,17 @@ FILMS['masse-probleme']=function(outils){
           if(T>=r(15)) etiquetteME(c,'il manque '+gr(250),300,215,40,{z:zoom(T,r(15),.45),coul:ORANGE_MX04}); }
         return; }
 
-      if(T>=A['05-ajouter']){ /* 3 kg de thon et 2 kg de dorade : 3 + 2 = 5 kg en tout */
-        portMx04(c,T,{deco:false,etal:true}); const k=i=>K('05-ajouter',i);
+      if(T>=A['05-ajouter']){ /* Malo à son étal (25/12, A2 : il est là, à droite) : 3 kg de thon et 2 kg de dorade : 3 + 2 = 5 kg en tout */
+        portMx04(c,T,{deco:false,etal:true,etalX1:900}); const k=i=>K('05-ajouter',i);
         ligneMx04(c,[[kg(3),k(11),BLEU_MX04],[' + ',k(11)+.3],[kg(2),k(13),ROSE_MX04],[' = ',k(14)],[kg(5),k(14),VERT_MX04]],528,90,74,T);
         if(T>=k(17)) etiquetteME(c,'en tout',528,195,52,{z:zoom(T,k(17),.45),coul:VERT_MX04});
-        if(T>=k(2)-.2) poissonMx04(c,360,470,360,'#495057','#ced4da',1);
-        if(T>=k(5)) ecrire(c,'thon',360,360,52*zoom(T,k(5),.4),FONCE_MX04);
-        if(T>=k(2)) etiquetteME(c,kg(3),360,620,60,{z:zoom(T,k(2),.45),coul:BLEU_MX04});
-        if(T>=k(7)-.2) poissonMx04(c,820,480,230,'#f783ac','#fff0f6',-1);
-        if(T>=k(10)) ecrire(c,'dorade',820,360,52*zoom(T,k(10),.4),FONCE_MX04);
-        if(T>=k(7)) etiquetteME(c,kg(2),820,620,60,{z:zoom(T,k(7),.45),coul:ROSE_MX04});
+        if(T>=k(2)-.2) poissonMx04(c,330,465,330,'#495057','#ced4da',1);
+        if(T>=k(5)) ecrire(c,'thon',330,360,52*zoom(T,k(5),.4),FONCE_MX04);
+        if(T>=k(2)) etiquetteME(c,kg(3),330,620,60,{z:zoom(T,k(2),.45),coul:BLEU_MX04});
+        if(T>=k(7)-.2) poissonMx04(c,700,480,230,'#f783ac','#fff0f6',-1);
+        if(T>=k(10)) ecrire(c,'dorade',700,360,52*zoom(T,k(10),.4),FONCE_MX04);
+        if(T>=k(7)) etiquetteME(c,kg(2),700,620,60,{z:zoom(T,k(7),.45),coul:ROSE_MX04});
+        pecheurMx04(c,1055,700,1.1,{T,flip:true});
         return; }
 
       if(T>=S.r1){ /* réponse 1 : 1 kg = 1 000 g ; 1 000 − 400 ; il reste 600 g */

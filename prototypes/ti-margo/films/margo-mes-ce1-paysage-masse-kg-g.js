@@ -90,7 +90,7 @@ function postiereMx01(c,x,yBas,s=1,{T=0,flip=false}={}){ c.save(); c.translate(x
 
 /* La balance de la poste : un socle gris, un écran (texte vert), un plateau ; (x, yBas) = le milieu du bas ; renvoie le dessus du plateau */
 function balancePosteMx01(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=220*s, h=70*s, yP=yBas-h-22*s;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.62,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx01(c,x,yBas-h/2,w*.62,h*.95,.5*lueur,yBas+10);
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12*s); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-w*.36,yBas-h*.78,w*.72,h*.56,6*s); c.fill();
   if(txt){ c.fillStyle='#69db7c'; c.font=`800 ${Math.round(30*s*taille)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,yBas-h*.5); }
@@ -100,7 +100,7 @@ function balancePosteMx01(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=22
 
 /* Un colis en carton, scotché, avec son étiquette d'adresse ; (x, yBas) = le milieu du bas */
 function colisMx01(c,x,yBas,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.72,h*.72,0,0,7); c.fill(); }
+  if(lueur>0) haloMx01(c,x,yBas-h/2,w*.72,h*.72,.55*lueur,yBas+10);
   c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,6); c.fill(); c.stroke();
   c.fillStyle='#c08552'; c.fillRect(x-w*.07,yBas-h,w*.14,h); c.fillRect(x-w/2,yBas-h*.62,w,h*.1);
   c.fillStyle='#ffffff'; c.strokeStyle='#adb5bd'; c.lineWidth=2; c.beginPath(); c.roundRect(x+w*.12,yBas-h*.42,w*.3,h*.26,3); c.fill(); c.stroke();
@@ -108,7 +108,7 @@ function colisMx01(c,x,yBas,w,h,{lueur=0}={}){
 
 /* Une enveloppe blanche, debout ; (x, y) = le centre ; un timbre rouge en haut à droite */
 function lettreMx01(c,x,y,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,y,w*.72,h*.85,0,0,7); c.fill(); }
+  if(lueur>0) haloMx01(c,x,y,w*.72,h*.85,.55*lueur,y+h/2+10);
   c.fillStyle='#ffffff'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,4); c.fill(); c.stroke();
   c.beginPath(); c.moveTo(x-w/2,y-h/2); c.lineTo(x,y+h*.08); c.lineTo(x+w/2,y-h/2); c.stroke();
   c.fillStyle='#e03131'; c.fillRect(x+w/2-w*.22,y-h/2+h*.1,w*.16,h*.24);
@@ -123,7 +123,7 @@ function cartePostaleMx01(c,x,y,w,h){ c.fillStyle='#ffffff'; c.strokeStyle='#868
 
 /* Un vélo rouge, de profil ; (x, yBas) = le sol, entre les roues ; s = l'échelle (1 ≈ 300 px de long) */
 function veloMx01(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const r=58, xa=-92, xb=92, y=-r;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(0,-80,190,110,0,0,7); c.fill(); }
+  if(lueur>0) haloMx01(c,0,-80,190,110,.5*lueur,10);
   for(const xr of [xa,xb]){ c.strokeStyle='#343a40'; c.lineWidth=9; c.beginPath(); c.arc(xr,y,r,0,7); c.stroke();
     c.strokeStyle='#adb5bd'; c.lineWidth=2; for(let k=0;k<6;k++){ const a=k*Math.PI/3; c.beginPath(); c.moveTo(xr,y); c.lineTo(xr+r*Math.cos(a),y+r*Math.sin(a)); c.stroke(); } }
   const P=[-8,y], S=[-30,-140], H=[62,-142];
@@ -135,7 +135,7 @@ function veloMx01(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.s
 
 /* Une petite clé dorée, couchée ; (x, y) = le centre ; s = l'échelle (1 ≈ 150 px de long) */
 function cleMx01(c,x,y,s=1,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s);
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(0,0,105,55,0,0,7); c.fill(); }
+  if(lueur>0) haloMx01(c,0,0,105,55,.5*lueur,40);
   c.fillStyle='#fab005'; c.strokeStyle='#e67700'; c.lineWidth=4;
   c.beginPath(); c.arc(-48,0,28,0,7); c.fill(); c.stroke(); c.fillStyle='#fff3bf'; c.beginPath(); c.arc(-48,0,11,0,7); c.fill(); c.stroke();
   c.fillStyle='#fab005'; c.beginPath(); c.rect(-22,-8,96,16); c.fill(); c.stroke();
@@ -165,6 +165,20 @@ function pauseDefiMx01(c,T,t0,t1,y){ if(T<t0||T>=t1) return; const u=borneMx01((
   c.fillStyle='#495057'; c.beginPath(); c.roundRect(228,y+56,600,26,13); c.fill();
   c.fillStyle='#fab005'; c.beginPath(); c.roundRect(228,y+56,600*(1-u),26,13); c.fill(); }
 
+/* Un halo jaune (25/12, A2) : l'ellipse remonte et s'arrête à yMax (le sol, 10 px sous l'objet) au lieu de descendre jusqu'au bas du tableau */
+function haloMx01(c,x,y,rx,ry,a,yMax){ if(y+ry>yMax){ const haut=y-ry; ry=Math.max(12,(yMax-haut)/2); y=haut+ry; }
+  c.fillStyle=`rgba(255,212,59,${a})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+
+/* Une étagère murale en bois (le dessus en y, de x0 à x1) et ses deux équerres : rien ne flotte dans « Ce que tu as appris » */
+function etagereMx01(c,x0,x1,y){ c.fillStyle='#8a5a2b'; for(const xx of [x0+18,x1-30]){ c.beginPath(); c.moveTo(xx,y+14); c.lineTo(xx+12,y+14); c.lineTo(xx+12,y+46); c.closePath(); c.fill(); }
+  c.fillStyle='#c08552'; c.strokeStyle='#8a5a2b'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y,x1-x0,14,4); c.fill(); c.stroke(); }
+
+/* La carte de la garde (25/12, A2) : une toile HTML à droite de Ti Margo pendant le gros plan du titre ; ce que dit la voix s'y dessine au mot près */
+function gardeToileMx01(){ const cv=document.createElement('canvas'); cv.width=560; cv.height=340; cv.className='cv';
+  cv.style.cssText='left:1320px;top:330px;width:560px;height:340px;z-index:4;display:none;pointer-events:none;'; document.body.append(cv); return cv; }
+function gardeFondMx01(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.strokeStyle='#17452a'; g.lineWidth=8; g.beginPath(); g.roundRect(4,4,552,332,34); g.fill(); g.stroke();
+  g.fillStyle='#c08552'; g.strokeStyle='#8a5a2b'; g.lineWidth=3; g.beginPath(); g.roundRect(30,290,500,14,5); g.fill(); g.stroke(); }
+
 /* Le film : garde → situation → méthode → Q1 → méthode → Q2 → défi (pause visible, aucun résultat) → correction → appris → fin */
 function filmMx01(outils,cfg){
   const {DUR}=cfg, cles=Object.keys(DUR);
@@ -180,7 +194,7 @@ function filmMx01(outils,cfg){
   const S={A,K,fin,ph,cles,garde:A[kG],q1:A[kQ[0]],r1:A[kR[0]],q2:A[kQ[1]],r2:A[kR[1]],de:A[kD],pz:fin(kD)+.2,co:A[kC],ap:A[kA],f:A[kF]};
   const FIN=+(S.f+DUR[kF]+1.5).toFixed(2), finTitre=fin(kG)+.3; S.finTitre=finTitre;
 
-  poserClasse(); const tab=cadrePaysageE();
+  const CLS=poserClasse(); const tab=cadrePaysageE(); const toile=cfg.garde?gardeToileMx01():null;
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#titre{text-wrap:balance;} #carte .q{font-size:46px!important;line-height:1.12;} #carte .choix{font-size:54px!important;min-height:84px;} '+
     '#carte .choix.bon{transform:scale(var(--zbonMx,1))!important;}';
@@ -193,7 +207,7 @@ function filmMx01(outils,cfg){
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:tB-r0,phrase:Q.phrase(S),
       pause:[ph(qc,[iM,iM+1,iM+2,iM+3],'Mets pause, et choisis\u00a0!')],choix,
       tete:[[r0+.1,'Réponse '],[tB,L[Q.bonne]+'\u00a0!']],reponse:Q.reponse(S),suite:[] }; });
-  const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
+  const groupes=[groupe(S.ap+.05,S.f,6,52,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
 
   miniPaysageE(outils,cfg.tMini(S),cfg.mini);
   const cuts=[finTitre,...cles.slice(1).map(k=>A[k])];
@@ -205,6 +219,11 @@ function filmMx01(outils,cfg){
       const dansF=T>=S.f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      /* 25/12, A2 : le pot reste caché derrière le tableau ; la queue de Ti Margo à distance du cadre ; à la fin, sa main n'est plus coupée par le bord */
+      if(CLS&&CLS.pot) CLS.pot.visible=!tab.g.visible;
+      if(!gros&&!dansF) scene.x-=.3; if(dansF) scene.x+=.28;
+      if(toile){ const on=gros&&!window.MINI&&T>=cfg.garde.t0(S); toile.style.display=on?'block':'none';
+        if(on){ const g2=toile.getContext('2d'); gardeFondMx01(g2); cfg.garde.dessiner(g2,T,S); } }
       const dansQ=(T>=S.q1&&T<S.r1)||(T>=S.q2&&T<S.r2), dansR=(T>=S.r1&&T<S.r1+2.5)||(T>=S.r2&&T<S.r2+2.5);
       if(T<S.garde+1.4) g.salut(T-S.garde,1.4);
       else if(gros) g.ouvre();
@@ -228,6 +247,11 @@ FILMS['masse-kg-g']=function(outils){
 
   return filmMx01(outils,{ DUR, titre:'Le kilogramme et le gramme', ceinture:0,
     mini:'Un colis, une lettre&nbsp;:<br>kg ou g&nbsp;?', tMini:S=>S.A['02-kg']+1,
+    /* la garde : « Un colis, une lettre : avec quelle unité les pèse-t-on ? » */
+    garde:{ t0:S=>S.K('00-garde',10)-.2, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
+      colisMx01(g,150,290,190,150);
+      if(T>=k(12)-.2) lettreMx01(g,390,232,170,115);
+      if(T>=k(15)) rondNombreE(g,'?',280,68,40,{z:zoom(T,k(15),.5),coul:ORANGE_MX01}); } },
     questions:[
       { bonne:0, iMets:15, choix:[['kg',6,7],['kl',9,10],['gk',12,13]],
         phrase:S=>[S.ph('04-question',[1,2,3,4,5],'Comment écrit-on «\u00a0kilogramme\u00a0» en abrégé\u00a0?')],
@@ -239,10 +263,10 @@ FILMS['masse-kg-g']=function(outils){
     dessiner(c,T,S){ const K=S.K, A=S.A;
       if(T>=S.ap){ /* ce que tu as appris : kg pour les objets lourds, g pour les objets légers */
         const k=i=>K('08-finale',i); posteMx01(c,T,{deco:false,comptoir:false});
-        if(T>=k(6)) colisMx01(c,30,350,200,170);
+        if(T>=k(6)){ etagereMx01(c,-80,140,350); colisMx01(c,30,350,200,170); }
         ligneMx01(c,[['le kilogramme',k(6),BLEU_MX01],['\u00a0:\u00a0kg',k(7),ROSE_MX01]],620,215,70,T);
         if(T>=k(12)) ecrire(c,'pour les objets lourds',620,315,56*zoom(T,k(12),.4),FONCE_MX01);
-        if(T>=k(14)) lettreMx01(c,30,560,170,115);
+        if(T>=k(14)){ etagereMx01(c,-80,140,618); lettreMx01(c,30,560,170,115); }
         ligneMx01(c,[['le gramme',k(14),VERT_MX01],['\u00a0:\u00a0g',k(15),ROSE_MX01]],620,500,70,T);
         if(T>=k(19)) ecrire(c,'pour les objets légers',620,600,56*zoom(T,k(19),.4),FONCE_MX01);
         return; }

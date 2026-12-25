@@ -13,7 +13,7 @@ const borneMx03=u=>Math.max(0,Math.min(1,u)), lisseMx03=u=>{ u=borneMx03(u); ret
 
 /* La balance de la poste : un socle gris, un écran (texte vert), un plateau ; (x, yBas) = le milieu du bas ; renvoie le dessus du plateau */
 function balancePosteMx03(c,x,yBas,s=1,{txt='',lueur=0,taille=1}={}){ const w=220*s, h=70*s, yP=yBas-h-22*s;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.62,h*.95,0,0,7); c.fill(); }
+  if(lueur>0) haloMx03(c,x,yBas-h/2,w*.62,h*.95,.5*lueur,yBas+10);
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12*s); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-w*.36,yBas-h*.78,w*.72,h*.56,6*s); c.fill();
   if(txt){ c.fillStyle='#69db7c'; c.font=`800 ${Math.round(30*s*taille)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,yBas-h*.5); }
@@ -36,6 +36,20 @@ function pauseDefiMx03(c,T,t0,t1,y){ if(T<t0||T>=t1) return; const u=borneMx03((
   c.fillStyle='#495057'; c.beginPath(); c.roundRect(228,y+56,600,26,13); c.fill();
   c.fillStyle='#fab005'; c.beginPath(); c.roundRect(228,y+56,600*(1-u),26,13); c.fill(); }
 
+/* Un halo jaune (25/12, A2) : l'ellipse remonte et s'arrête à yMax (le sol, 10 px sous l'objet) au lieu de descendre jusqu'au bas du tableau */
+function haloMx03(c,x,y,rx,ry,a,yMax){ if(y+ry>yMax){ const haut=y-ry; ry=Math.max(12,(yMax-haut)/2); y=haut+ry; }
+  c.fillStyle=`rgba(255,212,59,${a})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
+
+/* Une étagère murale en bois (le dessus en y, de x0 à x1) et ses deux équerres : rien ne flotte dans « Ce que tu as appris » */
+function etagereMx03(c,x0,x1,y){ c.fillStyle='#8a5a2b'; for(const xx of [x0+18,x1-30]){ c.beginPath(); c.moveTo(xx,y+14); c.lineTo(xx+12,y+14); c.lineTo(xx+12,y+46); c.closePath(); c.fill(); }
+  c.fillStyle='#c08552'; c.strokeStyle='#8a5a2b'; c.lineWidth=3; c.beginPath(); c.roundRect(x0,y,x1-x0,14,4); c.fill(); c.stroke(); }
+
+/* La carte de la garde (25/12, A2) : une toile HTML à droite de Ti Margo pendant le gros plan du titre ; ce que dit la voix s'y dessine au mot près */
+function gardeToileMx03(){ const cv=document.createElement('canvas'); cv.width=560; cv.height=340; cv.className='cv';
+  cv.style.cssText='left:1320px;top:330px;width:560px;height:340px;z-index:4;display:none;pointer-events:none;'; document.body.append(cv); return cv; }
+function gardeFondMx03(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.strokeStyle='#17452a'; g.lineWidth=8; g.beginPath(); g.roundRect(4,4,552,332,34); g.fill(); g.stroke();
+  g.fillStyle='#c08552'; g.strokeStyle='#8a5a2b'; g.lineWidth=3; g.beginPath(); g.roundRect(30,290,500,14,5); g.fill(); g.stroke(); }
+
 /* Le film : garde → situation → méthode → Q1 → méthode → Q2 → défi (pause visible, aucun résultat) → correction → appris → fin */
 function filmMx03(outils,cfg){
   const {DUR}=cfg, cles=Object.keys(DUR);
@@ -51,7 +65,7 @@ function filmMx03(outils,cfg){
   const S={A,K,fin,ph,cles,garde:A[kG],q1:A[kQ[0]],r1:A[kR[0]],q2:A[kQ[1]],r2:A[kR[1]],de:A[kD],pz:fin(kD)+.2,co:A[kC],ap:A[kA],f:A[kF]};
   const FIN=+(S.f+DUR[kF]+1.5).toFixed(2), finTitre=fin(kG)+.3; S.finTitre=finTitre;
 
-  poserClasse(); const tab=cadrePaysageE();
+  const CLS=poserClasse(); const tab=cadrePaysageE(); const toile=cfg.garde?gardeToileMx03():null;
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#titre{text-wrap:balance;} #carte .q{font-size:46px!important;line-height:1.12;} #carte .choix{font-size:54px!important;min-height:84px;} '+
     '#carte .choix.bon{transform:scale(var(--zbonMx,1))!important;}';
@@ -64,7 +78,7 @@ function filmMx03(outils,cfg){
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:tB-r0,phrase:Q.phrase(S),
       pause:[ph(qc,[iM,iM+1,iM+2,iM+3],'Mets pause, et choisis\u00a0!')],choix,
       tete:[[r0+.1,'Réponse '],[tB,L[Q.bonne]+'\u00a0!']],reponse:Q.reponse(S),suite:[] }; });
-  const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
+  const groupes=[groupe(S.ap+.05,S.f,6,52,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05]))];
 
   miniPaysageE(outils,cfg.tMini(S),cfg.mini);
   const cuts=[finTitre,...cles.slice(1).map(k=>A[k])];
@@ -76,6 +90,11 @@ function filmMx03(outils,cfg){
       const dansF=T>=S.f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      /* 25/12, A2 : le pot reste caché derrière le tableau ; la queue de Ti Margo à distance du cadre ; à la fin, sa main n'est plus coupée par le bord */
+      if(CLS&&CLS.pot) CLS.pot.visible=!tab.g.visible;
+      if(!gros&&!dansF) scene.x-=.3; if(dansF) scene.x+=.28;
+      if(toile){ const on=gros&&!window.MINI&&T>=cfg.garde.t0(S); toile.style.display=on?'block':'none';
+        if(on){ const g2=toile.getContext('2d'); gardeFondMx03(g2); cfg.garde.dessiner(g2,T,S); } }
       const dansQ=(T>=S.q1&&T<S.r1)||(T>=S.q2&&T<S.r2), dansR=(T>=S.r1&&T<S.r1+2.5)||(T>=S.r2&&T<S.r2+2.5);
       if(T<S.garde+1.4) g.salut(T-S.garde,1.4);
       else if(gros) g.ouvre();
@@ -142,15 +161,16 @@ function bibliothecaireMx03(c,x,yBas,s=1,{T=0,flip=false}={}){ c.save(); c.trans
   c.fillStyle=PEAU; c.beginPath(); c.arc(-52,-136,12,0,7); c.arc(hd[0],hd[1],12,0,7); c.fill();
   c.restore(); }
 
-/* Un trombone gris : (x, y) = le centre ; s = l'échelle (1 = 90 px de haut) */
-function tromboneMx03(c,x,y,s=1,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s);
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(0,0,40,62,0,0,7); c.fill(); }
+/* Un trombone gris : (x, y) = le centre ; s = l'échelle (1 = 96 px de long) ; couche = posé à plat (25/12, A2 : plus jamais debout), le centre à 19·s au-dessus de son appui */
+function tromboneMx03(c,x,y,s=1,{lueur=0,couche=false}={}){ c.save(); c.translate(x,y); c.scale(s,s);
+  if(lueur>0){ if(couche) haloMx03(c,0,0,64,40,.55*lueur,30); else haloMx03(c,0,0,40,62,.55*lueur,58); }
+  if(couche) c.rotate(-Math.PI/2);
   c.strokeStyle='#868e96'; c.lineWidth=5; c.lineCap='round'; c.beginPath();
   c.moveTo(8,30); c.lineTo(8,-26); c.arc(0,-26,8,0,Math.PI,true); c.lineTo(-8,34); c.arc(4,34,12,Math.PI,0,true); c.lineTo(16,-34); c.arc(0,-34,16,0,Math.PI,true); c.lineTo(-16,20); c.stroke(); c.lineCap='butt'; c.restore(); }
 
 /* Une brique de lait : le toit, la bande bleue « LAIT » ; (x, yBas) = le milieu du bas ; s = l'échelle (1 ≈ 210 px de haut) */
 function briqueMx03(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const w=110, h=170, t=42;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(0,-(h+t)/2,w*.85,(h+t)*.62,0,0,7); c.fill(); }
+  if(lueur>0) haloMx03(c,0,-(h+t)/2,w*.85,(h+t)*.62,.55*lueur,10);
   c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.rect(-w/2,-h,w,h); c.fill(); c.stroke();
   c.beginPath(); c.moveTo(-w/2,-h); c.lineTo(0,-h-t); c.lineTo(w/2,-h); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#dee2e6'; c.fillRect(-8,-h-t-10,16,12);
@@ -160,14 +180,14 @@ function briqueMx03(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c
 
 /* Un livre debout (dos vers nous) : (x, yBas) = le milieu du bas ; w × h ; coul */
 function livreMx03(c,x,yBas,w,h,coul,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h/2,w*.85,h*.66,0,0,7); c.fill(); }
+  if(lueur>0) haloMx03(c,x,yBas-h/2,w*.85,h*.66,.55*lueur,yBas+10);
   c.fillStyle='#f8f9fa'; c.fillRect(x-w/2+6,yBas-h+4,w-6,h-6);
   c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=3; c.beginPath(); c.roundRect(x-w/2,yBas-h,w*.92,h,6); c.fill(); c.stroke();
   c.fillStyle='#ffd43b'; c.fillRect(x-w/2+8,yBas-h*.78,w*.92-16,6); c.fillRect(x-w/2+8,yBas-h*.24,w*.92-16,6); }
 
 /* Une trousse à fermeture éclair, des crayons qui dépassent ; (x, yBas) = le milieu du bas */
 function trousseMx03(c,x,yBas,w,h,{lueur=0}={}){
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,yBas-h*.55,w*.66,h*.9,0,0,7); c.fill(); }
+  if(lueur>0) haloMx03(c,x,yBas-h*.55,w*.66,h*.9,.55*lueur,yBas+10);
   [['#e03131',-.28],['#2f9e44',-.1],['#1971c2',.12]].forEach(([co,dx],k)=>{ const xx=x+dx*w; c.fillStyle=co; c.fillRect(xx-8,yBas-h-36-k*6,16,50);
     c.fillStyle='#ffe066'; c.beginPath(); c.moveTo(xx-8,yBas-h-36-k*6); c.lineTo(xx,yBas-h-52-k*6); c.lineTo(xx+8,yBas-h-36-k*6); c.closePath(); c.fill(); });
   c.fillStyle='#f06595'; c.strokeStyle='#a61e4d'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,h*.45); c.fill(); c.stroke();
@@ -176,7 +196,7 @@ function trousseMx03(c,x,yBas,w,h,{lueur=0}={}){
 
 /* Un cartable d'écolier bleu, à rabat ; (x, yBas) = le milieu du bas ; s = l'échelle (1 ≈ 230 × 180 px) */
 function cartableMx03(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const w=230, h=180;
-  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(0,-h*.55,w*.72,h*.8,0,0,7); c.fill(); }
+  if(lueur>0) haloMx03(c,0,-h*.55,w*.72,h*.8,.55*lueur,10);
   c.strokeStyle='#5c3d1e'; c.lineWidth=10; c.beginPath(); c.arc(0,-h,42,Math.PI,0); c.stroke();
   c.fillStyle='#1971c2'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.roundRect(-w/2,-h,w,h,18); c.fill(); c.stroke();
   c.fillStyle='#339af0'; c.beginPath(); c.roundRect(-w/2,-h,w,h*.55,[18,18,30,30]); c.fill(); c.stroke();
@@ -199,6 +219,10 @@ FILMS['masse-estimer']=function(outils){
 
   return filmMx03(outils,{ DUR, titre:'Estimer une masse', ceinture:0,
     mini:'Une trousse<br>de 3&nbsp;kg&nbsp;?', tMini:S=>S.A['02-reperes']+7,
+    /* la garde : « Une trousse peut-elle peser 3 kilogrammes ? » */
+    garde:{ t0:S=>S.K('00-garde',8)-.2, dessiner(g,T,S){ const k=i=>S.K('00-garde',i);
+      trousseMx03(g,175,290,240,95);
+      if(T>=k(11)) etiquetteME(g,kg(3)+'\u00a0?',415,150,58,{z:zoom(T,k(11),.45),coul:BLEU_MX03}); } },
     questions:[
       { bonne:1, iMets:18, choix:[[gr(1),9,10],[kg(1),12,13],[kg(10),15,16]],
         phrase:S=>[S.ph('04-question',[1,2,3,4,5,6,7,8],'Environ combien pèse une brique de lait pleine\u00a0?')],
@@ -211,18 +235,18 @@ FILMS['masse-estimer']=function(outils){
       if(T>=S.ap){ /* ce que tu as appris : on compare à un repère ; 1 g, un trombone ; 1 kg, une brique de lait */
         const k=i=>K('08-finale',i); bibliothequeMx03(c,T,{deco:false,table:false});
         ligneMx03(c,[['pour estimer,',k(6),ROSE_MX03],[' on compare',k(8)],[' à un repère',k(11),ORANGE_MX03]],528,200,58,T);
-        if(T>=k(15)) tromboneMx03(c,120,370,1.2,{lueur:0});
+        if(T>=k(15)){ etagereMx03(c,30,210,400); tromboneMx03(c,120,400-19*1.2,1.2,{couche:true}); }
         ligneMx03(c,[[gr(1),k(12),VERT_MX03],['\u00a0: un trombone',k(15)]],600,370,64,T);
-        if(T>=k(19)) briqueMx03(c,120,640,.85);
+        if(T>=k(19)) briqueMx03(c,120,690,.85);
         ligneMx03(c,[[kg(1),k(16),BLEU_MX03],['\u00a0: une brique de lait',k(19)]],600,540,64,T);
         return; }
 
       if(T>=S.co){ /* correction : 3 g = trois trombones, trop léger ; 300 kg = un piano, trop lourd ; le cartable, environ 3 kg */
         bibliothequeMx03(c,T,{deco:false,table:false}); bandeauMx03(c,T,S.co,'Correction',{fond:'#0b3d1e',coul:'#8ce99a'});
         const k=i=>K('07b-correction',i);
-        if(T>=k(1)) etiquetteME(c,gr(3),130,200,58,{z:zoom(T,k(1),.45),coul:VERT_MX03});
-        [80,135,190].forEach((x,i)=>{ if(T>=k(4)+.15*i) tromboneMx03(c,x,640,1.05,{lueur:T<k(6)?1:0}); });
-        if(T>=k(6)) etiquetteME(c,'trop léger',135,300,46,{z:zoom(T,k(6),.45),coul:'#e03131'});
+        if(T>=k(1)) etiquetteME(c,gr(3),170,200,58,{z:zoom(T,k(1),.45),coul:VERT_MX03});
+        [60,170,280].forEach((x,i)=>{ if(T>=k(4)+.15*i) tromboneMx03(c,x,690-19,1,{lueur:T<k(6)?1:0,couche:true}); });
+        if(T>=k(6)) etiquetteME(c,'trop léger',170,300,46,{z:zoom(T,k(6),.45),coul:'#e03131'});
         if(T>=k(8)) etiquetteME(c,kg(300),500,200,58,{z:zoom(T,k(8),.45),coul:BLEU_MX03});
         if(T>=k(13)-.2) pianoMx03(c,500,690,1);
         if(T>=k(14)) etiquetteME(c,'trop lourd',500,300,46,{z:zoom(T,k(14),.45),coul:'#e03131'});
@@ -295,7 +319,7 @@ FILMS['masse-estimer']=function(outils){
         bibliothequeMx03(c,T,{deco:false,table:false}); const k=i=>K('02-reperes',i);
         bibliothecaireMx03(c,10,700,1.1,{T});
         if(T>=k(1)) ecrire(c,'deux repères',600,60,62*zoom(T,k(1),.4),ROSE_MX03);
-        if(T>=k(3)-.2) tromboneMx03(c,360,612,1.7,{lueur:T>=k(3)&&T<k(6)?1:0});
+        if(T>=k(3)-.2) tromboneMx03(c,360,690-19*1.7,1.7,{lueur:T>=k(3)&&T<k(6)?1:0,couche:true});
         if(T>=k(6)) etiquetteME(c,env(gr(1)),360,440,52,{z:zoom(T,k(6),.45),coul:VERT_MX03});
         if(T>=k(9)-.2) briqueMx03(c,820,690,1.15,{lueur:T>=k(9)&&T<k(15)?1:0});
         if(T>=k(15)) etiquetteME(c,env(kg(1)),820,375,52,{z:zoom(T,k(15),.45),coul:BLEU_MX03});
