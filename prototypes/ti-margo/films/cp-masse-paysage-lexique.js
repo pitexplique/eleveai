@@ -13,7 +13,7 @@
    'une' (bras droit à l'écran levé, u 0 → 1, l'objet sur la paume : droite(c, x, yBas)) ; 'soupese' (bras écartés, une main par objet,
    dhG / dhD : la main descend de …) ; 'pend' (le bras gauche à l'écran levé de côté, l'objet pend sous la main : gauche(c, xMain, yMain)).
    flechi (0 → 1) : les genoux pliés, elle force (bouche serrée). */
-function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droite=null,devant=null,dhG=0,dhD=0}={}){
+function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droite=null,devant=null,dhG=0,dhD=0,prise=null}={}){
   c.save(); c.translate(x,yBas); c.scale(s,s);
   const PEAU='#c68642', JEAN='#3b5bdb', JEAN_F='#2541b2', CHEMISE='#c92a2a';
   const oy=22*flechi, kx=34*flechi; /* genoux pliés lisibles, pas de galette */
@@ -25,7 +25,7 @@ function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droi
   for(const sg of [-1,1]){ c.beginPath(); c.roundRect(sg*17-15,-70,30,62,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(sg*17-19,-12,38,12,5); c.fill(); c.stroke(); }
   c.translate(0,oy);
   let hg=[-60,-140], hd=[60,-140];
-  if(pose==='deux'){ hg=[-72,-134]; hd=[72,-134]; }
+  if(pose==='deux'){ hg=prise?[-prise[0],prise[1]]:[-72,-134]; hd=prise?[prise[0],prise[1]]:[72,-134]; } /* prise = [x, y] des mains (le seau : sur son bord) */
   if(pose==='une'){ hd=[60+82*u,-140-112*u]; }
   if(pose==='soupese'){ hg=[-138,-170+dhG]; hd=[138,-170+dhD]; }
   if(pose==='pend'){ hg=[-150,-230-140*lev]; }
@@ -54,7 +54,10 @@ function linaCpm(c,x,yBas,s=1,{pose='neutre',flechi=0,u=1,lev=1,gauche=null,droi
   main(hg); main(hd);
   if(pose==='une'&&droite) droite(c,hd[0],hd[1]-8);
   if(pose==='soupese'){ if(gauche) gauche(c,hg[0],hg[1]-8); if(droite) droite(c,hd[0],hd[1]-8); }
-  if(pose==='pend'&&gauche){ gauche(c,hg[0],hg[1]); main(hg); } /* la main se voit, elle tient le haut du sac */
+  if(pose==='pend'&&gauche){ gauche(c,hg[0],hg[1]); main(hg);
+    /* 25/12 (5e fille) : la main serre le bord du sac : un poing cerné, le bord de toile replié par-dessus les doigts */
+    c.strokeStyle='#8d5a2b'; c.lineWidth=2.5; c.beginPath(); c.arc(hg[0],hg[1],12,0,7); c.stroke();
+    c.strokeStyle='#8a6a2f'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(hg[0]-17,hg[1]+3); c.quadraticCurveTo(hg[0],hg[1]+9,hg[0]+17,hg[1]+3); c.stroke(); } /* la main se voit, elle tient le haut du sac */
   c.restore(); }
 
 /* Les légumes : (x, yBas) = le bas de l'objet posé ; r = la demi-largeur */
@@ -182,7 +185,7 @@ FILMS['lexique']=function(outils){
       else { /* le seau, à deux mains, et elle force */
         herissonCpm(c,-18,690,.75,{dir:-1,T}); sacFeuillesCpm(c,165,690,170,201);
         etiquetteME(c,'léger',165,330,48,{coul:BLEU});
-        linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+44,128)});
+        linaCpm(c,360,690,1.05,{pose:'deux',flechi:douxE(entreE(T,tCail2r,tCail2r+.6)),prise:[60,-178],devant:(c,cx,cy)=>seauCaillouxCpm(c,cx,cy+44,128)}); /* 25/12 : les mains sur le bord du seau */
         if(T>=tLourds2r) etiquetteME(c,'lourd',385,280,48,{z:zoom(T,tLourds2r,.45),coul:ROSE}); }
       if(enR&&T>=tGros2r){ ecrire(c,'gros ne veut pas',220,90,54*zoom(T,tGros2r,.4),ROSE); }
       if(enR&&T>=tLourd2r){ ecrire(c,'dire lourd\u00a0!',220,160,54*zoom(T,tLourd2r,.4),ROSE); }
@@ -270,8 +273,8 @@ FILMS['lexique']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
-      /* 25/12 (5e fille) : le petit bureau de la classe est caché tant que le tableau est là : la queue de Ti Margo passait devant lui */
-      if(SALLE?.bureau) SALLE.bureau.visible=gros||dansF||!!window.MINI;
+      /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
+      if(SALLE?.bureau) SALLE.bureau.visible=gros||!!window.MINI;
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.documentElement.classList.toggle('cpmLexQ2',T>=q2&&T<ap); document.documentElement.classList.toggle('cpmLexR2',T>=r2&&T<ap);
 
