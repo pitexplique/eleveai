@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Victor est chocolatier : il fait fondre le chocolat, le verse dans des moules et le décore.",
+  "01-mots": "Trois mots pour parler du hasard. Certain : ça arrive à coup sûr. Impossible : ça n'arrive jamais. Possible : ça peut arriver, ou pas.",
+  "02-noirs": "Dans cette boîte, six chocolats, tous noirs. J'en prends un sans regarder. Qu'il soit noir, c'est certain ! Qu'il soit blanc, c'est impossible.",
+  "03-melange": "Dans cette autre boîte : quatre noirs et deux blancs. Prendre un blanc ? C'est possible, mais ce n'est pas sûr.",
+  "04-question": "Question ! Dans une boîte, cinq chocolats au lait et trois noirs. Victor en prend un sans regarder. Prendre un chocolat blanc, c'est : A : certain. B : impossible. C : possible. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Il n'y a aucun chocolat blanc dans la boîte : c'est impossible. A confond : impossible et certain, ce sont deux choses sûres, mais contraires. Et C oublie qu'il n'y en a aucun.",
+  "05-question": "Question ! Une boîte a trois chocolats noirs et trois au lait. Prendre un chocolat au lait sans regarder, c'est : A : certain, il y en a la moitié. B : impossible. C : possible. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je peux tomber sur un au lait, ou sur un noir : c'est possible. A se trompe : la moitié, ce n'est pas à coup sûr. Et B oublie qu'il y en a trois.",
+  "06-appris": "Certain : ça arrive à coup sûr. Impossible : ça n'arrive jamais. Et possible : ça peut arriver, mais ce n'est pas sûr !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

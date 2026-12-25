@@ -1,0 +1,13 @@
+{
+  "voix": "margo-pa-cm2-{ep}-short",
+  "sons": "public/sons/margo-pa-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-pa/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pa-cm2-{ep}-short",
+  "episodes": {
+    "proba-mots": "142",
+    "proba-hasard": "143",
+    "proba-comparer": "144",
+    "proba-roue": "145",
+    "proba-defi": "146"
+  }
+}

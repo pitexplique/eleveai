@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lina est confiseuse : elle fabrique des bonbons, des sucettes et des guimauves.",
+  "01-bocaux": "Je veux un bonbon rouge, en le prenant sans regarder. Bocal un : trois rouges et un vert. Bocal deux : un rouge et trois verts.",
+  "02-plus": "Dans le bocal un, trois bonbons sur quatre sont rouges : trois chances sur quatre. Dans le bocal deux, une seule chance sur quatre. Je choisis le bocal un !",
+  "03-autant": "Et avec deux rouges et deux verts ? Autant de chances d'avoir un rouge que d'avoir un vert.",
+  "04-question": "Question ! Un sac contient dix sucettes : six au citron et quatre à la fraise. Lina en prend une sans regarder. Quel goût a le plus de chances ? A : fraise. B : autant, il y a deux goûts. C : citron. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six sucettes au citron, c'est plus que quatre à la fraise : citron a plus de chances. A choisit le plus petit nombre. Et B croit que deux goûts, c'est moitié-moitié : non, il faut compter !",
+  "05-question": "Question ! Petite boîte : deux guimauves roses, sur quatre. Grande boîte : deux roses, sur dix. Où a-t-on le plus de chances d'avoir une rose ? A : dans la petite boîte. B : dans la grande, elle en a plus. C : autant, deux roses dans chaque. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans la petite boîte, deux sur quatre : la moitié ! Dans la grande, deux sur dix seulement. B regarde le nombre total de guimauves. Et C oublie les guimauves des autres couleurs.",
+  "06-appris": "Pour comparer des chances, je compte ce que je veux, et je compte tout. Trois chances sur quatre, c'est plus qu'une chance sur quatre. Et pareil en tout, autant de chances !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

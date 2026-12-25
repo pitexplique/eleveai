@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jade est coiffeuse : elle lave, coupe et coiffe les cheveux.",
+  "01-defi": "C'est le grand défi des probabilités ! Dans son tiroir, Jade a quatre barrettes roses et deux bleues. Elle en prend une sans regarder.",
+  "02-chances": "Six barrettes en tout. Rose : quatre chances sur six. Bleue : deux chances sur six. Rose a plus de chances.",
+  "03-ajouter": "Pour avoir autant de chances d'une couleur que de l'autre, il faut autant de bleues que de roses : quatre. J'en ajoute deux !",
+  "04-question": "Question ! Jade a trois élastiques noirs et un blanc. Elle ajoute deux élastiques blancs. Que se passe-t-il ? A : le blanc a plus de chances. B : le noir a toujours plus de chances. C : autant de chances. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un blanc plus deux, trois blancs. Trois noirs, trois blancs : autant de chances. A croit qu'ajouter suffit pour passer devant. Et B oublie les deux blancs ajoutés.",
+  "05-question": "Question ! Dans un pot, cinq peignes : deux verts et trois violets. Jade en prend un sans regarder : c'est un violet, elle le garde. Elle en reprend un. Quelle chance d'avoir un vert ? A : deux chances sur cinq. B : deux chances sur quatre. C : trois chances sur quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Il ne reste que quatre peignes : deux verts et deux violets. Deux chances sur quatre, la moitié ! A oublie le peigne qu'elle a gardé. Et C compte les violets du début.",
+  "06-appris": "Je compte ce que je veux, et je compte tout. Pour avoir autant de chances, il en faut autant de chaque. Et si on garde un objet, il n'est plus dans le tirage !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

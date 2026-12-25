@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Ce matin, j'ai ramassé les œufs du poulailler !",
+  "01-question": "Dans mon panier : trois œufs bruns et deux blancs. Question ! Combien d'œufs blancs faut-il ajouter, pour avoir autant de chances de prendre un brun qu'un blanc ? A : un. B : cinq. C : trois. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Deux blancs plus un, trois : autant que les bruns ! B donne le nombre total d'œufs. Et C ajoute trois blancs, en oubliant les deux qui sont déjà là.",
+  "02-commentaire": "À toi : avec six œufs bruns et deux blancs, combien de blancs faut-il ajouter pour avoir autant de chances ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

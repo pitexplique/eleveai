@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Omar est vendeur dans un magasin de jouets : il conseille les familles et fait essayer les jeux.",
+  "01-de": "Un dé a six faces : un, deux, trois, quatre, cinq, six. Chaque face a autant de chances : une chance sur six.",
+  "02-roue": "Cette roue a quatre parts pareilles : trois bleues, une jaune. Bleu a trois chances sur quatre. Jaune, une chance sur quatre.",
+  "03-pareilles": "Attention : si les parts ne sont pas pareilles, la plus grande part a plus de chances !",
+  "04-question": "Question ! Avec un dé, quelle chance de faire un nombre plus grand que quatre ? A : deux chances sur six. B : quatre chances sur six. C : une chance sur six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Plus grand que quatre : cinq et six, deux faces sur six. B compte un, deux, trois, quatre : ils ne sont pas plus grands que quatre. Et C oublie le six.",
+  "05-question": "Question ! Dans un sac : deux billes rouges, trois bleues et cinq vertes. Quelle chance de tirer une bille bleue sans regarder ? A : trois chances sur trois. B : une chance sur trois. C : trois chances sur dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux plus trois plus cinq, dix billes en tout, dont trois bleues : trois chances sur dix. A compte seulement les bleues. Et B compte les trois couleurs, comme si elles avaient autant de billes.",
+  "06-appris": "Je compte tout ce qui peut sortir : les faces, les parts, les billes. Puis je compte ce que je veux : trois chances sur dix. Et sur une roue, les parts doivent être pareilles pour compter !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

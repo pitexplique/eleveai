@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Margaux est foraine : à la fête, elle tient le stand de la pêche aux canards.",
+  "01-canards": "Sous chaque canard, un numéro est caché. Les canards tournent dans l'eau : impossible de savoir à l'avance quel numéro on va pêcher. C'est le hasard !",
+  "02-pas": "Le hasard, c'est quand on ne peut pas savoir à l'avance ce qui va arriver. Le soleil qui se lève demain matin, on le sait : ce n'est pas du hasard.",
+  "03-exemples": "Lancer un dé, lancer une pièce, tirer un ticket sans regarder : c'est le hasard.",
+  "04-question": "Question ! Laquelle est une situation de hasard ? A : le numéro sous le canard qu'on pêche. B : le prix du ticket, écrit sur la pancarte : deux euros. C : le nombre de canards dans le bassin : Margaux en a mis vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le numéro est caché : on ne le sait pas avant de pêcher. B, on le connaît : il est écrit. Et C aussi : Margaux les a comptés.",
+  "05-question": "Question ! Laquelle n'est pas une situation de hasard ? A : lancer un dé. B : lire l'heure sur sa montre. C : tirer un ticket les yeux fermés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! L'heure, je la lis : je la connais. A et C, eux, sont du hasard : on ne peut pas savoir à l'avance ce qui va sortir. Attention au mot « pas » dans la question !",
+  "06-appris": "Le hasard, c'est quand on ne peut pas savoir à l'avance. Un dé, une pièce, un tirage sans regarder : c'est le hasard. Ce qu'on peut lire ou compter, ce n'est pas du hasard !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
