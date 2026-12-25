@@ -202,7 +202,7 @@ FILMS['voir']=function(outils){
     const u=ouvertureBoite(T,sc), co=coudeVO(AB.x,AB.y,AB.s), [px,py]=poigneeVO(BX,u), REPOS=[-74,-130];
     /* la main gauche tient la poignée tant que le couvercle bouge, puis revient en douceur se poser au bord de l'établi */
     const lache=sc===1?tVu1+.5:sc===2?tOuv2+.8:s3+.7, w=sc===1&&T>tRef1+.5&&T<tVu1-.35?1:1-passe(T,lache,lache+.45);
-    albaneVO(c,AB.x,AB.y,AB.s,T,{bras:'d',coude:co,jambes:false,md:[74,-130]});
+    albaneVO(c,AB.x,AB.y,AB.s,T,{bras:'d',coude:co,md:[74,-130]}); ETABLI(c);   /* Albane DERRIÈRE l'établi : ses jambes descendent sous le plateau, qui les cache (elle ne flotte plus) */
     let oe=O2, l=[], cpt=[], tri=0, cy=centreOeufsVO(BX);
     if(sc===1){ const lu=Math.max(lumGF(T,tDeux1-.1,tDeux1+1.1),lumGF(T,tDeux1b-.1,tDeux1b+1.3)); l=[lu,lu]; cpt=[passe(T,tDeux1-.08,tDeux1+.12),passe(T,tDeux1-.08,tDeux1+.12)]; }
     if(sc===2){ oe=O3; const lu=Math.max(lumGF(T,tTrois2-.1,tTrois2+1.1),lumGF(T,tCoup2-.1,tTrois2b+1.2)); l=[lu,lu,lu]; cpt=Array(3).fill(passe(T,tTrois2-.08,tTrois2+.12)); tri=passe(T,tTri2-.1,tTri2+.3); }
@@ -273,12 +273,13 @@ FILMS['voir']=function(outils){
   /* ---------- 06 : trois boîtes ouvertes (2, 3, 4) sur l'établi, puis un grand dé (5) ; Ti Margo, pouce levé, à droite ---------- */
   const BA=[{x:250,w:330,top:640},{x:650,w:330,top:640},{x:1050,w:330,top:640}], HA=104, OA=[[[-70,0],[70,0]],[[0,-56],[-74,52],[74,52]],[[-70,-62],[70,-62],[-70,60],[70,60]]];
   const DE={x:650,y:YC,c:380}, PTS=[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]];
-  function deVO(c,l,lm,cpt){ const {x,y,c:w}=DE, X0=x-w/2, Y0=y-w; forme(c,'rgba(60,30,10,.22)',null,0,ell(x+20,y+4,w*.62,12));
-    forme(c,'#e9ecef','#495057',5,d=>{ d.moveTo(X0+18,Y0); d.lineTo(X0+58,Y0-40); d.lineTo(X0+w+40,Y0-40); d.lineTo(X0+w-18,Y0); d.closePath(); });
-    forme(c,'#ced4da','#495057',5,d=>{ d.moveTo(X0+w,Y0+18); d.lineTo(X0+w+40,Y0-40); d.lineTo(X0+w+40,y-44); d.lineTo(X0+w,y-4); d.closePath(); });
+  function deVO(c,l,lm,cpt){ const {x,y,c:w}=DE, X0=x-w/2, Y0=y-w; c.save(); c.lineJoin='round'; forme(c,'rgba(60,30,10,.22)',null,0,ell(x+20,y+4,w*.62,12));
+    forme(c,'#e9ecef','#495057',5,d=>{ d.moveTo(X0+8,Y0); d.lineTo(X0+48,Y0-40); d.lineTo(X0+w+40,Y0-40); d.lineTo(X0+w,Y0); d.closePath(); });   /* les faces du dessus et du côté se rejoignent à l'angle : plus de trou ni de pointe */
+    forme(c,'#ced4da','#495057',5,d=>{ d.moveTo(X0+w,Y0); d.lineTo(X0+w+40,Y0-40); d.lineTo(X0+w+40,y-44); d.lineTo(X0+w,y-4); d.closePath(); });
+    forme(c,'#ced4da',null,0,boite(X0+w-38,Y0-2,40,40,0)); forme(c,'#ced4da',null,0,boite(X0+w-38,y-40,40,36,0));   /* les coins arrondis de la face avant, côté droit, laissent voir la face de côté, pas l'herbe */
     forme(c,'#ffffff','#495057',5,boite(X0,Y0,w,w,34));
     PTS.forEach(([u,v],i)=>{ const px=x+u*w*.3, py=Y0+w/2+v*w*.3; lueurVO(c,px,py,62,62,i===2?lm:l); });
-    PTS.forEach(([u,v],i)=>{ const px=x+u*w*.3, py=Y0+w/2+v*w*.3; if(cpt>.01){ c.save(); c.globalAlpha*=cpt; forme(c,null,'#e8590c',10,ell(px,py,44)); forme(c,null,'#ffd43b',5,ell(px,py,44)); c.restore(); } forme(c,'#212529',null,0,ell(px,py,34)); forme(c,'rgba(255,255,255,.35)',null,0,ell(px-10,py-10,9,6,-.5)); }); }
+    PTS.forEach(([u,v],i)=>{ const px=x+u*w*.3, py=Y0+w/2+v*w*.3; if(cpt>.01){ c.save(); c.globalAlpha*=cpt; forme(c,null,'#e8590c',10,ell(px,py,44)); forme(c,null,'#ffd43b',5,ell(px,py,44)); c.restore(); } forme(c,'#212529',null,0,ell(px,py,34)); forme(c,'rgba(255,255,255,.35)',null,0,ell(px-10,py-10,9,6,-.5)); }); c.restore(); }
   const TM5={x:1610,sol:1040,ech:165,ry:-.08};
   function appris(c,T){ FOND_T(c); ETABLI(c);
     const out=passe(T,tEtA-.2,tEtA+.3), inn=passe(T,tEtA,tEtA+.45), tA=[tDeuxA,tTroisA,tQuatA];
