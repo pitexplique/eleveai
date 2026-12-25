@@ -105295,29 +105295,29 @@
       "ceinture": "blanche",
       "serie": "Maths CE1",
       "type": "longue",
-      "fichier": "ce1/maths/masse/01-kg-g/eleveai-maths-ce1-masse-kg-g.mp4",
-      "miniature": "ce1/maths/masse/01-kg-g/eleveai-maths-ce1-masse-kg-g.png",
+      "fichier": "margo-mes/01-ce1-masse-kg-g/eleveai-maths-margo-mes-ce1-masse-kg-g-paysage.mp4",
+      "miniature": "margo-mes/01-ce1-masse-kg-g/eleveai-maths-margo-mes-ce1-masse-kg-g-paysage-miniature.png",
       "titre": "Un colis, une lettre : kilogramme ou gramme ? — Le kilogramme et le gramme — épisode 1 · Maths CE1",
-      "accroche": "Jade est postière. Elle pèse chaque colis et chaque lettre : le prix de l'envoi dépend de la masse. Avec quelle unité ?\n\nDans cette vidéo :\n• le kilogramme (kg) pour les objets lourds : le gros colis pèse 3 kg\n• le gramme (g) pour les objets légers : la lettre pèse 20 g\n• kilogramme s'écrit kg : le k de kilo, le g de gramme\n• lire une balance : le paquet pèse 2 kg, la carte postale 5 g\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : un vélo et une clé : lequel pèse 12 kg, lequel pèse 12 g ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_kg_g&display=simple\n\n⚖️ Épisode 1 de la série Masses d'EleveAI, en CE1.",
+      "accroche": "Jade est postière. Elle pèse chaque colis et chaque lettre : le prix de l'envoi dépend de la masse. Avec quelle unité ?\n\nDans cette vidéo :\n• le kilogramme (kg) pour les objets lourds : le gros colis pèse 3 kg\n• le gramme (g) pour les objets légers : la lettre pèse 20 g\n• kilogramme s'écrit kg : le k de kilo, le g de gramme\n• lire une balance : le paquet pèse 2 kg, la carte postale 5 g\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : un vélo et une clé : lequel pèse 12 kg, lequel pèse 12 g ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_kg_g&display=simple\n\n⚖️ Épisode 1 de la série Masses d'EleveAI, en CE1.",
       "chapitres": [
         [
           "00:00",
           "Kilogramme ou gramme ?"
         ],
         [
-          "00:36",
+          "00:39",
           "Question 1"
         ],
         [
-          "01:08",
+          "01:16",
           "Question 2"
         ],
         [
-          "01:36",
+          "01:47",
           "À toi de jouer"
         ],
         [
-          "01:57",
+          "02:13",
           "Ce que tu as appris"
         ]
       ],
@@ -105334,12 +105334,14 @@
         "CE1",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:36",
+          "t": "00:39",
           "question": "Comment écrit-on « kilogramme » en abrégé ?",
           "choix": [
             "k g",
@@ -105350,7 +105352,7 @@
           "explication": "Kilogramme s'écrit k g : le k de kilo, le g de gramme."
         },
         {
-          "t": "01:08",
+          "t": "01:16",
           "question": "La lettre de Jade pèse 20… quoi ?",
           "choix": [
             "20 litres",
@@ -105425,45 +105427,45 @@
       "ceinture": "blanche",
       "serie": "Maths CE1",
       "type": "longue",
-      "fichier": "ce1/maths/masse/02-relation/eleveai-maths-ce1-masse-relation.mp4",
-      "miniature": "ce1/maths/masse/02-relation/eleveai-maths-ce1-masse-relation.png",
+      "fichier": "margo-mes/02-ce1-masse-relation/eleveai-maths-margo-mes-ce1-masse-relation-paysage.mp4",
+      "miniature": "margo-mes/02-ce1-masse-relation/eleveai-maths-margo-mes-ce1-masse-relation-paysage-miniature.png",
       "titre": "1 kg, c'est combien de grammes ? — 1 kilogramme = 1 000 grammes — épisode 2 · Maths CE1",
-      "accroche": "Liam vend du riz, des lentilles et des graines en vrac. Un client veut 1 kilogramme de lentilles : Liam remplit deux sacs de 500 grammes. Est-ce bien 1 kilogramme ?\n\nDans cette vidéo :\n• sur la balance, 1 kg d'un côté et 1 000 g de l'autre : équilibre\n• 1 kg = 1 000 g\n• 500 g + 500 g = 1 000 g = 1 kg\n• 4 sacs de 250 g font 1 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Liam a 600 g de riz sur la balance : combien de grammes ajouter pour avoir 1 kg ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_relation_kg_g&display=simple\n\n⚖️ Épisode 2 de la série Masses d'EleveAI, en CE1.",
+      "accroche": "Liam vend du riz, des lentilles et des graines en vrac. Un client veut 1 kilogramme de lentilles : Liam remplit deux sacs de 500 grammes. Est-ce bien 1 kilogramme ?\n\nDans cette vidéo :\n• sur la balance, 1 kg d'un côté et 1 000 g de l'autre : équilibre\n• 1 kg = 1 000 g\n• 500 g + 500 g = 1 000 g = 1 kg\n• 4 sacs de 250 g font 1 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Liam a 600 g de riz sur la balance : combien de grammes ajouter pour avoir 1 kg ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_relation_kg_g&display=simple\n\n⚖️ Épisode 2 de la série Masses d'EleveAI, en CE1.",
       "chapitres": [
         [
           "00:00",
           "1 kg, combien de grammes ?"
         ],
         [
-          "00:18",
+          "00:21",
           "L'équilibre"
         ],
         [
-          "00:29",
+          "00:32",
           "Deux sacs de 500 g"
         ],
         [
-          "00:41",
+          "00:45",
           "Question 1"
         ],
         [
-          "01:09",
+          "01:16",
           "Quatre sacs de 250 g"
         ],
         [
-          "01:20",
+          "01:28",
           "Question 2"
         ],
         [
-          "01:45",
+          "01:56",
           "À toi de jouer"
         ],
         [
-          "01:59",
+          "02:13",
           "Correction"
         ],
         [
-          "02:10",
+          "02:25",
           "Ce que tu as appris"
         ]
       ],
@@ -105479,12 +105481,14 @@
         "CE1",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:41",
+          "t": "00:45",
           "question": "Un élève écrit : 1 kilogramme égale 100 grammes. A-t-il raison ?",
           "choix": [
             "non, c'est 1 000 grammes",
@@ -105495,7 +105499,7 @@
           "explication": "1 kilogramme, c'est 1 000 grammes. Pas 100 !"
         },
         {
-          "t": "01:20",
+          "t": "01:28",
           "question": "Combien de paquets de 500 grammes pour faire 1 kilogramme ?",
           "choix": [
             "10",
@@ -105570,37 +105574,37 @@
       "ceinture": "blanche",
       "serie": "Maths CE1",
       "type": "longue",
-      "fichier": "ce1/maths/masse/03-estimer/eleveai-maths-ce1-masse-estimer.mp4",
-      "miniature": "ce1/maths/masse/03-estimer/eleveai-maths-ce1-masse-estimer.png",
+      "fichier": "margo-mes/03-ce1-masse-estimer/eleveai-maths-margo-mes-ce1-masse-estimer-paysage.mp4",
+      "miniature": "margo-mes/03-ce1-masse-estimer/eleveai-maths-margo-mes-ce1-masse-estimer-paysage-miniature.png",
       "titre": "Une trousse peut-elle peser 3 kg ? — Estimer une masse — épisode 3 · Maths CE1",
-      "accroche": "Chloé est bibliothécaire : elle range des livres, des gros et des petits. Elle doit savoir ce qu'elle peut porter. Pour estimer une masse, on la compare à un repère.\n\nDans cette vidéo :\n• deux repères : un trombone pèse environ 1 g, une brique de lait pleine environ 1 kg\n• un gros dictionnaire : environ 1 kg ; un petit livre : environ 200 g\n• 3 kg, c'est trois briques de lait : une trousse pèse environ 300 g\n• le cartable : 3 g (trop léger), 300 kg (trop lourd), environ 3 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Le cartable de Chloé pèse-t-il 3 g, 3 kg ou 300 kg ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_estimer&display=simple\n\n⚖️ Épisode 3 de la série Masses d'EleveAI, en CE1.",
+      "accroche": "Chloé est bibliothécaire : elle range des livres, des gros et des petits. Elle doit savoir ce qu'elle peut porter. Pour estimer une masse, on la compare à un repère.\n\nDans cette vidéo :\n• deux repères : un trombone pèse environ 1 g, une brique de lait pleine environ 1 kg\n• un gros dictionnaire : environ 1 kg ; un petit livre : environ 200 g\n• 3 kg, c'est trois briques de lait : une trousse pèse environ 300 g\n• le cartable : 3 g (trop léger), 300 kg (trop lourd), environ 3 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Le cartable de Chloé pèse-t-il 3 g, 3 kg ou 300 kg ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_estimer&display=simple\n\n⚖️ Épisode 3 de la série Masses d'EleveAI, en CE1.",
       "chapitres": [
         [
           "00:00",
           "Estimer une masse"
         ],
         [
-          "00:35",
+          "00:38",
           "Question 1"
         ],
         [
-          "01:01",
+          "01:08",
           "Les nombres impossibles"
         ],
         [
-          "01:11",
+          "01:18",
           "Question 2"
         ],
         [
-          "01:42",
+          "01:53",
           "À toi de jouer"
         ],
         [
-          "01:54",
+          "02:09",
           "Correction"
         ],
         [
-          "02:08",
+          "02:23",
           "Ce que tu as appris"
         ]
       ],
@@ -105616,12 +105620,14 @@
         "CE1",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:35",
+          "t": "00:38",
           "question": "Environ combien pèse une brique de lait pleine ?",
           "choix": [
             "1 gramme",
@@ -105632,7 +105638,7 @@
           "explication": "Une brique de lait de 1 litre pèse environ 1 kilogramme."
         },
         {
-          "t": "01:11",
+          "t": "01:18",
           "question": "Un élève écrit : ma trousse pèse 3 kilogrammes. Est-ce possible ?",
           "choix": [
             "non, c'est trop lourd",
@@ -105707,33 +105713,33 @@
       "ceinture": "blanche",
       "serie": "Maths CE1",
       "type": "longue",
-      "fichier": "ce1/maths/masse/04-probleme/eleveai-maths-ce1-masse-probleme.mp4",
-      "miniature": "ce1/maths/masse/04-probleme/eleveai-maths-ce1-masse-probleme.png",
+      "fichier": "margo-mes/04-ce1-masse-probleme/eleveai-maths-margo-mes-ce1-masse-probleme-paysage.mp4",
+      "miniature": "margo-mes/04-ce1-masse-probleme/eleveai-maths-margo-mes-ce1-masse-probleme-paysage-miniature.png",
       "titre": "Le panier pèse 1 kg : et les poissons ? — Problèmes de masses — épisode 4 · Maths CE1",
-      "accroche": "Malo est pêcheur au port de Saint-Pierre, à La Réunion. Il pèse sa pêche pour la vendre. Pour résoudre un problème de masses, on calcule avec la même unité.\n\nDans cette vidéo :\n• le panier plein pèse 1 kg = 1 000 g, vide 300 g : les poissons, c'est le plein moins le vide, 700 g\n• 1 kg de farine, on en prend 400 g : 1 000 − 400, il reste 600 g\n• 3 kg de thon et 2 kg de dorade : 3 + 2 = 5 kg en tout\n• 750 g sur le plateau : de 750 à 1 000, il manque 250 g pour faire 1 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Malo a 2 kg de crevettes et en vend 500 g : combien de grammes lui reste-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_probleme&display=simple\n\n⚖️ Épisode 4 de la série Masses d'EleveAI, en CE1.",
+      "accroche": "Malo est pêcheur au port de Saint-Pierre, à La Réunion. Il pèse sa pêche pour la vendre. Pour résoudre un problème de masses, on calcule avec la même unité.\n\nDans cette vidéo :\n• le panier plein pèse 1 kg = 1 000 g, vide 300 g : les poissons, c'est le plein moins le vide, 700 g\n• 1 kg de farine, on en prend 400 g : 1 000 − 400, il reste 600 g\n• 3 kg de thon et 2 kg de dorade : 3 + 2 = 5 kg en tout\n• 750 g sur le plateau : de 750 à 1 000, il manque 250 g pour faire 1 kg\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Malo a 2 kg de crevettes et en vend 500 g : combien de grammes lui reste-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_probleme&display=simple\n\n⚖️ Épisode 4 de la série Masses d'EleveAI, en CE1.",
       "chapitres": [
         [
           "00:00",
           "Problèmes de masses"
         ],
         [
-          "00:38",
+          "00:41",
           "Question 1"
         ],
         [
-          "01:19",
+          "01:26",
           "Question 2"
         ],
         [
-          "01:53",
+          "02:04",
           "À toi de jouer"
         ],
         [
-          "02:07",
+          "02:22",
           "Correction"
         ],
         [
-          "02:19",
+          "02:34",
           "Ce que tu as appris"
         ]
       ],
@@ -105750,12 +105756,14 @@
         "CE1",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:38",
+          "t": "00:41",
           "question": "Un sac de 1 kilogramme de farine. On en prend 400 grammes. Combien reste-t-il ?",
           "choix": [
             "400 grammes",
@@ -105766,7 +105774,7 @@
           "explication": "1 kilogramme, c'est 1 000 grammes. 1 000 − 400 : il reste 600 grammes."
         },
         {
-          "t": "01:19",
+          "t": "01:26",
           "question": "Sur le plateau, 750 grammes de poisson. Combien ajouter pour faire 1 kilogramme ?",
           "choix": [
             "250 grammes",
@@ -105842,37 +105850,37 @@
       "ceinture": "jaune",
       "serie": "Maths CE1",
       "type": "longue",
-      "fichier": "ce1/maths/masse/05-defi/eleveai-maths-ce1-masse-defi.mp4",
-      "miniature": "ce1/maths/masse/05-defi/eleveai-maths-ce1-masse-defi.png",
+      "fichier": "margo-mes/05-ce1-masse-defi/eleveai-maths-margo-mes-ce1-masse-defi-paysage.mp4",
+      "miniature": "margo-mes/05-ce1-masse-defi/eleveai-maths-margo-mes-ce1-masse-defi-paysage-miniature.png",
       "titre": "5 quilles de 200 g : plus lourd que 1 kg ? — Le défi des masses — épisode 5 · Maths CE1",
-      "accroche": "Lina est jongleuse dans un cirque. Dans sa valise, elle range ses quilles et ses balles : la valise doit rester légère. Pour additionner des masses, on les met dans la même unité.\n\nDans cette vidéo :\n• 5 quilles de 200 g : 200, 400, 600, 800, 1 000 g\n• 1 000 g, c'est 1 kg : la balance reste à niveau, ni plus, ni moins\n• avec 3 balles de 100 g : 1 000 + 300 = 1 300 g, plus que 1 kg\n• 1 kg de plumes et 1 kg de cailloux : c'est pareil, les plumes prennent juste plus de place\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture jaune.\nUn défi en fin de vidéo, avec sa correction : La valise vide pèse 2 kg ; Lina y met 5 quilles de 200 g et 2 balles de 500 g : combien pèse la valise ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_defi&display=simple\n\n⚖️ Épisode 5 de la série Masses d'EleveAI, en CE1.",
+      "accroche": "Lina est jongleuse dans un cirque. Dans sa valise, elle range ses quilles et ses balles : la valise doit rester légère. Pour additionner des masses, on les met dans la même unité.\n\nDans cette vidéo :\n• 5 quilles de 200 g : 200, 400, 600, 800, 1 000 g\n• 1 000 g, c'est 1 kg : la balance reste à niveau, ni plus, ni moins\n• avec 3 balles de 100 g : 1 000 + 300 = 1 300 g, plus que 1 kg\n• 1 kg de plumes et 1 kg de cailloux : c'est pareil, les plumes prennent juste plus de place\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\nUn défi en fin de vidéo, avec sa correction : La valise vide pèse 2 kg ; Lina y met 5 quilles de 200 g et 2 balles de 500 g : combien pèse la valise ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_defi&display=simple\n\n⚖️ Épisode 5 de la série Masses d'EleveAI, en CE1.",
       "chapitres": [
         [
           "00:00",
           "Le défi des masses"
         ],
         [
-          "00:19",
+          "00:22",
           "5 quilles de 200 g"
         ],
         [
-          "00:39",
+          "00:42",
           "Question 1"
         ],
         [
-          "01:17",
+          "01:24",
           "Question 2"
         ],
         [
-          "01:45",
+          "01:57",
           "À toi de jouer"
         ],
         [
-          "02:01",
+          "02:16",
           "Correction"
         ],
         [
-          "02:15",
+          "02:31",
           "Ce que tu as appris"
         ]
       ],
@@ -105889,12 +105897,14 @@
         "CE1",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:39",
+          "t": "00:42",
           "question": "Le même sac : Léa écrit 1 kilogramme, Kevin écrit 1 000 grammes. Qui a raison ?",
           "choix": [
             "les deux",
@@ -105905,7 +105915,7 @@
           "explication": "1 kilogramme, c'est 1 000 grammes : les deux ont raison."
         },
         {
-          "t": "01:17",
+          "t": "01:24",
           "question": "Qu'est-ce qui est le plus lourd : 1 kilogramme de plumes, ou 1 kilogramme de cailloux ?",
           "choix": [
             "les cailloux",
