@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis à la piscine, avec Bakary. Bakary est maître-nageur. Ici, il y a beaucoup de bruit : alors Bakary parle avec ses doigts !",
+  "01-trois": "Bakary lève trois doigts : trois enfants peuvent sauter. On peut montrer trois avec ces doigts-là, ou avec ceux-là. C'est toujours trois !",
+  "02-six": "Pour six, une main ne suffit pas. Bakary lève une main entière, cinq, et encore un doigt sur l'autre main : ça fait six.",
+  "03-autrement": "Six, je peux aussi le montrer avec trois doigts, et encore trois doigts. C'est toujours six !",
+  "04-question": "Question ! Bakary lève une main entière, et trois doigts sur l'autre main. Combien d'enfants peuvent nager ? Montre-le avec tes doigts ! Puis choisis. A : trois. B : huit. C : sept .",
+  "04b-reponse": "Réponse B ! Une main entière, c'est cinq. Et encore un, ça fait six. Et encore un, ça fait sept . Et encore un, ça fait huit. Huit enfants ! Trois, c'est seulement l'autre main. Sept, il manque un doigt.",
+  "05-question": "Question ! Bakary lève ses deux mains, tous les doigts levés : c'est l'heure de sortir de l'eau ! Combien de doigts ? Montre-le avec tes doigts ! Puis choisis. A : neuf. B : cinq. C : dix.",
+  "05b-reponse": "Réponse C ! Une main, c'est cinq. Deux mains, cinq et encore cinq : ça fait dix. Cinq, c'est une seule main. Neuf, il manque un doigt.",
+  "06-appris": "Ce que tu as appris ! Je peux montrer un nombre avec mes doigts, de plusieurs façons. Après cinq, je prends mes deux mains : une main entière, et je continue. Et deux mains entières, c'est dix !",
+  "07-fin": "C'est fini. À bientôt !"
+}

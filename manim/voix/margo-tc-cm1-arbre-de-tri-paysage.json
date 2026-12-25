@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Bruno. Bruno est garde forestier : il prend soin de la forêt. Pour reconnaître les arbres, il suit un arbre de tri !",
+  "01-lire": "On commence en haut. À chaque question : si c'est oui, je vais à gauche. Si c'est non, je vais à droite. Au bout de la branche, je trouve le nom de l'arbre.",
+  "02-exemple": "Première question : a-t-il des aiguilles ? Oui. Deuxième question : ses aiguilles tombent-elles en hiver ? Non. Je suis au bout : c'est un sapin !",
+  "03-attention": "Attention : je réponds dans l'ordre, une question à la fois, et je ne saute jamais de branche.",
+  "04-question": "Question ! Un arbre a des feuilles, pas des aiguilles. Ses feuilles sont découpées comme une main. Quel arbre est-ce ? A : le hêtre. B : l'érable. C : le mélèze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Pas d'aiguilles : je vais à droite. Des feuilles comme une main : oui, je vais à gauche. C'est l'érable ! Le hêtre a des feuilles qui ne sont pas découpées. Et le mélèze a des aiguilles.",
+  "05-question": "Question ! En bas à droite, Bruno a effacé une question. À gauche, il y a le houx. À droite, le hêtre. Quelle question a-t-il effacée ? A : a-t-il des aiguilles ? B : ses feuilles tombent-elles en hiver ? C : ses feuilles piquent-elles ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! À gauche, c'est oui : les feuilles du houx piquent. À droite, c'est non : celles du hêtre ne piquent pas. Avec B, ce serait le contraire : le hêtre perd ses feuilles, et le houx les garde. Et ni l'un ni l'autre n'a d'aiguilles.",
+  "06-appris": "Ce que tu as appris ! Dans un arbre de tri, je pars d'en haut : oui à gauche, non à droite. Et pour retrouver une question, je cherche ce qu'a celui de gauche, et que celui de droite n'a pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

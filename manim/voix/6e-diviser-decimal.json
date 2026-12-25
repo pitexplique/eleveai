@@ -1,0 +1,16 @@
+{
+  "00-garde": "Salut, c'est Ti Margo ! Diviser par un nombre décimal. L'astuce : je rends le diviseur entier, en multipliant les deux nombres par 10, ou par 100.",
+  "01-situation": "Je te présente Erwan. Il est pêcheur : chaque matin, il rentre au port avec sa pêche. Aujourd'hui, il a 12,6 kilos de sardines. Il les range en barquettes de 0,7 kilo. Combien de barquettes ?",
+  "02-quotient": "Il faut calculer 12,6 divisé par 0,7. Mais diviser par 0,7, ce n'est pas facile ! Je vais rendre le diviseur entier.",
+  "03-fois-10": "Je multiplie les deux nombres par 10 : 12,6 devient 126, et 0,7 devient 7. Le quotient ne change pas ! 126 divisé par 7 : 18. Erwan remplit 18 barquettes.",
+  "04-pourquoi": "Pourquoi le quotient ne change pas ? Regarde : 6 divisé par 2, 3. 60 divisé par 20, 3 aussi. Si je multiplie les deux nombres par 10, le quotient reste le même.",
+  "05-question": "Question ! Erwan a 3,6 kilos de crevettes, en sachets de 0,4 kilo. Combien de sachets ? A : 90. B : 9 . C : 0,9. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Les deux nombres fois 10 : 36 divisé par 4, 9 sachets. A multiplie 3,6 par 100. C multiplie seulement 0,4 par 10.",
+  "06-piege": "Attention au piège ! Diviser par un nombre plus petit que 1 donne un résultat plus grand. 3 divisé par 0,5 : 30 divisé par 5, 6. Dans 3 kilos, il y a 6 fois 0,5 kilo.",
+  "07-question": "Question ! Erwan coupe son thon en tranches de 0,25 kilo. Il a 4,5 kilos de thon. Combien de tranches ? A : 18. B : 1,125. C : 180. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 0,25 a deux chiffres après la virgule : je multiplie les deux nombres par 100. 450 divisé par 25 : 18 tranches. B multiplie au lieu de diviser. C multiplie 4,5 par 100, mais 0,25 par 10 seulement.",
+  "08-defi": "À toi de jouer ! Le bateau d'Erwan consomme 1,5 litre de gasoil par mille marin. Avec 31,5 litres, combien de milles peut-il parcourir ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Les deux nombres fois 10 : 315 divisé par 15. 15 fois 20, 300. Il reste 15 : encore 1. 21 milles marins !",
+  "09-finale": "Ce que tu as appris. Pour diviser par un décimal, je multiplie les deux nombres par 10, par 100…, jusqu'à ce que le diviseur soit entier. Le quotient ne change pas. Et diviser par un nombre plus petit que 1 donne un résultat plus grand.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

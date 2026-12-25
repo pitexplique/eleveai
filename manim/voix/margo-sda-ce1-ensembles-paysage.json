@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Inès. Inès est vétérinaire, dans un parc animalier. Elle range ses fiches d'animaux dans deux grands cercles.",
+  "01-deux-cercles": "Le cercle bleu, ce sont les animaux qui nagent. Le cercle jaune, ceux qui ont des plumes. Le poisson nage : il va dans le bleu. La poule a des plumes : elle va dans le jaune.",
+  "02-milieu": "Et le canard ? Il nage, et il a des plumes. Il va au milieu, là où les deux cercles se croisent : il est dans les deux à la fois !",
+  "03-dehors": "Le lapin ne nage pas, et il n'a pas de plumes. Il va dehors, en dehors des deux cercles.",
+  "04-question": "Question ! Où Inès range-t-elle le manchot ? Il nage, et il a des plumes. A : au milieu. B : dans le bleu seulement. C : dehors. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Il répond oui aux deux questions : il va au milieu, dans les deux cercles.",
+  "05-question": "Question ! Dans le cercle jaune, il y a la poule et le perroquet. Au milieu, il y a le canard et le manchot. Combien d'animaux ont des plumes ? A : trois. B : deux. C : quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Tout le cercle jaune compte, le milieu aussi : la poule, le perroquet, le canard, et le manchot. Quatre ! Deux, c'est en oubliant le milieu.",
+  "06-appris": "Ce que tu as appris ! Je pose les deux questions à chaque animal. Oui aux deux : au milieu. Non aux deux : dehors. Et un cercle compte aussi son milieu.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Jules. Jules est agent de tri, au centre de recyclage : il range chaque déchet dans le bon bac. Aujourd'hui, je trie avec lui !",
+  "01-critere": "Trier, c'est ranger selon un critère. Le critère de Jules, c'est la matière : verre, papier, ou plastique ?",
+  "02-meme-question": "Je pose la même question à chaque objet : est-il en verre ? La bouteille : oui. Le journal : non. Le pot de confiture : oui. Si c'est oui, il va dans le bac du verre. Si c'est non, il va ailleurs.",
+  "03-intrus": "Parfois, un objet n'est pas à sa place : c'est l'intrus. Pour le trouver, je cherche d'abord ce que les autres ont en commun.",
+  "04-question": "Question ! Dans le bac du papier, Jules trouve un journal, un carton, une canette, et un cahier. Quel est l'intrus ? A : le carton. B : le cahier. C : la canette. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le journal, le carton et le cahier sont en papier. La canette est en métal : c'est l'intrus !",
+  "05-question": "Question ! Jules range des bouteilles en deux groupes : les vertes d'un côté, les blanches de l'autre. Les grandes et les petites sont mélangées. Quel critère a-t-il choisi ? A : la couleur. B : la taille. C : la matière. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans chaque groupe, les bouteilles ont toutes la même couleur, mais pas la même taille. Et elles sont toutes en verre : la matière ne les sépare pas.",
+  "06-appris": "Ce que tu as appris ! Pour trier, je choisis un critère, et je pose la même question à chaque objet. Pour trouver l'intrus, je cherche ce que les autres ont en commun.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

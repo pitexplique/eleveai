@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Mariama. Mariama répare des vélos d'occasion, et elle les revend. Pour savoir si elle gagne de l'argent, elle calcule trois prix !",
+  "01-revient": "Elle achète un vieux vélo soixante euros : c'est le prix d'achat. Elle change les pneus et la chaîne : vingt-cinq euros de frais. Prix d'achat plus frais, quatre-vingt-cinq euros : c'est le prix de revient.",
+  "02-benefice": "Elle le revend cent trente euros : c'est le prix de vente. Prix de vente moins prix de revient : cent trente moins quatre-vingt-cinq, quarante-cinq euros. C'est son bénéfice !",
+  "03-perte": "Mais si elle vend moins cher que le prix de revient, c'est une perte. Revient : quatre-vingt-cinq euros. Vente : soixante-dix euros. Quatre-vingt-cinq moins soixante-dix : quinze euros de perte.",
+  "04-question": "Question ! Mariama achète un vélo d'enfant quarante euros, et dépense quinze euros de frais. Elle le vend soixante-quinze euros. Quel est son bénéfice ? A : trente-cinq euros. B : cinquante-cinq euros. C : vingt euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Prix de revient : quarante plus quinze, cinquante-cinq euros. Bénéfice : soixante-quinze moins cinquante-cinq, vingt euros. A oublie les frais. Et B, c'est le prix de revient.",
+  "05-question": "Question ! Un vélo lui a coûté quatre-vingt-dix euros de revient. Elle le vend quatre-vingts euros. Que se passe-t-il ? A : un bénéfice de dix euros. B : une perte de dix euros. C : une perte de quatre-vingts euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Elle vend moins cher que le prix de revient : c'est une perte. Quatre-vingt-dix moins quatre-vingts : dix euros. A se trompe de sens. C confond la perte et le prix de vente.",
+  "06-appris": "Ce que tu as appris ! Prix de revient : prix d'achat plus frais. Bénéfice : prix de vente moins prix de revient. Et si on vend moins cher que le prix de revient, c'est une perte.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

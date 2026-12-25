@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! J'ai perdu mon chat Pompon ! Il est noir. Il a un collier. Et il n'a pas de tache blanche.",
+  "01-question": "Question ! Voici quatre chats : un gris avec un collier, un noir sans collier, un noir avec un collier et une tache blanche, et un noir avec un collier, tout noir. Lequel est Pompon ? A : le noir sans collier. B : le noir avec la tache blanche. C : le noir avec un collier, tout noir. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Premier tri : noir, le gris s'en va. Deuxième tri : un collier, celui qui n'en a pas s'en va. Troisième tri : pas de tache blanche. Il reste Pompon. Miaou !",
+  "02-commentaire": "À toi : si je fais les tris dans un autre ordre, est-ce que je trouve le même chat ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

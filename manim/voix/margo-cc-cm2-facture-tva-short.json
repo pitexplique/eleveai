@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! J'achète une trottinette à cent euros hors taxes. La T V A est de vingt-et-un pour cent. Je paie cent euros, c'est tout !",
+  "01-question": "Question ! Combien vais-je vraiment payer, toutes taxes comprises ? A : cent euros. B : cent vingt-et-un euros. C : vingt-et-un euros. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! La T V A : vingt-et-un pour cent de cent, vingt-et-un euros. Toutes taxes comprises : cent plus vingt-et-un, cent vingt-et-un euros. Le prix hors taxes, ce n'est pas ce qu'on paie ! Et C, c'est la T V A seule.",
+  "02-commentaire": "À toi : un casque coûte cinquante euros hors taxes, avec vingt pour cent de T V A. Combien coûte-t-il, toutes taxes comprises ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

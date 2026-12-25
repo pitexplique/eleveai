@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Chloé. Chloé est guide naturaliste, dans une réserve, au bord d'un étang. Elle range les animaux qu'elle montre aux visiteurs dans trois grands cercles.",
+  "01-trois-cercles": "Le cercle rouge, ce sont les animaux qui volent. Le bleu, ceux qui nagent. Le vert, ceux qui ont des plumes. Je pose les trois questions à chaque animal.",
+  "02-zones": "Le pigeon vole, et il a des plumes, mais il ne nage pas. Il va là où le rouge et le vert se croisent, en dehors du bleu. La chauve-souris vole, sans plumes : elle va dans le rouge seulement.",
+  "03-centre": "Et le canard ? Il vole, il nage, et il a des plumes. Oui aux trois questions : il va au centre, là où les trois cercles se croisent.",
+  "04-question": "Question ! Le manchot nage, il a des plumes, mais il ne vole pas. Où va-t-il ? A : là où le bleu et le vert se croisent, en dehors du rouge. B : au centre. C : dans le vert seulement. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Oui pour nager, oui pour les plumes, non pour voler : il va dans le bleu et dans le vert, mais pas dans le rouge. Pour aller au centre, il faudrait qu'il vole aussi.",
+  "05-question": "Question ! Dans le cercle rouge, il y a la chauve-souris et la libellule, toutes seules. Il y a aussi le pigeon, avec le vert, et le canard, au centre. Combien d'animaux volent ? A : deux. B : quatre. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Tout le cercle rouge compte, avec ses croisements : la chauve-souris, la libellule, le pigeon, et le canard. Quatre ! Deux, c'est le rouge tout seul. Trois, c'est en oubliant le centre.",
+  "06-appris": "Ce que tu as appris ! Je pose les trois questions à chaque animal. Oui aux trois : au centre. Et pour compter tout un cercle, j'additionne toutes ses zones, chacune une seule fois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

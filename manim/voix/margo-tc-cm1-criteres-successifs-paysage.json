@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Gaspard. Gaspard est pépiniériste : il fait pousser de jeunes arbres, et les vend aux jardiniers. Une cliente veut un arbre bien précis. Il fait des tris, un par un !",
+  "01-depart": "Dans la pépinière, il y a six arbres : le pommier, le sapin, le cerisier, le citronnier, le chêne, et l'olivier.",
+  "02-tri-1": "Premier tri : je garde les arbres qui donnent des fruits qu'on mange. Le sapin et le chêne s'en vont. Il reste le pommier, le cerisier, le citronnier, et l'olivier.",
+  "03-tri-2": "Deuxième tri, sur ceux qui restent : je garde ceux qui gardent leurs feuilles en hiver. Le pommier et le cerisier s'en vont. Il reste le citronnier et l'olivier. Un tri à la fois, dans l'ordre !",
+  "04-question": "Question ! Troisième tri : la cliente veut un arbre de plus de deux mètres. Le citronnier mesure un mètre cinquante, l'olivier trois mètres. Quel arbre reste à la fin ? A : le citronnier. B : l'olivier. C : le pommier. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! L'olivier mesure trois mètres : il passe le troisième tri. Le citronnier est trop petit. Et le pommier était déjà parti au deuxième tri.",
+  "05-question": "Question ! Un autre jour, Gaspard part de cinq arbres : le noisetier, le bouleau, le sapin, le figuier, et l'érable. Après son tri, il reste le noisetier et le figuier. Quel critère a-t-il choisi ? A : donne des fruits qu'on mange. B : garde ses feuilles en hiver. C : perd ses feuilles en hiver. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! J'essaie chaque critère sur la liste de départ. Le noisetier et le figuier donnent des fruits qu'on mange : les noisettes et les figues. Garder ses feuilles, c'est seulement le sapin. Et le bouleau et l'érable perdent leurs feuilles, eux aussi.",
+  "06-appris": "Ce que tu as appris ! Je fais les tris un par un, dans l'ordre, sur ceux qui restent. Et pour retrouver un critère, je l'essaie sur la liste de départ.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

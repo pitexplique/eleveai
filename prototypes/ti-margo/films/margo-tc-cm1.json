@@ -1,0 +1,11 @@
+{
+  "voix": "margo-tc-cm1-{ep}-short",
+  "sons": "public/sons/margo-tc-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-tc/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-tc-cm1-{ep}-short",
+  "episodes": {
+    "criteres-successifs": "113",
+    "trois-ensembles": "114",
+    "arbre-de-tri": "115"
+  }
+}

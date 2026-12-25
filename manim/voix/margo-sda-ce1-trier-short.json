@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je range mes cartes d'animaux : le chien, le lapin, la poule, et le chat. Mais il y a un intrus !",
+  "01-question": "Question ! Le critère, c'est le nombre de pattes. Quel est l'intrus ? A : le lapin. B : la poule. C : le chien. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Le chien, le lapin et le chat ont quatre pattes. La poule n'en a que deux : c'est l'intrus !",
+  "02-commentaire": "À toi : la vache, le cheval, le canard, et le mouton. Avec quel critère le canard est-il l'intrus ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

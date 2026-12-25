@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Salut ! J'ai 1,8 mètre de ruban, pour faire des nœuds de 0,3 mètre. Diviser, ça rend plus petit : 1,8 divisé par 0,3… 0,6 nœud !",
+  "01-douter": "Hum… 0,3 mètre, c'est court. Avec tout ce ruban, je dois pouvoir faire plusieurs nœuds !",
+  "02-question": "Question ! Combien de nœuds puis-je faire ? A : 0,6. B : 60. C : 6. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Les deux nombres fois 10 : 18 divisé par 3, 6 nœuds. Moi, j'avais divisé par 3, au lieu de 0,3. Et B multiplie seulement 1,8 par 10.",
+  "03-ouf": "6 fois 0,3 : 1,8 mètre. Six beaux nœuds. Ouf !",
+  "04-commentaire": "À toi : combien de verres de 0,2 litre remplit-on avec une bouteille de 1,4 litre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Fatoumata. Fatoumata est électricienne. Elle vient de refaire l'électricité d'une cuisine, et elle prépare la facture.",
+  "01-lignes": "Sur chaque ligne, il y a la quantité, le prix d'une pièce, et le montant. Quatre prises à quinze euros : quatre fois quinze, soixante euros. Vingt mètres de câble à deux euros : quarante euros. Et cent euros de main-d'œuvre.",
+  "02-ht": "J'additionne les lignes : soixante plus quarante plus cent, deux cents euros. C'est le total hors taxes, H T.",
+  "03-tva": "Puis on ajoute une taxe : la T V A. Ici, elle est de dix-huit pour cent du prix hors taxes : deux cents fois dix-huit, divisé par cent, trente-six euros. Le total toutes taxes comprises, T T C : deux cents plus trente-six, deux cent trente-six euros.",
+  "04-question": "Question ! Sur une autre facture, Fatoumata pose trois lampes à vingt-cinq euros. Quel est le montant de cette ligne ? A : soixante-quinze euros. B : vingt-huit euros. C : vingt-cinq euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quantité fois prix d'une pièce : trois fois vingt-cinq, soixante-quinze euros. B ajoute au lieu de multiplier. C, c'est le prix d'une seule lampe.",
+  "05-question": "Question ! Une facture fait trois cents euros hors taxes. La T V A est de dix-huit pour cent. Quel est le prix toutes taxes comprises ? A : trois cent dix-huit euros. B : cinquante-quatre euros. C : trois cent cinquante-quatre euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! La T V A : trois cents fois dix-huit, divisé par cent, cinquante-quatre euros. Toutes taxes comprises : trois cents plus cinquante-quatre, trois cent cinquante-quatre euros. A ajoute dix-huit euros, au lieu de dix-huit pour cent. B, c'est la T V A toute seule.",
+  "06-appris": "Ce que tu as appris ! Le montant d'une ligne : quantité fois prix d'une pièce. Le total hors taxes : la somme des lignes. La T V A : un pourcentage du hors taxes. Et le toutes taxes comprises : hors taxes plus T V A.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

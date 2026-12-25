@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Moussa. Moussa est horticulteur : il fait pousser des fleurs dans une grande serre. Il arrose avec des doses de zéro virgule cinq litre et de zéro virgule vingt-cinq litre. Calculons vite !",
+  "01-fois-05": "Zéro virgule cinq, c'est la moitié de un. Dix-huit pots, avec zéro virgule cinq litre chacun : dix-huit fois zéro virgule cinq, c'est la moitié de dix-huit. Neuf litres !",
+  "02-fois-025": "Zéro virgule vingt-cinq, c'est le quart de un. Vingt-quatre semis, avec zéro virgule vingt-cinq litre chacun : vingt-quatre fois zéro virgule vingt-cinq, c'est le quart de vingt-quatre, la moitié de la moitié. Douze, puis six litres.",
+  "03-diviser": "Et diviser par zéro virgule cinq ? Dans un litre, il y a deux fois zéro virgule cinq litre. Alors diviser par zéro virgule cinq, c'est multiplier par deux : cinq litres divisés par zéro virgule cinq, dix doses. Et diviser par zéro virgule vingt-cinq, c'est multiplier par quatre.",
+  "04-question": "Question ! Moussa a trois litres d'engrais. Il en met zéro virgule vingt-cinq litre par pot. Combien de pots peut-il nourrir ? A : douze. B : zéro virgule soixante-quinze. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois divisé par zéro virgule vingt-cinq, c'est trois fois quatre : douze pots. B multiplie au lieu de diviser. C divise par zéro virgule cinq.",
+  "05-question": "Question ! Quarante rosiers, avec zéro virgule cinq litre d'eau chacun. Combien de litres en tout ? A : quatre-vingts. B : dix. C : vingt. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Fois zéro virgule cinq, c'est la moitié : la moitié de quarante, vingt litres. A multiplie par deux. B prend le quart.",
+  "06-appris": "Ce que tu as appris ! Fois zéro virgule cinq : la moitié. Fois zéro virgule vingt-cinq : le quart. Divisé par zéro virgule cinq : fois deux. Divisé par zéro virgule vingt-cinq : fois quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

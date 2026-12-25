@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Noémie. Noémie est menuisière : elle fabrique des meubles en bois. Pour couper ses planches au bon angle, elle mesure avec un rapporteur.",
+  "01-degres": "Un angle se mesure en degrés. Un angle droit, c'est quatre-vingt-dix degrés.",
+  "02-gestes": "Trois gestes. Le centre du rapporteur sur le sommet de l'angle. Le zéro sur un côté. Puis je lis le nombre sous l'autre côté : quarante degrés.",
+  "03-rangees": "Mais il y a deux rangées de nombres : quarante et cent quarante. Je lis la rangée qui part du zéro posé sur mon côté. Et je vérifie : l'angle est plus petit qu'un angle droit, donc c'est quarante, pas cent quarante.",
+  "04-question": "Question ! Noémie mesure l'angle du pied d'un tabouret. Le zéro est sur un côté. Sous l'autre côté, on lit soixante-dix et cent dix. L'angle est plus petit qu'un angle droit. Quelle est sa mesure ? A : cent dix degrés. B : quatre-vingt-dix degrés. C : soixante-dix degrés. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Plus petit qu'un angle droit, c'est moins de quatre-vingt-dix degrés : donc soixante-dix degrés. Cent dix, c'est l'autre rangée. Et quatre-vingt-dix, ce serait un angle droit.",
+  "05-question": "Question ! Pour le dossier d'une chaise, l'angle est obtus. Sous l'autre côté, on lit soixante-cinq et cent quinze. Quelle est sa mesure ? A : cent quatre-vingts degrés. B : cent quinze degrés. C : soixante-cinq degrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un angle obtus est plus grand qu'un angle droit, plus de quatre-vingt-dix degrés : c'est cent quinze degrés. Soixante-cinq serait un angle aigu. Et cent quatre-vingts, c'est un angle plat.",
+  "06-appris": "Ce que tu as appris ! Le centre sur le sommet, le zéro sur un côté. Je lis sous l'autre côté, sur la rangée qui part de ce zéro. Puis je vérifie : aigu, moins de quatre-vingt-dix degrés ; obtus, plus de quatre-vingt-dix degrés.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis à la ferme d'Albane. Albane est éleveuse de poules : chaque matin, elle ramasse les œufs. Aujourd'hui, on va voir combien il y en a d'un coup d'œil, sans compter !",
+  "01-deux": "Albane ouvre sa boîte, et la referme tout de suite ! Je n'ai pas eu le temps de compter. Mais j'ai vu : deux œufs. Deux, ça se voit tout de suite.",
+  "02-trois": "Elle ouvre une autre boîte : trois œufs, en triangle. Je les vois d'un coup : trois !",
+  "03-quatre": "Et là, quatre œufs, en carré. Je vois deux en haut, et deux en bas. Deux et deux, ça fait quatre !",
+  "04-question": "Question ! Albane soulève la paille du nid, juste un instant. Regarde bien ! Combien d'œufs as-tu vus ? Montre-le avec tes doigts ! Puis choisis. A : deux. B : quatre. C : trois.",
+  "04b-reponse": "Réponse C ! Trois œufs, en triangle : je les ai vus d'un coup. Deux, il en manque un. Quatre, il y en a un de trop.",
+  "05-question": "Question ! Les poussins sortent du poulailler, et se rangent comme les points d'un dé. Ils vont vite, regarde bien ! Combien de poussins ? Montre-le avec tes doigts ! Puis choisis. A : cinq. B : six. C : quatre.",
+  "05b-reponse": "Réponse A ! Comme sur le dé : quatre aux coins, et un au milieu. Cinq poussins ! Quatre, c'est sans celui du milieu. Six, c'est un de trop.",
+  "06-appris": "Ce que tu as appris ! Deux, trois, quatre : je les vois d'un coup d'œil, sans compter. Et cinq, comme sur le dé : quatre aux coins, et un au milieu.",
+  "07-fin": "C'est fini. À bientôt !"
+}

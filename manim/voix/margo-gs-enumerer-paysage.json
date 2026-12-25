@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Léa. Léa est fleuriste : elle fait des bouquets. Aujourd'hui, on va compter sans en oublier un seul !",
+  "01-marquer": "Les tulipes sont piquées dans la mousse : je ne peux pas les pousser. Alors, quand je compte une tulipe, je pose une petite étiquette dessus. Un. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Cinq tulipes !",
+  "02-en-rond": "Ces roses sont en rond. Je commence par celle qui a un ruban, et je tourne dans un seul sens. Quand je reviens au ruban, je m'arrête : celle-là, je l'ai déjà comptée !",
+  "03-attention": "Attention ! Si je saute une fleur, j'en oublie une. Si j'en compte une deux fois, j'en trouve trop. Chaque fleur, une seule fois !",
+  "04-question": "Question ! Les marguerites sont en désordre dans le vase. Léa pose une étiquette sur chaque fleur comptée. Combien de marguerites ? Montre-le avec tes doigts ! Puis choisis. A : sept . B : cinq. C : six.",
+  "04b-reponse": "Réponse C ! Un. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Et encore un, ça fait six. Six marguerites ! Cinq, c'est quand on en oublie une. Sept, c'est quand on en compte une deux fois.",
+  "05-question": "Question ! Léa fait une couronne de fleurs, en rond. Je commence par la fleur bleue, et je tourne. Combien de fleurs ? Montre-le avec tes doigts ! Puis choisis. A : neuf. B : huit. C : sept .",
+  "05b-reponse": "Réponse B ! Je pars de la fleur bleue, je tourne, et je m'arrête avant de revenir sur elle. Huit fleurs ! Neuf, c'est quand on recompte la fleur bleue à la fin. Sept, c'est quand on en saute une.",
+  "06-appris": "Ce que tu as appris ! Pour ne rien oublier, je marque chaque objet que j'ai compté. Quand ils sont en rond, je pars d'un objet que je reconnais, et je tourne dans un seul sens. Chaque objet, une seule fois !",
+  "07-fin": "C'est fini. À bientôt !"
+}

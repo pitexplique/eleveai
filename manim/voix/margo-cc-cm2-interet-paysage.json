@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je te présente Koffi. Koffi cultive du cacao. Il a vendu sa récolte, et il place une partie de son argent à la banque. Cet argent va lui rapporter des intérêts !",
+  "01-mots": "L'argent placé, c'est le capital : deux mille euros. Chaque année, la banque ajoute trois pour cent : c'est le taux. Ce que l'argent rapporte, c'est l'intérêt.",
+  "02-un-an": "Trois pour cent de deux mille : deux mille fois trois, divisé par cent. Soixante euros d'intérêt en un an.",
+  "03-annees": "Chaque année rapporte le même intérêt. En quatre ans : soixante fois quatre, deux cent quarante euros. Et en six mois, la moitié d'une année : trente euros.",
+  "04-question": "Question ! Koffi place mille euros, à cinq pour cent par an. Quel intérêt reçoit-il en un an ? A : mille cinquante euros. B : cinquante euros. C : cinq euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Mille fois cinq, divisé par cent : cinquante euros. A, c'est ce qu'il a à la fin de l'année : le capital plus l'intérêt. C prend cinq euros au lieu de cinq pour cent.",
+  "05-question": "Question ! Il laisse ses mille euros pendant trois ans, toujours à cinq pour cent. Combien a-t-il à la fin ? A : mille cent cinquante euros. B : cent cinquante euros. C : mille cinquante euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'intérêt d'un an : cinquante euros. En trois ans : cent cinquante euros. Le capital plus les intérêts : mille plus cent cinquante, mille cent cinquante euros. B oublie le capital. C ne compte qu'une seule année.",
+  "06-appris": "Ce que tu as appris ! Le capital, c'est la somme placée. Le taux dit combien elle rapporte chaque année, en pour cent. L'intérêt d'un an : le capital fois le taux, divisé par cent. Puis je multiplie par le nombre d'années.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
