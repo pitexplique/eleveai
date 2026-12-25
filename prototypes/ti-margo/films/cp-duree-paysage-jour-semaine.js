@@ -184,6 +184,8 @@ FILMS['jour-semaine']=function(outils){
 
     if(T>=q2){ /* question 2 : 9 heures, la nuit ; la lune brille, la chouette chasse */
       const enR=T>=r2; foretCpd3(c,3,T);
+      /* 25/12 (6e fille) : le tronc de l'arbre mort qui porte la branche de la chouette (elle flottait seule dans le ciel), derrière le sapin */
+      c.fillStyle='#4a3020'; c.beginPath(); c.roundRect(-16,226,22,470,6); c.fill(); c.beginPath(); c.moveTo(-8,236); c.lineTo(-34,196); c.lineTo(-26,192); c.lineTo(0,230); c.closePath(); c.fill();
       sapinCpd3(c,0,690,330,'#1f4d36');
       luneCpd3(c,475,200,32,'#132c52');
       c.fillStyle='#5c3d1e'; c.fillRect(366,520,18,175); c.fillRect(345,684,60,10);
