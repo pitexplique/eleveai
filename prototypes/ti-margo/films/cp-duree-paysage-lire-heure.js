@@ -153,9 +153,9 @@ FILMS['lire-heure']=function(outils){
       gareCpd1(c); tigeCpd1(c,360,380,240);
       horlogeDO(c,360,380,240,{h:3,lueur:{h:lu(T,tPetite1)*(T<tGrande1?1:.35),m:lu(T,tGrande1)}});
       if(T>=tDeux1) etiquetteME(c,'2 aiguilles',860,110,66,{z:zoom(T,tDeux1,.45),coul:FONCE});
-      if(T>=tCourte1) etiquetteME(c,'la petite : courte',860,250,52,{z:zoom(T,tCourte1,.45),coul:BLEU});
-      if(T>=tHeure1) etiquetteME(c,'elle donne l\'heure',860,350,52,{z:zoom(T,tHeure1,.45),coul:BLEU});
-      if(T>=tLongue1) etiquetteME(c,'la grande : longue',860,490,52,{z:zoom(T,tLongue1,.45),coul:ROUGE});
+      if(T>=tCourte1) etiquetteME(c,'la petite : courte',885,250,48,{z:zoom(T,tCourte1,.45),coul:BLEU});
+      if(T>=tHeure1) etiquetteME(c,'elle donne l\'heure',885,350,48,{z:zoom(T,tHeure1,.45),coul:BLEU});
+      if(T>=tLongue1) etiquetteME(c,'la grande : longue',885,490,48,{z:zoom(T,tLongue1,.45),coul:ROUGE});
       tab.maj(); return; }
 
     /* le quai : la grande horloge sous l'auvent, Mehdi, deux pigeons, un train à quai */
