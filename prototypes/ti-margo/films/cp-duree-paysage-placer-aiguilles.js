@@ -17,8 +17,9 @@ function manonCpd2(c,x,yBas,s=1,{dir=1,montre=false}={}){ c.save(); c.translate(
   const hg=[-74,-150], hd=montre?[112,-214]:[58,-142];
   /* le seau de poissons, pendu à la main gauche */
   c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.arc(hg[0],hg[1]+22,24,Math.PI,0); c.stroke();
-  c.fillStyle='#adb5bd'; for(const [dx,a] of [[-10,-.35],[8,.3]]){ c.save(); c.translate(hg[0]+dx,hg[1]+26); c.rotate(a);
-    c.beginPath(); c.moveTo(0,0); c.lineTo(-9,-20); c.lineTo(9,-20); c.closePath(); c.fill(); c.restore(); }
+  /* 25/12 : deux queues de poisson bien visibles (bleues, cernées), écartées de la main */
+  c.fillStyle='#748ffc'; c.strokeStyle='#364fc7'; c.lineWidth=2.5; for(const [dx,a] of [[-15,-.4],[15,.4]]){ c.save(); c.translate(hg[0]+dx,hg[1]+26); c.rotate(a);
+    c.beginPath(); c.moveTo(0,0); c.lineTo(-10,-21); c.lineTo(0,-15); c.lineTo(10,-21); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=3; c.beginPath(); c.moveTo(hg[0]-28,hg[1]+22); c.lineTo(hg[0]+28,hg[1]+22); c.lineTo(hg[0]+22,hg[1]+78); c.lineTo(hg[0]-22,hg[1]+78); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle=CIRE; c.lineWidth=18; c.lineCap='round';
   c.beginPath(); c.moveTo(-38,-232); c.lineTo(hg[0],hg[1]); c.stroke(); c.beginPath(); c.moveTo(38,-232); c.lineTo(hd[0],hd[1]); c.stroke(); c.lineCap='butt';
@@ -118,7 +119,7 @@ FILMS['placer-aiguilles']=function(outils){
   function grosPlan(c,T,opt){ enclosCpd2(c); poteauCpd2(c,340,380,230,700); horlogeDO(c,340,380,230,opt); manonCpd2(c,800,690,.9,{dir:-1,montre:true}); } /* 25/12 : Manon plus près de l'horloge qu'elle montre */
   /* le décor des questions : l'horloge vide sur son poteau, Manon, deux manchots */
   function decorQ(c,T,opt,dort){ enclosCpd2(c); poteauCpd2(c,QX,QY,QR,540); horlogeDO(c,QX,QY,QR,opt);
-    manonCpd2(c,-3,690,.85); manchotCpd2(c,482,690,.45,{T,k:1,dort}); manchotCpd2(c,532,690,.45,{T,k:3,dir:-1,dort}); }
+    manonCpd2(c,-3,690,.85); manchotCpd2(c,453,690,.42,{T,k:1,dort}); manchotCpd2(c,499,690,.42,{T,k:3,dir:-1,dort}); /* 25/12 : loin de la carte A/B/C */ }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur 4 heures */
@@ -136,8 +137,8 @@ FILMS['placer-aiguilles']=function(outils){
         lueur:enR?{m:lu(T,tDouze2r),h:lu(T,tPetite2r)}:{},nb:enR?{12:bref(T,tDouze2r),11:lu(T,tOnze2r)}:{}},true);
       if(T>=tSiesteQ2) etiquetteME(c,'la sieste\u00a0: 11'+NBSP+'heures',250,410,40,{z:zoom(T,tSiesteQ2,.45),coul:FONCE});
       if(!enR){ if(T>=tGrandeQ2) rondNombreE(c,'?',70,190,50,{z:zoom(T,tGrandeQ2,.5),coul:ORANGE}); }
-      else { if(T>=tDouze2r) etiquetteME(c,'la grande\u00a0: sur le 12',262,592,36,{z:zoom(T,tDouze2r,.45),coul:ROUGE});
-        if(T>=tPetite2r) etiquetteME(c,'la petite\u00a0: sur le 11',262,664,36,{z:zoom(T,tPetite2r,.45),coul:BLEU}); }
+      else { if(T>=tDouze2r) etiquetteME(c,'la grande\u00a0: sur le 12',255,592,34,{z:zoom(T,tDouze2r,.45),coul:ROUGE});
+        if(T>=tPetite2r) etiquetteME(c,'la petite\u00a0: sur le 11',255,664,34,{z:zoom(T,tPetite2r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le bain à 10 heures ; où va la petite ? */
@@ -146,7 +147,7 @@ FILMS['placer-aiguilles']=function(outils){
         lueur:enR?{h:lu(T,tVa1r)}:{},nb:enR?{10:lu(T,tDix1r)}:{}},false);
       if(T>=tBainQ1) etiquetteME(c,'le bain\u00a0: 10'+NBSP+'heures',250,410,40,{z:zoom(T,tBainQ1,.45),coul:FONCE});
       if(!enR){ if(T>=tPetiteQ1) rondNombreE(c,'?',70,190,50,{z:zoom(T,tPetiteQ1,.5),coul:ORANGE}); }
-      else if(T>=tDix1r) etiquetteME(c,'la petite\u00a0: sur le 10',262,620,36,{z:zoom(T,tDix1r,.45),coul:BLEU});
+      else if(T>=tDix1r) etiquetteME(c,'la petite\u00a0: sur le 10',255,620,34,{z:zoom(T,tDix1r,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=ve){ /* je vérifie : la petite sur le 4, la grande sur le 12 */
@@ -211,6 +212,7 @@ FILMS['placer-aiguilles']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       if(!gros&&!dansF) scene.x=-3.3; /* la queue de Ti Margo loin du montant du tableau */
+      if(dansF) scene.x=-3.45; /* 25/12 : écran de fin, le poing de Ti Margo à plus de 10 px du bord gauche (le socle le met à -3,6) */
       /* 25/12 (5e fille) : le petit bureau de la classe est caché pendant le tableau et l’écran de fin : la queue de Ti Margo passait devant lui */
       if(SALLE?.bureau) SALLE.bureau.visible=gros&&!window.MINI; /* miniature : sans bureau ni plante (queue devant le bureau, pot sous le bandeau) */
       if(SALLE?.pot) SALLE.pot.visible=(gros||dansF)&&!window.MINI; /* la plante, cachée derrière le tableau, ne laissait voir que son pot */
