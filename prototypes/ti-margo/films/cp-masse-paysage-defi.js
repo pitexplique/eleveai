@@ -69,14 +69,14 @@ function flecheVCpm4(c,x,y,L,sens=1,coul='#e67700'){ const y2=y+sens*L; c.stroke
 
 /* La balance à 2 plateaux à FILS LONGS (même dessin que balanceCal, mêmes plateaux au même endroit) : le fléau monte de (fil − 120)·s,
    pour passer AU-DESSUS des objets posés au lieu de les traverser ; les fils pendent du bout du fléau jusqu'au plateau */
-function balFilsCpm4(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=210}={}){
+function balFilsCpm4(c,x,yBas,s=1,{penche=0,gauche=null,droite=null,lueur=0,fil=210,ecart=110}={}){
   const H=(330+fil-120)*s, L=290*s, ang=penche*.16, yAxe=yBas-H;
   if(lueur>0) lueurCP(c,x,yAxe+40*s,360*s,lueur);
   c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-110*s,yBas-26*s,220*s,26*s,10*s); c.fill();
   c.fillStyle='#a0522d'; c.fillRect(x-12*s,yAxe,24*s,H-20*s);
   const bx=Math.cos(ang)*L, by=Math.sin(ang)*L, pl=[];
   [[-1,gauche],[1,droite]].forEach(([sg,f])=>{ const px=x+sg*bx, py=yAxe-sg*by, yP=py+fil*s; pl.push([px,py,yP,f]);
-    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-110*s,yP); c.moveTo(px,py); c.lineTo(px+110*s,yP); c.stroke();
+    c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(px,py); c.lineTo(px-ecart*s,yP); c.moveTo(px,py); c.lineTo(px+ecart*s,yP); c.stroke();
     c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(px,yP+6*s,135*s,22*s,0,0,7); c.fill(); c.stroke(); });
   c.strokeStyle='#5c3d1e'; c.lineWidth=14*s; c.lineCap='round'; c.beginPath(); c.moveTo(x-bx,yAxe+by); c.lineTo(x+bx,yAxe-by); c.stroke(); c.lineCap='butt';
   c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yAxe,18*s,0,7); c.fill();
@@ -117,15 +117,15 @@ FILMS['defi']=function(outils){
   function pesee(c,T,g,d,tG,tD,tPesee,txt,tDesc,tLourd){
     vergerCpm4(c,T); chloeCpm4(c,40,690,1.5);
     const p=pose2(T,tG,1,tD,-1), [dx,dy]=plateauCpm4(BX,BY,BS,p,1);
-    balFilsCpm4(c,BX,BY,BS,{penche:p,gauche:T>=tG-.1?((c,x,y)=>panierCpm4(c,g,x,y,PW)):null,droite:T>=tD-.1?((c,x,y)=>panierCpm4(c,d,x,y,PW)):null});
+    balFilsCpm4(c,BX,BY,BS,{penche:p,fil:300,ecart:135,gauche:T>=tG-.1?((c,x,y)=>panierCpm4(c,g,x,y,PW)):null,droite:T>=tD-.1?((c,x,y)=>panierCpm4(c,d,x,y,PW)):null});
     if(T>=tPesee) etiquetteME(c,txt,BX,80,62,{z:zoom(T,tPesee,.45),coul:FONCE});
     if(T>=tDesc) flecheVCpm4(c,dx,dy-330,80,1,ORANGE);
     if(T>=tLourd) etiquetteME(c,'plus lourd',dx,dy+112,52,{z:zoom(T,tLourd,.45),coul:ROSE}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux petites balances, le rang ; la taille ne dit pas la masse */
-      if(T>=tDeuxA-.2){ balFilsCpm4(c,230,420,.42,{fil:265,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'rouge',x,y,80),droite:(c,x,y)=>panierCpm4(c,'bleu',x,y,80)});
-        balFilsCpm4(c,620,420,.42,{fil:265,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'bleu',x,y,80),droite:(c,x,y)=>panierCpm4(c,'jaune',x,y,80)});
+      if(T>=tDeuxA-.2){ balFilsCpm4(c,230,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'rouge',x,y,80),droite:(c,x,y)=>panierCpm4(c,'bleu',x,y,80)});
+        balFilsCpm4(c,620,420,.42,{fil:420,ecart:135,penche:-1,gauche:(c,x,y)=>panierCpm4(c,'bleu',x,y,80),droite:(c,x,y)=>panierCpm4(c,'jaune',x,y,80)});
         etiquetteME(c,'2 pesées',985,330,46,{z:zoom(T,tDeuxA,.45),coul:ORANGE}); }
       if(T>=tRangeA){ panierCpm4(c,'jaune',190,640,110,T>=tLourdA?1:0); panierCpm4(c,'bleu',340,640,110); panierCpm4(c,'rouge',490,640,110); }
       if(T>=tTailleA) ecrire(c,'la taille ne dit',830,540,50*zoom(T,tTailleA,.4),'#8ce99a');
@@ -138,19 +138,19 @@ FILMS['defi']=function(outils){
         if(T>=tPailleQ2-.2) panierPleinCpm4(c,375,690,160,'paille');
         if(T>=tPareilQ2) rondNombreE(c,'?',270,130,54,{z:zoom(T,tPareilQ2,.5),coul:ORANGE}); }
       else { const p=douxE(entreE(T,r2+.2,r2+1));
-        balFilsCpm4(c,300,690,.45,{fil:320,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,112,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,112,'paille')});
+        balFilsCpm4(c,300,690,.45,{fil:440,ecart:135,penche:p,gauche:(c,x,y)=>panierPleinCpm4(c,x,y,100,'pommes',{lueur:T>=tB2?1:0}),droite:(c,x,y)=>panierPleinCpm4(c,x,y,100,'paille')}); /* fils longs : le crochet loin des pommes et de la paille */
         if(T>=tTaille2r) etiquetteME(c,'même taille',270,82,44,{z:zoom(T,tTaille2r,.45),coul:BLEU});
         if(T>=tMasse2r) etiquetteME(c,'pas même masse',270,186,44,{z:zoom(T,tMasse2r,.45),coul:ROSE});
-        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',172,395,38,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
+        if(T>=tLourdes2r) etiquetteME(c,'plus lourd',172,672,34,{z:zoom(T,tLourdes2r,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les trois paniers fermés, dans l'ordre où on les a vus */
       vergerCpm4(c,T); chloeCpm4(c,-25,690,.85); const enR=T>=r1;
-      if(T>=tPanQ1-.2){ panierCpm4(c,'rouge',150,690,116,enR&&T>=tC1?1:0); panierCpm4(c,'bleu',295,690,116); panierCpm4(c,'jaune',440,690,116); }
+      if(T>=tPanQ1-.2){ panierCpm4(c,'jaune',150,690,116); panierCpm4(c,'bleu',295,690,116); panierCpm4(c,'rouge',440,690,116,enR&&T>=tC1?1:0); /* l'ordre du rang : jaune, bleu, rouge */ }
       if(!enR){ if(T>=tLegerQ1) rondNombreE(c,'?',280,200,54,{z:zoom(T,tLegerQ1,.5),coul:ORANGE}); }
-      else { if(T>=tPerd1) etiquetteME(c,'perd',222,430,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
-        if(T>=tPerdB1) etiquetteME(c,'perd',368,430,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
-        if(T>=tLeger1r) etiquetteME(c,'le plus léger',170,290,42,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
+      else { if(T>=tPerd1) etiquetteME(c,'perd',440,530,38,{z:zoom(T,tPerd1,.45),coul:ORANGE});
+        if(T>=tPerdB1) etiquetteME(c,'perd',295,530,38,{z:zoom(T,tPerdB1,.45),coul:ORANGE});
+        if(T>=tLeger1r) etiquetteME(c,'le plus léger',400,290,42,{z:zoom(T,tLeger1r,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=rg){ /* le rang : jaune, bleu, rouge ; le jaune est le plus lourd ; 2 pesées */
