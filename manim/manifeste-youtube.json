@@ -211411,6 +211411,719 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "6e-aire-convertir",
+      "pas_avant": "2029-04-17",
+      "notionId": "aire_unite",
+      "microId": "aire_convertir",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir.mp4",
+      "miniature": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-miniature.png",
+      "titre": "Convertir des aires : m², dm² et hectares · Maths 6e",
+      "accroche": "Baptiste est agriculteur : il cultive du blé, et ses vaches broutent dans les prés. Il parle de ses champs en hectares, et de sa grange en mètres carrés. Comment passer de l'un à l'autre ?\n\nDans cette vidéo :\n• pourquoi 100 : 1 m², c'est 10 rangées de 10 carrés de 1 dm², donc 1 m² = 100 dm²\n• le tableau des aires : deux colonnes par unité, je décale de deux chiffres\n• l'hectare : un carré de 100 m de côté, 1 ha = 10 000 m²\n• le piège : × 10 pour les longueurs, mais × 100 pour les aires\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Le pré de Baptiste mesure 2,4 hectares. Chaque vache a besoin de 4 000 m² d'herbe. Combien de vaches peut-il mettre dans ce pré ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_convertir&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : l'aire.",
+      "chapitres": [
+        [
+          "00:00",
+          "Baptiste l'agriculteur"
+        ],
+        [
+          "00:24",
+          "Pourquoi 100"
+        ],
+        [
+          "00:39",
+          "Le tableau des aires"
+        ],
+        [
+          "00:53",
+          "L'hectare"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:52",
+          "Le piège"
+        ],
+        [
+          "02:07",
+          "Question 2"
+        ],
+        [
+          "02:43",
+          "À toi de jouer"
+        ],
+        [
+          "03:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "convertir des aires",
+        "m²",
+        "dm²",
+        "hectare",
+        "tableau des aires",
+        "agriculteur",
+        "vaches",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "La porte de la grange a une aire de 3,5 m². Combien de dm² ?",
+          "choix": [
+            "35 dm²",
+            "350 dm²",
+            "3 500 dm²"
+          ],
+          "reponse": 1,
+          "explication": "Pour les aires, je multiplie par 100 : 3,5 × 100 = 350 dm². 35 multiplie par 10, comme pour les longueurs ; 3 500 multiplie par 1 000."
+        },
+        {
+          "t": "02:07",
+          "question": "Le champ de blé mesure 3 hectares. Combien de m² ?",
+          "choix": [
+            "300 m²",
+            "3 000 m²",
+            "30 000 m²"
+          ],
+          "reponse": 2,
+          "explication": "1 ha = 10 000 m². 3 × 10 000 = 30 000 m²."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-convertir-short",
+      "pas_avant": "2029-04-17",
+      "notionId": "aire_unite",
+      "microId": "aire_convertir",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-aire-convertir",
+      "fichier": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-short.mp4",
+      "miniature": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-short-miniature.png",
+      "titre": "1 m² d'autocollants de 1 cm² : 100 suffisent ? — 6e #Shorts",
+      "accroche": "Ti Margo couvre son poster de baleine, 1 mètre carré, avec des autocollants de 1 centimètre carré. 1 mètre, c'est 100 centimètres, donc 100 autocollants… et il ne couvre qu'une petite bande en haut du poster !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : le tapis du chien mesure 2 m². Combien de dm² ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_convertir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #aire #6e",
+      "tags": [
+        "convertir des aires",
+        "m²",
+        "cm²",
+        "autocollants",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Combien d'autocollants de 1 cm² faut-il pour couvrir 1 m² ?",
+          "choix": [
+            "10 000 autocollants",
+            "100 autocollants",
+            "1 000 autocollants"
+          ],
+          "reponse": 0,
+          "explication": "Une rangée de 100 autocollants, et 100 rangées : 100 × 100 = 10 000 autocollants."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-carre",
+      "pas_avant": "2029-04-18",
+      "notionId": "aire_surface",
+      "microId": "aire_carre",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre.mp4",
+      "miniature": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-miniature.png",
+      "titre": "L'aire du carré : A = c × c, même avec une virgule · Maths 6e",
+      "accroche": "Mélanie coud des patchworks : de grandes couvertures faites de carrés de tissu. Et son chat s'endort toujours dessus avant qu'elle ait fini ! Quelle est l'aire d'une couverture carrée ?\n\nDans cette vidéo :\n• A = c × c, on dit aussi c au carré : 3 × 3 = 9 dm²\n• avec une virgule, c'est pareil : 0,5 × 0,5 = 0,25 m²\n• le côté et l'aire vont ensemble : côté en cm, aire en cm²\n• le piège : c au carré, c'est c × c, pas c × 2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : La couverture carrée fait 1,2 m de côté. Mélanie la coud avec des carrés de 20 cm de côté. Combien de petits carrés lui faut-il ? Et quelle est l'aire de la couverture ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_carre&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : l'aire.",
+      "chapitres": [
+        [
+          "00:00",
+          "Mélanie et ses patchworks"
+        ],
+        [
+          "00:22",
+          "A = c × c"
+        ],
+        [
+          "00:39",
+          "Avec une virgule"
+        ],
+        [
+          "00:55",
+          "Le côté et l'aire"
+        ],
+        [
+          "01:06",
+          "Question 1"
+        ],
+        [
+          "01:49",
+          "Le piège"
+        ],
+        [
+          "02:02",
+          "Question 2"
+        ],
+        [
+          "02:55",
+          "À toi de jouer"
+        ],
+        [
+          "03:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "aire du carré",
+        "A = c × c",
+        "c au carré",
+        "nombres décimaux",
+        "unités d'aire",
+        "patchwork",
+        "chat",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:06",
+          "question": "Une couverture carrée mesure 2,5 m de côté. Quelle est son aire ?",
+          "choix": [
+            "10 m²",
+            "5 m²",
+            "6,25 m²"
+          ],
+          "reponse": 2,
+          "explication": "2,5 × 2,5 = 6,25 m². 10 fait 4 fois le côté : c'est le périmètre ; 5 fait 2 fois le côté."
+        },
+        {
+          "t": "02:02",
+          "question": "Un carré de tissu mesure 40 cm de côté. Quelle est son aire, en m² ?",
+          "choix": [
+            "0,16 m²",
+            "1,6 m²",
+            "16 m²"
+          ],
+          "reponse": 0,
+          "explication": "40 cm, c'est 0,4 m ; 0,4 × 0,4 = 0,16 m². 1,6 fait 4 × 0,4 : c'est le périmètre ; 16 oublie la virgule."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-carre-short",
+      "pas_avant": "2029-04-18",
+      "notionId": "aire_surface",
+      "microId": "aire_carre",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-aire-carre",
+      "fichier": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-short.mp4",
+      "miniature": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-short-miniature.png",
+      "titre": "Un box carré de 4 m : 4 × 2 = 8 m² de paille ? — 6e #Shorts",
+      "accroche": "Ti Margo prépare le box du poney : il est carré, 4 mètres de côté. Il commande de la paille pour 4 fois 2, 8 mètres carrés… et la paille ne couvre que la moitié du box. Le poney n'est pas content !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : une mare à grenouilles carrée a 1,5 m de côté. Quelle est son aire ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_carre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #aire #6e",
+      "tags": [
+        "aire du carré",
+        "c au carré",
+        "poney",
+        "carré",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Le box carré du poney a 4 m de côté. Quelle est son aire ?",
+          "choix": [
+            "8 m²",
+            "16 m²",
+            "4 m²"
+          ],
+          "reponse": 1,
+          "explication": "L'aire du carré, c'est côté × côté : 4 × 4 = 16 m². Pas 4 × 2 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-aire-decomposer",
+      "pas_avant": "2029-04-19",
+      "notionId": "aire_surface",
+      "microId": "aire_decomposer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer.mp4",
+      "miniature": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-miniature.png",
+      "titre": "L'aire d'une figure : découper, ou enlever ce qui manque · Maths 6e",
+      "accroche": "Fatou est peintre en bâtiment. Avant d'acheter la peinture, elle calcule l'aire à peindre. Mais les murs ont des portes, des fenêtres, et des toits pointus ! Et un pigeon la regarde travailler.\n\nDans cette vidéo :\n• une figure en L : je la coupe en deux rectangles, et j'additionne\n• un mur avec une fenêtre : le grand rectangle, moins la fenêtre\n• un triangle rectangle, c'est la moitié d'un rectangle : 4 × 3 = 12, ÷ 2 = 6 m²\n• le piège : un trou s'enlève, il ne s'ajoute pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Un mur de 8 m sur 2,5 m a deux fenêtres de 1,5 m sur 1 m. Quelle aire faut-il peindre ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_decomposer&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : l'aire.",
+      "chapitres": [
+        [
+          "00:00",
+          "Fatou la peintre"
+        ],
+        [
+          "00:28",
+          "Ajouter, ou enlever"
+        ],
+        [
+          "00:45",
+          "Le triangle rectangle"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Le piège"
+        ],
+        [
+          "01:57",
+          "Question 2"
+        ],
+        [
+          "02:50",
+          "À toi de jouer"
+        ],
+        [
+          "03:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "aire",
+        "décomposer une figure",
+        "figure en L",
+        "triangle rectangle",
+        "rectangle",
+        "peintre",
+        "pigeon",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "Un mur mesure 5 m sur 3 m. Il a une porte de 1 m sur 2 m. Quelle aire Fatou doit-elle peindre ?",
+          "choix": [
+            "13 m²",
+            "15 m²",
+            "17 m²"
+          ],
+          "reponse": 0,
+          "explication": "Le mur : 5 × 3 = 15 ; la porte : 1 × 2 = 2 ; 15 − 2 = 13 m². 15 oublie la porte ; 17 l'ajoute au lieu de l'enlever."
+        },
+        {
+          "t": "01:57",
+          "question": "Le pignon d'une maison : un rectangle de 6 m sur 3 m, et un toit en triangle, moitié d'un rectangle de 6 m sur 2 m. Quelle est l'aire du pignon ?",
+          "choix": [
+            "30 m²",
+            "24 m²",
+            "18 m²"
+          ],
+          "reponse": 1,
+          "explication": "Le rectangle : 6 × 3 = 18 ; le toit : 6 × 2 = 12, ÷ 2 = 6 ; 18 + 6 = 24 m². 30 oublie de diviser par 2 ; 18 oublie le toit."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-aire-decomposer-short",
+      "pas_avant": "2029-04-19",
+      "notionId": "aire_surface",
+      "microId": "aire_decomposer",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-aire-decomposer",
+      "fichier": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-short.mp4",
+      "miniature": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-short-miniature.png",
+      "titre": "Un pré de 60 m² avec une mare : 66 m² d'herbe ? — 6e #Shorts",
+      "accroche": "Ti Margo sème de l'herbe pour les moutons. Le pré fait 60 mètres carrés, la mare au milieu 6 mètres carrés : il additionne, 66 mètres carrés de graines… Les canards le regardent, très étonnés !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : une cour de 12 m sur 5 m, avec un bac à fleurs de 2 m sur 2 m. Quelle aire reste-t-il pour jouer ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_decomposer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #aire #6e",
+      "tags": [
+        "aire",
+        "décomposer",
+        "moutons",
+        "canards",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:25",
+          "question": "Un pré de 10 m sur 6 m, avec une mare de 2 m sur 3 m au milieu. Quelle est l'aire d'herbe à semer ?",
+          "choix": [
+            "66 m²",
+            "60 m²",
+            "54 m²"
+          ],
+          "reponse": 2,
+          "explication": "La mare n'a pas d'herbe : je l'enlève. 60 − 6 = 54 m²."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-volume-lire",
+      "pas_avant": "2029-04-20",
+      "notionId": "volume_solide",
+      "microId": "volume_lire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire.mp4",
+      "miniature": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-miniature.png",
+      "titre": "Lire un volume : cm³, dm³ et litres · Maths 6e",
+      "accroche": "Noé est soigneur dans un aquarium : il remplit les bassins, dose les médicaments des poissons, et nourrit une pieuvre très curieuse. Combien d'eau dans un bassin ?\n\nDans cette vidéo :\n• le petit 3 de cm³ : 3 dimensions, la longueur, la largeur, la hauteur\n• 1 dm³, un cube de 10 cm de côté, contient exactement 1 litre : 1 dm³ = 1 L\n• et 1 cm³ = 1 mL : la seringue de 5 mL contient 5 cm³\n• le piège : m² et m³ se ressemblent, mais le 2 est une surface, le 3 un volume\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Le bassin des tortues a un volume de 500 dm³. Noé y verse 40 seaux de 10 litres. Le bassin est-il plein ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=volume_solide&microId=volume_lire&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le volume.",
+      "chapitres": [
+        [
+          "00:00",
+          "Noé le soigneur d'aquarium"
+        ],
+        [
+          "00:26",
+          "Le petit 3"
+        ],
+        [
+          "00:41",
+          "1 dm³ = 1 L"
+        ],
+        [
+          "00:53",
+          "1 cm³ = 1 mL"
+        ],
+        [
+          "01:03",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Le piège"
+        ],
+        [
+          "02:01",
+          "Question 2"
+        ],
+        [
+          "02:44",
+          "À toi de jouer"
+        ],
+        [
+          "03:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "volume",
+        "cm³",
+        "dm³",
+        "litre",
+        "millilitre",
+        "unités de volume",
+        "aquarium",
+        "pieuvre",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:03",
+          "question": "Sur les étiquettes de Noé, laquelle donne un volume ?",
+          "choix": [
+            "250 cm³",
+            "250 cm²",
+            "250 cm"
+          ],
+          "reponse": 0,
+          "explication": "Les cm³, avec le petit 3, mesurent un volume. Les cm² mesurent une surface, et les cm une longueur."
+        },
+        {
+          "t": "02:01",
+          "question": "L'aquarium des hippocampes a un volume de 54 dm³. Combien de litres d'eau contient-il ?",
+          "choix": [
+            "540 L",
+            "5,4 L",
+            "54 L"
+          ],
+          "reponse": 2,
+          "explication": "1 dm³ = 1 L : 54 dm³, c'est 54 L. Pas de calcul, on garde le même nombre."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-volume-lire-short",
+      "pas_avant": "2029-04-20",
+      "notionId": "volume_solide",
+      "microId": "volume_lire",
+      "classe": "6e",
+      "ceinture": "jaune",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-volume-lire",
+      "fichier": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-short.mp4",
+      "miniature": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-short-miniature.png",
+      "titre": "Ma gourde de 1,5 L : 1,5 cm³ ? — 6e #Shorts",
+      "accroche": "La gourde de randonnée de Ti Margo contient 1,5 litre. En unités cubes ? Facile, 1,5 centimètre cube… Mais 1 centimètre cube, c'est un petit dé : sa gourde ne contiendrait qu'une goutte !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : un pas de plus que la blanche.\n👉 À toi : le bocal des poissons-clowns contient 2,5 litres. Combien de dm³ ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=volume_solide&microId=volume_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #volume #6e",
+      "tags": [
+        "volume",
+        "litre",
+        "dm³",
+        "gourde",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:21",
+          "question": "1,5 litre, c'est combien ?",
+          "choix": [
+            "1,5 cm³",
+            "1,5 dm³",
+            "1,5 m³"
+          ],
+          "reponse": 1,
+          "explication": "1 L = 1 dm³ : 1,5 L, c'est 1,5 dm³. Et 1,5 m³, ce serait plus que 7 baignoires !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-cubes-denombrer",
+      "pas_avant": "2029-04-21",
+      "notionId": "vision_espace",
+      "microId": "vision_denombrer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer.mp4",
+      "miniature": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-miniature.png",
+      "titre": "Compter les cubes d'un empilement, cachés compris · Maths 6e",
+      "accroche": "Olivier est cariste : avec son chariot élévateur, il empile des caisses dans un grand entrepôt. Et le chat de l'entrepôt adore dormir tout en haut ! Combien de caisses dans un empilement ?\n\nDans cette vidéo :\n• compter les faces, ça ne marche pas : une caisse peut en montrer trois, ou aucune\n• compter par étages : 4 × 3 = 12 caisses, et deux étages, 2 × 12 = 24\n• les caisses du dessous portent celles du dessus, même cachées\n• le piège : dans une pyramide, je compte chaque étage, puis j'additionne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Une pyramide de 4 étages : au sol, un carré de 4 caisses sur 4, puis 3 sur 3, puis 2 sur 2, et 1 tout en haut. Combien de caisses ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=vision_espace&microId=vision_denombrer&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : la vision dans l'espace.",
+      "chapitres": [
+        [
+          "00:00",
+          "Olivier le cariste"
+        ],
+        [
+          "00:23",
+          "Compter les faces ?"
+        ],
+        [
+          "00:35",
+          "Étage par étage"
+        ],
+        [
+          "00:48",
+          "Les caisses cachées"
+        ],
+        [
+          "00:58",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Le piège des pyramides"
+        ],
+        [
+          "01:55",
+          "Question 2"
+        ],
+        [
+          "02:38",
+          "À toi de jouer"
+        ],
+        [
+          "03:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compter des cubes",
+        "empilement",
+        "cubes cachés",
+        "pavé",
+        "pyramide",
+        "vision dans l'espace",
+        "cariste",
+        "chat",
+        "espace et géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "Olivier empile un bloc de caisses : 5 de long, 2 de large, et 3 étages. Combien de caisses en tout ?",
+          "choix": [
+            "22 caisses",
+            "10 caisses",
+            "30 caisses"
+          ],
+          "reponse": 2,
+          "explication": "Un étage : 5 × 2 = 10 caisses ; trois étages : 3 × 10 = 30. 22 ne compte que les caisses qu'on voit ; 10 oublie les étages du dessus."
+        },
+        {
+          "t": "01:55",
+          "question": "Une pyramide de caisses : 9 au sol, 4 au premier étage, et 1 tout en haut. Combien de caisses ?",
+          "choix": [
+            "14 caisses",
+            "9 caisses",
+            "27 caisses"
+          ],
+          "reponse": 0,
+          "explication": "9 + 4 + 1 = 14 caisses. 9 ne compte que le sol ; 27 multiplie, comme si chaque étage avait 9 caisses."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-cubes-denombrer-short",
+      "pas_avant": "2029-04-21",
+      "notionId": "vision_espace",
+      "microId": "vision_denombrer",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cubes-denombrer",
+      "fichier": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-short.mp4",
+      "miniature": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-short-miniature.png",
+      "titre": "Je vois 7 boîtes : il y en a 7 ? — 6e #Shorts",
+      "accroche": "Ti Margo range les boîtes de croquettes du chat. Il regarde son tas : il voit 7 boîtes, donc il y en a 7… puis il fait le tour du tas.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un tas de bottes de foin pour les chevaux, 3 sur 3, sur 2 étages. Combien de bottes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=vision_espace&microId=vision_denombrer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #6e",
+      "tags": [
+        "compter des cubes",
+        "empilement",
+        "cubes cachés",
+        "chat",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Un tas de 2 étages, de 2 boîtes sur 2. Combien de boîtes en tout ?",
+          "choix": [
+            "7 boîtes",
+            "8 boîtes",
+            "12 boîtes"
+          ],
+          "reponse": 1,
+          "explication": "Un étage : 2 × 2 = 4 boîtes. Deux étages : 8 boîtes. Une boîte était cachée au fond."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
     }
   ]
 }

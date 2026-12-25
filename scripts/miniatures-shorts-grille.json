@@ -14831,5 +14831,104 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-aire-convertir-short": {
+    "question": [
+      "1 m² de poster,",
+      "autocollants de 1 cm²"
+    ],
+    "accroche": "COMBIEN ?",
+    "calcul": [
+      [
+        "1 m = 100 cm",
+        "blanc",
+        160
+      ],
+      [
+        "100 autocollants ?",
+        "rouge",
+        140
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-aire-carre-short": {
+    "question": [
+      "Un box carré",
+      "de 4 m de côté."
+    ],
+    "accroche": "QUELLE PAILLE ?",
+    "calcul": [
+      [
+        "4 × 2",
+        "blanc",
+        190
+      ],
+      [
+        "= 8 m² ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-aire-decomposer-short": {
+    "question": [
+      "Un pré de 10 m sur 6,",
+      "une mare de 2 m sur 3."
+    ],
+    "accroche": "QUELLE HERBE ?",
+    "calcul": [
+      [
+        "60 + 6",
+        "blanc",
+        190
+      ],
+      [
+        "= 66 m² ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-volume-lire-short": {
+    "question": [
+      "Ma gourde",
+      "de 1,5 litre."
+    ],
+    "accroche": "EN UNITÉS CUBES ?",
+    "calcul": [
+      [
+        "1,5 L",
+        "blanc",
+        190
+      ],
+      [
+        "= 1,5 cm³ ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "6e-cubes-denombrer-short": {
+    "question": [
+      "2 étages",
+      "de 2 boîtes sur 2"
+    ],
+    "calcul": [
+      [
+        "je vois 7 boîtes",
+        "blanc",
+        140
+      ],
+      [
+        "= 7 boîtes ?",
+        "rouge",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

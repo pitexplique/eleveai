@@ -33909,5 +33909,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_compter&display=simple"
+ },
+ "6e-aire-convertir": {
+  "fichier": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir.mp4",
+  "poster": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-miniature.png",
+  "vignette": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-miniature.vignette.webp",
+  "titre": "Convertir des aires : m², dm² et hectares · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_convertir&display=simple"
+ },
+ "6e-aire-convertir-short": {
+  "fichier": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-short.mp4",
+  "poster": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/12-aire-convertir/eleveai-maths-6e-aire-convertir-short-miniature.vignette.webp",
+  "titre": "1 m² d'autocollants de 1 cm² : 100 suffisent ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_unite&microId=aire_convertir&display=simple"
+ },
+ "6e-aire-carre": {
+  "fichier": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre.mp4",
+  "poster": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-miniature.png",
+  "vignette": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-miniature.vignette.webp",
+  "titre": "L'aire du carré : A = c × c, même avec une virgule · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_carre&display=simple"
+ },
+ "6e-aire-carre-short": {
+  "fichier": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-short.mp4",
+  "poster": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/13-aire-carre/eleveai-maths-6e-aire-carre-short-miniature.vignette.webp",
+  "titre": "Un box carré de 4 m : 4 × 2 = 8 m² de paille ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_carre&display=simple"
+ },
+ "6e-aire-decomposer": {
+  "fichier": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer.mp4",
+  "poster": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-miniature.png",
+  "vignette": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-miniature.vignette.webp",
+  "titre": "L'aire d'une figure : découper, ou enlever ce qui manque · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_decomposer&display=simple"
+ },
+ "6e-aire-decomposer-short": {
+  "fichier": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-short.mp4",
+  "poster": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/14-aire-decomposer/eleveai-maths-6e-aire-decomposer-short-miniature.vignette.webp",
+  "titre": "Un pré de 60 m² avec une mare : 66 m² d'herbe ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_surface&microId=aire_decomposer&display=simple"
+ },
+ "6e-volume-lire": {
+  "fichier": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire.mp4",
+  "poster": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-miniature.png",
+  "vignette": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-miniature.vignette.webp",
+  "titre": "Lire un volume : cm³, dm³ et litres · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=volume_solide&microId=volume_lire&display=simple"
+ },
+ "6e-volume-lire-short": {
+  "fichier": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-short.mp4",
+  "poster": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/15-volume-lire/eleveai-maths-6e-volume-lire-short-miniature.vignette.webp",
+  "titre": "Ma gourde de 1,5 L : 1,5 cm³ ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=volume_solide&microId=volume_lire&display=simple"
+ },
+ "6e-cubes-denombrer": {
+  "fichier": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer.mp4",
+  "poster": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-miniature.png",
+  "vignette": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-miniature.vignette.webp",
+  "titre": "Compter les cubes d'un empilement, cachés compris · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=vision_espace&microId=vision_denombrer&display=simple"
+ },
+ "6e-cubes-denombrer-short": {
+  "fichier": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-short.mp4",
+  "poster": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-short-miniature.png",
+  "vignette": "6e/maths/ti-margo/16-cubes-denombrer/eleveai-maths-6e-cubes-denombrer-short-miniature.vignette.webp",
+  "titre": "Je vois 7 boîtes : il y en a 7 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=vision_espace&microId=vision_denombrer&display=simple"
  }
 }
