@@ -1,6 +1,7 @@
 // Tous les programmes de pays déjà mis en correspondance (voir ./types.ts).
 import { BENIN_3E, BENIN_4E, BENIN_5E, BENIN_6E } from "./benin-college";
 import { CAMEROUN_3E, CAMEROUN_4E, CAMEROUN_5E, CAMEROUN_6E } from "./cameroun-college";
+import { RD_CONGO_7E, RD_CONGO_8E } from "./rd-congo-college";
 import { BELGIQUE_P1, BELGIQUE_P2, BELGIQUE_P3, BELGIQUE_P4, BELGIQUE_P5, BELGIQUE_P6 } from "./belgique-primaire";
 import { BELGIQUE_S6 } from "./belgique-humanites";
 import { BELGIQUE_S1, BELGIQUE_S2, BELGIQUE_S3 } from "./belgique-secondaire";
@@ -143,6 +144,10 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   CAMEROUN_5E,
   CAMEROUN_4E,
   CAMEROUN_3E,
+  // RD Congo (25/12/2026) : 7e et 8e années de l'éducation de base, programmes du ministère (DIPROMAD).
+  // PAS dans PAYS (pays.ts) : ni sélecteur, ni page /pays, ni sitemap tant que Frédéric ne l'a pas décidé.
+  RD_CONGO_7E,
+  RD_CONGO_8E,
 ];
 
 export type { ProgrammePays, ContenuPays, Couverture, RenvoiMicro } from "./types";
