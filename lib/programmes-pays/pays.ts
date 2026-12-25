@@ -133,6 +133,8 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   ],
   // Bénin (25/12/2026, essai) : collège seul, benin-college.ts. Absent de PAYS : pas proposé.
   benin: [{ titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) }],
+  // Cameroun (25/12/2026) : collège seul, cameroun-college.ts. Absent de PAYS : pas proposé.
+  cameroun: [{ titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) }],
   madagascar: [],
 };
 
