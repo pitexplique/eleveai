@@ -105,7 +105,7 @@ FILMS['voir']=function(outils){
     const C=coccinelle(T);
     if(C){ const l0=!enQ?lumGF(T,tPts0-.1,tDos0+.9):0; coccinelleVC(c,C.x,C.y,POSE.s,{a:C.a,bat:C.vol?T*40:0,l:[l0,l0,l0,l0],rot:C.rot||0}); }
     /* la réponse : le nuage de pensée, la coccinelle dedans ; les deux du haut, puis les deux du bas */
-    if(enR&&!fini){ const z=zoom(T,r+.35,.35)*(1-passe(T,tBzzz-.15,tBzzz+.3)); if(z>0){ c.save(); c.translate(NU.x-60,NU.y+250); c.scale(z,z); c.translate(-(NU.x-60),-(NU.y+250)); nuageVC(c,1);
+    if(enR&&!fini){ const z=zoom(T,r+.35,.35)*(1-passe(T,tBzzz-.15,tBzzz+.3)); if(z>0){ c.save(); c.translate(NU.x-60,NU.y+250); c.scale(Math.min(1,z),Math.min(1,z)); c.translate(-(NU.x-60),-(NU.y+250)); nuageVC(c,1);
         const lt=Math.max(lumGF(T,tQuatR-.1,tCarR+1),lumGF(T,tCoupR-.1,tCoupR+1)), lh=lumGF(T,tDeuxH-.1,tDeuxH+1), lb=lumGF(T,tDeuxB-.1,tDeuxB+1), ct=passe(T,tQuatR-.08,tQuatR+.12);
         coccinelleVC(c,NU.x-30,NU.y+20,NU.s,{l:[Math.max(lt,lh),Math.max(lt,lh),Math.max(lt,lb),Math.max(lt,lb)],cpt:[ct,ct,ct,ct]});
         if(T>=tQuatR) bulleNbGS(c,NU.x-290,NU.y-130,4,{r:50,z:Math.min(z,zoom(T,tQuatR,.3)),lueur:lt});
