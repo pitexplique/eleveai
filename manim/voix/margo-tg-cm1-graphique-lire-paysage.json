@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Héloïse est peintre en décors : elle peint les décors géants des spectacles. Elle compte ses pots de peinture dans un graphique.",
+  "01-axe": "Sur l'axe qui monte, les nombres vont de deux en deux : zéro, deux, quatre, six, huit, dix, douze. En bas, les couleurs.",
+  "02-lire": "Combien de pots bleus ? Je pars du haut de la barre, et je suis le trait jusqu'à l'axe : dix pots.",
+  "03-entre": "La barre verte s'arrête entre six et huit, juste au milieu : sept pots.",
+  "04-question": "Question ! Combien de pots rouges ? A : deux. B : six. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Du haut de la barre rouge, je vais jusqu'à l'axe : quatre pots. A compte deux traits, sans lire les nombres. Et B lit la graduation au-dessus.",
+  "05-question": "Question ! De quelle couleur Héloïse a-t-elle le plus de pots ? A : bleu. B : jaune. C : vert. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La barre la plus haute, c'est la jaune : douze pots. Le bleu en a dix, et le vert sept.",
+  "06-appris": "Je lis d'abord les nombres de l'axe : ici, de deux en deux. Puis, du haut de la barre, je vais jusqu'à l'axe. La barre la plus haute, c'est le plus grand nombre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

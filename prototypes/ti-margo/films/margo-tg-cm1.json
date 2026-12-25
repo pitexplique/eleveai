@@ -1,0 +1,16 @@
+{
+  "voix": "margo-tg-cm1-{ep}-short",
+  "sons": "public/sons/margo-tg-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-tg/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-tg-cm1-{ep}-short",
+  "episodes": {
+    "tableau-lire": "134",
+    "tableau-completer": "135",
+    "tableau-interpreter": "136",
+    "tableau-defi": "137",
+    "graphique-lire": "138",
+    "graphique-completer": "139",
+    "graphique-interpreter": "140",
+    "graphique-defi": "141"
+  }
+}

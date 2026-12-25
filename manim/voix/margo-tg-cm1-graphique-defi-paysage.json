@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Madeleine est perruquière : elle fabrique des perruques pour le théâtre et le cinéma, cheveu par cheveu. Voici le graphique des perruques qu'elle a faites chaque mois.",
+  "01-graphique": "Septembre : six perruques. Octobre : dix. Novembre : quatre.",
+  "02-total": "En trois mois : six plus dix plus quatre, vingt perruques.",
+  "03-ecart": "Et d'octobre à novembre ? Dix moins quatre : six perruques de moins.",
+  "04-question": "Question ! En décembre, Madeleine fait deux fois plus de perruques qu'en novembre. Combien ? A : six. B : deux. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! En novembre, quatre perruques. Deux fois plus : huit. A ajoute deux, et B prend la moitié.",
+  "05-question": "Question ! Madeleine voulait faire trente perruques de septembre à décembre. Combien lui en manque-t-il ? A : deux. B : cinquante-huit. C : vingt-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six plus dix plus quatre plus huit : vingt-huit perruques. De vingt-huit à trente, il en manque deux. B ajoute trente, et C s'arrête au total.",
+  "06-appris": "Pour un défi, je lis chaque barre. Pour un total, j'additionne ; pour un écart, je soustrais. Et j'avance étape par étape.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

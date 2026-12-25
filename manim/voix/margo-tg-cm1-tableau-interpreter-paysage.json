@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Awa est monteuse d'ascenseurs : elle installe et répare les ascenseurs des immeubles. Elle note les pannes dans un tableau, pour savoir où aller en premier.",
+  "01-tableau": "En janvier : sept pannes aux Tilleuls, trois au Phare, cinq aux Roses. En février : deux aux Tilleuls, quatre au Phare, neuf aux Roses.",
+  "02-le-plus": "En février, quel immeuble a eu le plus de pannes ? Je cherche le plus grand nombre de la colonne : neuf, aux Roses.",
+  "03-evolution": "Aux Roses, les pannes augmentent : de cinq à neuf. Aux Tilleuls, elles baissent : de sept à deux. Awa ira d'abord aux Roses !",
+  "04-question": "Question ! En janvier, quel immeuble a eu le moins de pannes ? A : le Phare. B : les Tilleuls. C : les Roses. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! En janvier : trois pannes au Phare, c'est le plus petit nombre. Les Tilleuls en ont le plus, sept . Et les Roses, cinq : c'est plus que trois.",
+  "05-question": "Question ! Sur les deux mois ensemble, quel immeuble a eu le plus de pannes ? A : les Tilleuls. B : les Roses. C : le Phare. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! J'additionne chaque ligne : les Tilleuls, sept plus deux, neuf ; le Phare, trois plus quatre, sept ; les Roses, cinq plus neuf, quatorze. A ne regarde que janvier, et le Phare a le moins de pannes.",
+  "06-appris": "Pour répondre, je cherche le plus grand ou le plus petit nombre. Je compare les mois, pour voir si ça monte ou si ça baisse. Et pour savoir combien en tout, j'additionne la ligne.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

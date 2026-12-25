@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucien est garde-pêche : il surveille les rivières, et il compte les poissons pour savoir s'ils vont bien. Il note tout dans un tableau.",
+  "01-colonnes": "En haut, les colonnes : truites, carpes, brochets. À gauche, les lignes : lundi et mardi.",
+  "02-remplir": "Lundi : quatorze truites, neuf carpes, trois brochets. Mardi : onze truites, seize carpes, cinq brochets.",
+  "03-croiser": "Combien de carpes mardi ? Je suis la colonne des carpes, et la ligne de mardi. Là où elles se croisent : seize.",
+  "04-question": "Question ! Combien de brochets Lucien a-t-il comptés lundi ? A : cinq. B : trois. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La colonne des brochets, la ligne de lundi : trois. A lit la ligne de mardi, et C lit la colonne des carpes.",
+  "05-question": "Question ! Dans quelle case lit-on onze ? A : carpes, lundi. B : truites, lundi. C : truites, mardi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Depuis la case onze, je monte : truites. Je vais à gauche : mardi. Lundi, il y avait neuf carpes, et quatorze truites.",
+  "06-appris": "Pour lire un tableau, je choisis la bonne colonne, puis la bonne ligne. La réponse est dans la case où elles se croisent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

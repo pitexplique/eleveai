@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Aurélien est carillonneur : il joue des airs avec les cloches d'un grand carillon, tout en haut d'une tour. Il fait un graphique de ses concerts.",
+  "01-donnees": "Janvier, six concerts. Février, neuf. Mars, quatre. Et avril, sept . Sur le graphique, il manque la barre d'avril.",
+  "02-monter": "Je monte la barre d'avril jusqu'au sept : ni plus haut, ni plus bas.",
+  "03-verifier": "Je vérifie chaque barre : sa hauteur doit être le nombre du tableau.",
+  "04-question": "Question ! En mai, il a donné cinq concerts. Quelle barre est juste ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! La barre A s'arrête pile au cinq. B monte une graduation trop haut, et C s'arrête une graduation trop bas.",
+  "05-question": "Question ! De janvier à mai, Aurélien a donné six, neuf, quatre, sept et cinq concerts. De janvier à juin, quarante en tout. Combien en juin ? A : trente et un. B : soixante et onze. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Six plus neuf plus quatre plus sept plus cinq : trente et un. De trente et un à quarante, il manque neuf : la barre de juin monte jusqu'au neuf. A s'arrête au total sans juin, et B ajoute au lieu de compléter.",
+  "06-appris": "La barre monte jusqu'au nombre du tableau, et je vérifie sur l'axe. S'il manque une barre, je complète jusqu'au total.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

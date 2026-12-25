@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je compte les oiseaux de ma mangeoire, le matin et le soir.",
+  "01-question": "Question ! Le matin : sept mésanges et douze moineaux. Le soir : quatre mésanges et huit moineaux. Combien de moineaux le soir ? A : huit. B : douze. C : quatre. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! La colonne des moineaux, la ligne du soir : huit. B lit la ligne du matin, et C lit la colonne des mésanges. Cui-cui !",
+  "02-commentaire": "À toi : dans quelle case lis-tu le nombre de mésanges du matin ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

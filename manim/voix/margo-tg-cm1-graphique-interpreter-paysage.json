@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bruno est staffeur : il fabrique et pose les décorations en plâtre des plafonds, les moulures et les rosaces. Son graphique montre les mètres de moulures posés dans chaque pièce.",
+  "01-graphique": "Salon : quatorze mètres. Chambre : neuf. Cuisine : cinq. Couloir : onze.",
+  "02-le-plus": "La barre la plus haute, c'est le salon : c'est là qu'il a posé le plus de moulures.",
+  "03-ecart": "Combien de plus dans le couloir que dans la chambre ? Onze moins neuf : deux mètres de plus.",
+  "04-question": "Question ! Dans quelle pièce Bruno a-t-il posé le moins de moulures ? A : la chambre. B : la cuisine. C : le couloir. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La barre la plus basse, c'est la cuisine : cinq mètres. La chambre en a neuf, et le couloir onze.",
+  "05-question": "Question ! Combien de mètres de plus dans le salon que dans la cuisine ? A : quatorze. B : dix-neuf. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatorze moins cinq : neuf mètres de plus. A ne lit que la barre du salon, et B additionne.",
+  "06-appris": "La barre la plus haute montre le plus, la plus basse le moins. Et pour savoir combien de plus, je soustrais.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
