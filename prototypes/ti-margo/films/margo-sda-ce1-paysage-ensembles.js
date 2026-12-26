@@ -50,8 +50,8 @@ function animalEn19P(c,type,x,y,s=1,nage=false){ c.save(); c.translate(x,y); c.s
     c.beginPath(); c.moveTo(-38,0); c.lineTo(-56,-14); c.lineTo(-36,-12); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#2b8a3e'; c.beginPath(); c.arc(34,-26,16,0,7); c.fill(); c.fillStyle='#f8f9fa'; c.fillRect(26,-14,16,8);
     c.fillStyle='#fab005'; c.beginPath(); c.ellipse(54,-22,13,6,0,0,7); c.fill(); c.fillStyle='#dee2e6'; c.beginPath(); c.ellipse(-4,0,22,11,-.2,0,7); c.fill(); oeil(38,-30,3.5); }
-  else if(type==='lapin'){ c.fillStyle='#a1a8b0'; for(const px of [-26,24]) { c.beginPath(); c.roundRect(px-6,18,12,24,5); c.fill(); }
-    c.fillStyle='#ced4da'; for(const px of [-30,20]) { c.beginPath(); c.roundRect(px-6,18,12,26,5); c.fill(); }
+  else if(type==='lapin'){ c.fillStyle='#a1a8b0'; for(const px of [-20,30]) { c.beginPath(); c.roundRect(px-6,18,12,24,5); c.fill(); } /* 4 pattes qui se comptent : celles de derrière décalées */
+    c.fillStyle='#ced4da'; for(const px of [-38,8]) { c.beginPath(); c.roundRect(px-6,18,12,26,5); c.fill(); }
     c.beginPath(); c.ellipse(-4,4,42,26,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-46,-2,11,0,7); c.fill();
     c.fillStyle='#ced4da'; c.beginPath(); c.arc(36,-16,19,0,7); c.fill();
     for(const [ex,a] of [[28,-.15],[40,.12]]){ c.fillStyle='#ced4da'; c.beginPath(); c.ellipse(ex,-56,7,24,a,0,7); c.fill(); c.fillStyle='#faa2c1'; c.beginPath(); c.ellipse(ex,-54,3,16,a,0,7); c.fill(); }
@@ -137,7 +137,7 @@ FILMS['ensembles']=function(outils){
   const iPo=mA('pose'), iOu=mA('Oui'), iNo=mA('Non'), iEt=mA('Et');
 
   /* les grands cercles (01 à 03) et leurs places */
-  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1083,150]; /* le canard attend en haut à droite, hors des cercles et des noms */
+  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1089,144]; /* le canard attend en haut à droite, hors des cercles et des noms */
   /* les cercles des questions : l'un au-dessus de l'autre, à gauche */
   const QB=[300,245], QJ=[300,425], QR=180;
   const glisse=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
