@@ -165,7 +165,7 @@ FILMS['trier']=function(outils){
 
     if(T>=q2){ /* question 2 : les bouteilles vertes d'un côté, les blanches de l'autre */
       fondTr18P(c); const enR=T>=r2;
-      julesTr18P(c,-40,700,.6,{brasD:[[96,-300],[150,-262]]});
+      julesTr18P(c,-28,700,.6,{brasD:[[80,-300],[110,-250]]}); /* 12 px plus à droite (main gauche loin du cadre), main droite loin du plateau des vertes */
       /* deux zones au sol ; dans chaque zone, grandes (190) et petites (115) mélangées */
       const Z=[[175,'vert',gVe,'les vertes'],[412,'blanc',gBl,'les blanches']], TAILLES=[[-76,150],[-23,95],[23,95],[76,150]], TAILLES2=[[-84,95],[-31,150],[31,150],[84,95]]; /* ≥ 12 px entre deux bouteilles et jusqu'au bord du plateau */
       Z.forEach(([x,coul,t,nom],g)=>{ if(T<t) return; const z=Math.min(1,zoom(T,t,.35));
@@ -179,13 +179,13 @@ FILMS['trier']=function(outils){
 
     if(T>=q1){ /* question 1 : le bac du papier ; journal, carton, canette, cahier */
       fondTr18P(c); const enR=T>=r1;
-      julesTr18P(c,-52,700,.6,{brasD:[[96,-300],[150,-262]]});
+      julesTr18P(c,-40,700,.6,{brasD:[[80,-300],[110,-250]]}); /* main gauche ≥ 10 px du cadre, main droite loin du bac */
       /* le bac du papier, ouvert : le fond bleu foncé, les quatre objets debout dedans, puis la paroi de devant */
       c.fillStyle='#1864ab'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.roundRect(60,300,450,240,14); c.fill(); c.stroke(); /* 15 px plus à gauche : loin de la carte de question */
       const O=[[125,dJo,(x,y,z)=>journalTr18P(c,x,y,104,{z}),eJo],[235,dCa,(x,y,z)=>cartonTr18P(c,x,y,110,{z}),eCa],[345,dCn,(x,y,z)=>canetteTr18P(c,x,y,140,{z}),eCn],[447,dCh,(x,y,z)=>cahierTr18P(c,x,y,92,{z}),eCh]];
       O.forEach(([x,t,d,tr],i)=>{ if(T<t) return;
-        if(enR&&T>=tr&&i===2) halo18P(c,x,480,52,1,'255,135,135'); /* seule la canette a un halo : les objets en papier sont marqués par leurs étiquettes (un halo vert ne dépassait que derrière le carton) */
-        d(x,545,zoom(T,t,.4)); });
+        d(x,545,zoom(T,t,.4));
+        if(enR&&T>=tr&&i===2){ c.save(); c.strokeStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.roundRect(x-38,396,76,170,16); c.stroke(); c.restore(); } /* la canette, cerclée de rouge devant le fond du bac (≥ 15 px du carton et du cahier) ; les objets en papier sont marqués par leurs étiquettes */ });
       bacTr18P(c,285,700,450,180,'#1c7ed6',{nom:T>=dPa?'papier':'',zn:zoom(T,dPa,.45)});
       if(enR){ if(T>=ePa&&T<eCn) [[135,330],[235,388],[437,330]].forEach(([x,y])=>et(c,T,ePa,'papier',x,y,28,BLEU)); /* ≥ 10 px des bords du bac */
         if(T>=eMe) et(c,T,eMe,'métal',345,350,30,ROUGE);
@@ -198,7 +198,7 @@ FILMS['trier']=function(outils){
       fondTr18P(c);
       c.fillStyle='#a5673f'; c.fillRect(170,480,720,26); c.fillStyle='#7c4f1d'; c.fillRect(200,506,20,190); c.fillRect(840,506,20,190);
       const O=[[260,(z)=>bouteilleTr18P(c,260,480,200,{z})],[430,(z)=>potTr18P(c,430,480,130,{z})],[610,(z)=>bocalTr18P(c,610,480,150,{z})],[790,(z)=>flaconTr18P(c,790,480,200,{z})]];
-      O.forEach(([x,d],i)=>{ const t=it+.2+i*.25; if(i<3&&T>=cCo) halo18P(c,x,390,112,1,'140,233,154'); if(i===3&&T>=cCo+.9) halo18P(c,x,390,112,1,'255,135,135'); d(zoom(T,t,.4)); });
+      O.forEach(([x,d],i)=>{ const t=it+.2+i*.25; if(i<3&&T>=cCo) halo18P(c,x,372,104,1,'140,233,154'); if(i===3&&T>=cCo+.9) halo18P(c,x,372,104,1,'255,135,135'); /* bas des halos au-dessus du plateau de la table */ d(zoom(T,t,.4)); });
       if(T>=cCo) [260,430,610].forEach(x=>et(c,T,cCo,'verre',x,236,36,VERT)); /* au-dessus des objets, loin des pieds de la table */
       if(T>=cCo+.9) et(c,T,cCo+.9,'plastique',790,236,32,ROUGE);
       julesTr18P(c,1060,700,.66,{brasG:[[-100,-300],[-150,-262]]});
