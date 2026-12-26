@@ -34,7 +34,7 @@ export default function HotteTiMargo({ className = "" }: { className?: string })
     <Link
       prefetch={false}
       href="#pays"
-      aria-label={`La hotte de Ti Margo : Ti Margo a appris le programme de maths de ${AUJOURDHUI} pays. Voir les pays.`}
+      aria-label={`La hotte de Ti Margo : où que tu sois, Ti Margo connaît ton programme. Voir les ${AUJOURDHUI} pays.`}
       className={`group relative flex min-h-[112px] items-center gap-3 overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-500 px-3 py-3 text-white shadow-lg ring-2 ring-amber-300/70 transition hover:shadow-xl sm:min-h-[140px] sm:gap-6 sm:px-8 ${className}`}
     >
       <style>{`.hotte-drapeau{animation:hotte-saut 2.8s ease-in-out infinite}.hotte-carte{filter:brightness(0) invert(1);opacity:.5}.hotte-fleche{animation:hotte-fleche 1.2s linear infinite}@keyframes hotte-fleche{to{stroke-dashoffset:-22}}@keyframes hotte-saut{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@media (prefers-reduced-motion:reduce){.hotte-drapeau,.hotte-carte{filter:brightness(0) invert(1);opacity:.5}.hotte-fleche{animation:none}}`}</style>
@@ -57,9 +57,11 @@ export default function HotteTiMargo({ className = "" }: { className?: string })
         {/* 25/12, Frédéric : « hotte de Ti Margo qui amène la connaissance à 9 pays », puis « enlève
             et bientôt dans 40 ». 26/12 : « n'est-ce pas un peu too much ? » → il choisit « Ti Margo a appris le
             programme de maths de 13 pays » (c'est lui qui apprend, pas lui qui apporte).
+            Puis, le même jour : « Où que tu sois, Ti Margo connaît ton programme. » (parle à l'élève,
+            plus de chiffre dans la phrase : les drapeaux et la carte le disent).
             Le nombre = France + les pays de /pays + Monaco et Andorre (programme français). */}
         <p className="mt-0.5 text-lg font-black leading-tight sm:text-xl lg:text-[1.65rem]">
-          Ti Margo a appris le programme de maths de <span className="whitespace-nowrap text-amber-200">{AUJOURDHUI} pays.</span>
+          Où que tu sois, Ti Margo connaît <span className="whitespace-nowrap text-amber-200">ton programme.</span>
         </p>
         <ul aria-hidden className="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
           {drapeaux.map((slug, i) => (
