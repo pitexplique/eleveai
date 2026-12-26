@@ -162,7 +162,7 @@ FILMS['lire-heure']=function(outils){
     gareCpd1(c);
     trainCpd1(c,720,555,720,'#2f9e44','#1b5e20');
     if(T>=tHorloge0-.2){ tigeCpd1(c,700,138,98); horlogeDO(c,700,138,98,{h:3,z:zoom(T,tHorloge0,.45)}); }
-    pigeonCpd1(c,820,652,1.05,{T,k:0,dir:1}); pigeonCpd1(c,965,656,1,{T,k:1.7,dir:-1});
+    pigeonCpd1(c,820,688,1.05,{T,k:0,dir:1}); pigeonCpd1(c,965,690,1,{T,k:1.7,dir:-1}); /* 26/12 (7e fille, LIR11) : plus bas sur le quai, têtes loin des roues */
     mehdiCpd1(c,150,690,1.8);
     tab.maj();
   }
