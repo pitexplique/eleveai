@@ -14930,5 +14930,130 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-lire-short": {
+    "question": [
+      "3 zèbres boivent,",
+      "4 broutent :"
+    ],
+    "accroche": "QUELLE FRACTION BOIT ?",
+    "calcul": [
+      [
+        "3 septièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 quarts ?",
+        "jaune",
+        85
+      ],
+      [
+        "7 tiers ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-dessiner-short": {
+    "question": [
+      "Trois quarts",
+      "de la voile en bleu :"
+    ],
+    "accroche": "QUELLE VOILE ?",
+    "calcul": [
+      [
+        "pas pareilles, 3 bleues ?",
+        "jaune",
+        85
+      ],
+      [
+        "pareilles, 3 bleues ?",
+        "jaune",
+        85
+      ],
+      [
+        "pareilles, 1 bleue ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-droite-short": {
+    "question": [
+      "4 parts pareilles,",
+      "3 sauts depuis 0 :"
+    ],
+    "accroche": "OÙ ARRIVE-T-ELLE ?",
+    "calcul": [
+      [
+        "1 tiers ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 tiers ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 quarts ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-comparer-short": {
+    "question": [
+      "1 quart ou 1 demi",
+      "du rayon de miel :"
+    ],
+    "accroche": "QUI MANGE LE PLUS ?",
+    "calcul": [
+      [
+        "le premier ?",
+        "jaune",
+        85
+      ],
+      [
+        "autant ?",
+        "jaune",
+        85
+      ],
+      [
+        "le deuxième ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-egale-short": {
+    "question": [
+      "2 quarts",
+      "contre 4 huitièmes :"
+    ],
+    "accroche": "QUI EST DEVANT ?",
+    "calcul": [
+      [
+        "au même endroit ?",
+        "jaune",
+        85
+      ],
+      [
+        "la coureuse ?",
+        "jaune",
+        85
+      ],
+      [
+        "le coureur ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

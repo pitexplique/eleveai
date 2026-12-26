@@ -34098,5 +34098,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_voir&display=simple"
+ },
+ "margo-fr-cm2-fraction-lire": {
+  "fichier": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-paysage-miniature.vignette.webp",
+  "titre": "Les bouquets de la fleuriste : lire une fraction — Ti Margo — épisode 119 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_lire&display=simple"
+ },
+ "margo-fr-cm2-fraction-lire-short": {
+  "fichier": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-short.mp4",
+  "poster": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/119-cm2-fraction-lire/eleveai-maths-margo-fr-cm2-fraction-lire-short-miniature.vignette.webp",
+  "titre": "Les zèbres : lire une fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_lire&display=simple"
+ },
+ "margo-fr-cm2-fraction-dessiner": {
+  "fichier": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-paysage-miniature.vignette.webp",
+  "titre": "Les vitres du laveur de vitres : représenter une fraction — Ti Margo — épisode 120 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_representer&display=simple"
+ },
+ "margo-fr-cm2-fraction-dessiner-short": {
+  "fichier": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-short.mp4",
+  "poster": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/120-cm2-fraction-dessiner/eleveai-maths-margo-fr-cm2-fraction-dessiner-short-miniature.vignette.webp",
+  "titre": "La voile : représenter une fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_representer&display=simple"
+ },
+ "margo-fr-cm2-fraction-droite": {
+  "fichier": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-paysage-miniature.vignette.webp",
+  "titre": "Le sentier de la garde forestière : fraction et droite graduée — Ti Margo — épisode 121 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_droite&display=simple"
+ },
+ "margo-fr-cm2-fraction-droite-short": {
+  "fichier": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-short.mp4",
+  "poster": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/121-cm2-fraction-droite/eleveai-maths-margo-fr-cm2-fraction-droite-short-miniature.vignette.webp",
+  "titre": "La grenouille : fraction et droite graduée — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_droite&display=simple"
+ },
+ "margo-fr-cm2-fraction-comparer": {
+  "fichier": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les citernes de l'agricultrice : comparer des fractions simples — Ti Margo — épisode 122 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_comparer&display=simple"
+ },
+ "margo-fr-cm2-fraction-comparer-short": {
+  "fichier": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-short.mp4",
+  "poster": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/122-cm2-fraction-comparer/eleveai-maths-margo-fr-cm2-fraction-comparer-short-miniature.vignette.webp",
+  "titre": "Les deux oursons : comparer des fractions simples — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_comparer&display=simple"
+ },
+ "margo-fr-cm2-fraction-egale": {
+  "fichier": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-paysage-miniature.vignette.webp",
+  "titre": "Les gâteaux du pâtissier : reconnaître des fractions égales — Ti Margo — épisode 123 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
+ "margo-fr-cm2-fraction-egale-short": {
+  "fichier": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-short.mp4",
+  "poster": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/123-cm2-fraction-egale/eleveai-maths-margo-fr-cm2-fraction-egale-short-miniature.vignette.webp",
+  "titre": "Le marathon : reconnaître des fractions égales — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
  }
 }
