@@ -83,8 +83,8 @@ function accessoireFR127P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THRE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
@@ -142,21 +142,22 @@ FILMS['fraction-regrouper']=function(outils){
         nom(p2('cinq'),'5',405,180,BLEU); nom(p2('trois'),'3',405,300,VERT);
         F([[p2('Plus'),'5 + 3'],[p2('huit'),' = 8']],195,400,40);
         F([[p2('cinquièmes',2),[8,5],VERT],[p2('cinquièmes',2),' en tout']],195,490,36,{lueur:T>=p2('cinquièmes',2)?1:0});
-        e(lettre('05b-reponse','A'),'✗ A : 1 + 3',90,600,28,ROUGE,{maxW:260}); e(lettre('05b-reponse','C'),'✗ C : la planche oubliée',195,668,28,ROUGE,{maxW:540}); }
+        e(lettre('05b-reponse','A'),'✗ A : 1 + 3',195,620,28,ROUGE,{maxW:260}); e(lettre('05b-reponse','C'),'✗ C : la planche oubliée',195,672,28,ROUGE,{maxW:540}); }
     } else if(T>=q1){ clair(c); const rep=T>=r1; /* question 1 : 3 + 1/4 */
       const L=380, X0=-10, Y=[150,250,350,450];
       if(!rep){ for(let j=0;j<3;j++) plancheFR127P(c,X0,Y[j],L,64,1); plancheFR127P(c,X0,Y[3],L,64,4,1);
         F([[n1('trois'),'3 + '],[n1('quart'),[1,4],VERT]],195,60,40); e(n1('Combien'),`combien de quarts${NBSP}?`,195,580,36,ROSE,{lueur:1,maxW:540}); }
       else { const cp=T>=p1('planche'); for(let j=0;j<3;j++) plancheFR127P(c,X0,Y[j]-30,L,60,cp?4:1); plancheFR127P(c,X0,Y[3]-30,L,60,4,1,{lueur:T>=p1('Plus')?1:0});
         for(let j=0;j<3;j++) nom(j?p1('douze'):p1('quatre'),'4',405,Y[j]-30,BLEU); nom(p1('Plus'),'1',405,Y[3]-30,VERT);
-        F([[p1('Trois'),`3${X}4`],[p1('douze'),' = 12'],[p1('Plus'),' + 1'],[p1('treize'),' = 13']],195,500,38);
-        F([[p1('quarts',3),[13,4],VERT],[p1('quarts',3),' en tout']],195,590,34,{lueur:T>=p1('quarts',3)?1:0});
+        F([[p1('Trois'),`3${X}4`],[p1('douze'),' = 12']],98,522,32);
+        if(T>=p1('Plus')) F([[p1('Plus'),'12 + 1'],[p1('treize'),' = 13']],294,522,32);
+        F([[p1('quarts',3),[13,4],VERT],[p1('quarts',3),' en tout']],195,604,34,{lueur:T>=p1('quarts',3)?1:0});
         e(lettre('04b-reponse','B'),'✗ B : 3 + 1',80,684,28,ROUGE,{maxW:250}); e(lettre('04b-reponse','C'),'✗ C : 3 + 4',320,684,28,ROUGE,{maxW:250}); }
     } else if(T>=l3){ clair(c); /* le calcul : 2 × 3 + 2 = 8 */
       for(const [y,k] of [[110,3],[200,3],[290,2]]) plancheFR127P(c,280,y,480,60,3,k);
       F([[m3('deux'),'2',BLEU],[m3('fois'),X],[m3('trois'),'3',VERT],[m3('plus'),' + '],[m3('deux',2),'2',ROSE],[m3('huit'),' = 8']],520,430,58);
       e(m3('six'),`2${X}3 = 6`,330,530,32,BLEU,{maxW:300}); e(m3('huit'),'6 + 2 = 8',710,530,32,ROSE,{maxW:300});
-      F([[m3('huit',2),[8,3],ROSE],[m3('tiers'),' de planche']],520,650,48,{lueur:T>=m3('tiers')?1:0});
+      F([[m3('huit',2),[8,3],ROSE],[m3('tiers'),' de planche']],520,636,46,{lueur:T>=m3('tiers')?1:0});
     } else if(T>=l2){ clair(c); /* les planches coupées en tiers */
       const cp=T>=m2('Chaque'); plancheFR127P(c,60,190,660,90,cp?3:1); plancheFR127P(c,60,330,660,90,cp?3:1); plancheFR127P(c,60,470,660,90,3,2,{lueur:T>=m2('Plus')?1:0});
       nom(m2('trois'),'3',820,190,BLEU,52); nom(m2('six'),'3',820,330,BLEU,52); nom(m2('Plus'),'2',820,470,VERT,52);
@@ -187,7 +188,7 @@ FILMS['fraction-regrouper']=function(outils){
       [phraseE('1 planche = 4 quarts.',[p1('Une'),p1('planche'),p1('planche'),p1('quatre'),p1('quarts')]),phraseE(`12 + 1 = 13 quarts${NBSP}!`,[p1('douze'),p1('Plus'),p1('un'),p1('treize'),p1('treize'),p1('quarts',3)])]),
     question('05-question','05b-reponse','B',[phraseE(`1 planche et 3 cinquièmes${NBSP}:`,[n2('Une'),n2('planche'),n2('et'),n2('trois'),n2('cinquièmes')]),phraseE(`combien de cinquièmes${NBSP}?`,[n2('combien'),n2('de',2),n2('cinquièmes',2)])],
       [frFR127P(4,5),frFR127P(8,5),frFR127P(3,5)],
-      [phraseE('1 planche = 5 cinquièmes.',[p2('Une'),p2('planche'),p2('planche'),p2('cinq'),p2('cinquièmes')]),phraseE(`5 + 3 = 8 cinquièmes${NBSP}!`,[p2('Plus'),p2('Plus'),p2('trois'),p2('huit'),p2('huit'),p2('cinquièmes',2)])])
+      [phraseE(`1 planche = 5${NBSP}cinquièmes.`,[p2('Une'),p2('planche'),p2('planche'),p2('cinquièmes')]),phraseE(`5 + 3 = 8 cinquièmes${NBSP}!`,[p2('Plus'),p2('Plus'),p2('trois'),p2('huit'),p2('huit'),p2('cinquièmes',2)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'En une seule<br>fraction');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

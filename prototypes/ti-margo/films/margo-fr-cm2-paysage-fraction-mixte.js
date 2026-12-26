@@ -83,8 +83,8 @@ function accessoireFR126P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THRE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
@@ -190,12 +190,12 @@ FILMS['fraction-mixte']=function(outils){
       c.strokeStyle='#e8590c'; c.lineWidth=8; c.beginPath(); c.moveTo(560,402); c.quadraticCurveTo(450,380,360,470); c.stroke();
       persoFR126P(c,270,700,.9,{peau:'#8d5524',cheveux:'#1b1b1b',coupe:'queue',coiffe:'casque',haut:'#1864ab',bas:'#343a40',gants:'#ffd43b',mains:[[-80,-250],[100,-260]]});
       e(m0('Mélanie'),'Mélanie',270,60,52,BLEU); e(m0('électricienne'),'électricienne',700,120,48,ORANGE);
-      e(m0('prises'),'prises, lampes, câbles',700,660,38,VERT,{lueur:1,maxW:520});
+      e(m0('prises'),'prises, lampes, câbles',820,680,34,VERT,{lueur:1,maxW:520});
     }
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','C',[phraseE('Mélanie a utilisé 7 tiers.',[n1('Mélanie'),n1('a'),n1('utilisé'),n1('sept'),n1('tiers')]),phraseE('Combien de bobines entières,',[n1('Combien'),n1('de',2),n1('bobines'),n1('entières')]),phraseE(`et quel morceau${NBSP}?`,[n1('et'),n1('quel'),n1('morceau')])],
+    question('04-question','04b-reponse','C',[phraseE('Mélanie a utilisé 7 tiers.',[n1('Mélanie'),n1('a'),n1('utilisé'),n1('sept'),n1('tiers')]),phraseE(`Combien de bobines${NBSP}entières,`,[n1('Combien'),n1('de',2),n1('entières')]),phraseE(`et quel morceau${NBSP}?`,[n1('et'),n1('quel'),n1('morceau')])],
       [`1 + ${frFR126P(4,3)}`,`3 + ${frFR126P(1,3)}`,`2 + ${frFR126P(1,3)}`],
       [phraseE('3 tiers font 1 bobine.',[p1('Trois'),p1('tiers'),p1('font'),p1('une'),p1('bobine')]),phraseE(`7${NBSP}÷${NBSP}3 = 2, reste 1.`,[p1('Sept'),p1('deux'),p1('deux'),p1('reste'),p1('un')])]),
     question('05-question','05b-reponse','A',[phraseE('Et 11 cinquièmes',[n2('Et'),n2('onze'),n2('cinquièmes')]),phraseE(`de bobine${NBSP}?`,[n2('de'),n2('bobine')])],

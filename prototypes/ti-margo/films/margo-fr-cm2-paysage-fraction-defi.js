@@ -83,8 +83,8 @@ function accessoireFR125P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THRE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
@@ -105,7 +105,7 @@ function murFR125P(c,x,y,w,h,n,k,{coul='#74c0fc',g=1,lueur=0}={}){ if(lueur>0){ 
 function potFR125P(c,x,yBas,w,h,coul,{ouvert=0,k=0,n=8,g=1,lueur=0}={}){ const y0=yBas-h;
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x-w/2-18,y0-34,w+36,h+52,20); c.fill(); }
   c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y0,w,h,12); c.fill(); c.stroke();
-  if(ouvert){ const m=14, yi=y0+m, hi=h-2*m; c.fillStyle='#343a40'; c.fillRect(x-w/2+m,yi,w-2*m,hi); c.fillStyle=coul; c.fillRect(x-w/2+m,yi+hi*(1-k/n),w-2*m,hi*k/n);
+  if(ouvert){ const m=14, yi=y0+m, hi=h-2*m; c.fillStyle='#8f9aa5'; c.fillRect(x-w/2+m,yi,w-2*m,hi); c.fillStyle=coul; c.fillRect(x-w/2+m,yi+hi*(1-k/n),w-2*m,hi*k/n); if(k>0){ c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(x-w/2+m,yi+hi*(1-k/n)); c.lineTo(x+w/2-m,yi+hi*(1-k/n)); c.stroke(); }
     c.strokeStyle='#fab005'; for(let i=1;i<n;i++){ c.lineWidth=i%g===0?6:3; const y=yi+hi-i*hi/n; c.beginPath(); c.moveTo(x-w/2+m,y); c.lineTo(x-w/2+m+(i%g===0?44:28),y); c.stroke(); } }
   else { c.fillStyle='#868e96'; c.beginPath(); c.roundRect(x-w/2-8,y0-22,w+16,26,8); c.fill(); c.stroke(); c.fillStyle=coul; c.strokeStyle='#868e96'; c.lineWidth=2;
     c.beginPath(); c.moveTo(x-w*.3,y0+4); c.lineTo(x-w*.3,y0+70); c.arc(x-w*.3+12,y0+70,12,Math.PI,0,true); c.lineTo(x-w*.3+24,y0+4); c.closePath(); c.fill(); c.stroke();
@@ -157,7 +157,7 @@ FILMS['fraction-defi']=function(outils){
         murFR125P(c,X,150,W,H,coupe?6:3,coupe?4:2,{g:coupe?2:1,lueur:T>=p1('autant')?1:0}); murFR125P(c,X,390,W,H,6,4,{coul:'#8ce99a',lueur:T>=p1('autant')?1:0});
         F([[p1('Deux'),`Karim${NBSP}: `],[p1('Deux'),[2,3],BLEU],[p1('quatre'),' = '],[p1('sixièmes'),[4,6],BLEU]],195,80,34); F([[p1('Deux'),`sa collègue${NBSP}: `],[p1('Deux'),[4,6],VERT]],195,320,34);
         e(p1('autant'),`autant${NBSP}!`,195,560,40,VERT,{lueur:1,maxW:540});
-        e(lettre('04b-reponse','C'),'✗ C : piégé par le 4',195,630,28,ROUGE,{maxW:540}); e(lettre('04b-reponse','A'),'✗ A : pas les mêmes parts',195,688,28,ROUGE,{maxW:540}); }
+        e(lettre('04b-reponse','C'),'✗ C : piégé par le 4',195,620,28,ROUGE,{maxW:540}); e(lettre('04b-reponse','A'),'✗ A : pas les mêmes parts',195,674,28,ROUGE,{maxW:540}); }
     } else if(T>=l3){ clair(c); /* astuce : 3/4 = 6/8 */
       const coupe=T>=m3('coupe');
       murFR125P(c,80,180,400,280,coupe?8:4,coupe?6:3,{g:coupe?2:1,lueur:T>=m3('premier')?1:0}); murFR125P(c,560,180,400,280,8,5);
@@ -192,7 +192,7 @@ FILMS['fraction-defi']=function(outils){
       ['Karim','autant',`la collègue, car 4${NBSP}>${NBSP}2`],
       [phraseE(`2 tiers = 4 sixièmes${NBSP}:`,[p1('Deux'),p1('tiers'),p1('deux',2),p1('quatre'),p1('sixièmes')]),phraseE(`ils ont peint autant${NBSP}!`,[p1('Ils'),p1('ont'),p1('peint'),p1('autant')])]),
     question('05-question','05b-reponse','C',[phraseE('1 quart de bleu,',[n2('un'),n2('quart'),n2('de'),n2('bleu')]),phraseE('3 huitièmes de blanc.',[n2('trois'),n2('huitièmes'),n2('de',2),n2('blanc')]),phraseE(`Quel pot contient le plus${NBSP}?`,[n2('Quel'),n2('pot',3),n2('contient'),n2('le'),n2('plus')])],
-      ['le bleu, car les quarts sont plus gros','autant','le blanc'],
+      ['le bleu : quarts plus gros','autant','le blanc'],
       [phraseE('1 quart = 2 huitièmes.',[p2('Un'),p2('quart'),p2("c'est"),p2('deux'),p2('huitièmes')]),phraseE(`3 huitièmes, c'est plus${NBSP}!`,[p2('Trois'),p2('huitièmes',2),p2("c'est",2),p2('plus')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Défi<br>fractions');

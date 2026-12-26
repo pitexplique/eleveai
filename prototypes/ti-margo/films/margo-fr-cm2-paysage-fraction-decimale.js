@@ -82,8 +82,8 @@ function accessoireFR124P(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THRE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
@@ -102,7 +102,7 @@ function flaconFR124P(c,x,yBas,w,h,n,k,{lueur=0,vis=-1,lv=0,bouchon=1}={}){ cons
   if(bouchon){ c.fillStyle='#e599f7'; c.beginPath(); c.roundRect(x-w*.22,y0-68,w*.44,26,8); c.fill(); c.stroke(); }
   c.fillStyle='rgba(231,245,255,.9)'; c.beginPath(); c.roundRect(x-w/2,y0,w,h,22); c.fill();
   c.save(); c.beginPath(); c.roundRect(x-w/2,y0,w,h,22); c.clip(); const hk=h*Math.min(k,n)/n; c.fillStyle='#f783ac'; c.fillRect(x-w/2,yBas-hk,w,hk);
-  if(vis>=0&&lv>0){ c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,lv)})`; c.fillRect(x-w/2,yBas-(vis+1)*h/n,w,h/n); } c.restore();
+  c.restore(); if(vis>=0&&lv>0){ c.save(); c.globalAlpha=Math.min(1,lv); c.strokeStyle='#f59f00'; c.lineWidth=6; c.strokeRect(x-w/2+4,yBas-(vis+1)*h/n,w-8,h/n-3); c.restore(); }
   c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y0,w,h,22); c.stroke();
   c.lineWidth=3; for(let i=1;i<n;i++){ const y=yBas-i*h/n; c.beginPath(); c.moveTo(x-w/2,y); c.lineTo(x-w/2+w*.28,y); c.moveTo(x+w/2-w*.28,y); c.lineTo(x+w/2,y); c.stroke(); } }
 /* UNE BANDE horizontale (x = bord gauche, y = milieu), L × h, en n parts pareilles, k coloriées */
@@ -153,7 +153,7 @@ FILMS['fraction-decimale']=function(outils){
       if(!rep){ flaconFR124P(c,195,620,170,330,10,6); e(n1('décimale'),`fraction décimale${NBSP}?`,195,120,48,ROSE,{lueur:1,maxW:560}); }
       else { const rang=[[150,[45,100],'A','100 en bas',VERT,lettre('04b-reponse','A')],[350,[4,5],'B','5 en bas',ROUGE,lettre('04b-reponse','B')],[550,[10,3],'C','10 est en haut',ROUGE,lettre('04b-reponse','C')]];
         for(const [y,fr,L,txt,co,t] of rang){ if(T<t) continue; const dA=L==='A'&&T>=p1('cent'), hC=L==='C'&&T>=p1('haut');
-          F([[t,L+' : '],[t,fr,null,hC?ROUGE:null,dA?VERT:null]],20,y,56,{lueur:dA?1:0});
+          F([[t,L+' : '],[t,fr,null,hC?ROUGE:null,dA?VERT:null]],38,y,56,{lueur:dA?1:0});
           e(t,(L==='A'?'✓ ':'✗ ')+txt,300,y,30,co,{maxW:270}); }
       }
     } else if(T>=l3){ clair(c); /* 10, 100, 1 000 en bas */
@@ -193,7 +193,7 @@ FILMS['fraction-decimale']=function(outils){
       [phraseE(`En bas, 100${NBSP}:`,[p1('En'),p1('bas'),p1('cent')]),phraseE('fraction décimale.',[p1('fraction'),p1('décimale')])]),
     question('05-question','05b-reponse','C',[phraseE('Sarah verse 3 dixièmes de litre.',[n2('Sarah'),n2('verse'),n2('trois'),n2('dixièmes'),n2('de'),n2('litre')]),phraseE(`Combien de centièmes${NBSP}?`,[n2('Combien'),n2('de',2),n2('centièmes')])],
       [frFR124P(3,100),frFR124P(13,100),frFR124P(30,100)],
-      [phraseE('1 dixième = 10 centièmes,',[p2('Chaque'),p2('dixième'),p2('contient'),p2('dix'),p2('centièmes')]),phraseE('3 dixièmes = 30 centièmes.',[p2('trois'),p2('dixièmes'),p2("c'est"),p2('trente'),p2('centièmes',2)])])
+      [phraseE(`1 dixième = 10${NBSP}centièmes,`,[p2('Chaque'),p2('dixième'),p2('contient'),p2('centièmes')]),phraseE(`3 dixièmes = 30${NBSP}centièmes.`,[p2('trois'),p2('dixièmes'),p2("c'est"),p2('centièmes',2)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Fraction<br>décimale');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

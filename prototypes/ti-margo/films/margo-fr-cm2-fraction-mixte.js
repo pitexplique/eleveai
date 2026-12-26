@@ -82,13 +82,18 @@ function accessoireFR126(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
     for(const x of [-.9,.95]) piece(g,new THREE.BoxGeometry(.12,1.0,.12),b,[x,.5,-.75],CONTOUR_SOMBRE);
     for(const y of [.45,.82]) piece(g,new THREE.BoxGeometry(2.0,.1,.06),b,[.02,y,-.72],CONTOUR_SOMBRE); }
+  if(type==='chrono'){ tronc.add(g); const n=toon(0x343a40), V3=(x,y,z)=>new THREE.Vector3(x,y,z); /* chronomètre pendu au cou, cadran tourné vers nous */
+    const b=piece(g,new THREE.CylinderGeometry(.11,.11,.05,24),toon(0xadb5bd),[0,.8,.34],CONTOUR_FIN); b.rotation.x=Math.PI/2;
+    const v=piece(g,new THREE.CylinderGeometry(.085,.085,.052,24),toon(0xffffff),[0,.8,.345],null); v.rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.012,.07,.01),n,[0,.825,.375],null); piece(g,new THREE.CylinderGeometry(.03,.03,.05,12),n,[0,.93,.34],CONTOUR_FIN);
+    for(const s of [-1,1]) new Tube(g,()=>.012,toon(0x1c7ed6),{seg:12,rad:6,trait:null}).maj([V3(0,.95,.33),V3(s*.12,1.06,.24),V3(s*.15,1.12,.06)]); }
   return g; }
 /* UNE TRANCHE de pastèque = un tiers de disque : (x, y) = la pointe (le centre du disque), R, a = angle du milieu de la tranche */
 function trancheFR126(c,x,y,R,a){ const d=Math.PI/3; c.save(); c.lineJoin='round';
@@ -98,10 +103,16 @@ function trancheFR126(c,x,y,R,a){ const d=Math.PI/3; c.save(); c.lineJoin='round
   c.fillStyle='#212529'; for(const [k,u] of [[.5,-.45],[.5,.45],[.66,0],[.32,0]]){ const b=a+u*d; c.beginPath(); c.ellipse(x+Math.cos(b)*R*k,y+Math.sin(b)*R*k,4,6.5,b,0,7); c.fill(); }
   c.strokeStyle='#1b4d2b'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R,a-d,a+d); c.closePath(); c.stroke(); c.restore(); }
 /* UN QUART de pomme : (x, y) = la pointe, R, a = angle du milieu */
-function quartFR126(c,x,y,R,a){ const d=Math.PI/4; c.save(); c.fillStyle='#e03131'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R,a-d,a+d); c.closePath(); c.fill();
-  c.fillStyle='#fff3bf'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R*.86,a-d,a+d); c.closePath(); c.fill();
-  c.fillStyle='#5c3d1e'; c.beginPath(); c.ellipse(x+Math.cos(a)*R*.3,y+Math.sin(a)*R*.3,3.5,6,a,0,7); c.fill();
+function quartFR126(c,x,y,R,a){ const d=Math.PI/4; c.save(); c.lineJoin='round'; c.fillStyle='#e03131'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R,a-d,a+d); c.closePath(); c.fill();
+  c.fillStyle='#fff9db'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R*.8,a-d,a+d); c.closePath(); c.fill();
+  c.fillStyle='#5c3d1e'; for(const [u,k] of [[-.32,.42],[.32,.42]]){ const b=a+u; c.beginPath(); c.ellipse(x+Math.cos(b)*R*k,y+Math.sin(b)*R*k,3.5,6.5,b,0,7); c.fill(); }
   c.strokeStyle='#8f1d1d'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.arc(x,y,R,a-d,a+d); c.closePath(); c.stroke(); c.restore(); }
+/* UNE POMME entière (x, y = centre, R) : rouge, queue et feuille */
+function pommeFR126(c,x,y,R){ c.save(); c.lineJoin='round'; c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=3;
+  c.beginPath(); c.moveTo(x,y-R*.7); c.bezierCurveTo(x+R*.9,y-R*1.15,x+R*1.25,y+R*.2,x+R*.45,y+R*.95); c.quadraticCurveTo(x,y+R*.8,x-R*.45,y+R*.95);
+  c.bezierCurveTo(x-R*1.25,y+R*.2,x-R*.9,y-R*1.15,x,y-R*.7); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle='#5c3d1e'; c.lineWidth=4; c.beginPath(); c.moveTo(x,y-R*.7); c.lineTo(x+R*.08,y-R*1.1); c.stroke();
+  c.fillStyle='#40c057'; c.strokeStyle='#2b8a3e'; c.lineWidth=2; c.beginPath(); c.ellipse(x+R*.32,y-R*1.0,R*.26,R*.12,-.5,0,7); c.fill(); c.stroke(); c.restore(); }
 /* L'ÉLÉPHANT de profil, tourné vers la gauche (x, yBas), s ≈ 1 → 330 px de long */
 function elephantFR126(c,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); const G='#adb5bd', F='#495057'; c.fillStyle=G; c.strokeStyle=F; c.lineWidth=4; c.lineJoin='round';
   for(const lx of [-80,-30,60,110]){ c.beginPath(); c.roundRect(lx-22,-130,44,130,10); c.fill(); c.stroke(); }
@@ -137,7 +148,7 @@ FILMS['fraction-mixte']=function(outils){
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#e9c46a'; c.fillRect(0,520,1056,200);
     if(T<q){ /* l'accroche : l'éléphant devant son tas de tranches, la barrière devant */
       for(const [x,y,a] of [[190,600,UP],[300,600,UP],[245,560,UP+.3],[140,640,UP-.2],[350,640,UP+.2]]) trancheFR126(c,x,y,58,a);
-      elephantFR126(c,720,640,1.05);
+      elephantFR126(c,720,626,1.05);
       c.fillStyle='#8f6a3a'; c.strokeStyle='#5c4320'; c.lineWidth=3; for(const y of [655,690]){ c.fillRect(0,y,1056,16); c.strokeRect(-2,y,1060,16); } for(let x=40;x<1056;x+=160){ c.fillRect(x,630,18,90); c.strokeRect(x,630,18,90); }
       e(m0('parc'),'au parc animalier',528,80,48,VERT); e(m0('pastèques'),'il adore les pastèques',528,190,38,ROSE,{maxW:560});
       tab.maj(); return; }
@@ -152,10 +163,11 @@ FILMS['fraction-mixte']=function(outils){
       if(T>=mr('tiers',2)) F([[mr('tiers',2),[2,3],ROSE]],825,546,30,{fond:'#fff9db'});
       F([[mr('divisé'),`8${NBSP}÷${NBSP}3`],[mr('deux'),`${NBSP}=${NBSP}2`],[mr('reste'),', reste '],[mr('deux',2),'2']],528,610,38);
       F([[mr('deux',3),[8,3],ROSE],[mr('deux',3),' = 2 + '],[mr('tiers',2),[2,3],ROSE]],528,90,42,{lueur:T>=mr('tiers',2)?1:0});
-      e(lettre('01b-reponse','A'),'✗ A : 8 tiers, pas 8 pastèques',290,684,28,ROUGE,{maxW:440}); e(lettre('01b-reponse','C'),'✗ C : ce serait 9 tiers',800,684,28,ROUGE,{maxW:380});
+      e(lettre('01b-reponse','A'),'✗ A : 8 tiers, pas 8 pastèques',290,676,28,ROUGE,{maxW:440}); e(lettre('01b-reponse','C'),'✗ C : ce serait 9 tiers',800,676,28,ROUGE,{maxW:380});
       tab.maj(); return; }
     /* à toi : 10 quarts de pomme */
     for(let i=0;i<10;i++){ const x=128+(i%5)*200, y=i<5?330:500; quartFR126(c,x,y,70,UP); }
+    if(T>=mc('pommes')) pommeFR126(c,128,172,36);
     e(mc('toi'),`À toi${NBSP}!`,528,64,52,ORANGE);
     F([[mc('pommes'),'1 pomme = '],[mc('quarts'),'4 quarts',VERT],[mc('dix'),' ; il mange '],[mc('dix'),[10,4],ROSE]],528,166,36,{maxW:1000});
     e(mc('Combien'),`combien de pommes${NBSP}?`,528,600,34,ROSE,{lueur:1,maxW:560});

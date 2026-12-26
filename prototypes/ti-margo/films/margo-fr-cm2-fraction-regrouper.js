@@ -81,8 +81,8 @@ function accessoireFR127(type){ const g=new THREE.Group(), V3=(x,y,z)=>new THREE
     piece(g,new THREE.CylinderGeometry(.13,.13,.46,18),v,[-.62,.23,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.07,.12,.1,18),v,[-.62,.51,.3],CONTOUR_FIN);
     piece(g,new THREE.CylinderGeometry(.065,.065,.07,14),toon(0x1c7ed6),[-.62,.59,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.135,.135,.14,18),toon(0xffffff),[-.62,.25,.3],null); }
   if(type==='ruban'){ racine.add(g); const j=toon(0xfab005), n=toon(0x343a40); /* mètre ruban posé à ses pieds, le ruban déroulé au sol */
-    piece(g,new THREE.CylinderGeometry(.17,.17,.12,22),j,[-.62,.06,.32],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.06,.06,.13,14),n,[-.62,.06,.33],null).rotation.x=Math.PI/2;
-    piece(g,new THREE.BoxGeometry(.7,.012,.06),toon(0xffe066),[-1.0,.008,.32],CONTOUR_FIN); }
+    piece(g,new THREE.CylinderGeometry(.2,.2,.14,22),j,[.74,.2,.45],CONTOUR_FIN).rotation.x=Math.PI/2; piece(g,new THREE.CylinderGeometry(.07,.07,.15,14),n,[.74,.2,.46],null).rotation.x=Math.PI/2;
+    piece(g,new THREE.BoxGeometry(.6,.014,.08),toon(0xffe066),[1.07,.008,.45],CONTOUR_FIN); }
   if(type==='flacon'){ racine.add(g); const v=toon(0xf783ac,{transparent:true,opacity:.85});
     piece(g,new THREE.SphereGeometry(.16,18,14).scale(1,1.15,.8),v,[-.62,.18,.3],CONTOUR_FIN); piece(g,new THREE.CylinderGeometry(.045,.05,.1,12),toon(0xffd43b),[-.62,.39,.3],CONTOUR_FIN); }
   if(type==='barriere'){ racine.add(g); const b=toon(0x8f6a3a); /* une barrière de bois, derrière lui */
@@ -144,14 +144,14 @@ FILMS['fraction-regrouper']=function(outils){
       couloirFR127(c,YS[2],H,.75,4,{nom:T>=t3?'3':null,coulNom:VERT,lueur:T>=t3?1:0});
       F([[mr('Deux'),`2${NBSP}×${NBSP}4`],[mr('trois'),' + 3'],[mr('onze'),' = 11']],528,100,42);
       F([[mr('quarts',3),[11,4],VERT],[mr('quarts',3),' en tout']],528,612,40,{lueur:T>=mr('quarts',3)?1:0});
-      e(lettre('01b-reponse','A'),'✗ A : 2 + 3',200,690,28,ROUGE,{maxW:300}); e(lettre('01b-reponse','B'),'✗ B : 2 + 4',856,690,28,ROUGE,{maxW:300});
+      e(lettre('01b-reponse','A'),'✗ A : 2 + 3',200,676,28,ROUGE,{maxW:300}); e(lettre('01b-reponse','B'),'✗ B : 2 + 4',856,676,28,ROUGE,{maxW:300});
       tab.maj(); return; }
     /* à toi : 3 longueurs et une demie */
-    const Y4=[220,330,440,550]; piscineFR127(c,Y4,92); for(let i=0;i<3;i++) couloirFR127(c,Y4[i],92,1,1); couloirFR127(c,Y4[3],92,.5,2);
+    const Y4=[195,305,415,525]; piscineFR127(c,Y4,92); for(let i=0;i<3;i++) couloirFR127(c,Y4[i],92,1,1); couloirFR127(c,Y4[3],92,.5,2);
     e(mc('toi'),`À toi${NBSP}!`,200,64,48,ORANGE);
     F([[mc('trois'),'3 longueurs + '],[mc('demi-longueur'),[1,2],VERT]],640,72,38);
-    e(mc('demi-longueurs'),`combien de demi-longueurs${NBSP}?`,528,640,32,ROSE,{lueur:1,maxW:560});
-    e(tRepC,`Réponds en commentaire${NBSP}!`,528,700,28,BLEU,{maxW:560});
+    e(mc('demi-longueurs'),`combien de demi-longueurs${NBSP}?`,528,630,32,ROSE,{lueur:1,maxW:560});
+    e(tRepC,`Réponds en commentaire${NBSP}!`,528,684,28,BLEU,{maxW:560});
     tab.maj();
   }
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
