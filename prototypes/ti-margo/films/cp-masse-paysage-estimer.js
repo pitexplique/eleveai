@@ -206,17 +206,17 @@ FILMS['estimer']=function(outils){
       else { /* ils se rangent : la souris, la tortue, le poney */
         if(T>=tSouris2r) sourisCpm3(c,88,690,.5,{lueur:T<tTortue2r?1:0});
         if(T>=tTortue2r) tortueCpm3(c,196,690,.62,{lueur:T<tPoney2r?1:0});
-        if(T>=tPoney2r) poneyCpm3(c,397,690,.8,{lueur:1});
-        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',393,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
+        if(T>=tPoney2r) poneyCpm3(c,367,690,.8,{lueur:1}); /* 26/12 (7e fille, EST12) : poney et étiquette loin de la carte Réponse */
+        if(T>=tLourd2r) etiquetteME(c,'le plus lourd',353,250,42,{z:zoom(T,tLourd2r,.45),coul:ROSE});
         if(T>=tTrois2r){ flecheHCpm3(c,60,470,330,ORANGE,entreE(T,tTrois2r,tTrois2r+.6)); etiquetteME(c,'plus léger',95,250,38,{z:zoom(T,tTrois2r,.45),coul:BLEU}); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois cartes, le chat, le lapin, le hamster */
       cabinetCpm3(c,T); sofiaCpm3(c,-25,690,.85); const enR=T>=r1;
       const lu=enR&&T>=tA1?1:0;
-      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x-4,y,.6),{lueur:lu,z:zoom(T,tChatQ1,.45)});
+      if(T>=tChatQ1-.1) carteAnimalCpm3(c,146,520,132,180,(c,x,y)=>chatE(c,x,y,.52) /* 26/12 : chat .52 centré, dans sa carte */,{lueur:lu,z:zoom(T,tChatQ1,.45)});
       if(T>=tLapQ1-.1) carteAnimalCpm3(c,290,520,132,180,(c,x,y)=>lapinCpm3(c,x,y,.46),{z:zoom(T,tLapQ1,.45)});
-      if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.4),{z:zoom(T,tHamQ1,.45)});
+      if(T>=tHamQ1-.1) carteAnimalCpm3(c,434,520,132,180,(c,x,y)=>hamsterCpm3(c,x,y,.5),{z:zoom(T,tHamQ1,.45)});
       if(!enR){ if(T>=tTroisQ1) rondNombreE(c,'?',272,250,54,{z:zoom(T,tTroisQ1,.5),coul:ORANGE}); }
       else { if(T>=tBat1) etiquetteME(c,'bat',218,345,42,{z:zoom(T,tBat1,.45),coul:ORANGE});
         if(T>=tBatB1) etiquetteME(c,'bat',362,345,42,{z:zoom(T,tBatB1,.45),coul:ORANGE});
