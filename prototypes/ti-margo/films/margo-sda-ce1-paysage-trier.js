@@ -34,8 +34,9 @@ function bacTr18P(c,x,yBas,w,h,coul,{nom='',zn=1,lueur=0,fonce='#495057'}={}){ c
   c.fillStyle=coul; c.strokeStyle=fonce; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yBas-h); c.lineTo(x+w/2,yBas-h); c.lineTo(x+w/2-14,yBas); c.lineTo(x-w/2+14,yBas); c.closePath(); c.fill(); c.stroke();
   c.fillStyle=fonce; c.globalAlpha=.25; c.fillRect(x-w/2+8,yBas-h+30,w-16,10); c.globalAlpha=1;
   c.fillStyle=coul; c.beginPath(); c.roundRect(x-w/2-10,yBas-h-16,w+20,22,8); c.fill(); c.stroke();
-  if(nom&&zn>0){ c.fillStyle='#fff'; c.beginPath(); c.roundRect(x-w*.42,yBas-h*.52-30,w*.84,60,14); c.fill(); c.strokeStyle=fonce; c.lineWidth=3; c.stroke();
-    c.save(); c.translate(x,yBas-h*.52); const k=Math.min(1.12,zn); c.scale(k,k); ecrire(c,nom,0,2,Math.min(44,w*.2),'#212529'); c.restore(); }
+  if(nom&&zn>0){ c.fillStyle='#fff'; c.beginPath(); c.roundRect(x-w*.44,yBas-h*.52-30,w*.88,60,14); c.fill(); c.strokeStyle=fonce; c.lineWidth=3; c.stroke();
+    let tn=Math.min(44,w*.2); c.font=`800 ${tn}px "Segoe UI"`; const lw=c.measureText(nom).width; if(lw>w*.74) tn*=w*.74/lw; /* le nom tient dans sa plaque, 7 % de marge de chaque côté */
+    c.save(); c.translate(x,yBas-h*.52); const k=Math.min(1.12,zn); c.scale(k,k); ecrire(c,nom,0,2,tn,'#212529'); c.restore(); }
   c.restore(); }
 const halo18P=(c,x,y,r,u,coul='255,212,59')=>{ if(u<=0) return; c.fillStyle=`rgba(${coul},${.42*Math.min(1,u)})`; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); };
 /* UNE BOUTEILLE en verre, (x, yBas) le fond, h la hauteur ; coul = 'vert' ou 'blanc' */
@@ -147,10 +148,10 @@ FILMS['trier']=function(outils){
   const iCh=mA('choisis'), iPo=mA('pose'), iTr=mA('trouver');
 
   /* les trois bacs du centre (accroche, 01) */
-  const BACS=[[430,'#2f9e44','verre',()=>aVe],[650,'#1c7ed6','papier',()=>aPa],[870,'#fcc419','plastique',()=>aPl]];
+  const BACS=[[420,'#2f9e44','verre',()=>aVe],[650,'#1c7ed6','papier',()=>aPa],[880,'#fcc419','plastique',()=>aPl]]; /* 180 de large + rebords : 30 px entre deux bacs */
   function decor(c,T,{noms=false,lueurs=[0,0,0]}={}){ centreTr18P(c);
-    BACS.forEach(([x,coul,nom,t],i)=>bacTr18P(c,x,700,190,220,coul,{nom:noms&&T>=t()?nom:'',zn:zoom(T,t(),.45),lueur:lueurs[i],fonce:i===2?'#e67700':'#343a40'}));
-    barriereTr18P(c,1060,700,{T}); }
+    BACS.forEach(([x,coul,nom,t],i)=>bacTr18P(c,x,700,180,220,coul,{nom:noms&&T>=t()?nom:'',zn:zoom(T,t(),.45),lueur:lueurs[i],fonce:i===2?'#e67700':'#343a40'}));
+    barriereTr18P(c,1072,700,{T}); }
   /* Jules à gauche, le bras droit tendu vers les bacs */
   const julesG=(c,x=130,yBas=700,s=.92)=>julesTr18P(c,x,yBas,s,{brasD:[[106,-300],[150,-250]]});
 
@@ -159,19 +160,19 @@ FILMS['trier']=function(outils){
       apprisTr18P(c,T,1,-40,190,['je choisis un critère'],iCh,{coul:'#74c0fc'});
       apprisTr18P(c,T,2,-40,340,['je pose la même question','à chaque objet'],iPo,{coul:'#ffd43b'});
       apprisTr18P(c,T,3,-40,550,["pour l'intrus, je cherche","ce que les autres ont en commun"],iTr);
-      if(T>=iCh+.3){ const z=Math.min(1,zoom(T,iCh+.3,.35)); bacTr18P(c,1010,330,170*z,190*z,'#2f9e44'); bouteilleTr18P(c,985,300,150*z); potTr18P(c,1045,300,96*z); }
+      if(T>=iCh+.3){ const z=Math.min(1,zoom(T,iCh+.3,.35)); bacTr18P(c,1010,330,170*z,190*z,'#2f9e44'); bouteilleTr18P(c,965,300,150*z); potTr18P(c,1052,300,96*z); } /* côte à côte dans le bac */
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : les bouteilles vertes d'un côté, les blanches de l'autre */
       fondTr18P(c); const enR=T>=r2;
       julesTr18P(c,-40,700,.6,{brasD:[[96,-300],[150,-262]]});
       /* deux zones au sol ; dans chaque zone, grandes (190) et petites (115) mélangées */
-      const Z=[[170,'vert',gVe,'les vertes'],[420,'blanc',gBl,'les blanches']], TAILLES=[[-72,170],[-21,105],[21,105],[72,170]], TAILLES2=[[-83,105],[-31,170],[31,170],[83,105]];
+      const Z=[[175,'vert',gVe,'les vertes'],[412,'blanc',gBl,'les blanches']], TAILLES=[[-76,150],[-23,95],[23,95],[76,150]], TAILLES2=[[-84,95],[-31,150],[31,150],[84,95]]; /* ≥ 12 px entre deux bouteilles et jusqu'au bord du plateau */
       Z.forEach(([x,coul,t,nom],g)=>{ if(T<t) return; const z=Math.min(1,zoom(T,t,.35));
-        if(enR&&T>=hCo) { c.fillStyle='rgba(255,212,59,.38)'; c.beginPath(); c.roundRect(x-108,392,216,316,30); c.fill(); }
-        c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(x-100,660,200,40,14); c.fill(); c.stroke();
+        if(enR&&T>=hCo) { c.fillStyle='rgba(255,212,59,.38)'; c.beginPath(); c.roundRect(x-116,392,232,316,30); c.fill(); }
+        c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(x-112,660,224,40,14); c.fill(); c.stroke();
         (g?TAILLES2:TAILLES).forEach(([dx,h])=>bouteilleTr18P(c,x+dx,664,h,{coul,z}));
-        et(c,T,t,nom,x,430,32,coul==='vert'?VERT:BLEU); });
+        et(c,T,t,nom,x,450,28,coul==='vert'?VERT:BLEU); });
       if(!enR){ if(T>=gQu) et(c,T,gQu,`quel critère${NBSP}?`,215,60,54,ORANGE); else if(T>=gMe) et(c,T,gMe,`mélangées${NBSP}!`,215,60,54,ROSE); else if(T>=gGr) et(c,T,gGr,'grandes et petites',215,60,52,ROSE); else if(T>=gDe) et(c,T,gDe,'deux groupes',215,60,54,BLEU); }
       else { if(T>=hVe) et(c,T,hVe,'toutes en verre',215,60,54,BLEU); else if(T>=hTa) et(c,T,hTa,'pas la même taille',215,60,54,ROSE); else if(T>=hCo) et(c,T,hCo,'même couleur',215,60,54,VERT,1); }
       tab.maj(); return; }
@@ -183,10 +184,10 @@ FILMS['trier']=function(outils){
       c.fillStyle='#1864ab'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.roundRect(75,300,450,240,14); c.fill(); c.stroke();
       const O=[[140,dJo,(x,y,z)=>journalTr18P(c,x,y,104,{z}),eJo],[250,dCa,(x,y,z)=>cartonTr18P(c,x,y,110,{z}),eCa],[360,dCn,(x,y,z)=>canetteTr18P(c,x,y,140,{z}),eCn],[462,dCh,(x,y,z)=>cahierTr18P(c,x,y,92,{z}),eCh]];
       O.forEach(([x,t,d,tr],i)=>{ if(T<t) return;
-        if(enR&&T>=tr) halo18P(c,x,480,52,1,i===2?'255,135,135':'140,233,154');
+        if(enR&&T>=tr&&(i===2||T<eCn-.5)) halo18P(c,x,480,52,1,i===2?'255,135,135':'140,233,154'); /* les halos du papier s'éteignent quand on parle de la canette */
         d(x,545,zoom(T,t,.4)); });
       bacTr18P(c,300,700,450,180,'#1c7ed6',{nom:T>=dPa?'papier':'',zn:zoom(T,dPa,.45)});
-      if(enR){ if(T>=ePa&&T<eCn) [[140,330],[250,388],[462,330]].forEach(([x,y])=>et(c,T,ePa,'papier',x,y,30,BLEU));
+      if(enR){ if(T>=ePa&&T<eCn) [[152,330],[250,388],[450,330]].forEach(([x,y])=>et(c,T,ePa,'papier',x,y,28,BLEU)); /* ≥ 10 px des bords du bac */
         if(T>=eMe) et(c,T,eMe,'métal',360,350,30,ROUGE);
         if(T>=eIn) et(c,T,eIn,`l'intrus${NBSP}!`,215,60,56,ROUGE,1); }
       else if(T>=dQu) et(c,T,dQu,`l'intrus${NBSP}?`,215,60,56,ORANGE);
@@ -198,8 +199,8 @@ FILMS['trier']=function(outils){
       c.fillStyle='#a5673f'; c.fillRect(170,480,720,26); c.fillStyle='#7c4f1d'; c.fillRect(200,506,20,190); c.fillRect(840,506,20,190);
       const O=[[260,(z)=>bouteilleTr18P(c,260,480,200,{z})],[430,(z)=>potTr18P(c,430,480,130,{z})],[610,(z)=>bocalTr18P(c,610,480,150,{z})],[790,(z)=>flaconTr18P(c,790,480,200,{z})]];
       O.forEach(([x,d],i)=>{ const t=it+.2+i*.25; if(i<3&&T>=cCo) halo18P(c,x,390,112,1,'140,233,154'); if(i===3&&T>=cCo+.9) halo18P(c,x,390,112,1,'255,135,135'); d(zoom(T,t,.4)); });
-      if(T>=cCo) [260,430,610].forEach(x=>et(c,T,cCo,'verre',x,560,36,VERT));
-      if(T>=cCo+.9) et(c,T,cCo+.9,'plastique',790,560,36,ROUGE);
+      if(T>=cCo) [260,430,610].forEach(x=>et(c,T,cCo,'verre',x,236,36,VERT)); /* au-dessus des objets, loin des pieds de la table */
+      if(T>=cCo+.9) et(c,T,cCo+.9,'plastique',790,236,32,ROUGE);
       julesTr18P(c,1060,700,.66,{brasG:[[-100,-300],[-150,-262]]});
       if(T>=cAu) et(c,T,cAu,'ce que les autres ont en commun',470,60,50,VERT,1); else if(T>=cIn) et(c,T,cIn,`l'intrus${NBSP}?`,470,60,58,ROUGE); else if(T>=cPl) et(c,T,cPl,'pas à sa place',470,60,58,ORANGE);
       tab.maj(); return; }
@@ -246,7 +247,7 @@ FILMS['trier']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:lettreT('04b-reponse','C')-r1,
       phrase:phrase1,pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['le carton','carton',2],['le cahier','cahier',2],['la canette','canette',2]]),
-      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','C'),'C !']],reponse:[ph('La canette est en métal.',mr1('La'),eCn,mr1('est'),mr1('en'),eMe)],suite:[] },
+      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','C'),'C !']],reponse:[ph('La canette est en métal.',mr1('La'),eCn,mr1('est'),mr1('en',2),eMe)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
       phrase:phrase2,pause:pause2,
       choix:choixT(q2,mq2,'05-question',[['la couleur','couleur'],['la taille','taille'],['la matière','matière']]),
