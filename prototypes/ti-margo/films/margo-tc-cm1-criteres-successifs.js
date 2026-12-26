@@ -63,12 +63,16 @@ FILMS['criteres-successifs']=function(outils){
   /* les tris de la réponse : la carte part (glisse vers le bas, hors du tableau) à cet instant */
   const DEPART=[()=>tGrR,()=>tVa2,()=>tBl,()=>1e9], ALERTE=[()=>tGrR-.5,()=>tCe,()=>tBl-.6,()=>1e9];
   /* les trois indices de l'avis de recherche, en rang (question, réponse) */
+  /* après chaque départ, les cartes qui restent se recentrent (0,7 s) : Pompon finit seul au milieu du tableau */
+  const XC=(k,T)=>{ const P=DEPART.map(d=>{ const t=d(); return t>1e8?1:1-douxE(entreE(T,t+1.2,t+1.9)); }); let av=0; for(let j=0;j<k;j++) av+=P[j];
+    const W=P.reduce((a,b)=>a+b,0)*(CW+28)-28; return (1056-W)/2+av*(CW+28); };
+  const zC=z=>Math.min(1.03,z); /* l'agrandissement d'apparition reste petit : deux cartes voisines ne se touchent jamais */
   const INDICES=[['noir',100,()=>tPr],['un collier',352,()=>tDe],['pas de tache blanche',770,()=>tTr]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<finTitre){ tab.maj(); return; }
     if(T>=com){ /* à toi : les mêmes chats, les tris dans un autre ordre */
-      CHATS.forEach((ch,k)=>carteTc201(c,CX(k),CY,CW,CH,ch,{z:zoom(T,com+.1+k*.12,.4)}));
+      CHATS.forEach((ch,k)=>carteTc201(c,CX(k),CY,CW,CH,ch,{z:zC(zoom(T,com+.1+k*.12,.4))}));
       if(T>=tOr){ [['pas de tache blanche',300],['un collier',735],['noir',955]].forEach(([s,x],i)=>etiquetteME(c,s,x,80,40,{z:zoom(T,tOr+i*.2,.45),coul:BLEU})); }
       else etiquetteME(c,'dans un autre ordre',528,80,50,{z:zoom(T,com+.6,.45),coul:BLEU});
       if(T>=tRep) etiquetteME(c,`Réponds en commentaire${NBSP}!`,528,630,48,{z:zoom(T,tRep,.45),coul:ROUGE});
@@ -82,10 +86,10 @@ FILMS['criteres-successifs']=function(outils){
       c.save(); c.beginPath(); c.rect(-40,-40,1136,754); c.clip();
       CHATS.forEach((ch,k)=>{ if(T<APP[k]()) return; const dep=enR?DEPART[k]():1e9, y=CY+(800-CY)*douxE(entreE(T,dep,dep+1.2));
         if(y>=760) return;
-        carteTc201(c,CX(k),y,CW,CH,ch,{z:zoom(T,APP[k](),.4),rouge:enR&&T>=ALERTE[k]()?1:0,lueur:enR&&k===3&&T>=tRe?1:0}); });
+        carteTc201(c,enR?XC(k,T):CX(k),y,CW,CH,ch,{z:zC(zoom(T,APP[k](),.4)),rouge:enR&&T>=ALERTE[k]()?1:0,lueur:enR&&k===3&&T>=tRe?1:0}); });
       c.restore();
-      if(enR&&T>=tPoR) etiquetteME(c,`Pompon${NBSP}!`,CX(3)+CW/2,CY+CH+64,48,{z:zoom(T,tPoR,.45),coul:VERT,lueur:1});
-      if(enR&&T>=tMi) etiquetteME(c,`Miaou${NBSP}!`,CX(3)+CW/2,CY-52,40,{z:zoom(T,tMi,.45),coul:ROSE});
+      if(enR&&T>=tPoR) etiquetteME(c,`Pompon${NBSP}!`,XC(3,T)+CW/2,CY+CH+64,48,{z:zoom(T,tPoR,.45),coul:VERT,lueur:1});
+      if(enR&&T>=tMi) etiquetteME(c,`Miaou${NBSP}!`,XC(3,T)+CW/2,CY-52,40,{z:zoom(T,tMi,.45),coul:ROSE});
       if(!enR&&T>=tLe) etiquetteME(c,`lequel est Pompon${NBSP}?`,528,630,54,{z:zoom(T,tLe,.45),coul:ORANGE});
       else if(!enR&&T>=tQu) etiquetteME(c,'4 chats',528,630,54,{z:zoom(T,tQu,.45),coul:BLEU});
       tab.maj(); return; }
@@ -107,7 +111,15 @@ FILMS['criteres-successifs']=function(outils){
   rd.jusque('Il'); const rep=[rd('Il reste Pompon.')];
 
   const svg=`<svg width="1024" height="205" viewBox="0 0 610 122">`+
-    [['🐈',11,11],['🐈‍⬛',161,11],['🐈‍⬛',311,11],['🐈‍⬛',461,11]].map(([e,x,y])=>`<rect x="${x}" y="${y}" width="140" height="100" rx="16" fill="#fff9db" stroke="#e67700" stroke-width="5"/><text x="${x+70}" y="${y+76}" font-size="70" text-anchor="middle">${e}</text>`).join('')+`</svg>`;
+    /* les quatre chats du film, dessinés (gris à collier, noir sans collier, noir à collier et tache blanche, noir à collier), sans halo : la réponse n'est pas donnée */
+    [['#868e96',1,0,11],['#212529',0,0,161],['#212529',1,1,311],['#212529',1,0,461]].map(([f,col,ta,x])=>{ const cx=x+70, y=11;
+      return `<rect x="${x}" y="${y}" width="140" height="100" rx="16" fill="#e3fafc" stroke="#e67700" stroke-width="5"/><rect x="${x+5}" y="${y+78}" width="130" height="17" fill="#b2f2bb"/>`+
+        `<path d="M${cx+22},${y+82} q26,-6 22,-34" stroke="${f}" stroke-width="7" fill="none" stroke-linecap="round"/>`+
+        `<ellipse cx="${cx}" cy="${y+66}" rx="24" ry="22" fill="${f}"/><rect x="${cx-17}" y="${y+76}" width="10" height="14" rx="4" fill="${f}"/><rect x="${cx+7}" y="${y+76}" width="10" height="14" rx="4" fill="${f}"/>`+
+        (ta?`<ellipse cx="${cx}" cy="${y+64}" rx="9" ry="12" fill="#fff"/>`:'')+
+        `<path d="M${cx-19},${y+30} l3,-16 l11,10 z M${cx+19},${y+30} l-3,-16 l-11,10 z" fill="${f}"/><circle cx="${cx}" cy="${y+36}" r="19" fill="${f}"/>`+
+        `<circle cx="${cx-7}" cy="${y+34}" r="4" fill="#c0eb75"/><circle cx="${cx+7}" cy="${y+34}" r="4" fill="#c0eb75"/><circle cx="${cx-7}" cy="${y+34}" r="1.6" fill="#212529"/><circle cx="${cx+7}" cy="${y+34}" r="1.6" fill="#212529"/><path d="M${cx-2},${y+41} h4 l-2,2 z" fill="#f783ac"/>`+
+        (col?`<rect x="${cx-14}" y="${y+50}" width="28" height="5" rx="2" fill="#e03131"/><circle cx="${cx}" cy="${y+58}" r="3.5" fill="#fab005"/>`:''); }).join('')+`</svg>`;
   poserMiniature(outils,q-.3,`J'ai perdu<br>mon chat${NBSP}!`,svg);
   return { clips,FIN,titre:"J'ai perdu mon chat",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
