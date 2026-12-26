@@ -10133,10 +10133,10 @@
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=tableau&microId=tableau_lire&display=simple"
  },
  "cp-duree-defi": {
-  "fichier": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi.mp4",
-  "poster": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi.png",
-  "vignette": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi.vignette.webp",
-  "titre": "L'horloge avance : quelle heure est-il vraiment ? — Défi sur l'heure — épisode 5 · Maths CP",
+  "fichier": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi-paysage.mp4",
+  "poster": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi-paysage-miniature.png",
+  "vignette": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi-paysage-miniature.vignette.webp",
+  "titre": "L'horloge du phare avance : quelle heure est-il vraiment ? — Défi sur l'heure — épisode 5 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_defi&display=simple"
@@ -10151,10 +10151,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_defi&display=simple"
  },
  "cp-duree-jour-semaine": {
-  "fichier": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine.mp4",
-  "poster": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine.png",
-  "vignette": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine.vignette.webp",
-  "titre": "7 heures, c'est le matin ou le soir ? — Les moments de la journée — épisode 3 · Maths CP",
+  "fichier": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine-paysage.mp4",
+  "poster": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine-paysage-miniature.png",
+  "vignette": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine-paysage-miniature.vignette.webp",
+  "titre": "8 heures, c'est le matin ou le soir ? — Les moments de la journée — épisode 3 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_jour_semaine&display=simple"
@@ -10169,9 +10169,9 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_jour_semaine&display=simple"
  },
  "cp-duree-lire-heure": {
-  "fichier": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure.mp4",
-  "poster": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure.png",
-  "vignette": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure.vignette.webp",
+  "fichier": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure-paysage.mp4",
+  "poster": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure-paysage-miniature.png",
+  "vignette": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure-paysage-miniature.vignette.webp",
   "titre": "La petite aiguille est sur le 3 : quelle heure est-il ? — Lire l'heure — épisode 1 · Maths CP",
   "short": false,
   "youtube": null,
@@ -10187,10 +10187,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_lire_heure&display=simple"
  },
  "cp-duree-ordonner": {
-  "fichier": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner.mp4",
-  "poster": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner.png",
-  "vignette": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner.vignette.webp",
-  "titre": "8 heures ou 10 heures : qui vient en premier ? — Ranger les moments de la journée — épisode 4 · Maths CP",
+  "fichier": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner-paysage.mp4",
+  "poster": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner-paysage-miniature.png",
+  "vignette": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner-paysage-miniature.vignette.webp",
+  "titre": "7 heures ou 8 heures : qui vient en premier ? — Ranger les moments de la journée — épisode 4 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_ordonner&display=simple"
@@ -10205,10 +10205,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_ordonner&display=simple"
  },
  "cp-duree-placer-aiguilles": {
-  "fichier": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles.mp4",
-  "poster": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles.png",
-  "vignette": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles.vignette.webp",
-  "titre": "Comment montrer 4 heures sur une horloge ? — Placer les aiguilles — épisode 2 · Maths CP",
+  "fichier": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles-paysage.mp4",
+  "poster": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles-paysage-miniature.png",
+  "vignette": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "Le repas des manchots est à 4 heures : où vont les aiguilles ? — Placer les aiguilles — épisode 2 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_placer_aiguilles&display=simple"
@@ -10538,10 +10538,10 @@
   "coach": null
  },
  "cp-masse-comparer": {
-  "fichier": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer.mp4",
-  "poster": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer.png",
-  "vignette": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer.vignette.webp",
-  "titre": "Un melon ou un ananas : lequel est le plus lourd ? — Comparer des masses — épisode 2 · Maths CP",
+  "fichier": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer-paysage.mp4",
+  "poster": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer-paysage-miniature.png",
+  "vignette": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer-paysage-miniature.vignette.webp",
+  "titre": "Un gros pain ou un croissant : lequel est le plus lourd ? — Comparer des masses — épisode 2 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_comparer&display=simple"
@@ -10556,10 +10556,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_comparer&display=simple"
  },
  "cp-masse-defi": {
-  "fichier": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi.mp4",
-  "poster": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi.png",
-  "vignette": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi.vignette.webp",
-  "titre": "Trois colis : lequel est le plus lourd ? — Le défi des masses — épisode 4 · Maths CP",
+  "fichier": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi-paysage.mp4",
+  "poster": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi-paysage-miniature.png",
+  "vignette": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi-paysage-miniature.vignette.webp",
+  "titre": "Trois paniers fermés : lequel est le plus lourd ? — Le défi des masses — épisode 4 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_defi&display=simple"
@@ -10574,10 +10574,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_defi&display=simple"
  },
  "cp-masse-estimer": {
-  "fichier": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer.mp4",
-  "poster": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer.png",
-  "vignette": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer.vignette.webp",
-  "titre": "Trois chiens : lequel est le plus léger ? — Ranger des masses — épisode 3 · Maths CP",
+  "fichier": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer-paysage.mp4",
+  "poster": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer-paysage-miniature.png",
+  "vignette": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer-paysage-miniature.vignette.webp",
+  "titre": "Un hamster, un lapin, un chien : qui est le plus léger ? — Ranger des masses — épisode 3 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_estimer&display=simple"
@@ -10592,10 +10592,10 @@
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_estimer&display=simple"
  },
  "cp-masse-lexique": {
-  "fichier": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique.mp4",
-  "poster": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique.png",
-  "vignette": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique.vignette.webp",
-  "titre": "Carton de livres ou oreiller : lequel est le plus lourd ? — Lourd ou léger — épisode 1 · Maths CP",
+  "fichier": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique-paysage.mp4",
+  "poster": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique-paysage-miniature.png",
+  "vignette": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique-paysage-miniature.vignette.webp",
+  "titre": "Une citrouille ou une salade : laquelle est lourde ? — Lourd ou léger — épisode 1 · Maths CP",
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_lexique&display=simple"

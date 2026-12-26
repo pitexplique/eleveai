@@ -97252,94 +97252,79 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure.mp4",
-      "miniature": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure.png",
+      "fichier": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure-paysage.mp4",
+      "miniature": "cp/maths/duree/01-lire-heure/eleveai-maths-cp-duree-lire-heure-paysage-miniature.png",
       "titre": "La petite aiguille est sur le 3 : quelle heure est-il ? — Lire l'heure — épisode 1 · Maths CP",
-      "accroche": "Rose est horlogère : elle répare les horloges. Ce matin, une horloge sonne. La petite aiguille est sur le 3. Quelle heure est-il ?\n\nDans cette vidéo :\n• les 2 aiguilles : la petite est courte, la grande est longue\n• c'est la petite aiguille qui donne l'heure\n• la grande sur le 12 : c'est l'heure pile (3 heures, 8 heures)\n• le piège : la grande aiguille se voit mieux, mais elle ne donne pas l'heure\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : la pendule de Rose.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_lire_heure&display=simple\n\n⏰ Épisode 1 de la série Durées d'EleveAI, en CP.",
+      "accroche": "Mehdi est chef de gare. Au-dessus du quai, il y a une grande horloge : Mehdi la regarde souvent, les trains partent à l'heure !\n\nDans cette vidéo :\n• l'horloge a 2 aiguilles : la petite, courte, donne l'heure ; la grande est longue\n• la petite sur le 3, la grande sur le 12 : il est 3 heures pile\n• la grande sur le 12 : c'est une heure pile, je lis la petite\n• le piège : lire la grande aiguille au lieu de la petite\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_lire_heure&display=simple\n\n⏰ Épisode 1 de la série Durées d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
           "Lire l'heure"
         ],
         [
-          "00:20",
+          "00:15",
           "Les 2 aiguilles"
         ],
         [
-          "00:30",
+          "00:25",
           "Lire 3 heures"
         ],
         [
-          "00:40",
-          "Une autre horloge : 8 heures"
-        ],
-        [
-          "00:50",
+          "00:44",
           "Question 1"
         ],
         [
-          "01:20",
-          "Le piège : la grande aiguille"
-        ],
-        [
-          "01:31",
+          "01:22",
           "Question 2"
         ],
         [
-          "02:01",
-          "À toi de jouer"
-        ],
-        [
-          "02:16",
-          "Correction"
-        ],
-        [
-          "02:29",
+          "02:02",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
+        "heure",
         "lire l'heure",
-        "heure entière",
         "horloge",
-        "petite aiguille",
-        "grande aiguille",
+        "aiguilles",
         "heure pile",
-        "horlogère",
+        "chef de gare",
+        "train",
         "maths",
         "CP",
-        "école",
+        "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:50",
-          "question": "La petite aiguille est sur le 5, la grande sur le 12. Quelle heure est-il ?",
+          "t": "00:44",
+          "question": "Le train rouge arrive. La petite aiguille est sur le 9. La grande est sur le 12. Quelle heure est-il ?",
           "choix": [
+            "9 heures",
             "12 heures",
-            "5 heures",
-            "6 heures"
-          ],
-          "reponse": 1,
-          "explication": "La petite aiguille est sur le 5 : il est 5 heures."
-        },
-        {
-          "t": "01:31",
-          "question": "La petite aiguille est sur le 10, la grande sur le 12. Quelle heure est-il ?",
-          "choix": [
-            "10 heures",
-            "12 heures",
-            "11 heures"
+            "10 heures"
           ],
           "reponse": 0,
-          "explication": "On lit la petite aiguille : elle est sur le 10. Il est 10 heures."
+          "explication": "La petite aiguille est sur le 9 : il est 9 heures. 12 heures, c'est lire la grande aiguille !"
+        },
+        {
+          "t": "01:22",
+          "question": "Le dernier train part. La grande aiguille est sur le 12. La petite est sur le 6. Quelle heure est-il ?",
+          "choix": [
+            "12 heures",
+            "7 heures",
+            "6 heures"
+          ],
+          "reponse": 2,
+          "explication": "Je lis la petite aiguille : elle est sur le 6. Il est 6 heures."
         }
       ],
       "centres": [
-        "sciences",
-        "art-design"
+        "transports"
       ]
     },
     {
@@ -99622,94 +99607,80 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles.mp4",
-      "miniature": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles.png",
-      "titre": "Comment montrer 4 heures sur une horloge ? — Placer les aiguilles — épisode 2 · Maths CP",
-      "accroche": "Léo est clown de cirque. Son spectacle commence à 4 heures : il veut régler la grande horloge du cirque. Où va la petite aiguille ? Et la grande ?\n\nDans cette vidéo :\n• d'abord la petite aiguille : elle va sur le nombre de l'heure\n• ensuite la grande : pour une heure pile, elle va sur le 12\n• on vérifie toujours les 2 aiguilles\n• le piège : ne pas inverser les aiguilles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Léo jongle à 11 heures.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_placer_aiguilles&display=simple\n\n⏰ Épisode 2 de la série Durées d'EleveAI, en CP.",
+      "fichier": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles-paysage.mp4",
+      "miniature": "cp/maths/duree/02-placer-aiguilles/eleveai-maths-cp-duree-placer-aiguilles-paysage-miniature.png",
+      "titre": "Le repas des manchots est à 4 heures : où vont les aiguilles ? — Placer les aiguilles — épisode 2 · Maths CP",
+      "accroche": "Manon est soigneuse : elle s'occupe des manchots. Devant le bassin, il y a une horloge en bois. Manon y montre l'heure du repas.\n\nDans cette vidéo :\n• d'abord la petite aiguille : elle donne l'heure, sur le 4\n• ensuite la grande : 4 heures pile, elle va sur le 12\n• je vérifie les 2 aiguilles\n• le piège : inverser les aiguilles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_placer_aiguilles&display=simple\n\n⏰ Épisode 2 de la série Durées d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
           "Placer les aiguilles"
         ],
         [
-          "00:17",
+          "00:15",
           "D'abord, la petite aiguille"
         ],
         [
-          "00:25",
+          "00:26",
           "Ensuite, la grande aiguille"
         ],
         [
-          "00:34",
-          "On vérifie"
-        ],
-        [
-          "00:45",
+          "00:43",
           "Question 1"
         ],
         [
-          "01:11",
-          "Le piège : inverser les aiguilles"
-        ],
-        [
-          "01:22",
+          "01:14",
           "Question 2"
         ],
         [
           "01:48",
-          "À toi de jouer"
-        ],
-        [
-          "01:59",
-          "Correction"
-        ],
-        [
-          "02:09",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
+        "heure",
         "placer les aiguilles",
-        "heure entière",
         "horloge",
-        "petite aiguille",
-        "grande aiguille",
+        "aiguilles",
         "heure pile",
-        "cirque",
+        "soigneuse",
+        "manchots",
         "maths",
         "CP",
-        "école",
+        "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:45",
-          "question": "Pour montrer 9 heures, où va la petite aiguille ?",
+          "t": "00:43",
+          "question": "Le bain des manchots est à 10 heures. Où va la petite aiguille ?",
           "choix": [
             "sur le 12",
-            "sur le 9",
-            "sur le 10"
+            "sur le 10",
+            "sur le 11"
           ],
           "reponse": 1,
-          "explication": "La petite aiguille donne l'heure : elle va sur le 9."
+          "explication": "La petite aiguille donne l'heure : elle va sur le 10."
         },
         {
-          "t": "01:22",
-          "question": "Pour montrer 2 heures, où va la grande aiguille ?",
+          "t": "01:14",
+          "question": "La sieste des manchots est à 11 heures. Où va la grande aiguille ?",
           "choix": [
             "sur le 12",
-            "sur le 2",
+            "sur le 11",
             "sur le 6"
           ],
           "reponse": 0,
-          "explication": "Pour une heure pile, la grande aiguille va toujours sur le 12."
+          "explication": "Pour une heure pile, la grande aiguille va toujours sur le 12. Sur le 11, c'est la petite !"
         }
       ],
       "centres": [
-        "art-design",
-        "jeux-defis"
+        "animaux",
+        "animaux-marins"
       ]
     },
     {
@@ -99771,95 +99742,80 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine.mp4",
-      "miniature": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine.png",
-      "titre": "7 heures, c'est le matin ou le soir ? — Les moments de la journée — épisode 3 · Maths CP",
-      "accroche": "Malo est maître-nageur : le matin, il ouvre la piscine ; le soir, il la ferme. Mais 7 heures, c'est le matin ou le soir ?\n\nDans cette vidéo :\n• les moments de la journée : le matin, midi, l'après-midi, le soir\n• une heure revient 2 fois par jour : 7 heures du matin, 7 heures du soir\n• pour trouver le moment, on pense à ce qu'on fait\n• le piège : le nombre seul ne suffit pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Malo se lève à 7 heures du soir ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_jour_semaine&display=simple\n\n⏰ Épisode 3 de la série Durées d'EleveAI, en CP.",
+      "fichier": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine-paysage.mp4",
+      "miniature": "cp/maths/duree/03-jour-semaine/eleveai-maths-cp-duree-jour-semaine-paysage-miniature.png",
+      "titre": "8 heures, c'est le matin ou le soir ? — Les moments de la journée — épisode 3 · Maths CP",
+      "accroche": "Léonie est garde forestière : elle veille sur la forêt, du matin au soir. Dans la forêt, chaque animal a son moment.\n\nDans cette vidéo :\n• la journée a des moments : le matin, midi, l'après-midi, le soir\n• une heure revient 2 fois par jour : 8 heures du matin, 8 heures du soir\n• pour savoir, je regarde le ciel et ce qu'on fait\n• le piège : le nombre seul ne suffit pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_jour_semaine&display=simple\n\n⏰ Épisode 3 de la série Durées d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
           "Les moments de la journée"
         ],
         [
-          "00:18",
-          "Une journée : matin, midi, après-midi, soir"
+          "00:14",
+          "Matin, midi, après-midi, soir"
         ],
         [
-          "00:33",
-          "Une heure revient 2 fois par jour"
+          "00:28",
+          "Une heure revient 2 fois"
         ],
         [
-          "00:43",
-          "On pense à ce qu'on fait"
-        ],
-        [
-          "00:52",
+          "00:50",
           "Question 1"
         ],
         [
-          "01:18",
-          "Le piège : le nombre seul ne suffit pas"
-        ],
-        [
-          "01:30",
+          "01:24",
           "Question 2"
         ],
         [
-          "01:58",
-          "À toi de jouer"
-        ],
-        [
-          "02:09",
-          "Correction"
-        ],
-        [
-          "02:21",
+          "02:00",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
+        "heure",
         "moments de la journée",
         "matin",
         "midi",
-        "après-midi",
         "soir",
-        "heure",
-        "se repérer dans le temps",
-        "piscine",
+        "garde forestière",
+        "forêt",
         "maths",
         "CP",
-        "école",
+        "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:52",
-          "question": "Il est midi. Que fait-on d'habitude ?",
+          "t": "00:50",
+          "question": "Il est midi. Léonie s'assoit sous un arbre. Que fait-elle ?",
           "choix": [
-            "on se couche",
-            "on déjeune",
-            "on se lève"
+            "elle se couche",
+            "elle prend son petit-déjeuner",
+            "elle déjeune"
           ],
-          "reponse": 1,
-          "explication": "À midi, on déjeune, à la cantine ou à la maison."
+          "reponse": 2,
+          "explication": "À midi, on déjeune : Léonie mange son pique-nique."
         },
         {
-          "t": "01:30",
-          "question": "Malo prend son goûter à 4 heures. C'est quel moment de la journée ?",
+          "t": "01:24",
+          "question": "Il est 9 heures. La lune brille, la chouette chasse. Quel moment de la journée est-ce ?",
           "choix": [
-            "l'après-midi",
             "le matin",
-            "la nuit"
+            "le soir",
+            "midi"
           ],
-          "reponse": 0,
-          "explication": "On prend le goûter l'après-midi : c'est 4 heures de l'après-midi."
+          "reponse": 1,
+          "explication": "La lune brille : il est 9 heures du soir. Le nombre seul ne suffit pas, je regarde le ciel !"
         }
       ],
       "centres": [
-        "natation",
-        "corps-sante"
+        "nature-ecologie",
+        "animaux"
       ]
     },
     {
@@ -99920,94 +99876,79 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner.mp4",
-      "miniature": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner.png",
-      "titre": "8 heures ou 10 heures : qui vient en premier ? — Ranger les moments de la journée — épisode 4 · Maths CP",
-      "accroche": "Inaya est astronaute. Dans sa fusée, elle suit un programme : elle range ses activités dans l'ordre. Mais qui vient en premier : 8 heures ou 10 heures ?\n\nDans cette vidéo :\n• la journée suit toujours le même ordre : le matin, midi, l'après-midi, le soir\n• dans le même matin, la plus petite heure vient d'abord\n• les heures se suivent comme les nombres : après 3 heures vient 4 heures\n• le piège : on ne range pas au hasard, on part du réveil\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : Inaya regarde la Terre à 5 heures.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_ordonner&display=simple\n\n⏰ Épisode 4 de la série Durées d'EleveAI, en CP.",
+      "fichier": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner-paysage.mp4",
+      "miniature": "cp/maths/duree/04-ordonner/eleveai-maths-cp-duree-ordonner-paysage-miniature.png",
+      "titre": "7 heures ou 8 heures : qui vient en premier ? — Ranger les moments de la journée — épisode 4 · Maths CP",
+      "accroche": "Samuel est chauffeur de bus. Sa journée suit toujours le même ordre : il la note sur un tableau.\n\nDans cette vidéo :\n• toujours le même ordre : le matin, midi, l'après-midi, le soir\n• dans le même matin, la plus petite heure vient en premier : 7 heures, puis 8 heures\n• les heures se suivent comme les nombres\n• le piège : on ne range pas au hasard\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_ordonner&display=simple\n\n⏰ Épisode 4 de la série Durées d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
           "Ranger les moments de la journée"
         ],
         [
-          "00:17",
+          "00:14",
           "Toujours le même ordre"
         ],
         [
-          "00:28",
-          "Dans le même matin : 8 heures avant 10 heures"
-        ],
-        [
-          "00:38",
+          "00:33",
           "Les heures se suivent"
         ],
         [
-          "00:47",
+          "00:43",
           "Question 1"
         ],
         [
-          "01:17",
-          "Le piège : on ne range pas au hasard"
-        ],
-        [
-          "01:29",
+          "01:22",
           "Question 2"
         ],
         [
-          "02:01",
-          "À toi de jouer"
-        ],
-        [
-          "02:13",
-          "Correction"
-        ],
-        [
-          "02:22",
+          "02:04",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
-        "ranger dans l'ordre",
-        "ordre chronologique",
+        "heure",
+        "ordonner",
+        "avant",
+        "après",
         "moments de la journée",
-        "avant après",
-        "heures",
-        "se repérer dans le temps",
-        "espace",
+        "chauffeur de bus",
+        "bus",
         "maths",
         "CP",
-        "école",
+        "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:47",
-          "question": "Ce matin, Inaya mange à 7 heures. Elle fait du sport à 9 heures. Que fait-elle en premier ?",
+          "t": "00:43",
+          "question": "Ce matin, Samuel s'arrête à 9 heures, pour laisser passer des canards. Il fait le plein à 11 heures. Que fait-il en premier ?",
           "choix": [
-            "le sport",
-            "manger",
+            "il s'arrête pour les canards",
+            "il fait le plein",
             "les deux en même temps"
           ],
-          "reponse": 1,
-          "explication": "7 heures vient avant 9 heures : Inaya mange d'abord."
+          "reponse": 0,
+          "explication": "9 heures vient avant 11 heures : Samuel s'arrête d'abord pour les canards."
         },
         {
-          "t": "01:29",
+          "t": "01:22",
           "question": "Quel est le bon ordre ?",
           "choix": [
-            "se lever, déjeuner, se coucher",
-            "se coucher, se lever, déjeuner",
-            "déjeuner, se lever, se coucher"
+            "ramener les enfants, déjeuner, partir le matin",
+            "déjeuner, partir le matin, ramener les enfants",
+            "partir le matin, déjeuner, ramener les enfants"
           ],
-          "reponse": 0,
-          "explication": "Le matin, on se lève. À midi, on déjeune. Le soir, on se couche."
+          "reponse": 2,
+          "explication": "Le matin il part, à midi il déjeune, l'après-midi il ramène les enfants. On avance du matin vers le soir."
         }
       ],
       "centres": [
-        "espace",
-        "sciences"
+        "transports"
       ]
     },
     {
@@ -104304,10 +104245,10 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi.mp4",
-      "miniature": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi.png",
-      "titre": "L'horloge avance : quelle heure est-il vraiment ? — Défi sur l'heure — épisode 5 · Maths CP",
-      "accroche": "Tom est pâtissier : ses gâteaux sortent du four à midi. Mais l'horloge de sa pâtisserie avance de 1 heure… Quelle est la vraie heure ?\n\nDans cette vidéo :\n• à midi, les 2 aiguilles sont sur le 12, l'une sur l'autre\n• une horloge peut avancer (1 heure de plus) ou retarder (1 heure de moins)\n• une journée a 24 heures : la petite aiguille fait 2 tours par jour\n• le piège : quand l'horloge avance, la vraie heure est plus tôt, on recule de 1 heure\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : la pendule du four retarde de 1 heure.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_defi&display=simple\n\n⏰ Épisode 5 de la série Durées d'EleveAI, en CP.",
+      "fichier": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi-paysage.mp4",
+      "miniature": "cp/maths/duree/05-defi/eleveai-maths-cp-duree-defi-paysage-miniature.png",
+      "titre": "L'horloge du phare avance : quelle heure est-il vraiment ? — Défi sur l'heure — épisode 5 · Maths CP",
+      "accroche": "Victor est gardien de phare. Il surveille la lumière, et la grande horloge du phare. Aujourd'hui : un défi !\n\nDans cette vidéo :\n• à midi, les 2 aiguilles sont sur le 12, l'une sur l'autre\n• une horloge qui avance montre 1 heure de plus : je recule de 1 heure\n• une horloge qui retarde montre 1 heure de moins : j'avance de 1 heure\n• le piège : avancer au lieu de reculer\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=duree&microId=cp_duree_defi&display=simple\n\n⏰ Épisode 5 de la série Durées d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
@@ -104318,80 +104259,66 @@
           "Midi : les 2 aiguilles sur le 12"
         ],
         [
-          "00:27",
-          "Une horloge qui avance ou qui retarde"
+          "00:26",
+          "Une horloge qui avance ou retarde"
         ],
         [
-          "00:38",
-          "2 tours par jour"
-        ],
-        [
-          "00:48",
+          "00:44",
           "Question 1"
         ],
         [
-          "01:16",
-          "Le piège : l'horloge avance, on recule"
-        ],
-        [
-          "01:24",
+          "01:17",
           "Question 2"
         ],
         [
-          "01:54",
-          "À toi de jouer"
-        ],
-        [
-          "02:08",
-          "Correction"
-        ],
-        [
-          "02:20",
+          "01:56",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
-        "lire l'heure",
+        "heure",
+        "défi",
+        "horloge",
         "midi",
-        "horloge qui avance",
-        "horloge qui retarde",
-        "aiguilles",
-        "heures",
-        "24 heures",
-        "pâtissier",
+        "avancer",
+        "retarder",
+        "gardien de phare",
+        "phare",
         "maths",
         "CP",
-        "école",
+        "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:48",
-          "question": "À midi, où sont les aiguilles ?",
+          "t": "00:44",
+          "question": "Il est midi. Où sont les aiguilles ?",
           "choix": [
-            "les 2 sur le 12",
             "la petite sur le 12, la grande sur le 6",
+            "les 2 sur le 12",
             "les 2 sur le 6"
           ],
-          "reponse": 0,
-          "explication": "Midi, c'est 12 heures pile : les 2 aiguilles sont sur le 12."
+          "reponse": 1,
+          "explication": "À midi, les 2 aiguilles sont sur le 12, l'une sur l'autre."
         },
         {
-          "t": "01:24",
-          "question": "L'horloge de Tom avance de 1 heure. Elle montre 5 heures. Quelle est la vraie heure ?",
+          "t": "01:17",
+          "question": "L'horloge du phare avance de 1 heure. Elle montre 8 heures. Quelle est la vraie heure ?",
           "choix": [
-            "6 heures",
-            "4 heures",
-            "5 heures"
+            "7 heures",
+            "9 heures",
+            "8 heures"
           ],
-          "reponse": 1,
-          "explication": "L'horloge avance : on recule de 1 heure. Il est 4 heures."
+          "reponse": 0,
+          "explication": "L'horloge avance : je recule de 1 heure. Juste avant 8, il y a 7 : il est 7 heures."
         }
       ],
       "centres": [
-        "cuisine",
+        "bateaux",
         "jeux-defis"
       ]
     },
@@ -104757,33 +104684,29 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique.mp4",
-      "miniature": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique.png",
-      "titre": "Carton de livres ou oreiller : lequel est le plus lourd ? — Lourd ou léger — épisode 1 · Maths CP",
-      "accroche": "Awa est déménageuse. Toute la journée, elle porte des cartons. Certains sont lourds. D'autres sont légers.\n\nDans cette vidéo :\n• lourd, léger : un carton de livres, un oreiller\n• on soupèse : un objet dans chaque main, la main qui descend tient le plus lourd\n• le piège : gros ne veut pas dire lourd (le ballon de plage, la bille en fer)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : trouver le plus léger : un oreiller, un carton de livres, une chaise.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_lexique&display=simple\n\n⚖️ Épisode 1 de la série Masses d'EleveAI, en CP.",
+      "fichier": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique-paysage.mp4",
+      "miniature": "cp/maths/masse/01-lexique/eleveai-maths-cp-masse-lexique-paysage-miniature.png",
+      "titre": "Une citrouille ou une salade : laquelle est lourde ? — Lourd ou léger — épisode 1 · Maths CP",
+      "accroche": "Lina est maraîchère : elle fait pousser des légumes, et elle remplit sa brouette. Qu'est-ce qui est lourd ? Et qu'est-ce qui est léger ?\n\nDans cette vidéo :\n• lourd : la citrouille, Lina la porte à deux mains et elle force\n• léger : la salade, elle la soulève d'une main, sans forcer\n• on soupèse : un légume dans chaque main, la main qui descend tient le plus lourd\n• le piège : gros ne veut pas dire lourd (le sac de feuilles mortes, le seau de cailloux)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_lexique&display=simple\n\n⚖️ Épisode 1 de la série Masses d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
-          "Lourd ou léger ?"
+          "Lourd ou léger"
         ],
         [
-          "00:19",
+          "00:16",
           "Lourd, léger"
         ],
         [
-          "00:38",
+          "00:40",
           "Question 1"
         ],
         [
-          "01:14",
+          "01:12",
           "Question 2"
         ],
         [
-          "01:45",
-          "À toi de jouer"
-        ],
-        [
-          "02:05",
+          "01:50",
           "Ce que tu as appris"
         ]
       ],
@@ -104793,40 +104716,44 @@
         "léger",
         "soupeser",
         "comparer des masses",
-        "déménageuse",
+        "maraîchère",
+        "légumes",
         "maths",
         "CP",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:38",
-          "question": "Qu'est-ce qui est le plus léger : une plume, ou un dictionnaire ?",
+          "t": "00:40",
+          "question": "Une citrouille et une fraise : laquelle est la plus légère ?",
           "choix": [
-            "la plume",
+            "la citrouille",
             "c'est pareil",
-            "le dictionnaire"
+            "la fraise"
           ],
-          "reponse": 0,
-          "explication": "La plume est légère : on la sent à peine dans la main."
+          "reponse": 2,
+          "explication": "La fraise est toute petite : dans la main, on la sent à peine. Elle est légère."
         },
         {
-          "t": "01:14",
-          "question": "Un gros ballon de plage, une petite bille en fer. Lequel est le plus lourd ?",
+          "t": "01:12",
+          "question": "Un gros sac de feuilles mortes, et un petit seau de cailloux. Lequel est le plus lourd ?",
           "choix": [
-            "le ballon de plage",
-            "la bille en fer",
+            "le seau de cailloux",
+            "le sac de feuilles",
             "c'est pareil"
           ],
-          "reponse": 1,
-          "explication": "La bille est petite, mais elle est en fer. Elle est plus lourde que le ballon."
+          "reponse": 0,
+          "explication": "Le sac est gros, mais les feuilles ne pèsent presque rien. Gros ne veut pas dire lourd !"
         }
       ],
       "centres": [
-        "construction"
+        "nature-ecologie",
+        "cuisine"
       ]
     },
     {
@@ -104888,69 +104815,71 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer.mp4",
-      "miniature": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer.png",
-      "titre": "Un melon ou un ananas : lequel est le plus lourd ? — Comparer des masses — épisode 2 · Maths CP",
-      "accroche": "Hugo est primeur : il vend des fruits et des légumes. Il a un melon et un ananas. Lequel est le plus lourd ? Il sort sa balance à deux plateaux.\n\nDans cette vidéo :\n• la balance à deux plateaux : un objet de chaque côté\n• le plateau qui descend porte le plus lourd\n• même niveau : même masse (deux pommes)\n• deux boîtes pareilles : à l'œil on ne sait pas, la balance le dit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : une orange à gauche, un citron à droite, le plateau de droite monte : qui est le plus lourd ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_comparer&display=simple\n\n⚖️ Épisode 2 de la série Masses d'EleveAI, en CP.",
+      "fichier": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer-paysage.mp4",
+      "miniature": "cp/maths/masse/02-comparer/eleveai-maths-cp-masse-comparer-paysage-miniature.png",
+      "titre": "Un gros pain ou un croissant : lequel est le plus lourd ? — Comparer des masses — épisode 2 · Maths CP",
+      "accroche": "Karim est boulanger. Sur son comptoir, il a une balance à deux plateaux : avec elle, on compare deux masses.\n\nDans cette vidéo :\n• le gros pain contre le croissant : le plateau du pain descend\n• la règle : le plateau qui descend porte le plus lourd, celui qui monte porte le plus léger\n• deux baguettes pareilles : les plateaux restent au même niveau, même masse\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_comparer&display=simple\n\n⚖️ Épisode 2 de la série Masses d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
-          "Le plus lourd ?"
+          "Comparer des masses"
         ],
         [
-          "00:34",
+          "00:15",
+          "La balance à deux plateaux"
+        ],
+        [
+          "00:39",
           "Question 1"
         ],
         [
-          "01:12",
+          "01:15",
           "Question 2"
         ],
         [
-          "01:43",
-          "À toi de jouer"
-        ],
-        [
-          "02:06",
+          "01:55",
           "Ce que tu as appris"
         ]
       ],
       "tags": [
         "masse",
-        "comparer des masses",
         "balance",
-        "balance à deux plateaux",
+        "plateaux",
         "plus lourd",
-        "primeur",
-        "fruits",
+        "plus léger",
+        "comparer des masses",
+        "boulanger",
         "maths",
         "CP",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:34",
-          "question": "Sur la balance, le plateau de gauche descend. Que peut-on dire ?",
+          "t": "00:39",
+          "question": "Une brioche à gauche, un sac de farine à droite. Le plateau de droite descend. Qui est le plus lourd ?",
           "choix": [
-            "les deux sont pareils",
-            "à gauche, c'est le plus lourd",
-            "à droite, c'est le plus lourd"
+            "la brioche",
+            "le sac de farine",
+            "c'est pareil"
           ],
           "reponse": 1,
-          "explication": "Le plateau qui descend porte l'objet le plus lourd."
+          "explication": "Le plateau de droite descend : le sac de farine est le plus lourd."
         },
         {
-          "t": "01:12",
-          "question": "Deux boîtes fermées sont pareilles. Comment savoir laquelle est la plus lourde ?",
+          "t": "01:15",
+          "question": "Une tarte à gauche, un pot de miel à droite. Le plateau de gauche monte. Qui est le plus lourd ?",
           "choix": [
-            "on prend la plus jolie",
-            "on choisit au hasard",
-            "on les pèse sur la balance"
+            "la tarte",
+            "c'est pareil",
+            "le pot de miel"
           ],
           "reponse": 2,
-          "explication": "À l'œil, elles sont pareilles. La balance, elle, sait le dire."
+          "explication": "Le plateau de gauche monte, donc celui de droite descend : le pot de miel est le plus lourd."
         }
       ],
       "centres": [
@@ -105029,33 +104958,29 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer.mp4",
-      "miniature": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer.png",
-      "titre": "Trois chiens : lequel est le plus léger ? — Ranger des masses — épisode 3 · Maths CP",
-      "accroche": "Zoé est toiletteuse : elle lave et coiffe les chiens. Aujourd'hui : un chiot, un chien moyen et un gros chien. Comment les ranger du plus léger au plus lourd ?\n\nDans cette vidéo :\n• pour ranger, on compare deux par deux\n• du plus léger au plus lourd : le chiot, le chien moyen, le gros chien\n• A pèse plus que B, et B plus que C : donc A est la plus lourde\n• sans balance, on peut deviner : une souris, un chat, un cheval\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : ranger du plus léger au plus lourd : une pastèque, une fraise, une pomme.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_estimer&display=simple\n\n⚖️ Épisode 3 de la série Masses d'EleveAI, en CP.",
+      "fichier": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer-paysage.mp4",
+      "miniature": "cp/maths/masse/03-estimer/eleveai-maths-cp-masse-estimer-paysage-miniature.png",
+      "titre": "Un hamster, un lapin, un chien : qui est le plus léger ? — Ranger des masses — épisode 3 · Maths CP",
+      "accroche": "Sofia est vétérinaire : elle soigne les animaux. Ce matin, elle reçoit un hamster, un lapin et un chien. Elle veut les ranger, du plus léger au plus lourd.\n\nDans cette vidéo :\n• on compare deux par deux : le hamster est plus léger que le lapin, le lapin plus léger que le chien\n• on range : le hamster, le lapin, le chien\n• sans balance : une souris, une tortue, un poney\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_estimer&display=simple\n\n⚖️ Épisode 3 de la série Masses d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
-          "Le plus léger ?"
+          "Ranger des masses"
         ],
         [
-          "00:16",
+          "00:18",
           "Deux par deux"
         ],
         [
-          "00:33",
+          "00:35",
           "Question 1"
         ],
         [
-          "01:12",
+          "01:11",
           "Question 2"
         ],
         [
-          "01:38",
-          "À toi de jouer"
-        ],
-        [
-          "01:56",
+          "01:54",
           "Ce que tu as appris"
         ]
       ],
@@ -105064,38 +104989,40 @@
         "ranger des masses",
         "plus léger",
         "plus lourd",
-        "comparer des masses",
-        "toiletteuse",
-        "chiens",
+        "comparer",
+        "vétérinaire",
+        "animaux",
         "maths",
         "CP",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:33",
-          "question": "La boîte A pèse plus que la B. La B pèse plus que la C. Laquelle est la plus lourde ?",
+          "t": "00:35",
+          "question": "Le chat est plus lourd que le lapin. Le lapin est plus lourd que le hamster. Qui est le plus lourd des trois ?",
           "choix": [
-            "la boîte C",
-            "la boîte A",
-            "la boîte B"
+            "le chat",
+            "le lapin",
+            "le hamster"
           ],
-          "reponse": 1,
-          "explication": "A pèse plus que B, et B plus que C. Donc A est la plus lourde."
+          "reponse": 0,
+          "explication": "Le chat bat le lapin, et le lapin bat le hamster : le chat est le plus lourd."
         },
         {
-          "t": "01:12",
-          "question": "Une souris, un chat, un cheval. Qui est le plus lourd ?",
+          "t": "01:11",
+          "question": "Sans balance, range-les du plus léger au plus lourd : une souris, une tortue, un poney.",
           "choix": [
-            "la souris",
-            "le chat",
-            "le cheval"
+            "le poney, la tortue, la souris",
+            "la souris, la tortue, le poney",
+            "la tortue, la souris, le poney"
           ],
-          "reponse": 2,
-          "explication": "Le cheval est bien plus lourd que le chat et la souris."
+          "reponse": 1,
+          "explication": "La souris est toute petite, la tortue est plus lourde, et le poney est le plus lourd des trois."
         }
       ],
       "centres": [
@@ -105161,33 +105088,33 @@
       "ceinture": "blanche",
       "serie": "Maths CP",
       "type": "longue",
-      "fichier": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi.mp4",
-      "miniature": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi.png",
-      "titre": "Trois colis : lequel est le plus lourd ? — Le défi des masses — épisode 4 · Maths CP",
-      "accroche": "Noé est livreur à vélo. Il a trois colis : le rouge, le bleu et le vert. Lequel est le plus lourd ? Deux pesées suffisent.\n\nDans cette vidéo :\n• première pesée : le rouge descend, il est plus lourd que le bleu\n• deuxième pesée : le bleu descend, il est plus lourd que le vert\n• du plus lourd au plus léger : le rouge, le bleu, le vert\n• la taille ne dit pas la masse : un sac de plumes, un sac de billes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture blanche.\nUn défi en fin de vidéo, avec sa correction : la pomme est plus lourde que la prune, la prune plus lourde que la cerise : quel fruit est le plus léger ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_defi&display=simple\n\n⚖️ Épisode 4 de la série Masses d'EleveAI, en CP.",
+      "fichier": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi-paysage.mp4",
+      "miniature": "cp/maths/masse/04-defi/eleveai-maths-cp-masse-defi-paysage-miniature.png",
+      "titre": "Trois paniers fermés : lequel est le plus lourd ? — Le défi des masses — épisode 4 · Maths CP",
+      "accroche": "Chloé est arboricultrice : elle soigne les arbres fruitiers. Elle a trois paniers fermés, un rouge, un bleu, un jaune. Lequel est le plus lourd ?\n\nDans cette vidéo :\n• 1re pesée : le rouge contre le bleu, le bleu est plus lourd\n• 2e pesée : le bleu contre le jaune, le jaune est plus lourd\n• avec 2 pesées seulement : le jaune est le plus lourd\n• le piège : même taille ne veut pas dire même masse (les pommes, la paille)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=masse_contenance&microId=cp_masse_contenance_defi&display=simple\n\n⚖️ Épisode 4 de la série Masses d'EleveAI, en CP.",
       "chapitres": [
         [
           "00:00",
-          "Le plus lourd ?"
+          "Le défi des masses"
         ],
         [
           "00:17",
           "Deux pesées"
         ],
         [
-          "00:33",
+          "00:36",
+          "Le plus lourd"
+        ],
+        [
+          "00:46",
           "Question 1"
         ],
         [
-          "01:06",
+          "01:16",
           "Question 2"
         ],
         [
-          "01:39",
-          "À toi de jouer"
-        ],
-        [
-          "02:03",
+          "01:53",
           "Ce que tu as appris"
         ]
       ],
@@ -105196,44 +105123,45 @@
         "défi",
         "balance",
         "pesée",
-        "plus lourd",
-        "plus léger",
-        "livreur",
-        "vélo",
+        "ranger des masses",
+        "arboricultrice",
+        "verger",
         "maths",
         "CP",
         "primaire",
         "cycle 2",
+        "Ti Margo",
+        "dessin animé",
         "CRPE",
         "EleveAI"
       ],
       "questions": [
         {
-          "t": "00:33",
-          "question": "Quel colis est le plus léger ?",
+          "t": "00:46",
+          "question": "Quel panier est le plus léger ?",
           "choix": [
-            "le vert",
-            "le rouge",
-            "le bleu"
-          ],
-          "reponse": 0,
-          "explication": "Le rouge bat le bleu, le bleu bat le vert. Le vert est le plus léger."
-        },
-        {
-          "t": "01:06",
-          "question": "Un sac de plumes, un sac de billes. Même taille. Pèsent-ils pareil ?",
-          "choix": [
-            "non, les plumes sont plus lourdes",
-            "oui, c'est la même taille",
-            "non, les billes sont plus lourdes"
+            "le jaune",
+            "le bleu",
+            "le rouge"
           ],
           "reponse": 2,
-          "explication": "Même taille, mais pas même masse. Les billes sont bien plus lourdes."
+          "explication": "Le rouge perd contre le bleu, et le bleu perd contre le jaune : le rouge est le plus léger."
+        },
+        {
+          "t": "01:16",
+          "question": "Deux paniers de la même taille : un plein de pommes, un plein de paille. Pèsent-ils pareil ?",
+          "choix": [
+            "oui, ils ont la même taille",
+            "non, les pommes sont plus lourdes",
+            "non, la paille est plus lourde"
+          ],
+          "reponse": 1,
+          "explication": "Même taille, mais pas même masse : les pommes sont bien plus lourdes que la paille."
         }
       ],
       "centres": [
-        "transports",
-        "sport"
+        "nature-ecologie",
+        "jeux-defis"
       ]
     },
     {
