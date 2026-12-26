@@ -137,7 +137,7 @@ FILMS['ensembles']=function(outils){
   const iPo=mA('pose'), iOu=mA('Oui'), iNo=mA('Non'), iEt=mA('Et');
 
   /* les grands cercles (01 à 03) et leurs places */
-  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1089,144]; /* le canard attend en haut à droite, hors des cercles et des noms */
+  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1081,144]; /* le canard attend en haut à droite, hors des cercles et des noms */
   /* les cercles des questions : l'un au-dessus de l'autre, à gauche */
   const QB=[300,245], QJ=[300,425], QR=180;
   const glisse=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
