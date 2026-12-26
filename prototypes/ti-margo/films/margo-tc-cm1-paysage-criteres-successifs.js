@@ -167,7 +167,7 @@ FILMS['criteres-successifs']=function(outils){
       arbreTc201P(c,'citronnier',140,Y,210,{k:.9}); arbreTc201P(c,'olivier',360,Y,420,{k:.9});
       plaqueTc201P(c,'citronnier',140,Y+28,22); plaqueTc201P(c,'olivier',360,Y+28,22);
       if(enR&&T>=dDe){ const u=Math.min(1,(T-Math.max(dDe,r1))/.6); /* le pointillé des 2 m n'apparaît qu'à la réponse : pendant la question, il montrait la réponse */ c.save(); c.setLineDash([16,12]); c.strokeStyle=ROUGE; c.lineWidth=5; c.beginPath(); c.moveTo(50,Y-2*PX); c.lineTo(50+370*u,Y-2*PX); c.stroke(); c.restore();
-        et(c,T,dDe,'2 m',490,Y-2*PX,34,ROUGE); }
+        et(c,T,dDe,'2 m',474,Y-2*PX,34,ROUGE); }
       if(T>=dCq) et(c,T,dCq,'1,50 m',140,Y-210-34,34,BLEU);
       if(T>=dTo) et(c,T,dTo,'3 m',360,Y-420-36,36,BLEU,enR&&T>=eTo&&T<ePa+1?1:0);
       gaspardTc201P(c,-48,700,.5,{brasD:[[92,-300],[140,-268]]});
