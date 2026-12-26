@@ -52,7 +52,7 @@ function animalEn19P(c,type,x,y,s=1,nage=false){ c.save(); c.translate(x,y); c.s
     c.fillStyle='#fab005'; c.beginPath(); c.ellipse(54,-22,13,6,0,0,7); c.fill(); c.fillStyle='#dee2e6'; c.beginPath(); c.ellipse(-4,0,22,11,-.2,0,7); c.fill(); oeil(38,-30,3.5); }
   else if(type==='lapin'){ c.fillStyle='#a1a8b0'; for(const px of [-20,30]) { c.beginPath(); c.roundRect(px-6,18,12,24,5); c.fill(); } /* 4 pattes qui se comptent : celles de derrière décalées */
     c.fillStyle='#ced4da'; for(const px of [-38,8]) { c.beginPath(); c.roundRect(px-6,18,12,26,5); c.fill(); }
-    c.beginPath(); c.ellipse(-4,4,42,26,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-46,-2,11,0,7); c.fill();
+    c.beginPath(); c.ellipse(-4,4,42,26,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(-46,-2,11,0,7); c.fill(); c.strokeStyle='#adb5bd'; c.lineWidth=2.5; c.beginPath(); c.arc(-46,-2,11,Math.PI*.45,Math.PI*1.55); c.stroke(); /* le pompon se voit aussi sur la fiche blanche */
     c.fillStyle='#ced4da'; c.beginPath(); c.arc(36,-16,19,0,7); c.fill();
     for(const [ex,a] of [[28,-.15],[40,.12]]){ c.fillStyle='#ced4da'; c.beginPath(); c.ellipse(ex,-56,7,24,a,0,7); c.fill(); c.fillStyle='#faa2c1'; c.beginPath(); c.ellipse(ex,-54,3,16,a,0,7); c.fill(); }
     c.fillStyle='#f06595'; c.beginPath(); c.arc(54,-14,4,0,7); c.fill(); oeil(42,-20,3.5); }
