@@ -184,7 +184,7 @@ FILMS['trier']=function(outils){
       c.fillStyle='#1864ab'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.roundRect(60,300,450,240,14); c.fill(); c.stroke(); /* 15 px plus à gauche : loin de la carte de question */
       const O=[[125,dJo,(x,y,z)=>journalTr18P(c,x,y,104,{z}),eJo],[235,dCa,(x,y,z)=>cartonTr18P(c,x,y,110,{z}),eCa],[345,dCn,(x,y,z)=>canetteTr18P(c,x,y,140,{z}),eCn],[447,dCh,(x,y,z)=>cahierTr18P(c,x,y,92,{z}),eCh]];
       O.forEach(([x,t,d,tr],i)=>{ if(T<t) return;
-        if(enR&&T>=tr&&(i===2||T<eCn-.5)) halo18P(c,x,480,52,1,i===2?'255,135,135':'140,233,154'); /* les halos du papier s'éteignent quand on parle de la canette */
+        if(enR&&T>=tr&&i===2) halo18P(c,x,480,52,1,'255,135,135'); /* seule la canette a un halo : les objets en papier sont marqués par leurs étiquettes (un halo vert ne dépassait que derrière le carton) */
         d(x,545,zoom(T,t,.4)); });
       bacTr18P(c,285,700,450,180,'#1c7ed6',{nom:T>=dPa?'papier':'',zn:zoom(T,dPa,.45)});
       if(enR){ if(T>=ePa&&T<eCn) [[135,330],[235,388],[437,330]].forEach(([x,y])=>et(c,T,ePa,'papier',x,y,28,BLEU)); /* ≥ 10 px des bords du bac */
