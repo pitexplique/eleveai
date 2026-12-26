@@ -119,7 +119,7 @@ FILMS['placer-aiguilles']=function(outils){
   function grosPlan(c,T,opt){ enclosCpd2(c); poteauCpd2(c,340,380,230,700); horlogeDO(c,340,380,230,opt); manonCpd2(c,800,690,.9,{dir:-1,montre:true}); } /* 25/12 : Manon plus près de l'horloge qu'elle montre */
   /* le décor des questions : l'horloge vide sur son poteau, Manon, deux manchots */
   function decorQ(c,T,opt,dort){ enclosCpd2(c); poteauCpd2(c,QX,QY,QR,540); horlogeDO(c,QX,QY,QR,opt);
-    manonCpd2(c,-3,690,.85); manchotCpd2(c,200,558,.36,{T,k:1,dort}); manchotCpd2(c,250,558,.36,{T,k:3,dir:-1,dort}); /* 26/12 (7e fille, PLA12) : sur la glace entre Manon et le poteau, loin de la carte A/B/C et des étiquettes */ }
+    manonCpd2(c,-3,690,.85); manchotCpd2(c,160,550,.36,{T,k:1,dort}); manchotCpd2(c,210,550,.36,{T,k:3,dir:-1,dort}); /* 26/12 (7e fille, PLA12) : sur la glace entre Manon et le poteau, loin de la carte A/B/C et des étiquettes */ }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur 4 heures */
