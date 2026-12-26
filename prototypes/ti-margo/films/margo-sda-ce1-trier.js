@@ -129,8 +129,8 @@ FILMS['trier']=function(outils){
   const rd=dit('01b-reponse'); rd(`Réponse B${NBSP}!`);
   rd.jusque('La'); const rep=[rd("La poule n'en a"),rd(`que deux${NBSP}: c'est`),rd(`l'intrus${NBSP}!`)];
 
-  const svg=`<svg width="330" height="250" viewBox="0 0 330 250">`+
-    [['🐶',20,20],['🐰',170,20],['🐔',20,135],['🐱',170,135]].map(([e,x,y])=>`<rect x="${x}" y="${y}" width="140" height="100" rx="16" fill="#fff9db" stroke="#e67700" stroke-width="5"/><text x="${x+70}" y="${y+76}" font-size="70" text-anchor="middle">${e}</text>`).join('')+`</svg>`;
+  const svg=`<svg width="1024" height="205" viewBox="0 0 610 122">`+
+    [['🐶',11,11],['🐰',161,11],['🐔',311,11],['🐱',461,11]].map(([e,x,y])=>`<rect x="${x}" y="${y}" width="140" height="100" rx="16" fill="#fff9db" stroke="#e67700" stroke-width="5"/><text x="${x+70}" y="${y+76}" font-size="70" text-anchor="middle">${e}</text>`).join('')+`</svg>`;
   poserMiniature(outils,q-.3,`Quel est<br>l'intrus${NBSP}?`,svg);
   return { clips,FIN,titre:"L'intrus des cartes d'animaux",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
