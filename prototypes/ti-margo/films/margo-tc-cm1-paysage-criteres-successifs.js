@@ -143,16 +143,17 @@ FILMS['criteres-successifs']=function(outils){
     if(T>=q2){ /* question 2 : cinq arbres ; il reste le noisetier et le figuier ; quel critère ? */
       fondTc201P(c); const enR=T>=r2;
       /* en haut, ceux qui restent ; en bas, ceux qui partiront (rien devant eux) */
-      const P=[['noisetier','noisetier',150,330,gNoms[0],0],['bouleau','bouleau',120,640,gNoms[1],1],['sapin','sapin',290,640,gNoms[2],1],['figuier','figuier',390,330,gNoms[3],0],['erable','érable',455,640,gNoms[4],1]];
+      const P=[['noisetier','noisetier',150,330,gNoms[0],0],['bouleau','bouleau',145,640,gNoms[1],1],['sapin','sapin',290,640,gNoms[2],1],['figuier','figuier',390,330,gNoms[3],0],['erable','érable',440,640,gNoms[4],1]];
       const sort=T>=gRe?douxE(entreE(T,gRe+.3,gRe+1.5)):0, retour=enR&&T>=hDe?douxE(entreE(T,hDe,hDe+1.2)):0;
       /* l'étagère de bois qui porte la rangée du haut */
       c.fillStyle='#8a5a2b'; c.fillRect(66,346,14,300); c.fillRect(506,346,14,300); c.fillStyle='#a5673f'; c.fillRect(56,330,474,18);
-      P.forEach(([type,nom,x,yb,t,bas])=>{ if(T<t) return; const y=bas?yb+(900-yb)*sort*(1-retour):yb, z=zoom(T,t,.4), H=176, cy=y-H+35;
+      P.forEach(([type,nom,x,yb,t,bas])=>{ if(T<t) return; const y=bas&&retour<=0?yb+(900-yb)*sort:yb, z=zoom(T,t,.4), H=176, cy=y-H+35; /* au retour (« la liste de départ »), la rangée du bas réapparaît en fondu, sur place */
+        c.save(); if(bas&&retour>0) c.globalAlpha=retour;
         if(enR){ if((type==='noisetier'&&T>=hNo)||(type==='figuier'&&T>=hFi)) haloTc201P(c,x,cy,52);
           if(type==='sapin'&&T>=hSa) haloTc201P(c,x,cy+10,52,'116,192,252');
           if((type==='bouleau'&&T>=hBo)||(type==='erable'&&T>=hEr)) haloTc201P(c,x,cy,52,'255,192,120'); }
         const fr=type==='noisetier'?(enR&&T>=hNs?Math.min(1,zoom(T,hNs,.4)):0):type==='figuier'?(enR&&T>=hFg?Math.min(1,zoom(T,hFg,.4)):0):1;
-        arbreTc201P(c,type,x,y,H,{k:.62,fr,z}); plaqueTc201P(c,nom,x,y+24,21,z); });
+        arbreTc201P(c,type,x,y,H,{k:.62,fr,z}); plaqueTc201P(c,nom,x,bas?y+24:y+46,21,z); c.restore(); }); /* rangée du haut : l'étiquette sous la planche de l'étagère */
       gaspardTc201P(c,-48,700,.5,{brasD:[[92,-300],[140,-268]]});
       if(!enR){ if(T>=gQu) et(c,T,gQu,`quel critère${NBSP}?`,215,60,54,ORANGE); else if(T>=gAp) et(c,T,gAp,'après son tri',215,60,50,VERT); else if(T>=gCi) et(c,T,gCi,'un autre jour : 5 arbres',215,60,40,BLEU); else if(T>=gJo) et(c,T,gJo,'un autre jour',215,60,50,BLEU); }
       else { if(T>=hPe) et(c,T,hPe,'perdent leurs feuilles',215,60,36,ORANGE); else if(T>=hGa) et(c,T,hGa,'garde ses feuilles : le sapin',215,60,34,BLEU);
@@ -165,7 +166,7 @@ FILMS['criteres-successifs']=function(outils){
       if(enR&&T>=eCi) haloTc201P(c,140,Y-210+50,64,'255,135,135');
       arbreTc201P(c,'citronnier',140,Y,210,{k:.9}); arbreTc201P(c,'olivier',360,Y,420,{k:.9});
       plaqueTc201P(c,'citronnier',140,Y+28,22); plaqueTc201P(c,'olivier',360,Y+28,22);
-      if(T>=dDe){ const u=Math.min(1,(T-dDe)/.6); c.save(); c.setLineDash([16,12]); c.strokeStyle=ROUGE; c.lineWidth=5; c.beginPath(); c.moveTo(50,Y-2*PX); c.lineTo(50+370*u,Y-2*PX); c.stroke(); c.restore();
+      if(enR&&T>=dDe){ const u=Math.min(1,(T-Math.max(dDe,r1))/.6); /* le pointillé des 2 m n'apparaît qu'à la réponse : pendant la question, il montrait la réponse */ c.save(); c.setLineDash([16,12]); c.strokeStyle=ROUGE; c.lineWidth=5; c.beginPath(); c.moveTo(50,Y-2*PX); c.lineTo(50+370*u,Y-2*PX); c.stroke(); c.restore();
         et(c,T,dDe,'2 m',490,Y-2*PX,34,ROUGE); }
       if(T>=dCq) et(c,T,dCq,'1,50 m',140,Y-210-34,34,BLEU);
       if(T>=dTo) et(c,T,dTo,'3 m',360,Y-420-36,36,BLEU,enR&&T>=eTo&&T<ePa+1?1:0);
