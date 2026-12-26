@@ -254,7 +254,7 @@ FILMS['masse-comparer']=function(outils){
         ligneMx11(c,[['2. ',k(15),ROSE_MX11],['on compare les nombres',k(17),VERT_MX11]],600,300,54,T);
         if(T>=k(20)) etiquetteME(c,'la taille ne dit pas la masse',600,410,46,{z:zoom(T,k(20),.45),coul:ORANGE_MX11});
         if(T>=k(22)){ sacPlumesMx11(c,250,690,190,150); sacCaillouxMx11(c,950,690,110,100);
-          etiquetteME(c,kg(1),430,615,36,{coul:BLEU_MX11}); ecrire(c,'=',620,620,64,FONCE_MX11); etiquetteME(c,kg(1),810,630,36,{coul:BLEU_MX11}); }
+          etiquetteME(c,kg(1),430,622,36,{coul:BLEU_MX11}); ecrire(c,'=',620,622,64,FONCE_MX11); etiquetteME(c,kg(1),810,622,36,{coul:BLEU_MX11}); }
         return; }
 
       if(T>=S.co){ /* correction : tout en grammes ; 2 kg = 2 000 g ; 800 g < 1 500 g < 2 kg */
@@ -270,7 +270,7 @@ FILMS['masse-comparer']=function(outils){
         else { /* rangés : du plus léger au plus lourd */
           if(T>=k(12)) etiquetteME(c,'du plus léger au plus lourd',440,322,40,{z:zoom(T,k(12),.45),coul:ORANGE_MX11});
           if(T>=k(18)-.2){ partMx11(c,180,560,150,100,{lueur:T>=k(18)&&T<k(21)?1:0}); etiquetteME(c,gr(800),180,405,42,{z:zoom(T,k(18),.45),coul:VERT_MX11}); }
-          if(T>=k(21)) ecrire(c,'<',305,405,56*zoom(T,k(21),.4),ROSE_MX11);
+          if(T>=k(21)) ecrire(c,'<',293,405,56*zoom(T,k(21),.4),ROSE_MX11);
           if(T>=k(22)-.2){ blocMx11(c,430,560,150,95,{lueur:T>=k(22)&&T<k(26)?1:0}); etiquetteME(c,G1500,430,405,42,{z:zoom(T,k(22),.45),coul:VERT_MX11}); }
           if(T>=k(26)) ecrire(c,'<',562,405,56*zoom(T,k(26),.4),ROSE_MX11);
           if(T>=k(27)-.2){ meuleMx11(c,680,560,170,100,'#ffd43b',{lueur:T>=k(27)?1:0}); etiquetteME(c,kg(2),680,405,42,{z:zoom(T,k(27),.45),coul:BLEU_MX11}); } }
@@ -373,9 +373,10 @@ FILMS['masse-comparer']=function(outils){
       meuleMx11(c,560,505,170,100);
       if(T>=k(6)&&T<k(8)+.3){ const u=lisseMx11((T-k(6))/.5); c.strokeStyle='#c2255c'; c.lineWidth=5; c.setLineDash([10,7]); c.beginPath(); c.moveTo(610,405); c.lineTo(610,405+100*u); c.stroke(); c.setLineDash([]); }
       const yB=balanceMx11(c,920,505,.9);
-      if(T>=k(8)){ const u0=lisseMx11((T-k(8))/.4), u1=lisseMx11((T-k(13))/.35), u2=lisseMx11((T-k(13)-.35)/.7), u3=lisseMx11((T-k(13)-1.05)/.35);
-        const px=690+(920-690)*u2+(1-u0)*(-40), py=505-105*u1+(105-(505-yB))*u3;
-        partMx11(c,px,py,80,70,{lueur:T>=k(10)&&T<k(13)?1:0}); }
+      /* la part glisse sur le comptoir depuis la meule ; à « pèse », elle s'efface du comptoir et paraît posée sur le plateau (elle ne vole jamais) */
+      if(T>=k(8)){ const u0=lisseMx11((T-k(8))/.4), dis=lisseMx11((T-k(13))/.3), app=lisseMx11((T-k(13)-.3)/.35);
+        if(dis<1){ c.save(); c.globalAlpha=1-dis; partMx11(c,690+(1-u0)*(-40),505,80,70,{lueur:T>=k(10)&&T<k(13)?1:0}); c.restore(); }
+        if(app>0){ c.save(); c.globalAlpha=app; partMx11(c,920,yB,80,70); c.restore(); } }
       sourisMx11(c,318,690,.8,T);
       fromagereMx11(c,130,700,1.6,{T});
     } });
