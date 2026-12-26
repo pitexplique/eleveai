@@ -113,13 +113,13 @@ FILMS['placer-aiguilles']=function(outils){
   const QX=300, QY=200, QR=145;
 
   /* les cinq manchots de l'accroche : trois debout sur la rive, deux dans le bassin */
-  function manchots(c,T){ manchotCpd2(c,710,488,.75,{T,k:0}); manchotCpd2(c,1080,486,.7,{T,k:2,dir:-1}); manchotCpd2(c,1000,492,.62,{T,k:4,dir:-1});
+  function manchots(c,T){ manchotCpd2(c,710,488,.75,{T,k:0}); manchotCpd2(c,1080,486,.7,{T,k:2,dir:-1}); manchotCpd2(c,986,492,.62,{T,k:4,dir:-1}); /* 26/12 (7e fille, PLA14) : ailes séparées */
     manchotNageCpd2(c,760,620,.9,{T,k:1}); manchotNageCpd2(c,960,680,.85,{T,k:3,dir:-1}); }
   /* la scène zoomée : l'horloge en gros à gauche, Manon à droite qui la montre */
   function grosPlan(c,T,opt){ enclosCpd2(c); poteauCpd2(c,340,380,230,700); horlogeDO(c,340,380,230,opt); manonCpd2(c,800,690,.9,{dir:-1,montre:true}); } /* 25/12 : Manon plus près de l'horloge qu'elle montre */
   /* le décor des questions : l'horloge vide sur son poteau, Manon, deux manchots */
   function decorQ(c,T,opt,dort){ enclosCpd2(c); poteauCpd2(c,QX,QY,QR,540); horlogeDO(c,QX,QY,QR,opt);
-    manonCpd2(c,-3,690,.85); manchotCpd2(c,160,550,.36,{T,k:1,dort}); manchotCpd2(c,210,550,.36,{T,k:3,dir:-1,dort}); /* 26/12 (7e fille, PLA12) : sur la glace entre Manon et le poteau, loin de la carte A/B/C et des étiquettes */ }
+    manonCpd2(c,-3,690,.85); manchotCpd2(c,154,550,.36,{T,k:1,dort}); manchotCpd2(c,214,550,.36,{T,k:3,dir:-1,dort}); /* 26/12 (7e fille, PLA12) : sur la glace entre Manon et le poteau, loin de la carte A/B/C et des étiquettes */ }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : l'horloge sur 4 heures */
