@@ -123,7 +123,7 @@ function grueMx09(c,tx,yC){ const J=150;
 
 /* Un cargo : (x, yEau) = le milieu de la coque sur l'eau ; la passerelle à droite ; renvoie le pont (y) */
 function cargoMx09(c,x,yEau,s=1,{lueur=0,charge=true}={}){ const w=380*s, hc=72*s, yP=yEau-hc*.62;
-  if(lueur>0) haloMx09(c,x+10*s,yEau-70*s,w*.55,110*s,.5*lueur,yEau+20*s);
+  if(lueur>0) haloMx09(c,x-6*s,yEau-70*s,w*.5,110*s,.5*lueur,yEau+20*s);
   c.fillStyle='#343a40'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.moveTo(x-w/2,yP); c.lineTo(x+w/2,yP); c.lineTo(x+w/2-30*s,yEau+hc*.38); c.lineTo(x-w/2+22*s,yEau+hc*.38); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#e03131'; c.beginPath(); c.moveTo(x-w/2+12*s,yEau+2); c.lineTo(x+w/2-18*s,yEau+2); c.lineTo(x+w/2-30*s,yEau+hc*.38); c.lineTo(x-w/2+22*s,yEau+hc*.38); c.closePath(); c.fill();
   c.fillStyle='#ffffff'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(x+w/2-86*s,yP-80*s,62*s,80*s,4); c.fill(); c.stroke();
@@ -134,7 +134,7 @@ function cargoMx09(c,x,yEau,s=1,{lueur=0,charge=true}={}){ const w=380*s, hc=72*
 
 /* Un trombone couché : (x, y) = le centre ; s = l'échelle (1 ≈ 110 px de long) */
 function tromboneMx09(c,x,y,s=1,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s);
-  if(lueur>0) haloMx09(c,0,0,80,34,.55*lueur,26);
+  if(lueur>0) haloMx09(c,0,0,80,34,.55*lueur,10);
   c.strokeStyle='#868e96'; c.lineWidth=6; c.lineCap='round'; c.beginPath();
   c.moveTo(30,-8); c.lineTo(-38,-8); c.arc(-38,4,12,-Math.PI/2,Math.PI/2,true); c.lineTo(46,16); c.arc(46,2,14,Math.PI/2,-Math.PI/2,true); c.lineTo(-24,-12); c.arc(-24,-3,9,-Math.PI/2,Math.PI/2,true); c.lineTo(22,6); c.stroke();
   c.strokeStyle='#dee2e6'; c.lineWidth=2; c.beginPath(); c.moveTo(30,-9); c.lineTo(-38,-9); c.stroke(); c.lineCap='butt'; c.restore(); }
@@ -306,7 +306,7 @@ FILMS['masse-unites']=function(outils){
         portMx09(c,T); bandeauMx09(c,T,S.co,'Correction',{fond:'#0b3d1e',coul:'#8ce99a'});
         const k=i=>K('07b-correction',i);
         cargoMx09(c,690,569,1,{lueur:T>=k(12)?1:0});
-        const yT=tabouretMx09(c,90,690); visMx09(c,90,yT-14,1,{lueur:T>=k(2)&&T<k(5)+.6?1:0});
+        const yT=tabouretMx09(c,90,690); visMx09(c,90,yT-11,.5,{lueur:T>=k(2)&&T<k(5)+.6?1:0});
         caisseOutilsMx09(c,370,690,190,110,{lueur:T>=k(6)&&T<k(11)?1:0});
         if(T>=k(4)) rondNombreE(c,'g',90,330,52,{z:zoom(T,k(4),.5),coul:'#ffffff',fond:VERT_MX09});
         if(T>=k(10)) rondNombreE(c,'kg',370,330,52,{z:zoom(T,k(10),.5),coul:'#ffffff',fond:BLEU_MX09});
@@ -318,7 +318,7 @@ FILMS['masse-unites']=function(outils){
         portMx09(c,T); bandeauMx09(c,T,S.de,'À toi de jouer\u00a0!');
         const k=i=>K('07-defi',i);
         if(T>=k(14)-.2) cargoMx09(c,690,569,1);
-        const yT=tabouretMx09(c,90,690); if(T>=k(7)-.2) visMx09(c,90,yT-14,1);
+        const yT=tabouretMx09(c,90,690); if(T>=k(7)-.2) visMx09(c,90,yT-11,.5);
         if(T>=k(11)-.2) caisseOutilsMx09(c,370,690,190,110);
         if(T>=k(16)) for(const x of [90,370,690]) rondNombreE(c,'?',x,330,52,{z:zoom(T,k(16),.5),coul:ORANGE_MX09});
         pauseDefiMx09(c,T,S.pz,S.co-.2,170);
@@ -331,12 +331,12 @@ FILMS['masse-unites']=function(outils){
         if(!enR){
           if(T>=q(4)) motKiloMx09(c,280,170,62,{z:zoom(T,q(4),.4),kilo:T>=q(8)});
           if(T>=q(8)) ligneMx09(c,[['kilo',q(8),ROSE_MX09],[' = ',q(8)],['?',q(8),ORANGE_MX09]],280,290,62,T);
-          poidsMx09(c,300,690,1.1); }
+          poidsMx09(c,300,690,.55,''); etiquetteME(c,'1'+NB+'kg',300,590,34,{coul:BLEU_MX09}); }
         else {
           ligneMx09(c,[['kilo',r(2),ROSE_MX09],[' = ',r(4)],[M1000,r(5),VERT_MX09]],290,150,56,T);
           ligneMx09(c,[['1'+NB+'kg',r(6),BLEU_MX09],[' = ',r(8)],[M1000+NB+'g',r(9),VERT_MX09]],290,245,46,T);
           ligneMx09(c,[['1'+NB+'km',r(12),BLEU_MX09],[' = ',r(13)],[M1000+NB+'m',r(14),VERT_MX09]],290,335,46,T);
-          poidsMx09(c,300,690,1.1); }
+          poidsMx09(c,300,690,.55,''); etiquetteME(c,'1'+NB+'kg',300,590,34,{coul:BLEU_MX09}); }
         return; }
 
       if(T>=A['05-kilo']){ /* dans kilogramme, il y a kilo ; kilo = 1 000 ; 1 kg = 1 000 g */
@@ -345,7 +345,7 @@ FILMS['masse-unites']=function(outils){
         if(T>=k(1)) motKiloMx09(c,640,110,90,{z:zoom(T,k(1),.4),kilo:T>=k(5)});
         ligneMx09(c,[['kilo',k(6),ROSE_MX09],[' = ',k(8)],[M1000,k(9),VERT_MX09]],640,215,72,T);
         ligneMx09(c,[[`1${NB}kg`,k(10),BLEU_MX09],[' = ',k(12)],[`${M1000}${NB}g`,k(13),BLEU_MX09]],640,310,66,T);
-        if(T>=k(10)) poidsMx09(c,900,690,1.1);
+        if(T>=k(10)){ poidsMx09(c,900,690,.55,''); etiquetteME(c,'1'+NB+'kg',900,590,34,{z:zoom(T,k(10),.45),coul:BLEU_MX09}); }
         return; }
 
       if(T>=S.r1){ /* réponse 1 : le gramme, la plus petite : la masse d'un trombone */
@@ -371,9 +371,9 @@ FILMS['masse-unites']=function(outils){
 
       if(T>=A['03-tonne']){ /* un conteneur plein : 20 t ; 1 t = 1 000 kg : une petite voiture */
         portMx09(c,T); const k=i=>K('03-tonne',i);
-        grutierMx09(c,20,700,1.2,{T});
-        conteneurMx09(c,420,690,320,150,'#e8590c','#c2410c',{lueur:T>=k(1)&&T<k(4)?1:0});
-        if(T>=k(4)) etiquetteME(c,tn(20),420,470,60,{z:zoom(T,k(4),.45),coul:ORANGE_MX09});
+        grutierMx09(c,20,700,.7,{T});
+        conteneurMx09(c,400,690,360,230,'#e8590c','#c2410c',{lueur:T>=k(1)&&T<k(4)?1:0});
+        if(T>=k(4)) etiquetteME(c,tn(20),400,400,60,{z:zoom(T,k(4),.45),coul:ORANGE_MX09});
         ligneMx09(c,[['1'+NB+'t',k(6),ORANGE_MX09],[' = ',k(8)],[M1000+NB+'kg',k(9),BLEU_MX09]],640,140,76,T);
         if(T>=k(14)-.2) voitureMx09(c,850,690,280,{lueur:T>=k(14)?1:0});
         if(T>=k(14)) etiquetteME(c,tn(1),850,472,56,{z:zoom(T,k(14),.45),coul:ORANGE_MX09});
@@ -401,11 +401,11 @@ FILMS['masse-unites']=function(outils){
       borneMx09q(c,1105,690); mouetteMx09(c,1105,650,.8,T);
       /* le trajet du conteneur : il monte (soulève), il glisse à droite, il descend sur le pont (pose) */
       const u1=lisseMx09((T-k(11))/1.4), u2=lisseMx09((T-k(15))/1.6), u3=lisseMx09((T-k(18))/1.4);
-      const cx=600+(840-600)*u2, yB=690-(690-340)*u1+(yPont-340)*u3;
+      const cx=570+(840-570)*u2, yB=690-(690-340)*u1+(yPont-340)*u3;
       grueMx09(c,cx,yB-115-26);
       if(u1>0){ c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.moveTo(cx,yB-115-26); c.lineTo(cx-90,yB-115); c.moveTo(cx,yB-115-26); c.lineTo(cx+90,yB-115); c.stroke(); }
       conteneurMx09(c,cx,yB,220,115,'#e8590c','#c2410c',{lueur:T>=k(13)&&T<k(15)?1:0});
       crabeMx09(c,260,690,.9,T);
-      grutierMx09(c,130,700,1.6,{T});
+      grutierMx09(c,60,700,.7,{T});
     } });
 };

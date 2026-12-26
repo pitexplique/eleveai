@@ -40,7 +40,7 @@ function gardeFondMx12(g){ g.clearRect(0,0,560,340); g.fillStyle='#ffffff'; g.st
 
 /* La rue du magasin : le ciel, la façade du magasin (auvent rayé, vitrine de fruits), le trottoir, la route ; deco = le magasin entier */
 function rueMx12(c,T,{deco=true,lueurMag=0}={}){ c.fillStyle='#e7f5ff'; c.fillRect(-170,-40,1396,800);
-  c.fillStyle='#ffffff'; for(const [x,y,r] of [[90,110,36],[1000,150,30]]){ const dx=8*Math.sin(T*.25+x); c.beginPath(); c.ellipse(x+dx,y,r*1.6,r*.55,0,0,7); c.ellipse(x+dx+r*.8,y-r*.25,r,r*.5,0,0,7); c.fill(); }
+  c.fillStyle='#ffffff'; for(const [x,y,r] of [[90,110,36],[1090,95,26]]){ const dx=8*Math.sin(T*.25+x); c.beginPath(); c.ellipse(x+dx,y,r*1.6,r*.55,0,0,7); c.ellipse(x+dx+r*.8,y-r*.25,r,r*.5,0,0,7); c.fill(); }
   c.fillStyle='#ced4da'; c.fillRect(-170,600,1396,40); c.fillStyle='#adb5bd'; c.fillRect(-170,636,1396,6);
   c.fillStyle='#868e96'; c.fillRect(-170,642,1396,120); c.fillStyle='#f8f9fa'; for(let x=-160;x<1226;x+=150) c.fillRect(x,712,80,8);
   if(!deco) return;
@@ -117,8 +117,8 @@ function sacRizMx12(c,x,yBas,w,h,{lueur=0}={}){
 
 /* Le gros camion de Tom : (x, yBas) = le sol au milieu ; s = l'échelle (1 ≈ 420 px de long) ; la cabine à droite ;
    le plateau porte des cagettes de fruits et des sacs de riz ; lf / lr = les halos des fruits et du riz */
-function camionMx12(c,x,yBas,s=1,{lueur=0,lf=0,lr=0,charge=true}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
-  if(lueur>0) haloMx12(c,0,-110,250,115,.5*lueur,10);
+function camionMx12(c,x,yBas,s=1,{lueur=0,lf=0,lr=0,charge=true,hx=1}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
+  if(lueur>0) haloMx12(c,0,-110,250*hx,115,.5*lueur,10);
   c.fillStyle='#495057'; c.fillRect(-210,-66,330,18);
   if(charge) for(let i=0;i<3;i++) cageotMx12(c,-180+i*62,-66,58,46,['#ff922b','#ffd43b','#e03131'][i],{lueur:lf});
   if(charge) for(let i=0;i<2;i++) cageotMx12(c,-149+i*62,-112,58,46,['#e03131','#ff922b'][i],{lueur:lf});
@@ -279,84 +279,84 @@ FILMS['masse-choisir-unite']=function(outils){
         ligneMx12(c,[['le kilogramme',k(12),BLEU_MX12],["\u00a0: ce qu'on porte",k(16)]],600,300,46,T);
         ligneMx12(c,[['la tonne',k(18),ORANGE_MX12],['\u00a0: les très lourds',k(22)]],600,400,46,T);
         if(T>=k(6)){ const yP=balanceMx12(c,120,690,.9); letchiMx12(c,120,yP-24,22); }
-        if(T>=k(12)) sacRizMx12(c,400,690,90,100);
-        if(T>=k(18)) camionMx12(c,850,690,1);
+        if(T>=k(12)) sacRizMx12(c,400,690,60,64);
+        if(T>=k(18)) camionMx12(c,870,690,1.3);
         return; }
 
       if(T>=S.co){ /* correction : la banane 150 g, Tom 80 kg, le camion chargé 20 t */
         rueMx12(c,T,{deco:false}); bandeauMx12(c,T,S.co,'Correction',{fond:'#0b3d1e',coul:'#8ce99a'});
         const k=i=>K('08b-correction',i);
-        const yP=balanceMx12(c,170,690,.9,{txt:T>=k(3)?gr(150):''}); bananeMx12(c,170,yP-18,90,{lueur:T>=k(2)&&T<k(6)?1:0});
-        camionMx12(c,620,690,1.2,{lueur:T>=k(10)?1:0});
-        if(T>=k(3)) etiquetteME(c,gr(150),170,470,44,{z:zoom(T,k(3),.45),coul:VERT_MX12,lueur:1});
-        if(T>=k(7)) etiquetteME(c,kg(80),1040,230,44,{z:zoom(T,k(7),.45),coul:BLEU_MX12,lueur:1});
-        if(T>=k(12)) etiquetteME(c,tn(20),620,375,44,{z:zoom(T,k(12),.45),coul:ORANGE_MX12,lueur:1});
-        chauffeurMx12(c,1065,700,1.15,{T,flip:true});
+        const yP=balanceMx12(c,150,690,.7,{txt:T>=k(3)?gr(150):''}); bananeMx12(c,150,yP-14,70,{lueur:T>=k(2)&&T<k(6)?1:0});
+        camionMx12(c,610,690,1.6,{lueur:T>=k(10)?1:0,hx:.8});
+        if(T>=k(3)) etiquetteME(c,gr(150),150,520,44,{z:zoom(T,k(3),.45),coul:VERT_MX12,lueur:1});
+        if(T>=k(7)) etiquetteME(c,kg(80),1045,420,44,{z:zoom(T,k(7),.45),coul:BLEU_MX12,lueur:1});
+        if(T>=k(12)) etiquetteME(c,tn(20),440,364,44,{z:zoom(T,k(12),.45),coul:ORANGE_MX12,lueur:1});
+        chauffeurMx12(c,1095,700,.65,{T,flip:true});
         return; }
 
       if(T>=S.de){ /* le défi : une banane 150…, Tom 80…, le camion chargé 20… ; quelle unité ? (aucune réponse) */
         rueMx12(c,T,{deco:false}); bandeauMx12(c,T,S.de,'À toi de jouer\u00a0!');
         const k=i=>K('08-defi',i);
-        const yP=balanceMx12(c,170,690,.9); if(T>=k(7)-.2) bananeMx12(c,170,yP-18,90);
-        ligneMx12(c,[['Trouve ',k(4)],["l'unité\u00a0!",k(5)]],528,280,44,T);
-        if(T>=k(15)-.2) camionMx12(c,620,690,1.2);
-        if(T>=k(9)) etiquetteME(c,'150…\u00a0?',170,470,44,{z:zoom(T,k(9),.45),coul:FONCE_MX12});
-        if(T>=k(13)) etiquetteME(c,'80…\u00a0?',1040,230,44,{z:zoom(T,k(13),.45),coul:FONCE_MX12});
-        if(T>=k(18)) etiquetteME(c,'20…\u00a0?',620,375,44,{z:zoom(T,k(18),.45),coul:FONCE_MX12});
+        const yP=balanceMx12(c,150,690,.7); if(T>=k(7)-.2) bananeMx12(c,150,yP-14,70);
+        ligneMx12(c,[['Trouve ',k(4)],["l'unité\u00a0!",k(5)]],528,300,44,T);
+        if(T>=k(15)-.2) camionMx12(c,610,690,1.6);
+        if(T>=k(9)) etiquetteME(c,'150…\u00a0?',150,520,44,{z:zoom(T,k(9),.45),coul:FONCE_MX12});
+        if(T>=k(13)) etiquetteME(c,'80…\u00a0?',1045,420,44,{z:zoom(T,k(13),.45),coul:FONCE_MX12});
+        if(T>=k(18)) etiquetteME(c,'20…\u00a0?',440,384,44,{z:zoom(T,k(18),.45),coul:FONCE_MX12});
         pauseDefiMx12(c,T,S.pz,S.co-.2,170);
-        chauffeurMx12(c,1065,700,1.15,{T,flip:true});
+        chauffeurMx12(c,1095,700,.65,{T,flip:true});
         return; }
 
       if(T>=S.q2){ /* question 2 : « ma gomme pèse 1 kg » ; la réponse : environ 20 g ; 1 kg, c'est une brique de lait */
         rueMx12(c,T,{deco:false}); const enR=T>=S.r2, q=i=>K('07-question',i), r=i=>K('07b-reponse',i);
         chauffeurMx12(c,10,700,1.1,{T});
-        const yP=balanceMx12(c,240,690,.9,{txt:enR&&T>=r(7)?gr(20):''});
-        if(enR||T>=q(5)-.2) gommeMx12(c,240,yP,50,{lueur:enR&&T>=r(3)&&T<r(7)?1:0});
+        const yP=balanceMx12(c,240,690,.6,{txt:enR&&T>=r(7)?gr(20):''});
+        if(enR||T>=q(5)-.2) gommeMx12(c,240,yP,36,{lueur:enR&&T>=r(3)&&T<r(7)?1:0});
         if(!enR){
           ligneMx12(c,[['ma gomme\u00a0: ',q(5)],[kg(1),q(7),ORANGE_MX12]],270,200,48,T);
           if(T>=q(11)) rondNombreE(c,'?',270,320,54,{z:zoom(T,q(11),.5),coul:ORANGE_MX12}); }
         else {
           if(T>=r(5)) etiquetteME(c,'légère',270,115,46,{z:zoom(T,r(5),.45),coul:ORANGE_MX12});
           ligneMx12(c,[['environ ',r(6)],[gr(20),r(7),VERT_MX12]],270,225,54,T);
-          if(T>=r(9)) etiquetteME(c,kg(1),410,480,40,{z:zoom(T,r(9),.45),coul:BLEU_MX12});
-          if(T>=r(13)-.2) briqueLaitMx12(c,410,690,70,130,{lueur:T>=r(13)?1:0}); }
+          if(T>=r(9)) etiquetteME(c,kg(1),410,560,40,{z:zoom(T,r(9),.45),coul:BLEU_MX12});
+          if(T>=r(13)-.2) briqueLaitMx12(c,410,690,46,84,{lueur:T>=r(13)?1:0}); }
         return; }
 
       if(T>=A['06-piege']){ /* le piège : « mon cartable pèse 3 t » : trois voitures ! Il fallait 3 kg */
         rueMx12(c,T,{deco:false}); const k=i=>K('06-piege',i);
-        chauffeurMx12(c,20,700,1.2,{T});
+        chauffeurMx12(c,20,700,.75,{T});
         if(T>=k(0)) etiquetteME(c,'Attention\u00a0!',620,60,46,{z:zoom(T,k(0),.45),coul:'#e03131'});
         if(T>=k(3)-.2) cahierMx12(c,620,190,560,140);
         ligneMx12(c,[['mon cartable\u00a0: ',k(5),'#1864ab'],[tn(3),k(7),ORANGE_MX12]],625,192,50,T,'#1864ab');
         if(T>=k(14)){ const u=lisseMx12((T-k(14))/.4); c.font='800 50px "Segoe UI"'; const wa=c.measureText('mon cartable\u00a0: ').width, wb=c.measureText(tn(3)).width, x0=625-(wa+wb)/2+wa-8;
           c.strokeStyle='#e03131'; c.lineWidth=7; c.beginPath(); c.moveTo(x0,216); c.lineTo(x0+(wb+16)*u,168); c.stroke(); }
         if(T>=k(17)) etiquetteME(c,'il fallait '+kg(3),620,325,50,{z:zoom(T,k(17),.45),coul:VERT_MX12,lueur:1});
-        if(T>=k(5)-.2) cartableMx12(c,300,690,60,52,{lueur:T>=k(17)?1:0});
+        if(T>=k(5)-.2) cartableMx12(c,190,690,60,52,{lueur:T>=k(17)?1:0});
         if(T>=k(11)) etiquetteME(c,'= trois voitures\u00a0!',720,500,40,{z:zoom(T,k(11),.45),coul:ORANGE_MX12});
-        [[520,'#4dabf7','#1864ab'],[740,'#ff922b','#d9480f'],[960,'#69db7c','#2b8a3e']].forEach(([x,co,fo],i)=>{ if(T>=k(12)+.15*i) voitureMx12(c,x,690,200,co,fo); });
+        [[420,'#4dabf7','#1864ab'],[690,'#ff922b','#d9480f'],[960,'#69db7c','#2b8a3e']].forEach(([x,co,fo],i)=>{ if(T>=k(12)+.15*i) voitureMx12(c,x,690,250,co,fo); });
         return; }
 
       if(T>=S.r1){ /* réponse 1 : un camion est très lourd : en tonnes */
         rueMx12(c,T,{deco:false}); const r=i=>K('05b-reponse',i);
-        chauffeurMx12(c,10,700,1.1,{T});
-        camionMx12(c,330,690,.85,{lueur:T>=r(3)&&T<r(7)?1:0});
+        camionMx12(c,270,690,1.2,{lueur:T>=r(3)&&T<r(7)?1:0,charge:false,hx:.8});
+        chauffeurMx12(c,-45,700,.6,{T});
         if(T>=r(5)) etiquetteME(c,'très lourd',280,300,44,{z:zoom(T,r(5),.45),coul:ORANGE_MX12});
         if(T>=r(11)) rondNombreE(c,'t',280,170,56,{z:zoom(T,r(11),.5),coul:'#ffffff',fond:ORANGE_MX12});
         return; }
 
       if(T>=S.q1){ /* question 1 : un camion : quelle unité ? */
         rueMx12(c,T,{deco:false}); const q=i=>K('05-question',i);
-        chauffeurMx12(c,10,700,1.1,{T});
-        if(T>=q(6)-.2) camionMx12(c,330,690,.85);
+        chauffeurMx12(c,-45,700,.6,{T});
+        if(T>=q(6)-.2) camionMx12(c,270,690,1.2,{charge:false});
         if(T>=q(3)) rondNombreE(c,'?',280,250,56,{z:zoom(T,q(3),.5),coul:ORANGE_MX12});
         return; }
 
       if(T>=A['04-tonne']){ /* un objet très lourd : le camion de Tom, en tonnes : 12 t */
         rueMx12(c,T,{deco:false}); const k=i=>K('04-tonne',i);
-        chauffeurMx12(c,20,700,1.2,{T});
+        chauffeurMx12(c,-30,700,.8,{T});
         if(T>=k(3)) ecrire(c,'un objet très lourd',640,60,54*zoom(T,k(3),.4),'#495057');
         ligneMx12(c,[['la tonne',k(13),ORANGE_MX12],['\u00a0:\u00a0t',k(13)+.45,ROSE_MX12]],640,150,66,T);
-        if(T>=k(7)-.2) camionMx12(c,650,690,1.5,{lueur:T>=k(7)&&T<k(10)?1:0,charge:false});
+        if(T>=k(7)-.2) camionMx12(c,680,690,2,{lueur:T>=k(7)&&T<k(10)?1:0,charge:false,hx:.9});
         if(T>=k(14)) etiquetteME(c,tn(12),650,290,60,{z:zoom(T,k(14),.45),coul:ORANGE_MX12,lueur:1});
         return; }
 
@@ -365,8 +365,8 @@ FILMS['masse-choisir-unite']=function(outils){
         chauffeurMx12(c,20,700,1.2,{T});
         if(T>=k(4)) ecrire(c,"un objet qu'on porte",640,60,54*zoom(T,k(4),.4),'#495057');
         ligneMx12(c,[['le kilogramme',k(13),BLEU_MX12],['\u00a0:\u00a0kg',k(13)+.45,ROSE_MX12]],640,150,66,T);
-        if(T>=k(7)-.2) sacRizMx12(c,560,690,190,210,{lueur:T>=k(7)&&T<k(10)?1:0});
-        if(T>=k(14)) etiquetteME(c,kg(5),560,400,60,{z:zoom(T,k(14),.45),coul:BLEU_MX12,lueur:1});
+        if(T>=k(7)-.2) sacRizMx12(c,560,690,80,85,{lueur:T>=k(7)&&T<k(10)?1:0});
+        if(T>=k(14)) etiquetteME(c,kg(5),560,505,60,{z:zoom(T,k(14),.45),coul:BLEU_MX12,lueur:1});
         return; }
 
       if(T>=A['02-gramme']){ /* un objet léger : le letchi, en grammes : environ 20 g */
@@ -374,8 +374,8 @@ FILMS['masse-choisir-unite']=function(outils){
         chauffeurMx12(c,20,700,1.2,{T});
         if(T>=k(3)) ecrire(c,'un objet léger',640,60,54*zoom(T,k(3),.4),'#495057');
         ligneMx12(c,[['le gramme',k(10),VERT_MX12],['\u00a0:\u00a0g',k(10)+.45,ROSE_MX12]],640,150,66,T);
-        const yP=balanceMx12(c,560,690,1.2,{txt:T>=k(15)?gr(20):''});
-        if(T>=k(6)-.2) letchiMx12(c,560,yP-28,26,{lueur:T>=k(6)&&T<k(9)?1:0});
+        const yP=balanceMx12(c,560,690,.9,{txt:T>=k(15)?gr(20):''});
+        if(T>=k(6)-.2) letchiMx12(c,560,yP-24,22,{lueur:T>=k(6)&&T<k(9)?1:0});
         ligneMx12(c,[['environ ',k(14)],[gr(20),k(15),VERT_MX12]],560,420,56,T);
         return; }
 
@@ -384,7 +384,7 @@ FILMS['masse-choisir-unite']=function(outils){
       rueMx12(c,T,{lueurMag:T>=k(16)?1:0});
       ligneMx12(c,[['Tom',k(1),ROSE_MX12],['\u00a0: chauffeur routier',k(4),BLEU_MX12]],720,60,54,T);
       chienMx12(c,895,640,.75,T);
-      camionMx12(c,455,690,1,{lueur:T>=k(8)&&T<k(10)?1:0,lf:T>=k(11)&&T<k(13)?1:0,lr:T>=k(14)&&T<k(16)?1:0});
-      chauffeurMx12(c,130,700,1.6,{T});
+      camionMx12(c,345,690,1.45,{lueur:T>=k(8)&&T<k(10)?1:0,lf:T>=k(11)&&T<k(13)?1:0,lr:T>=k(14)&&T<k(16)?1:0,hx:.85});
+      chauffeurMx12(c,-45,700,.6,{T});
     } });
 };
