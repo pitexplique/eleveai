@@ -78,9 +78,12 @@ FILMS['criteres-successifs']=function(outils){
     if(T>=q){ /* la question puis la réponse : les quatre chats ; les trois indices en haut */
       const enR=T>=r;
       INDICES.forEach(([s,x,t])=>etiquetteME(c,s,x,80,40,{z:zoom(T,q+.2,.45),coul:BLEU,lueur:enR&&T>=t()&&T<t()+3.2?1:0}));
+      /* une carte qui part glisse vers le bas et disparaît au bord INTÉRIEUR du tableau (jamais sur le cadre en bois) */
+      c.save(); c.beginPath(); c.rect(-40,-40,1136,754); c.clip();
       CHATS.forEach((ch,k)=>{ if(T<APP[k]()) return; const dep=enR?DEPART[k]():1e9, y=CY+(800-CY)*douxE(entreE(T,dep,dep+1.2));
         if(y>=760) return;
         carteTc201(c,CX(k),y,CW,CH,ch,{z:zoom(T,APP[k](),.4),rouge:enR&&T>=ALERTE[k]()?1:0,lueur:enR&&k===3&&T>=tRe?1:0}); });
+      c.restore();
       if(enR&&T>=tPoR) etiquetteME(c,`Pompon${NBSP}!`,CX(3)+CW/2,CY+CH+64,48,{z:zoom(T,tPoR,.45),coul:VERT,lueur:1});
       if(enR&&T>=tMi) etiquetteME(c,`Miaou${NBSP}!`,CX(3)+CW/2,CY-52,40,{z:zoom(T,tMi,.45),coul:ROSE});
       if(!enR&&T>=tLe) etiquetteME(c,`lequel est Pompon${NBSP}?`,528,630,54,{z:zoom(T,tLe,.45),coul:ORANGE});
