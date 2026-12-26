@@ -179,13 +179,13 @@ FILMS['trier']=function(outils){
 
     if(T>=q1){ /* question 1 : le bac du papier ; journal, carton, canette, cahier */
       fondTr18P(c); const enR=T>=r1;
-      julesTr18P(c,-40,700,.6,{brasD:[[80,-300],[110,-250]]}); /* main gauche ≥ 10 px du cadre, main droite loin du bac */
+      julesTr18P(c,-28,700,.6,{brasD:[[66,-300],[86,-252]]}); /* épaule et main gauche ≥ 10 px du cadre, main droite loin du bac */
       /* le bac du papier, ouvert : le fond bleu foncé, les quatre objets debout dedans, puis la paroi de devant */
       c.fillStyle='#1864ab'; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.roundRect(60,300,450,240,14); c.fill(); c.stroke(); /* 15 px plus à gauche : loin de la carte de question */
       const O=[[125,dJo,(x,y,z)=>journalTr18P(c,x,y,104,{z}),eJo],[235,dCa,(x,y,z)=>cartonTr18P(c,x,y,110,{z}),eCa],[345,dCn,(x,y,z)=>canetteTr18P(c,x,y,140,{z}),eCn],[447,dCh,(x,y,z)=>cahierTr18P(c,x,y,92,{z}),eCh]];
       O.forEach(([x,t,d,tr],i)=>{ if(T<t) return;
         d(x,545,zoom(T,t,.4));
-        if(enR&&T>=tr&&i===2){ c.save(); c.strokeStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.roundRect(x-38,396,76,170,16); c.stroke(); c.restore(); } /* la canette, cerclée de rouge devant le fond du bac (≥ 15 px du carton et du cahier) ; les objets en papier sont marqués par leurs étiquettes */ });
+        if(enR&&T>=tr&&i===2){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.roundRect(x-42,392,84,176,18); c.stroke(); c.restore(); } /* la canette, cerclée de jaune (bien distinct de la canette rouge et du bac bleu), devant le fond du bac (≥ 15 px du carton et du cahier) ; les objets en papier sont marqués par leurs étiquettes */ });
       bacTr18P(c,285,700,450,180,'#1c7ed6',{nom:T>=dPa?'papier':'',zn:zoom(T,dPa,.45)});
       if(enR){ if(T>=ePa&&T<eCn) [[135,330],[235,388],[437,330]].forEach(([x,y])=>et(c,T,ePa,'papier',x,y,28,BLEU)); /* ≥ 10 px des bords du bac */
         if(T>=eMe) et(c,T,eMe,'métal',345,350,30,ROUGE);
