@@ -34188,5 +34188,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
+ "margo-fr-cm2-fraction-decimale": {
+  "fichier": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-paysage-miniature.vignette.webp",
+  "titre": "Les flacons de la parfumeuse : la fraction décimale — Ti Margo — épisode 124 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple"
+ },
+ "margo-fr-cm2-fraction-decimale-short": {
+  "fichier": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-short.mp4",
+  "poster": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-short-miniature.vignette.webp",
+  "titre": "Le saut en longueur : la fraction décimale — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple"
+ },
+ "margo-fr-cm2-fraction-defi": {
+  "fichier": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-paysage-miniature.vignette.webp",
+  "titre": "Les murs du peintre en bâtiment : défi fractions — Ti Margo — épisode 125 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_defi&display=simple"
+ },
+ "margo-fr-cm2-fraction-defi-short": {
+  "fichier": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-short-miniature.vignette.webp",
+  "titre": "Le chat et le chien : défi fractions — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_defi&display=simple"
+ },
+ "margo-fr-cm2-fraction-mixte": {
+  "fichier": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-paysage-miniature.vignette.webp",
+  "titre": "Les bobines de l'électricienne : entier et fraction — Ti Margo — épisode 126 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_ecrire&display=simple"
+ },
+ "margo-fr-cm2-fraction-mixte-short": {
+  "fichier": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-short.mp4",
+  "poster": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-short-miniature.vignette.webp",
+  "titre": "L'éléphant et les pastèques : entier et fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_ecrire&display=simple"
+ },
+ "margo-fr-cm2-fraction-regrouper": {
+  "fichier": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-paysage-miniature.vignette.webp",
+  "titre": "Les planches du menuisier : une seule fraction — Ti Margo — épisode 127 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_regrouper&display=simple"
+ },
+ "margo-fr-cm2-fraction-regrouper-short": {
+  "fichier": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-short.mp4",
+  "poster": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-short-miniature.vignette.webp",
+  "titre": "La nageuse : une seule fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_regrouper&display=simple"
  }
 }

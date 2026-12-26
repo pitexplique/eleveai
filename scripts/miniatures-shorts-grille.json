@@ -15055,5 +15055,105 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-decimale-short": {
+    "question": [
+      "3 m et 45 centièmes",
+      "de mètre :"
+    ],
+    "accroche": "COMMENT L'ÉCRIRE ?",
+    "calcul": [
+      [
+        "0,045 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "0,45 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "4,5 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-defi-short": {
+    "question": [
+      "2 tiers ou",
+      "la moitié du jour :"
+    ],
+    "accroche": "QUI DORT LE PLUS ?",
+    "calcul": [
+      [
+        "le chat ?",
+        "jaune",
+        110
+      ],
+      [
+        "le chien ?",
+        "jaune",
+        110
+      ],
+      [
+        "autant ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "jaune"
+  },
+  "margo-fr-cm2-fraction-mixte-short": {
+    "question": [
+      "8 tiers",
+      "de pastèque :"
+    ],
+    "accroche": "COMBIEN DE PASTÈQUES ?",
+    "calcul": [
+      [
+        "8 pastèques ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 pastèques et 2 tiers ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 pastèques ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fr-cm2-fraction-regrouper-short": {
+    "question": [
+      "2 longueurs",
+      "et 3 quarts :"
+    ],
+    "accroche": "COMBIEN DE QUARTS ?",
+    "calcul": [
+      [
+        "5 quarts ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 quarts ?",
+        "jaune",
+        110
+      ],
+      [
+        "11 quarts ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

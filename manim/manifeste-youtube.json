@@ -213228,6 +213228,600 @@
         "cuisine",
         "sport"
       ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-decimale",
+      "pas_avant": "2029-06-29",
+      "notionId": "fraction",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-paysage-miniature.png",
+      "titre": "Les flacons de la parfumeuse : la fraction décimale — Ti Margo — épisode 124 · Maths CM2",
+      "accroche": "Sarah est parfumeuse : elle mélange des fleurs, des fruits et des épices pour créer des parfums. Son flacon d'un litre se coupe en dixièmes et en centièmes !\n\nDans cette vidéo :\n• quand le nombre du bas est 10, 100 ou 1 000, c'est une fraction décimale\n• un dixième, c'est dix centièmes : 3/10 = 30/100\n• elle s'écrit aussi avec une virgule : 3/10 = 0,3 et 7/100 = 0,07\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple\n\n🦎 Épisode 124 de Ti Margo d'EleveAI en CM2, série « Les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les flacons de la parfumeuse"
+        ],
+        [
+          "00:18",
+          "Sept centièmes"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction décimale",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "nombre décimal",
+        "virgule",
+        "fraction",
+        "parfumeuse",
+        "parfum",
+        "flacon",
+        "saut en longueur",
+        "athlétisme",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Une seule de ces fractions est une fraction décimale. Laquelle ?",
+          "choix": [
+            "45/100",
+            "4/5",
+            "10/3"
+          ],
+          "reponse": 0,
+          "explication": "En bas, 100 : c'est une fraction décimale. B a 5 en bas. Et C a bien un 10, mais en haut : en bas, il y a 3."
+        },
+        {
+          "t": "01:20",
+          "question": "Sarah verse trois dixièmes de litre. Combien de centièmes de litre ?",
+          "choix": [
+            "3/100",
+            "13/100",
+            "30/100"
+          ],
+          "reponse": 2,
+          "explication": "Chaque dixième contient dix centièmes : 3 × 10 = 30, trente centièmes. A, c'est dix fois moins. Et B ajoute 10 au lieu de multiplier."
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-decimale-short",
+      "pas_avant": "2029-06-29",
+      "notionId": "fraction",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale",
+      "type": "short",
+      "renvoie_vers": "margo-fr-cm2-fraction-decimale",
+      "fichier": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-short.mp4",
+      "miniature": "cm2/maths/ti-margo/124-cm2-fraction-decimale/eleveai-maths-margo-fr-cm2-fraction-decimale-short-miniature.png",
+      "titre": "Le saut en longueur : la fraction décimale — CM2 #Shorts",
+      "accroche": "Au saut en longueur, on mesure au centimètre près ! Ti Margo tient le mètre ruban, au bord du bac à sable.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 m et 45 centièmes de mètre, ça fait combien de centimètres en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm2",
+      "tags": [
+        "fraction décimale",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "nombre décimal",
+        "virgule",
+        "fraction",
+        "parfumeuse",
+        "parfum",
+        "flacon",
+        "saut en longueur",
+        "athlétisme",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Au saut en longueur, on mesure au centimètre près ! Ti Margo tient le mètre ruban, au bord du bac à sable. La marque de la sauteuse dépasse 3 m de quarante-cinq centièmes de mètre. Comment écrire 45/100 de mètre ?",
+          "choix": [
+            "0,045 m",
+            "0,45 m",
+            "4,5 m"
+          ],
+          "reponse": 1,
+          "explication": "Des centièmes : deux chiffres après la virgule, 0,45 m. A, ce sont des millièmes. Et C, quatre mètres et demi, c'est beaucoup trop !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-defi",
+      "pas_avant": "2029-06-30",
+      "notionId": "fraction",
+      "classe": "cm2",
+      "ceinture": "jaune",
+      "serie": "Maths CM2",
+      "microId": "fraction_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-paysage-miniature.png",
+      "titre": "Les murs du peintre en bâtiment : défi fractions — Ti Margo — épisode 125 · Maths CM2",
+      "accroche": "Karim est peintre en bâtiment : il prépare les murs, mélange les couleurs et repeint les maisons. Aujourd'hui, c'est le grand défi des fractions !\n\nDans cette vidéo :\n• même nombre en bas : je compare les nombres du haut\n• sinon, je recoupe les parts : 3/4 = 6/8\n• puis je compare : 6/8 > 5/8\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_defi&display=simple\n\n🦎 Épisode 125 de Ti Margo d'EleveAI en CM2, série « Les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les murs du peintre en bâtiment"
+        ],
+        [
+          "00:16",
+          "Trois quarts ou cinq huitièmes ?"
+        ],
+        [
+          "00:29",
+          "L'astuce : recouper les parts"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi fractions",
+        "comparer des fractions",
+        "fractions égales",
+        "tiers",
+        "quarts",
+        "sixièmes",
+        "huitièmes",
+        "peintre en bâtiment",
+        "peinture",
+        "chat",
+        "chien",
+        "sommeil",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Karim a peint deux tiers d'un mur. Sa collègue, quatre sixièmes d'un mur pareil. Qui a peint le plus ?",
+          "choix": [
+            "Karim",
+            "autant",
+            "la collègue, car 4 > 2"
+          ],
+          "reponse": 1,
+          "explication": "Je coupe chaque tiers en deux : 2/3 = 4/6. Ils ont peint autant ! C se fait piéger par le 4. Et A oublie de comparer avec les mêmes parts."
+        },
+        {
+          "t": "01:27",
+          "question": "Il reste un quart d'un pot de bleu, et trois huitièmes d'un pot pareil de blanc. Quel pot contient le plus de peinture ?",
+          "choix": [
+            "le bleu : quarts plus gros",
+            "autant",
+            "le blanc"
+          ],
+          "reponse": 2,
+          "explication": "Un quart, c'est deux huitièmes. Trois huitièmes, c'est plus : le pot de blanc gagne. A a raison, un quart est plus gros qu'un huitième, mais il n'y en a qu'un. Et B oublie de transformer."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-defi-short",
+      "pas_avant": "2029-06-30",
+      "notionId": "fraction",
+      "classe": "cm2",
+      "ceinture": "jaune",
+      "serie": "Maths CM2",
+      "microId": "fraction_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fr-cm2-fraction-defi",
+      "fichier": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/125-cm2-fraction-defi/eleveai-maths-margo-fr-cm2-fraction-defi-short-miniature.png",
+      "titre": "Le chat et le chien : défi fractions — CM2 #Shorts",
+      "accroche": "Chut… Le chat et le chien dorment encore ! Ti Margo chuchote, à distance.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : la version 100 % visuelle.\n👉 À toi : une journée dure 24 heures : combien d'heures dort le chien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction&microId=fraction_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm2",
+      "tags": [
+        "défi fractions",
+        "comparer des fractions",
+        "fractions égales",
+        "tiers",
+        "quarts",
+        "sixièmes",
+        "huitièmes",
+        "peintre en bâtiment",
+        "peinture",
+        "chat",
+        "chien",
+        "sommeil",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Chut… Le chat et le chien dorment encore ! Ti Margo chuchote, à distance. Un chat dort environ deux tiers de la journée. Un chien, environ la moitié. Lequel dort le plus ?",
+          "choix": [
+            "le chat",
+            "le chien",
+            "autant"
+          ],
+          "reponse": 0,
+          "explication": "Deux tiers, c'est quatre sixièmes. La moitié, trois sixièmes. Le chat dort le plus ! B se trompe, et C oublie de comparer avec les mêmes parts."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-mixte",
+      "pas_avant": "2029-07-01",
+      "notionId": "fraction_mixte",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_mixte_ecrire",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-paysage-miniature.png",
+      "titre": "Les bobines de l'électricienne : entier et fraction — Ti Margo — épisode 126 · Maths CM2",
+      "accroche": "Mélanie est électricienne : elle installe les prises, les lampes et les câbles des maisons. Combien de bobines entières dans neuf quarts de bobine ?\n\nDans cette vidéo :\n• quatre quarts, trois tiers, cinq cinquièmes : c'est un\n• je divise le haut par le bas : le quotient donne les unités entières\n• le reste donne le morceau : 9/4 = 2 + 1/4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_ecrire&display=simple\n\n🦎 Épisode 126 de Ti Margo d'EleveAI en CM2, série « Les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bobines de l'électricienne"
+        ],
+        [
+          "00:19",
+          "Deux bobines et un quart"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction",
+        "entier et fraction",
+        "nombre fractionnaire",
+        "division",
+        "quotient",
+        "reste",
+        "quarts",
+        "tiers",
+        "cinquièmes",
+        "électricienne",
+        "câble",
+        "éléphant",
+        "pastèques",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Mélanie a utilisé sept tiers de bobine. Combien de bobines entières, et quel morceau ?",
+          "choix": [
+            "1 + 4/3",
+            "3 + 1/3",
+            "2 + 1/3"
+          ],
+          "reponse": 2,
+          "explication": "Trois tiers font une bobine. 7 ÷ 3 : quotient 2, reste 1 : deux bobines et un tiers. A garde quatre tiers, c'est plus qu'une bobine ! Et B prend le nombre du bas pour les bobines."
+        },
+        {
+          "t": "01:26",
+          "question": "Et onze cinquièmes de bobine ?",
+          "choix": [
+            "2 + 1/5",
+            "1 + 1/5",
+            "2 + 1/11"
+          ],
+          "reponse": 0,
+          "explication": "Cinq cinquièmes font un. 11 ÷ 5 : quotient 2, reste 1 : deux et un cinquième. B oublie une bobine. Et C se trompe de parts : ce sont des cinquièmes."
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-mixte-short",
+      "pas_avant": "2029-07-01",
+      "notionId": "fraction_mixte",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_mixte_ecrire",
+      "type": "short",
+      "renvoie_vers": "margo-fr-cm2-fraction-mixte",
+      "fichier": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-short.mp4",
+      "miniature": "cm2/maths/ti-margo/126-cm2-fraction-mixte/eleveai-maths-margo-fr-cm2-fraction-mixte-short-miniature.png",
+      "titre": "L'éléphant et les pastèques : entier et fraction — CM2 #Shorts",
+      "accroche": "Au parc, cet éléphant adore les pastèques ! Ti Margo le regarde, derrière la barrière.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : l'éléphant mange dix quarts de pomme : combien de pommes entières, et quel morceau ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_ecrire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm2",
+      "tags": [
+        "fraction",
+        "entier et fraction",
+        "nombre fractionnaire",
+        "division",
+        "quotient",
+        "reste",
+        "quarts",
+        "tiers",
+        "cinquièmes",
+        "électricienne",
+        "câble",
+        "éléphant",
+        "pastèques",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Au parc, cet éléphant adore les pastèques ! Ti Margo le regarde, derrière la barrière. Chaque pastèque est coupée en trois tiers. L'éléphant mange huit tiers. Combien de pastèques est-ce ?",
+          "choix": [
+            "8 pastèques",
+            "2 pastèques et 2/3",
+            "3 pastèques"
+          ],
+          "reponse": 1,
+          "explication": "Trois tiers font une pastèque. 8 ÷ 3 : quotient 2, reste 2 : deux pastèques et deux tiers. A compte les morceaux comme des pastèques. Et C, trois pastèques, ce serait neuf tiers."
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-regrouper",
+      "pas_avant": "2029-07-02",
+      "notionId": "fraction_mixte",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_mixte_regrouper",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-paysage-miniature.png",
+      "titre": "Les planches du menuisier : une seule fraction — Ti Margo — épisode 127 · Maths CM2",
+      "accroche": "Paul est menuisier : il fabrique des tables, des portes et des étagères en bois. Deux planches et deux tiers, ça fait combien de tiers ?\n\nDans cette vidéo :\n• une unité, c'est trois tiers, quatre quarts, cinq cinquièmes\n• je multiplie les unités par le nombre du bas, et j'ajoute le haut : 2 × 3 + 2 = 8\n• le nombre du bas ne change pas : 2 + 2/3 = 8/3\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_regrouper&display=simple\n\n🦎 Épisode 127 de Ti Margo d'EleveAI en CM2, série « Les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les planches du menuisier"
+        ],
+        [
+          "00:15",
+          "Couper les planches en tiers"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction",
+        "entier et fraction",
+        "regrouper",
+        "tiers",
+        "quarts",
+        "cinquièmes",
+        "multiplier",
+        "menuisier",
+        "planches",
+        "bois",
+        "natation",
+        "piscine",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Paul a trois planches et un quart de planche. Combien de quarts en tout ?",
+          "choix": [
+            "13/4",
+            "4/4",
+            "7/4"
+          ],
+          "reponse": 0,
+          "explication": "Une planche, quatre quarts. Trois planches, douze quarts : 3 × 4 = 12. Plus un : 12 + 1 = 13, treize quarts ! B ajoute 3 et 1. Et C ajoute 3 et 4."
+        },
+        {
+          "t": "01:14",
+          "question": "Une planche et trois cinquièmes de planche : combien de cinquièmes ?",
+          "choix": [
+            "4/5",
+            "8/5",
+            "3/5"
+          ],
+          "reponse": 1,
+          "explication": "Une planche, cinq cinquièmes. Plus trois : 5 + 3 = 8, huit cinquièmes. A ajoute 1 et 3. Et C oublie la planche entière."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fr-cm2-fraction-regrouper-short",
+      "pas_avant": "2029-07-02",
+      "notionId": "fraction_mixte",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_mixte_regrouper",
+      "type": "short",
+      "renvoie_vers": "margo-fr-cm2-fraction-regrouper",
+      "fichier": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-short.mp4",
+      "miniature": "cm2/maths/ti-margo/127-cm2-fraction-regrouper/eleveai-maths-margo-fr-cm2-fraction-regrouper-short-miniature.png",
+      "titre": "La nageuse : une seule fraction — CM2 #Shorts",
+      "accroche": "Cette nageuse s'entraîne : longueur après longueur ! Ti Margo tient le chronomètre, au bord de la piscine.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trois longueurs et une demi-longueur, ça fait combien de demi-longueurs ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_mixte_regrouper&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm2",
+      "tags": [
+        "fraction",
+        "entier et fraction",
+        "regrouper",
+        "tiers",
+        "quarts",
+        "cinquièmes",
+        "multiplier",
+        "menuisier",
+        "planches",
+        "bois",
+        "natation",
+        "piscine",
+        "fractions",
+        "nombres",
+        "parts",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Cette nageuse s'entraîne : longueur après longueur ! Ti Margo tient le chronomètre, au bord de la piscine. Elle a nagé deux longueurs, et encore trois quarts de longueur. Combien de quarts de longueur en tout ?",
+          "choix": [
+            "5/4",
+            "6/4",
+            "11/4"
+          ],
+          "reponse": 2,
+          "explication": "Une longueur, quatre quarts. Deux longueurs, huit quarts. Plus trois : 2 × 4 + 3 = 11, onze quarts ! A ajoute 2 et 3, et B ajoute 2 et 4."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
     }
   ]
 }
