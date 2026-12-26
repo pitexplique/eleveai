@@ -147,10 +147,10 @@ function balanceMx10(c,x,yBas,s=1,{txt=''}={}){ const w=220*s, h=70*s, yP=yBas-h
   return yP; }
 
 /* Le camion de livraison chargé de sacs : (x, yBas) = le sol au milieu ; s = l'échelle (1 ≈ 380 px de long) ; la cabine à droite */
-function camionMx10(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
+function camionMx10(c,x,yBas,s=1,{lueur=0,rangs=2}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
   if(lueur>0) haloMx10(c,-30,-110,200,100,.5*lueur,10);
   c.fillStyle='#495057'; c.fillRect(-190,-62,320,16);
-  for(let i=0;i<4;i++) for(let j=0;j<2-(i%2?0:0);j++) sacGrainsMx10(c,-160+i*68,-62-j*58,70,62);
+  for(let i=0;i<4;i++) for(let j=0;j<rangs;j++) sacGrainsMx10(c,-160+i*68,-62-j*58,70,62);
   c.fillStyle='#2f9e44'; c.strokeStyle='#2b8a3e'; c.lineWidth=4; c.beginPath(); c.moveTo(120,-50); c.lineTo(120,-170); c.lineTo(178,-170); c.lineTo(204,-110); c.lineTo(204,-50); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#d0ebff'; c.beginPath(); c.moveTo(134,-160); c.lineTo(172,-160); c.lineTo(192,-114); c.lineTo(134,-114); c.closePath(); c.fill();
   c.fillStyle='#ffd43b'; c.beginPath(); c.roundRect(192,-78,12,12,3); c.fill();
@@ -256,7 +256,7 @@ FILMS['masse-relations']=function(outils){
         ligneMx10(c,[[kg(1),k(5),BLEU_MX10],[' = ',k(7)],[gr(mil(1)),k(8),VERT_MX10]],600,230,80,T);
         ligneMx10(c,[[tn(1),k(10),ORANGE_MX10],[' = ',k(12)],[kg(mil(1)),k(13),BLEU_MX10]],600,370,80,T);
         if(T>=k(8)) for(let i=0;i<4;i++) paquetMx10(c,110+i*68,690,56,90);
-        if(T>=k(13)) camionMx10(c,780,690,.9);
+        if(T>=k(13)) camionMx10(c,780,690,.9,{rangs:1});
         return; }
 
       if(T>=S.co){ /* correction : 3 kg = 3 000 g ; 2 paquets pour 1 kg ; 3 kg : 6 paquets */
@@ -268,7 +268,7 @@ FILMS['masse-relations']=function(outils){
           for(const dx of [-35,35]) paquetMx10(c,x+dx,690,64,100,{lueur:T>=k(17)?1:0});
           if(T>=(j?t+.2:k(12))) etiquetteME(c,kg(1),x,524,40,{z:zoom(T,j?t+.2:k(12),.45),coul:BLEU_MX10}); });
         if(T>=k(17)) etiquetteME(c,'6 paquets',450,380,60,{z:zoom(T,k(17),.45),coul:VERT_MX10,lueur:1});
-        torrefactriceMx10(c,1065,700,1.15,{T,flip:true});
+        torrefactriceMx10(c,1040,700,1.15,{T,flip:true});
         return; }
 
       if(T>=S.de){ /* le défi : 3 kg de café, des paquets de 500 g ; combien de paquets ? (aucune réponse) */
@@ -280,7 +280,7 @@ FILMS['masse-relations']=function(outils){
         if(T>=k(15)) etiquetteME(c,gr(500),620,480,48,{z:zoom(T,k(15),.45),coul:VERT_MX10});
         if(T>=k(18)) etiquetteME(c,'combien de paquets\u00a0?',440,310,44,{z:zoom(T,k(18),.45),coul:ORANGE_MX10});
         pauseDefiMx10(c,T,S.pz,S.co-.2,170);
-        torrefactriceMx10(c,1065,700,1.15,{T,flip:true});
+        torrefactriceMx10(c,1040,700,1.15,{T,flip:true});
         return; }
 
       if(T>=S.q2){ /* question 2 : le cahier de l'élève : « 2 kg 50 g = 250 g » ; la réponse : 2 kg = 2 000 g ; 2 000 + 50 = 2 050 g */
