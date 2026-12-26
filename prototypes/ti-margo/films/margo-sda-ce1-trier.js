@@ -96,7 +96,7 @@ FILMS['trier']=function(outils){
 
   /* quatre cartes en rang : x de 22 à 1034 */
   const CW=232, CH=330, CX=k=>22+k*(CW+28), CY=190;
-  const dessinDe=(c,type)=>(cx,yb)=>type==='poule'?pouleTr18(c,cx,yb,1,{T:0}):animalTr18(c,type,cx-12,yb,type==='cheval'||type==='vache'?.8:.88);
+  const dessinDe=(c,type)=>(cx,yb)=>type==='poule'?pouleTr18(c,cx,yb,1,{T:0}):animalTr18(c,type,type==='chien'?cx-22:cx-12,yb,type==='cheval'||type==='vache'?.8:.88);
   const LECON=[['chien','le chien',()=>tChien0],['lapin','le lapin',()=>tLapin0],['poule','la poule',()=>tPoule0],['chat','le chat',()=>tChat0]];
   const TOI=[['vache','la vache',()=>tVache],['cheval','le cheval',()=>tCheval],['canard','le canard',()=>tCanard],['mouton','le mouton',()=>tMouton]];
   const PATTES={chien:'4',lapin:'4',chat:'4',poule:'2'}, TCOMPTE={chien:()=>tChienR,lapin:()=>tLapinR,chat:()=>tChatR,poule:()=>tPouleR};
