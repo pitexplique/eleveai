@@ -71,13 +71,15 @@ function animalEn19P(c,type,x,y,s=1,nage=false){ c.save(); c.translate(x,y); c.s
   c.restore(); }
 const BOITES_EN19P={poisson:[-58,71,-43,26],poule:[-60,60,-47,47],canard:[-56,67,-42,47],lapin:[-57,58,-80,44],manchot:[-33,40,-60,49],perroquet:[-34,44,-47,60]};
 /* UNE FICHE : (x, y) le centre, côté w ; le dessin, puis le nom ; lueur (vert), rouge */
-function ficheEn19P(c,x,y,w,type,nom,{z=1,lueur=0,rouge=0}={}){ if(z<=0) return; const k=Math.min(1.1,z), h=w*1.08; c.save(); c.translate(x,y); c.scale(k,k);
+function ficheEn19P(c,x,y,w,type,nom,{z=1,lueur=0,rouge=0,nk=.17}={}){ if(z<=0) return; const k=Math.min(1.1,z), h=w*1.08; c.save(); c.translate(x,y); c.scale(k,k);
   if(lueur>0||rouge>0){ c.fillStyle=rouge>0?`rgba(255,135,135,${.8*Math.min(1,rouge)})`:`rgba(255,212,59,${.85*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(-w/2-12,-h/2-12,w+24,h+24,20); c.fill(); }
   c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-w/2,-h/2,w,h,14); c.fill(); c.stroke();
   /* le dessin tient ENTIER dans la fiche, au-dessus du nom (boîte de chaque animal) */
-  const [x0,x1,y0,y1]=BOITES_EN19P[type], s=Math.min(.86*w/(x1-x0),.77*w/(y1-y0));
-  animalEn19P(c,type,-s*(x0+x1)/2,-.095*w-s*(y0+y1)/2,s);
-  c.fillStyle='#343a40'; c.font=`800 ${Math.round(w*.17)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(nom,0,h/2-w*.14);
+  /* nk = taille du nom (× w) ; un grand nom laisse moins de place au dessin */
+  const gros=nk>.2, [x0,x1,y0,y1]=BOITES_EN19P[type], s=Math.min((gros?.8:.86)*w/(x1-x0),(gros?.68:.77)*w/(y1-y0));
+  animalEn19P(c,type,-s*(x0+x1)/2,(gros?-.13:-.095)*w-s*(y0+y1)/2,s);
+  c.font=`800 ${Math.round(w*nk)}px "Segoe UI"`; if(gros){ const lw=c.measureText(nom).width; if(lw>w*.8) c.font=`800 ${Math.round(w*nk*w*.8/lw)}px "Segoe UI"`; }
+  c.fillStyle='#343a40'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(nom,0,h/2-w*.14);
   c.restore(); }
 /* LES DEUX CERCLES : le bleu (B) et le jaune (J), r le rayon ; fond translucide ; lb, lj, lm = halos du bleu, du jaune, du milieu */
 function cerclesEn19P(c,B,J,r,{zb=1,zj=1,lb=0,lj=0,lm=0,rm=0}={}){ c.save();
@@ -114,7 +116,7 @@ FILMS['ensembles']=function(outils){
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', JAUNE='#e67700';
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
-    const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); };
+    const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1135]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); };
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); };
   const lettreT=(clip,l)=>{ const W=window.CUES['ensembles'][clip], m=W.find((x,i)=>x[1]===l&&(i<=1||x[0]-W[i-1][0]>=.7))||W.find(x=>x[1]===l); if(!m) throw new Error(clip+' : lettre '+l); return A[clip]+m[0]; };
 
@@ -129,10 +131,12 @@ FILMS['ensembles']=function(outils){
   const iPo=mA('pose'), iOu=mA('Oui'), iNo=mA('Non'), iEt=mA('Et');
 
   /* les grands cercles (01 à 03) et leurs places */
-  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1082,640], P_ATT=[555,68];
+  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1095,150]; /* le canard attend en haut à droite, hors des cercles et des noms */
   /* les cercles des questions : l'un au-dessus de l'autre, à gauche */
   const QB=[300,245], QJ=[300,425], QR=180;
   const glisse=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+  /* le canard descend en arc, au-dessus de la fiche de la poule (point de contrôle (760, 120)) */
+  const arcCa=u=>{ const v=1-u; return [v*v*P_ATT[0]+2*u*v*760+u*u*P_M[0],v*v*P_ATT[1]+2*u*v*120+u*u*P_M[1]]; };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -140,15 +144,15 @@ FILMS['ensembles']=function(outils){
       apprisEn19P(c,T,2,-40,345,['oui aux deux : au milieu'],iOu,{coul:'#8ce99a'});
       apprisEn19P(c,T,3,-40,460,['non aux deux : dehors'],iNo,{coul:'#ffc078'});
       apprisEn19P(c,T,4,-40,575,['un cercle compte aussi son milieu'],iEt,{coul:'#ffd43b'});
-      if(T>=iPo+.3){ const z=Math.min(1,zoom(T,iPo+.3,.35)); cerclesEn19P(c,[930,250],[1050,250],100*z,{lm:T>=iOu&&T<iNo?1:0}); }
+      if(T>=iPo+.3){ const z=Math.min(1,zoom(T,iPo+.3,.35)); cerclesEn19P(c,[905,250],[1025,250],100*z,{lm:T>=iOu&&T<iNo?1:0}); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le jaune (poule, perroquet) et le milieu (canard, manchot) ; combien ont des plumes ? */
       fondQ(c,T); const enR=T>=r2;
       cerclesEn19P(c,QB,QJ,QR,{lj:enR&&T>=hJa&&T<hPo?1:0,lm:enR&&T>=hMi&&T<hPo?1:0,rm:enR&&T>=hOu?1:0});
       etiquettesQ(c,T);
-      const F=[[250,520,'poule','poule',gPo,hPo],[350,520,'perroquet','perroquet',gPe,hPe],[250,335,'canard','canard',gCa,hCa],[350,335,'manchot','manchot',gMa,hMa]];
-      F.forEach(([x,y,type,nom,t,th])=>{ if(T<t) return; ficheEn19P(c,x,y,81,type,nom,{z:zoom(T,t,.4),lueur:enR&&T>=th&&T<hDe?1:0}); });
+      const F=[[255,510,'poule','poule',gPo,hPo],[345,510,'perroquet','perroquet',gPe,hPe],[255,335,'canard','canard',gCa,hCa],[345,335,'manchot','manchot',gMa,hMa]]; /* ≥ 20 px des traits des cercles */
+      F.forEach(([x,y,type,nom,t,th])=>{ if(T<t) return; ficheEn19P(c,x,y,76,type,nom,{z:zoom(T,t,.4),lueur:enR&&T>=th&&T<hDe?1:0,nk:.25}); });
       if(enR&&T>=hQu) et(c,T,hQu,`quatre${NBSP}!`,40,45,46,VERT,T<hDe?1:0);
       inesEn19P(c,-48,700,.5);
       tab.maj(); return; }
@@ -158,7 +162,7 @@ FILMS['ensembles']=function(outils){
       cerclesEn19P(c,QB,QJ,QR,{lm:enR&&T>=eMi?1:0});
       etiquettesQ(c,T);
       const u=enR?douxE(entreE(T,eMi-.2,eMi+.8)):0, [x,y]=glisse([-40,92],[300,335],u);
-      if(T>=dMa) ficheEn19P(c,x,y,100,'manchot','manchot',{z:zoom(T,dMa,.4)});
+      if(T>=dMa) ficheEn19P(c,x,y,100,'manchot','manchot',{z:zoom(T,dMa,.4),nk:.22});
       inesEn19P(c,-48,700,.5,{brasD:[[92,-300],[140,-270]]});
       tab.maj(); return; }
 
@@ -171,18 +175,23 @@ FILMS['ensembles']=function(outils){
       if(T>=aPl) et(c,T,aPl,'a des plumes',740,40,44,JAUNE,T>=bPl&&T<bPl+.9?1:0);
       if(T>=aPo) ficheEn19P(c,...P_B,W,'poisson','poisson',{z:zoom(T,aPo,.4)});
       if(T>=aPu) ficheEn19P(c,...P_J,W,'poule','poule',{z:zoom(T,aPu,.4)});
-      if(T>=bCa){ const u=douxE(entreE(T,bMi-.3,bMi+.7)); ficheEn19P(c,...glisse(P_ATT,P_M,u),120+(W-120)*u,'canard','canard',{z:zoom(T,bCa,.4)}); }
-      if(T>=cLa){ ficheEn19P(c,...P_D,126,'lapin','lapin',{z:zoom(T,cLa,.4),lueur:T>=cDe&&T<cDe+1.2?1:0});
-        if(T>=cDe) et(c,T,cDe,'dehors',1060,40,40,ORANGE,1); else if(T>=cPl) et(c,T,cPl,'pas de plumes',1060,40,28,ROUGE); else if(T>=cNa) et(c,T,cNa,'ne nage pas',1060,40,28,ROUGE); }
+      if(T>=bCa){ const u=douxE(entreE(T,bMi-.3,bMi+.7)); ficheEn19P(c,...arcCa(u),120+(W-120)*u,'canard','canard',{z:zoom(T,bCa,.4)}); }
+      if(T>=cLa){ ficheEn19P(c,...P_D,110,'lapin','lapin',{z:zoom(T,cLa,.4),lueur:T>=cDe&&T<cDe+1.2?1:0});
+        if(T>=cDe) et(c,T,cDe,'dehors',1040,40,40,ORANGE,1); else if(T>=cPl) et(c,T,cPl,'pas de plumes',1040,40,28,ROUGE); else if(T>=cNa) et(c,T,cNa,'ne nage pas',1040,40,28,ROUGE); }
       inesEn19P(c,-30,710,.62,{brasD:[[92,-300],[120,-250]]});
       tab.maj(); return; }
 
     /* l'accroche : le parc animalier, Inès, ses fiches, puis deux grands cercles */
+    if(T>=tCe0){ /* les deux grands cercles : au tableau blanc (ils ne flottent pas dans le ciel du parc) */
+      c.fillStyle='#f8f9fa'; c.fillRect(-170,-40,1396,800);
+      inesEn19P(c,240,700,.92,{brasD:[[100,-300],[150,-250]]});
+      cerclesEn19P(c,[620,330],[790,330],130,{zb:Math.min(1,(T-tCe0)/.5),zj:Math.min(1,(T-tCe0-.2)/.5)});
+      et(c,T,finTitre+.08,'Inès',240,90,58,BLEU); et(c,T,tCe0,'deux grands cercles',700,60,52,ROSE);
+      tab.maj(); return; }
     parcEn19P(c,T);
     inesEn19P(c,240,700,.92,{brasD:[[100,-300],[150,-250]]});
     animalEn19P(c,'canard',780,560,1.1,true); c.strokeStyle='#4dabf7'; c.lineWidth=4; c.beginPath(); c.ellipse(780,592,58,9,0,0,Math.PI); c.stroke(); animalEn19P(c,'poule',420,640,1.05); animalEn19P(c,'lapin',1040,650,1.05);
     if(T>=tFi0&&T<tCe0){ [['poisson',0],['poule',1],['canard',2]].forEach(([t,k])=>ficheEn19P(c,560+k*150,200,130,t,t,{z:zoom(T,tFi0+k*.15,.4)})); }
-    if(T>=tCe0){ cerclesEn19P(c,[620,300],[790,300],130,{zb:Math.min(1,(T-tCe0)/.5),zj:Math.min(1,(T-tCe0-.2)/.5)}); }
     et(c,T,finTitre+.08,'Inès',240,90,58,BLEU);
     if(T<tPa0) et(c,T,tVe0,'vétérinaire',700,60,56,VERT); else if(T<tFi0) et(c,T,tPa0,'dans un parc animalier',700,60,52,ORANGE); else if(T<tCe0) et(c,T,tFi0,"ses fiches d'animaux",700,60,52,BLEU); else et(c,T,tCe0,'deux grands cercles',700,60,52,ROSE);
     tab.maj(); }
