@@ -87,7 +87,7 @@ FILMS['ensembles']=function(outils){
     /* l'abeille : en haut pendant la question, au milieu à la réponse (elle y vole) */
     if(T>=tAb){ const u=apresR?douxE(entreE(T,tMil-.3,tMil+.9)):0, P=[ATT[0],ATT[1]+(MIL[1]-ATT[1])*u];
       abeilleEn19(c,P[0],P[1]-20,(.8+.15*u)*Math.min(1.1,zoom(T,tAb,.4)),{T,bat:(u>0&&u<1)||(apresR&&T>=tBz&&T<tBz+1.2)}); }
-    if(T>=com){ escargotEn19(c,960,705,1.1*Math.min(1.1,zoom(T,tEsc,.4)));
+    if(T>=com){ escargotEn19(c,940,705,1.1*Math.min(1.1,zoom(T,tEsc,.4)));
       if(T>=tRep) etiquetteME(c,`Réponds en commentaire${NBSP}!`,500,672,42,{z:zoom(T,tRep,.45),coul:ROUGE});
       else if(T>=tOu) etiquetteME(c,`et l'escargot, où va-t-il${NBSP}?`,500,672,44,{z:zoom(T,tOu,.45),coul:ORANGE});
       else if(T>=tToi) etiquetteME(c,`À toi${NBSP}!`,500,672,50,{z:zoom(T,tToi,.45),coul:ROUGE}); }
@@ -100,10 +100,10 @@ FILMS['ensembles']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse B${NBSP}!`);
-  const rep=[rd('Elle vole, et elle a six pattes :'),rd('elle va au milieu,'),rd('dans les deux cercles à la fois.')];
+  rd.jusque('pattes').saute(1); const rep=[rd('Elle va au milieu,'),rd('dans les deux cercles.')];
 
-  const svg=`<svg width="330" height="250" viewBox="0 0 330 250"><circle cx="120" cy="140" r="95" fill="rgba(116,192,252,.3)" stroke="#4dabf7" stroke-width="8"/><circle cx="215" cy="140" r="95" fill="rgba(255,169,77,.3)" stroke="#ff922b" stroke-width="8"/>`+
-    `<text x="165" y="48" font-size="64" text-anchor="middle">🐝</text><text x="300" y="70" font-family="Segoe UI" font-weight="900" font-size="80" fill="#e67700" text-anchor="middle">?</text></svg>`;
+  const svg=`<svg width="1024" height="270" viewBox="0 0 760 200"><circle cx="290" cy="102" r="88" fill="rgba(116,192,252,.3)" stroke="#4dabf7" stroke-width="8"/><circle cx="380" cy="102" r="88" fill="rgba(255,169,77,.3)" stroke="#ff922b" stroke-width="8"/>`+
+    `<text x="610" y="78" font-size="66" text-anchor="middle">🐝</text><text x="610" y="190" font-family="Segoe UI" font-weight="900" font-size="100" fill="#e67700" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,q-.3,`Où va<br>l'abeille${NBSP}?`,svg);
   return { clips,FIN,titre:"Où va l'abeille ?",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
