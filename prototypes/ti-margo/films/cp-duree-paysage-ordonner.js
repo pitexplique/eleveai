@@ -116,8 +116,8 @@ function carteCpd4(c,cx,cy,w,h,k,{z=1,lueur=0}={}){ if(z<=0) return; const kk=Ma
     c.fillStyle='#ff8787'; c.beginPath(); c.arc(cx-w*.2,y0+hc*.63,hc*.06,0,7); c.fill(); }
   else { busSamCpd4(c,cx-w*.17,y0+hc*.8,w*.44); /* 25/12 (6e fille) : enfants séparés et loin du bus ; 26/12 (7e fille, ORD12) : bus un peu plus petit, enfants calés à 12 px du bord droit */
     const xK2=Math.min(cx+w*.22+hc*.27,x0+w*.9-hc*.07);
-    { const rS=hc*.06, libre=x0+w*.9-hc*.07-(cx+w*.22+hc*.27), yS=y0+w*.09+rS*1.6; /* 26/12 (7e fille, ORD14) : soleil en haut à droite s'il y a la place (grande carte), sinon au-dessus du bus (petite carte) ; dessiné après le bus, jamais caché */
-      soleilCpd4(c,libre>hc*.3?x0+w*.91-rS*1.6:cx-w*.17,yS,rS); }
+    { const rS=hc*.055, xD=xK2+hc*.07, libre=x0+w-xD, aDroite=libre>=rS*3.2+20, yS=aDroite?y0+hc*.08+rS*1.6:y0+w*.09+rS*1.6; /* 26/12 (7e fille, ORD14) : soleil en haut à droite s'il y a la place (grande carte), sinon au-dessus du bus (petite carte) ; dessiné après le bus, jamais caché */
+      soleilCpd4(c,aDroite?(xD+x0+w)/2:cx-w*.17,yS,rS); }
     for(const [dx,col] of [[0,'#f783ac'],[1,'#ffa94d']]){ const xx=xK2-(1-dx)*hc*.27, yb=y0+hc*.86; c.fillStyle=col; c.beginPath(); c.roundRect(xx-hc*.07,yb-hc*.3,hc*.14,hc*.22,5); c.fill();
       c.fillStyle='#c68642'; c.beginPath(); c.arc(xx,yb-hc*.38,hc*.08,0,7); c.fill(); c.fillStyle='#495057'; c.fillRect(xx-hc*.06,yb-hc*.08,hc*.04,hc*.08); c.fillRect(xx+hc*.02,yb-hc*.08,hc*.04,hc*.08); } }
   c.fillStyle='#fff'; c.fillRect(x0,y0+hc,w,h-hc); c.restore();
