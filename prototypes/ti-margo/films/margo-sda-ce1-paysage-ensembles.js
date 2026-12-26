@@ -19,7 +19,8 @@ function persoEn19P(c,x,yBas,s=1,{haut='#f8f9fa',bas='#495057',peau='#8d5524',ch
   c.beginPath(); c.moveTo(64,-380); c.quadraticCurveTo(64,-408,30,-408); c.lineTo(14,-408); c.lineTo(10,-150); c.lineTo(72,-150); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#74c0fc'; c.fillRect(30,-300,26,8);
   const G=brasG||[[-92,-290],[-62,-236]], D=brasD||[[92,-290],[62,-240]];
-  for(const [sx,[co,ma]] of [[-1,G],[1,D]]){ c.strokeStyle=haut; c.lineWidth=28; c.beginPath(); c.moveTo(sx*52,-376); c.lineTo(co[0],co[1]); c.stroke();
+  for(const [sx,[co,ma]] of [[-1,G],[1,D]]){ c.strokeStyle='#9aa3ad'; c.lineWidth=33; c.beginPath(); c.moveTo(sx*52,-376); c.lineTo(co[0],co[1]); c.stroke(); /* contour de la manche : visible aussi sur le tableau blanc */
+    c.strokeStyle='#eef0f2'; c.lineWidth=28; c.beginPath(); c.moveTo(sx*52,-376); c.lineTo(co[0],co[1]); c.stroke();
     c.strokeStyle=peau; c.lineWidth=20; c.beginPath(); c.moveTo(co[0],co[1]); c.lineTo(ma[0],ma[1]); c.stroke(); c.fillStyle=peau; c.beginPath(); c.arc(ma[0],ma[1],15,0,7); c.fill(); }
   c.fillStyle=peau; c.fillRect(-13,-432,26,36);
   /* le stéthoscope autour du cou */
@@ -71,11 +72,16 @@ function animalEn19P(c,type,x,y,s=1,nage=false){ c.save(); c.translate(x,y); c.s
   c.restore(); }
 const BOITES_EN19P={poisson:[-58,71,-43,26],poule:[-60,60,-47,47],canard:[-56,67,-42,47],lapin:[-57,58,-80,44],manchot:[-33,40,-60,49],perroquet:[-34,44,-47,60]};
 /* UNE FICHE : (x, y) le centre, côté w ; le dessin, puis le nom ; lueur (vert), rouge */
-function ficheEn19P(c,x,y,w,type,nom,{z=1,lueur=0,rouge=0,nk=.17}={}){ if(z<=0) return; const k=Math.min(1.1,z), h=w*1.08; c.save(); c.translate(x,y); c.scale(k,k);
+function ficheEn19P(c,x,y,w,type,nom,{z=1,lueur=0,rouge=0,nk=.17,hk=1.08,px=0}={}){ if(z<=0) return; const k=Math.min(1.1,z), h=w*hk; c.save(); c.translate(x,y); c.scale(k,k);
   if(lueur>0||rouge>0){ c.fillStyle=rouge>0?`rgba(255,135,135,${.8*Math.min(1,rouge)})`:`rgba(255,212,59,${.85*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(-w/2-12,-h/2-12,w+24,h+24,20); c.fill(); }
   c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-w/2,-h/2,w,h,14); c.fill(); c.stroke();
   /* le dessin tient ENTIER dans la fiche, au-dessus du nom (boîte de chaque animal) */
   /* nk = taille du nom (× w) ; un grand nom laisse moins de place au dessin */
+  if(px){ /* nom de taille imposée (la même pour toutes les fiches d'un écran) ; le dessin occupe la place au-dessus */
+    const [x0,x1,y0,y1]=BOITES_EN19P[type], yh=-h/2+6, yb=h/2-px*1.45-4, s=Math.min(.8*w/(x1-x0),(yb-yh)/(y1-y0));
+    animalEn19P(c,type,-s*(x0+x1)/2,(yh+yb)/2-s*(y0+y1)/2,s);
+    c.fillStyle='#343a40'; c.font=`800 ${px}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(nom,0,h/2-px*.8);
+    c.restore(); return; }
   const gros=nk>.2, [x0,x1,y0,y1]=BOITES_EN19P[type], s=Math.min((gros?.8:.86)*w/(x1-x0),(gros?.68:.77)*w/(y1-y0));
   animalEn19P(c,type,-s*(x0+x1)/2,(gros?-.13:-.095)*w-s*(y0+y1)/2,s);
   c.font=`800 ${Math.round(w*nk)}px "Segoe UI"`; if(gros){ const lw=c.measureText(nom).width; if(lw>w*.8) c.font=`800 ${Math.round(w*nk*w*.8/lw)}px "Segoe UI"`; }
@@ -131,7 +137,7 @@ FILMS['ensembles']=function(outils){
   const iPo=mA('pose'), iOu=mA('Oui'), iNo=mA('Non'), iEt=mA('Et');
 
   /* les grands cercles (01 à 03) et leurs places */
-  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1095,150]; /* le canard attend en haut à droite, hors des cercles et des noms */
+  const GB=[365,385], GJ=[745,385], GR=300, W=150, P_B=[215,385], P_J=[895,385], P_M=[555,385], P_D=[1070,636], P_ATT=[1083,150]; /* le canard attend en haut à droite, hors des cercles et des noms */
   /* les cercles des questions : l'un au-dessus de l'autre, à gauche */
   const QB=[300,245], QJ=[300,425], QR=180;
   const glisse=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
@@ -151,8 +157,9 @@ FILMS['ensembles']=function(outils){
       fondQ(c,T); const enR=T>=r2;
       cerclesEn19P(c,QB,QJ,QR,{lj:enR&&T>=hJa&&T<hPo?1:0,lm:enR&&T>=hMi&&T<hPo?1:0,rm:enR&&T>=hOu?1:0});
       etiquettesQ(c,T);
-      const F=[[255,510,'poule','poule',gPo,hPo],[345,510,'perroquet','perroquet',gPe,hPe],[255,335,'canard','canard',gCa,hCa],[345,335,'manchot','manchot',gMa,hMa]]; /* ≥ 20 px des traits des cercles */
-      F.forEach(([x,y,type,nom,t,th])=>{ if(T<t) return; ficheEn19P(c,x,y,76,type,nom,{z:zoom(T,t,.4),lueur:enR&&T>=th&&T<hDe?1:0,nk:.25}); });
+      const F=[[250,510,'poule','poule',gPo,hPo],[350,510,'perroquet','perroquet',gPe,hPe],[250,335,'canard','canard',gCa,hCa],[350,335,'manchot','manchot',gMa,hMa]];
+      c.font='800 100px "Segoe UI"'; const PX=Math.min(18,Math.floor(100*.88*92/c.measureText('perroquet').width)); /* même taille pour les 4 noms */ /* ≥ 20 px des traits des cercles */
+      F.forEach(([x,y,type,nom,t,th])=>{ if(T<t) return; ficheEn19P(c,x,y,92,type,nom,{z:zoom(T,t,.4),lueur:enR&&T>=th&&T<hDe?1:0,hk:.89,px:PX}); });
       if(enR&&T>=hQu) et(c,T,hQu,`quatre${NBSP}!`,40,45,46,VERT,T<hDe?1:0);
       inesEn19P(c,-48,700,.5);
       tab.maj(); return; }
